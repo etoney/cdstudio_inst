@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CDM Dev Apps (Castle Danger Music)
  * Description: Apps still in development, for admins and the Inner Sanctum. The [cdm_dev_apps] shortcode lists projects in the In Development category; the Inner Sanctum page (slug inner-sanctum) is open only to admins and Inner Sanctum members. Publish dev projects and keep them in the In Development category: the Castle Danger Members stage rules hide them from everyone else. Admins can preview the site as an Inner Sanctum member.
- * Version: 1.2.0
+ * Version: 1.2.1
  * Author: Castle Danger Music Company
  * Requires at least: 5.8
  * Requires PHP: 7.2
@@ -10,7 +10,7 @@
  * Text Domain: cdm-dev-apps
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-define( 'CDM_DEV_APPS_VERSION', '1.2.0' );
+define( 'CDM_DEV_APPS_VERSION', '1.2.1' );
 define( 'CDM_DEV_APPS_CAT', 'in-development' );
 define( 'CDM_DEV_APPS_PAGE', 'inner-sanctum' );
 define( 'CDM_DEV_APPS_VIEW_COOKIE', 'cdm_view_as' );
@@ -118,11 +118,13 @@ function cdm_dev_apps_shortcode( $atts ) {
 		}
 		$status = $admin ? ( isset( $labels[ $p->post_status ] ) ? $labels[ $p->post_status ] : $p->post_status ) : 'In development';
 		$sub    = $cat ? $cat . ' · ' . $status : $status;
+		$desc   = has_excerpt( $p ) ? wp_trim_words( wp_strip_all_tags( $p->post_excerpt ), 14, '…' ) : '';
 		$cards .= '<a class="cdr-app" href="' . esc_url( $link ) . '"><span class="cdr-app-img">'
 			. ( $img ? '<img src="' . esc_url( $img ) . '" alt="" loading="lazy">' : '' )
 			. '<b class="cdr-app-no">' . sprintf( '%02d', $i ) . '</b></span>'
 			. '<span class="cdr-app-t">' . esc_html( wp_strip_all_tags( $p->post_title ) ) . '</span>'
 			. '<span class="cdr-app-sub">' . esc_html( $sub ) . '</span>'
+			. ( $desc ? '<span class="cdr-app-desc">' . esc_html( $desc ) . '</span>' : '' )
 			. '<span class="cdr-app-go">Open ↗</span></a>';
 	}
 	$n     = count( $q->posts );
