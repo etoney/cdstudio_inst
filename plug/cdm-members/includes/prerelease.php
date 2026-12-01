@@ -82,6 +82,23 @@ function cdmm_pr_block() {
 	if ( function_exists( 'cdmm_is_pending' ) && cdmm_is_pending( get_current_user_id() ) ) { return 'pending'; }
 	return '';
 }
+/* Is this file offered on a project page that is still in development? Those builds are for admins and the Inner Sanctum only. */
+function cdmm_pr_file_is_dev( $id ) {
+	foreach ( (array) get_option( 'cdmm_pr_pages', array() ) as $pid ) {
+		$post = get_post( (int) $pid );
+		if ( ! $post || ! function_exists( 'cdmm_stage_of' ) || 'dev' !== cdmm_stage_of( $post ) ) { continue; }
+		$content = str_replace( array( '\\u0022', '&quot;', '&#8221;', '&#8243;' ), '"', (string) $post->post_content );
+		if ( preg_match_all( '/\[cdm_prerelease\b([^\]]*)\]/', $content, $m ) ) {
+			foreach ( $m[1] as $attr_text ) {
+				$a = shortcode_parse_atts( $attr_text );
+				foreach ( array( 'mac', 'win' ) as $k ) {
+					if ( ! empty( $a[ $k ] ) && (int) $a[ $k ] === (int) $id ) { return true; }
+				}
+			}
+		}
+	}
+	return false;
+}
 function cdmm_pr_url( $id ) {
 	return wp_nonce_url( add_query_arg( 'cdm_pr', (int) $id, home_url( '/' ) ), 'cdm_pr_' . (int) $id );
 }
@@ -119,6 +136,7 @@ add_action( 'init', function () {
 		exit;
 	}
 	if ( ! in_array( $id, cdmm_pr_files(), true ) ) { status_header( 404 ); exit; }
+	if ( cdmm_pr_file_is_dev( $id ) && ! ( function_exists( 'cdmm_stage_dev_ok' ) && cdmm_stage_dev_ok() ) ) { status_header( 404 ); exit; }
 	$file = get_attached_file( $id );
 	if ( ! $file || ! is_file( $file ) ) { status_header( 404 ); exit; }
 	update_post_meta( $id, '_cdm_pr_downloads', (int) get_post_meta( $id, '_cdm_pr_downloads', true ) + 1 );

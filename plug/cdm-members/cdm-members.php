@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Castle Danger Members
  * Description: Member accounts for castledangermusic.com: spam-protected sign-up, a branded login and register screen, an Account page ([cdm_account]) and no wp-admin for members.
- * Version: 1.7.0
+ * Version: 1.7.1
  * Author: Castle Danger Music Company
  * Requires at least: 5.8
  * Requires PHP: 7.2
@@ -10,7 +10,7 @@
  * Text Domain: cdm-members
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-define( 'CDMM_VERSION', '1.7.0' );
+define( 'CDMM_VERSION', '1.7.1' );
 define( 'CDMM_MIN_SECONDS', 3 );      // a human takes at least this long to fill the form
 define( 'CDMM_MAX_SECONDS', 7200 );   // the form token expires after two hours
 define( 'CDMM_MAX_TRIES', 5 );        // sign-up attempts per address per hour
