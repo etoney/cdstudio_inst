@@ -68,7 +68,6 @@ add_action( 'transition_post_status', function ( $new, $old, $post ) {
 	if ( 'post' === $post->post_type && $s['posts'] ) {
 		$label = 'New Liner Notes';
 	} elseif ( 'project' === $post->post_type && $s['projects'] ) {
-		if ( function_exists( 'cdmm_stage_of' ) && 'released' !== cdmm_stage_of( $post ) ) { return; } // dev and pre-release stay quiet
 		$label = 'New on the site';
 	}
 	if ( ! $label ) { return; }
@@ -81,6 +80,8 @@ add_action( 'transition_post_status', function ( $new, $old, $post ) {
 add_action( 'cdm_discord_announce', function ( $post_id, $label ) {
 	$post = get_post( $post_id );
 	if ( ! $post || 'publish' !== $post->post_status ) { return; }
+	// Projects still in development or pre-release stay quiet. Checked here, after the save, once categories are set.
+	if ( 'project' === $post->post_type && function_exists( 'cdmm_stage_of' ) && 'public' !== cdmm_stage_of( $post ) ) { return; }
 	$r = cdm_discord_send( array( 'content' => '**' . $label . '**', 'embeds' => array( cdm_discord_embed_for( $post ) ) ) );
 	if ( is_wp_error( $r ) ) { delete_post_meta( $post_id, '_cdm_discord_sent' ); }
 }, 10, 2 );
