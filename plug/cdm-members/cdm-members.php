@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Castle Danger Members
  * Description: Member accounts for castledangermusic.com: spam-protected sign-up, a branded login and register screen, an Account page ([cdm_account]) and no wp-admin for members.
- * Version: 1.7.1
+ * Version: 1.7.2
  * Author: Castle Danger Music Company
  * Requires at least: 5.8
  * Requires PHP: 7.2
@@ -10,7 +10,7 @@
  * Text Domain: cdm-members
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-define( 'CDMM_VERSION', '1.7.1' );
+define( 'CDMM_VERSION', '1.7.2' );
 define( 'CDMM_MIN_SECONDS', 3 );      // a human takes at least this long to fill the form
 define( 'CDMM_MAX_SECONDS', 7200 );   // the form token expires after two hours
 define( 'CDMM_MAX_TRIES', 5 );        // sign-up attempts per address per hour
@@ -200,9 +200,9 @@ add_shortcode( 'cdm_account', function () {
 		$url = $rep ? get_permalink( $rep ) : home_url( '/reports/' );
 		echo '<div class="cdmm-admin"><p class="cdmm-t">Admin</p><p class="cdmm-p">Only site admins can see this.</p><a class="cdr-btn cdr-red" href="' . esc_url( $url ) . '">Bug tracker &amp; dev apps ' . $icon . '</a></div>';
 	} elseif ( current_user_can( 'cdm_dev_apps' ) && ! cdmm_is_pending( $u->ID ) ) {
-		$san = get_page_by_path( 'inner-sanctum' );
-		$url = $san ? get_permalink( $san ) : home_url( '/inner-sanctum/' );
-		echo '<div class="cdmm-admin"><p class="cdmm-t">Inner Sanctum</p><p class="cdmm-p">You can try the apps we are still building. Things may change or break, so please keep the links to yourself.</p><a class="cdr-btn cdr-red" href="' . esc_url( $url ) . '">Apps in development ' . $icon . '</a></div>';
+		$san = get_page_by_path( 'apps-in-development' );
+		$url = $san ? get_permalink( $san ) : home_url( '/apps-in-development/' );
+		echo '<div class="cdmm-admin"><p class="cdmm-t">Apps in development</p><p class="cdmm-p">You can try the apps we are still building. Things may change or break, so please keep the links to yourself.</p><a class="cdr-btn cdr-red" href="' . esc_url( $url ) . '">Apps in development ' . $icon . '</a></div>';
 	}
 	echo '<div class="cdmm-grid">';
 

@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: CDM Dev Apps (Castle Danger Music)
- * Description: Apps still in development, for admins and the Inner Sanctum. The [cdm_dev_apps] shortcode lists projects in the In Development category; the Inner Sanctum page (slug inner-sanctum) is open only to admins and Inner Sanctum members. Publish dev projects and keep them in the In Development category: the Castle Danger Members stage rules hide them from everyone else. Admins can preview the site as an Inner Sanctum member.
- * Version: 1.2.1
+ * Description: Apps still in development, for admins and members with dev access. The [cdm_dev_apps] shortcode lists projects in the In Development category; the Apps in development page (slug apps-in-development) is open only to admins and members with dev access.
+ * Version: 1.2.2
  * Author: Castle Danger Music Company
  * Requires at least: 5.8
  * Requires PHP: 7.2
@@ -12,7 +12,7 @@
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 define( 'CDM_DEV_APPS_VERSION', '1.2.1' );
 define( 'CDM_DEV_APPS_CAT', 'in-development' );
-define( 'CDM_DEV_APPS_PAGE', 'inner-sanctum' );
+define( 'CDM_DEV_APPS_PAGE', 'apps-in-development' );
 define( 'CDM_DEV_APPS_VIEW_COOKIE', 'cdm_view_as' );
 
 /** Admins see everything; approved members with the cdm_dev_apps capability (the Inner Sanctum role) see published dev projects. */
@@ -54,7 +54,7 @@ add_filter( 'user_has_cap', function ( $allcaps, $caps, $args, $user ) {
 }, 999, 4 );
 add_action( 'wp_footer', function () {
 	if ( ! cdm_dev_apps_previewing() ) { return; }
-	echo '<div style="position:fixed;right:12px;bottom:12px;z-index:2147483646;padding:9px 12px;font:700 11px/1.3 \'Courier Prime\',monospace;letter-spacing:.12em;text-transform:uppercase;color:#9fd3ff;background:rgba(11,7,5,.94);border:1px solid #4d8fc4;box-shadow:0 8px 20px rgba(0,0,0,.5)">Viewing as Inner Sanctum &middot; <a href="' . esc_url( add_query_arg( 'cdm_view_as', 'off', home_url( '/' ) ) ) . '" style="color:#ffc56b">Back to admin</a></div>';
+	echo '<div style="position:fixed;right:12px;bottom:12px;z-index:2147483646;padding:9px 12px;font:700 11px/1.3 \'Courier Prime\',monospace;letter-spacing:.12em;text-transform:uppercase;color:#9fd3ff;background:rgba(11,7,5,.94);border:1px solid #4d8fc4;box-shadow:0 8px 20px rgba(0,0,0,.5)">Viewing as a member with dev access &middot; <a href="' . esc_url( add_query_arg( 'cdm_view_as', 'off', home_url( '/' ) ) ) . '" style="color:#ffc56b">Back to admin</a></div>';
 }, 99 );
 
 /* ---------- The Inner Sanctum page ---------- */
@@ -102,7 +102,7 @@ function cdm_dev_apps_shortcode( $atts ) {
 			array( 'taxonomy' => 'project_category', 'field' => 'slug', 'terms' => CDM_DEV_APPS_CAT ),
 		),
 	) );
-	$labels = array( 'private' => 'Private (admins only)', 'draft' => 'Draft', 'pending' => 'Pending', 'future' => 'Scheduled', 'publish' => 'Inner Sanctum' );
+	$labels = array( 'private' => 'Private (admins only)', 'draft' => 'Draft', 'pending' => 'Pending', 'future' => 'Scheduled', 'publish' => 'Published (dev access)' );
 	$cards  = '';
 	$i      = 0;
 	foreach ( $q->posts as $p ) {
@@ -128,15 +128,15 @@ function cdm_dev_apps_shortcode( $atts ) {
 			. '<span class="cdr-app-go">Open ↗</span></a>';
 	}
 	$n     = count( $q->posts );
-	$brow  = $admin ? 'Admins + Inner Sanctum // Works in progress' : 'Inner Sanctum // Works in progress';
+	$brow  = $admin ? 'Admins + dev access // Works in progress' : 'Members // Works in progress';
 	$intro = $admin
-		? 'Published projects in the In Development category are open to admins and Inner Sanctum members only; everyone else gets a 404. To add one, put it in that category and publish it. To launch it, take it out of the category. Private and draft projects stay admins-only.'
-		: 'Apps still being built, open to you as a member of the Inner Sanctum. Things may change or break. Please keep the links to yourself.';
+		? 'Published projects in the In Development category are open to admins and members with dev access only; everyone else gets a 404. To add one, put it in that category and publish it. To launch it, take it out of the category. Private and draft projects stay admins-only.'
+		: 'Apps we are still building, open to you before anyone else. Things may change or break. Please keep the links to yourself.';
 	$out = '<style>.cdm-dev{margin:0 0 80px}.cdm-dev h2.cdr-dis{font-size:clamp(34px,4.2vw,56px);line-height:1}.cdm-dev .cdr-app-img img{aspect-ratio:400/284;object-fit:cover;width:100%;height:auto}.cdm-dev-prev{display:inline-block;margin-top:10px;font:700 12px/1 "Courier Prime",monospace;letter-spacing:.14em;text-transform:uppercase;color:#9fd3ff}</style>'
 		. '<div class="cdm-dev" id="in-development"><div class="cdr-sh"><div class="cdr-rigbar"><span class="cdr-rigeyebrow">' . esc_html( $brow ) . '</span><span class="cdr-rigrule"></span><span class="cdr-rigmodel">' . $n . ( 1 === $n ? ' project' : ' projects' ) . '</span></div>'
 		. '<h2 class="cdr-dis">In <span class="r">Development</span></h2>'
 		. '<p class="cdr-p">' . esc_html( $intro ) . '</p>'
-		. ( $admin && cdm_dev_apps_real_admin() ? '<a class="cdm-dev-prev" href="' . esc_url( add_query_arg( 'cdm_view_as', 'sanctum', home_url( '/' ) ) ) . '">View the site as an Inner Sanctum member &rarr;</a>' : '' )
+		. ( $admin && cdm_dev_apps_real_admin() ? '<a class="cdm-dev-prev" href="' . esc_url( add_query_arg( 'cdm_view_as', 'sanctum', home_url( '/' ) ) ) . '">View the site as a member with dev access &rarr;</a>' : '' )
 		. '</div>';
 	$out .= $cards ? '<div class="cdr-apps">' . $cards . '</div>' : '<p class="cdr-p">Nothing in development right now.</p>';
 	return $out . '</div>';

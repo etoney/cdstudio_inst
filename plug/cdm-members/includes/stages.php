@@ -3,7 +3,7 @@
  * Castle Danger Members: release stages for apps and plugins (projects).
  *
  * A project's stage comes from its Project Category:
- *   "In Development" (slug in-development) -> Development: site admins and the Inner Sanctum
+ *   "In Development" (slug in-development) -> Development: site admins and members with dev access
  *                                            (anyone with the cdm_dev_apps capability).
  *   "Pre-release"    (slug pre-release)    -> Pre-release: everyone sees the page and card (tagged
  *                                            Pre-release); only members can use the app or download.
@@ -198,8 +198,8 @@ add_action( 'wp_footer', function () {
 	$stage = cdmm_stage_of( get_queried_object() );
 	if ( 'dev' === $stage ) {
 		echo cdmm_stage_admin()
-			? '<div class="cdm-stagebar is-dev">In development &middot; admins and the Inner Sanctum only</div>'
-			: '<div class="cdm-stagebar is-dev">In development &middot; Inner Sanctum only &middot; please don&rsquo;t share</div>';
+			? '<div class="cdm-stagebar is-dev">In development &middot; not public yet</div>'
+			: '<div class="cdm-stagebar is-dev">In development &middot; please don&rsquo;t share</div>';
 	}
 	if ( 'pre' === $stage && cdmm_stage_admin() ) { echo '<div class="cdm-stagebar">Pre-release &middot; page public, use members only</div>'; }
 } );
@@ -212,5 +212,5 @@ add_filter( 'manage_project_posts_columns', function ( $cols ) {
 add_action( 'manage_project_posts_custom_column', function ( $col, $id ) {
 	if ( 'cdm_stage' !== $col ) { return; }
 	$s = cdmm_stage_of( $id );
-	echo esc_html( 'dev' === $s ? 'Development (admins + Inner Sanctum)' : ( 'pre' === $s ? 'Pre-release (members use it)' : 'Released (public)' ) );
+	echo esc_html( 'dev' === $s ? 'Development (not public)' : ( 'pre' === $s ? 'Pre-release (members use it)' : 'Released (public)' ) );
 }, 10, 2 );
