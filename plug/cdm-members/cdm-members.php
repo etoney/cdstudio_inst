@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Castle Danger Members
  * Description: Member accounts for castledangermusic.com: spam-protected sign-up, a branded login and register screen, an Account page ([cdm_account]) and no wp-admin for members.
- * Version: 1.7.3
+ * Version: 1.7.4
  * Author: Castle Danger Music Company
  * Requires at least: 5.8
  * Requires PHP: 7.2
@@ -10,7 +10,7 @@
  * Text Domain: cdm-members
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-define( 'CDMM_VERSION', '1.7.3' );
+define( 'CDMM_VERSION', '1.7.4' );
 define( 'CDMM_MIN_SECONDS', 3 );      // a human takes at least this long to fill the form
 define( 'CDMM_MAX_SECONDS', 7200 );   // the form token expires after two hours
 define( 'CDMM_MAX_TRIES', 5 );        // sign-up attempts per address per hour
@@ -500,6 +500,17 @@ add_action( 'lostpassword_post', function ( $errors, $user_data = false ) {
 		exit;
 	}
 }, 99, 2 );
+
+/* Keep the reset page out of search results and the sitemap, like the log-in page. */
+add_filter( 'wp_robots', function ( $robots ) {
+	if ( is_page( 'reset-password' ) ) { $robots['noindex'] = true; $robots['follow'] = true; unset( $robots['index'] ); }
+	return $robots;
+}, 20 );
+add_filter( 'cdm_sitemap_hidden_pages', function ( $ids ) {
+	$p = get_page_by_path( 'reset-password' );
+	if ( $p ) { $ids[] = (int) $p->ID; }
+	return $ids;
+} );
 
 add_shortcode( 'cdm_lostpassword', function () {
 	wp_enqueue_style( 'cdmm' );
