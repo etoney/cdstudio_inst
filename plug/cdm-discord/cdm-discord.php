@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CDM Discord (Castle Danger Music)
  * Description: Posts new Liner Notes (and, if you choose, newly published apps and plugins) to a Discord channel through a webhook. Settings → Discord.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: Castle Danger Music Company
  * Requires at least: 5.8
  * Requires PHP: 7.2
@@ -82,8 +82,11 @@ add_action( 'cdm_discord_announce', function ( $post_id, $label ) {
 	if ( ! $post || 'publish' !== $post->post_status ) { return; }
 	// Projects still in development or pre-release stay quiet. Checked here, after the save, once categories are set.
 	if ( 'project' === $post->post_type && function_exists( 'cdmm_stage_of' ) && 'public' !== cdmm_stage_of( $post ) ) { return; }
+	// Cron can run the same event twice at once. add_option() is an atomic insert, so only one run gets the lock.
+	$lock = 'cdm_discord_lock_' . (int) $post_id;
+	if ( ! add_option( $lock, time(), '', 'no' ) ) { return; }
 	$r = cdm_discord_send( array( 'content' => '**' . $label . '**', 'embeds' => array( cdm_discord_embed_for( $post ) ) ) );
-	if ( is_wp_error( $r ) ) { delete_post_meta( $post_id, '_cdm_discord_sent' ); }
+	if ( is_wp_error( $r ) ) { delete_post_meta( $post_id, '_cdm_discord_sent' ); delete_option( $lock ); }
 }, 10, 2 );
 
 /* ---------- Settings page ---------- */
