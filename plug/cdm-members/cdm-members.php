@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Castle Danger Members
  * Description: Member accounts for castledangermusic.com: spam-protected sign-up, a branded login and register screen, an Account page ([cdm_account]) and no wp-admin for members.
- * Version: 1.7.5
+ * Version: 1.7.6
  * Author: Castle Danger Music Company
  * Requires at least: 5.8
  * Requires PHP: 7.2
@@ -571,3 +571,12 @@ add_action( 'wp_footer', function () {
 </script>
 	<?php
 }, 99 );
+
+/* The Mobile Apps page was folded into the Apps page (Dec 2026). Send old links to its section there. */
+add_action( 'template_redirect', function () {
+	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	if ( 'mobile-apps' === $path ) {
+		wp_safe_redirect( home_url( '/interactive-applications/#mobile' ), 301 );
+		exit;
+	}
+}, 1 );
