@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Castle Danger Members
  * Description: Member accounts for castledangermusic.com: spam-protected sign-up, a branded login and register screen, an Account page ([cdm_account]) and no wp-admin for members.
- * Version: 1.7.2
+ * Version: 1.7.3
  * Author: Castle Danger Music Company
  * Requires at least: 5.8
  * Requires PHP: 7.2
@@ -10,7 +10,7 @@
  * Text Domain: cdm-members
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-define( 'CDMM_VERSION', '1.7.2' );
+define( 'CDMM_VERSION', '1.7.3' );
 define( 'CDMM_MIN_SECONDS', 3 );      // a human takes at least this long to fill the form
 define( 'CDMM_MAX_SECONDS', 7200 );   // the form token expires after two hours
 define( 'CDMM_MAX_TRIES', 5 );        // sign-up attempts per address per hour
@@ -458,6 +458,73 @@ add_shortcode( 'cdm_login', function () {
 	echo '<button type="submit" class="cdr-btn cdr-red">Log in ' . $icon . '</button>';
 	echo '</form>';
 	echo '<p class="cdmm-fine"><a href="' . esc_url( wp_lostpassword_url() ) . '">Forgot your password?</a>';
+	if ( get_option( 'users_can_register' ) ) {
+		echo ' &nbsp;//&nbsp; New here? <a href="' . esc_url( wp_registration_url() ) . '">Get a backstage pass</a>';
+	}
+	echo '</p></div>';
+	return ob_get_clean();
+} );
+
+/* ---------- Password reset on a site page (slug reset-password, with [cdm_lostpassword]) ---------- */
+function cdmm_reset_page_url() {
+	$page = get_page_by_path( 'reset-password' );
+	if ( $page && 'publish' === $page->post_status && false !== strpos( (string) $page->post_content, '[cdm_lostpassword' ) ) {
+		return get_permalink( $page );
+	}
+	return '';
+}
+add_filter( 'lostpassword_url', function ( $url, $redirect ) {
+	$page = cdmm_reset_page_url();
+	if ( ! $page ) { return $url; }
+	return $redirect ? add_query_arg( 'redirect_to', rawurlencode( $redirect ), $page ) : $page;
+}, 20, 2 );
+/* Plain visits to the WordPress lost-password screen go to the site page. Add ?native=1 to use the WordPress screen. */
+add_action( 'login_init', function () {
+	if ( 'GET' !== ( isset( $_SERVER['REQUEST_METHOD'] ) ? $_SERVER['REQUEST_METHOD'] : '' ) ) { return; }
+	$action = isset( $_REQUEST['action'] ) ? sanitize_key( $_REQUEST['action'] ) : '';
+	if ( ! in_array( $action, array( 'lostpassword', 'retrievepassword' ), true ) || isset( $_GET['native'] ) ) { return; }
+	$page = cdmm_reset_page_url();
+	if ( ! $page ) { return; }
+	$args = array();
+	if ( isset( $_GET['error'] ) ) { $args['reset'] = sanitize_key( $_GET['error'] ); }
+	wp_safe_redirect( add_query_arg( $args, $page ) );
+	exit;
+} );
+/* A reset request from the site page that can't be sent goes back to it with a message. */
+add_action( 'lostpassword_post', function ( $errors, $user_data = false ) {
+	if ( empty( $_POST['cdmm_front'] ) ) { return; }
+	if ( ( $errors instanceof WP_Error && $errors->has_errors() ) || ! $user_data ) {
+		$page = cdmm_reset_page_url();
+		if ( ! $page ) { return; }
+		wp_safe_redirect( add_query_arg( 'reset', 'failed', $page ) );
+		exit;
+	}
+}, 99, 2 );
+
+add_shortcode( 'cdm_lostpassword', function () {
+	wp_enqueue_style( 'cdmm' );
+	$icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 12h17M14 5l7 7-7 7"/></svg>';
+	ob_start();
+	echo '<div class="cdmm cdmm-loginpage">';
+	$notes = array(
+		'failed'     => 'We couldn&rsquo;t find an account with that username or email. Please check it and try again.',
+		'expiredkey' => 'That reset link has expired. Enter your username or email to get a new one.',
+		'invalidkey' => 'That reset link isn&rsquo;t valid any more. Enter your username or email to get a new one.',
+	);
+	$r = isset( $_GET['reset'] ) ? sanitize_key( $_GET['reset'] ) : '';
+	if ( isset( $notes[ $r ] ) ) {
+		echo '<p class="cdmm-note cdmm-err" role="alert">' . $notes[ $r ] . '</p>';
+	}
+	$login = cdmm_login_page_url();
+	$done  = add_query_arg( 'checkemail', 'confirm', $login ? $login : wp_login_url() );
+	echo '<p class="cdmm-t">Reset your password</p>';
+	echo '<p class="cdmm-p">Enter your username or email address and we&rsquo;ll email you a link to choose a new password.</p>';
+	echo '<form method="post" action="' . esc_url( network_site_url( 'wp-login.php?action=lostpassword', 'login_post' ) ) . '" class="cdmm-form cdmm-loginform">';
+	echo '<input type="hidden" name="cdmm_front" value="1"><input type="hidden" name="redirect_to" value="' . esc_attr( $done ) . '">';
+	echo '<label class="cdmm-f"><span>Username or email</span><input type="text" name="user_login" autocomplete="username" autocapitalize="off" required></label>';
+	echo '<button type="submit" class="cdr-btn cdr-red">Email me a reset link ' . $icon . '</button>';
+	echo '</form>';
+	echo '<p class="cdmm-fine">Remembered it? <a href="' . esc_url( wp_login_url() ) . '">Log in</a>';
 	if ( get_option( 'users_can_register' ) ) {
 		echo ' &nbsp;//&nbsp; New here? <a href="' . esc_url( wp_registration_url() ) . '">Get a backstage pass</a>';
 	}
