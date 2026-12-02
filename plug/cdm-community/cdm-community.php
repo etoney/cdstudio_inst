@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: CDM Community (Castle Danger Music)
- * Description: Members vote thumbs up or down on each app and plugin (is it worth developing further?), suggest improvements, and vote on each other's suggestions. Scores show on the app cards. Settings → Community.
- * Version: 1.0.0
+ * Description: Admin notes about each app, then members vote thumbs up or down on each app and plugin (is it worth developing further?), suggest improvements, and vote on each other's suggestions. Scores show on the app cards. Settings → Community.
+ * Version: 1.1.0
  * Author: Castle Danger Music Company
  * Requires at least: 5.8
  * Requires PHP: 7.2
@@ -10,7 +10,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CDMC_COM_VER', '1.0.0' );
+define( 'CDMC_COM_VER', '1.1.0' );
 define( 'CDMC_COM_DB', 2 );
 define( 'CDMC_COM_MAX_PER_DAY', 5 );
 
@@ -101,7 +101,8 @@ function cdmcom_state( $app_id, $uid ) {
 			'when'  => human_time_diff( strtotime( $r->created . ' UTC' ) ) . ' ago',
 		);
 	}
-	return array( 'counts' => cdmcom_counts( $app_id ), 'mine' => $mine, 'sugg' => $list, 'member' => (bool) $uid );
+	return array( 'counts' => cdmcom_counts( $app_id ), 'mine' => $mine, 'sugg' => $list, 'member' => (bool) $uid,
+		'note' => (string) get_post_meta( $app_id, '_cdmcom_note', true ), 'canNote' => current_user_can( 'manage_options' ) );
 }
 function cdmcom_bust() { delete_transient( 'cdmcom_scores' ); }
 
@@ -167,6 +168,15 @@ add_action( 'rest_api_init', function () {
 		$wpdb->delete( cdmcom_t( 'svotes' ), array( 'sugg_id' => $id ) );
 		$wpdb->delete( cdmcom_t( 'sugg' ), array( 'id' => $id ) );
 		return cdmcom_state( (int) $s->app_id, $uid );
+	} ) );
+	/* Admin notes shown at the top of the block. */
+	register_rest_route( $ns, '/note', array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); }, 'callback' => function ( $r ) {
+		$app = (int) $r['app'];
+		if ( ! cdmcom_valid_app( $app ) ) { return new WP_Error( 'bad', 'Bad request', array( 'status' => 400 ) ); }
+		$t = trim( sanitize_textarea_field( (string) $r['text'] ) );
+		$t = function_exists( 'mb_substr' ) ? mb_substr( $t, 0, 3000 ) : substr( $t, 0, 3000 );
+		if ( '' === $t ) { delete_post_meta( $app, '_cdmcom_note' ); } else { update_post_meta( $app, '_cdmcom_note', $t ); }
+		return cdmcom_state( $app, get_current_user_id() );
 	} ) );
 	/* Public: thumbs counts for every app, keyed by the app's page path, for the app cards. */
 	register_rest_route( $ns, '/scores', array( 'methods' => 'GET', 'permission_callback' => '__return_true', 'callback' => function () {
@@ -242,6 +252,8 @@ add_action( 'wp_footer', function () {
 .cdmcom-t q{display:block;quotes:none;font-size:16px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
 .cdmcom-by{font-size:12px;opacity:.65;margin-top:6px;font-family:"Courier Prime",monospace}
 .cdmcom-del{background:none!important;border:0!important;padding:0 0 0 8px!important;font-size:12px!important;text-decoration:underline;opacity:.8}
+.cdmcom-h3{margin:0 0 10px!important;font-size:20px!important;text-transform:uppercase;letter-spacing:.04em;color:#e9e2d0!important;padding:0!important}
+.cdmcom-notes{border-left:3px solid #C8202A}
 .cdmcom-err{color:#ff8a80;font-size:14px;min-height:1em}
 .cdmcom a{color:#ff6b5e}
 .cdr-app .cdmcom-score{display:inline-flex;gap:10px;margin-top:6px;font-family:"Courier Prime",monospace;font-size:12px;letter-spacing:.04em;opacity:.9}
@@ -278,6 +290,26 @@ function render(st){
 	var h=el('h2');h.appendChild(document.createTextNode('Worth '));h.appendChild(el('span',{'class':'r',text:'building?'}));host.appendChild(h);
 	host.appendChild(el('p',{text:'Should we keep developing '+title+'? Members vote, and the best ideas shape what we build next.'}));
 	var err=el('p',{'class':'cdmcom-err',role:'status'});
+	/* Admin notes */
+	if(st.note||st.canNote){
+		var nb=el('div',{'class':'cdmcom-box cdmcom-notes'},[el('h3',{'class':'cdmcom-h3',text:'Notes from the workbench'})]);
+		var body=el('div');
+		if(st.note){st.note.split(/\n\s*\n/).forEach(function(par){var pp=el('p');par.split('\n').forEach(function(line,i){if(i){pp.appendChild(el('br'));}pp.appendChild(document.createTextNode(line));});body.appendChild(pp);});}
+		else{body.appendChild(el('p',{'class':'cdmcom-note',text:'No notes yet. Only you see this box until you add one.'}));}
+		nb.appendChild(body);
+		if(st.canNote){
+			var eb=el('button',{type:'button',text:st.note?'Edit notes':'Add notes'});
+			eb.onclick=function(){
+				var t=el('textarea',{maxlength:'3000','aria-label':'Notes about this app'});t.value=st.note||'';
+				var sv=el('button',{type:'button',text:'Save notes'}),cx=el('button',{type:'button',text:'Cancel'});
+				sv.onclick=function(){if(busy){return;}busy=true;call('note',{app:app,text:t.value}).then(function(s){busy=false;render(s);}).catch(function(e){busy=false;err.textContent=e.message;});};
+				cx.onclick=function(){render(st);};
+				body.replaceWith(t);eb.replaceWith(el('div',{'class':'cdmcom-row'},[el('span',{'class':'cdmcom-note',text:'Blank lines start a new paragraph. Visible to everyone.'}),el('span',null,[cx,document.createTextNode(' '),sv])]));t.focus();
+			};
+			nb.appendChild(el('div',{'class':'cdmcom-row'},[el('span'),eb]));
+		}
+		host.appendChild(nb);
+	}
 	function guard(){if(!st.member){err.innerHTML='';err.appendChild(document.createTextNode('Members only: '));err.appendChild(el('a',{href:host.getAttribute('data-login'),text:'log in'}));err.appendChild(document.createTextNode(' or '));err.appendChild(el('a',{href:host.getAttribute('data-join'),text:'join'}));err.appendChild(document.createTextNode(' to vote and suggest.'));return false;}return true;}
 	function act(p,b){if(!guard()||busy){return;}busy=true;err.textContent='';call(p,b).then(function(s){busy=false;render(s);}).catch(function(e){busy=false;err.textContent=e.message;});}
 	var up=el('button',{type:'button','aria-pressed':st.mine===1?'true':'false',text:'👍 Yes ('+c.up+')'});
