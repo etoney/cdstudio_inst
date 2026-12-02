@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+ <defs>
+  <radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#4a1c12"/><stop offset=".55" stop-color="#22120c"/><stop offset="1" stop-color="#0e0907"/></radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d9452b" stop-opacity=".45"/><stop offset="1" stop-color="#d9452b" stop-opacity="0"/></radialGradient>
+  <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4ecd8"/><stop offset="1" stop-color="#d9cbaa"/></linearGradient>
+<linearGradient id="chr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9c9c9"/><stop offset="1" stop-color="#6f6f6f"/></linearGradient>
+  <linearGradient id="blk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".5" stop-color="#0b0b0b"/><stop offset="1" stop-color="#1d1d1d"/></linearGradient>
+ </defs>
+ 
+ <circle cx="256" cy="270" r="200" fill="url(#glow)"/>
+ <g transform="translate(256 258) scale(0.92) translate(-256 -256)">
+  <!-- tuners -->
+  <g fill="url(#chr)" stroke="#333" stroke-width=".8"><rect x="219" y="40" width="14" height="11" rx="4"/><rect x="279" y="40" width="14" height="11" rx="4"/><rect x="219" y="58" width="14" height="11" rx="4"/><rect x="279" y="58" width="14" height="11" rx="4"/><rect x="219" y="76" width="14" height="11" rx="4"/><rect x="279" y="76" width="14" height="11" rx="4"/></g>
+  <!-- headstock -->
+  <path d="M241 104 L231 40 L246 16 L256 30 L266 16 L281 40 L271 104 Z" fill="url(#blk)" stroke="#f4f0e6" stroke-width="2.5" stroke-linejoin="round"/>
+  <g fill="url(#chr)"><circle cx="241" cy="46" r="3"/><circle cx="271" cy="46" r="3"/><circle cx="241" cy="64" r="3"/><circle cx="271" cy="64" r="3"/><circle cx="241" cy="82" r="3"/><circle cx="271" cy="82" r="3"/></g>
+  <!-- neck -->
+  <rect x="242" y="102" width="28" height="196" fill="#111" stroke="#f4f0e6" stroke-width="2"/>
+  <rect x="245" y="104" width="22" height="192" fill="#3b2418"/>
+  <g stroke="#cfcfcf" stroke-width="1"><line x1="245" y1="112" x2="267" y2="112"/><line x1="245" y1="126" x2="267" y2="126"/><line x1="245" y1="140" x2="267" y2="140"/><line x1="245" y1="153" x2="267" y2="153"/><line x1="245" y1="166" x2="267" y2="166"/><line x1="245" y1="178" x2="267" y2="178"/><line x1="245" y1="190" x2="267" y2="190"/><line x1="245" y1="201" x2="267" y2="201"/><line x1="245" y1="212" x2="267" y2="212"/><line x1="245" y1="222" x2="267" y2="222"/><line x1="245" y1="232" x2="267" y2="232"/><line x1="245" y1="241" x2="267" y2="241"/><line x1="245" y1="250" x2="267" y2="250"/><line x1="245" y1="259" x2="267" y2="259"/><line x1="245" y1="268" x2="267" y2="268"/><line x1="245" y1="276" x2="267" y2="276"/><line x1="245" y1="284" x2="267" y2="284"/><line x1="245" y1="292" x2="267" y2="292"/></g>
+  <g fill="#f4f0e6"><circle cx="256" cy="133" r="2.2"/><circle cx="256" cy="159" r="2.2"/><circle cx="256" cy="184" r="2.2"/><circle cx="256" cy="206" r="2.2"/><circle cx="256" cy="227" r="2.2"/><circle cx="256" cy="280" r="2.2"/></g>
+  <rect x="244" y="103" width="24" height="3" fill="#f4f0e6"/>
+  <!-- body -->
+  <path d="M238 262 Q244 254 256 254 Q268 254 274 262 L366 496 L256 398 L146 496 Z" fill="url(#blk)" stroke="#f4f0e6" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M241 268 Q246 262 256 262 Q266 262 271 268 L355 484 L256 408 L157 484 Z" fill="none" stroke="#ffffff" stroke-opacity=".28" stroke-width="1.5" stroke-linejoin="round"/>
+  <!-- pickguard -->
+  <path d="M243 284 L186 430 L205 430 L256 378 L307 430 L326 430 L269 284 Z" fill="#f6f3ec" stroke="#bbb" stroke-width="1"/>
+  <!-- pickups -->
+  <rect x="234" y="284" width="44" height="22" rx="2" fill="url(#chr)"/><rect x="237" y="287" width="38" height="16" rx="2" fill="#111"/><circle cx="241" cy="292" r="1.6" fill="url(#chr)"/><circle cx="247" cy="292" r="1.6" fill="url(#chr)"/><circle cx="253" cy="292" r="1.6" fill="url(#chr)"/><circle cx="259" cy="292" r="1.6" fill="url(#chr)"/><circle cx="265" cy="292" r="1.6" fill="url(#chr)"/><circle cx="271" cy="292" r="1.6" fill="url(#chr)"/><circle cx="241" cy="299" r="1.6" fill="url(#chr)"/><circle cx="247" cy="299" r="1.6" fill="url(#chr)"/><circle cx="253" cy="299" r="1.6" fill="url(#chr)"/><circle cx="259" cy="299" r="1.6" fill="url(#chr)"/><circle cx="265" cy="299" r="1.6" fill="url(#chr)"/><circle cx="271" cy="299" r="1.6" fill="url(#chr)"/>
+  <rect x="234" y="318" width="44" height="22" rx="2" fill="url(#chr)"/><rect x="237" y="321" width="38" height="16" rx="2" fill="#111"/><circle cx="241" cy="326" r="1.6" fill="url(#chr)"/><circle cx="247" cy="326" r="1.6" fill="url(#chr)"/><circle cx="253" cy="326" r="1.6" fill="url(#chr)"/><circle cx="259" cy="326" r="1.6" fill="url(#chr)"/><circle cx="265" cy="326" r="1.6" fill="url(#chr)"/><circle cx="271" cy="326" r="1.6" fill="url(#chr)"/><circle cx="241" cy="333" r="1.6" fill="url(#chr)"/><circle cx="247" cy="333" r="1.6" fill="url(#chr)"/><circle cx="253" cy="333" r="1.6" fill="url(#chr)"/><circle cx="259" cy="333" r="1.6" fill="url(#chr)"/><circle cx="265" cy="333" r="1.6" fill="url(#chr)"/><circle cx="271" cy="333" r="1.6" fill="url(#chr)"/>
+  <!-- bridge and tailpiece -->
+  <rect x="232" y="350" width="48" height="9" rx="4" fill="url(#chr)" stroke="#555" stroke-width=".8"/>
+  <path d="M236 372 L276 372 L290 396 L256 382 L222 396 Z" fill="url(#chr)" stroke="#555" stroke-width=".8" stroke-linejoin="round"/>
+  <!-- controls -->
+  <g><circle cx="295" cy="401" r="7" fill="#111" stroke="url(#chr)" stroke-width="2.5"/><circle cx="308" cy="419" r="6" fill="#111" stroke="url(#chr)" stroke-width="2.5"/><circle cx="294" cy="372" r="5.5" fill="#111" stroke="url(#chr)" stroke-width="2.5"/><circle cx="289" cy="356" r="3.5" fill="url(#chr)"/></g>
+  <!-- strings -->
+  <g stroke="#f2f2f2" stroke-width="1" opacity=".85"><line x1="247.5" y1="104" x2="243.0" y2="378"/><line x1="250.9" y1="104" x2="248.2" y2="378"/><line x1="254.3" y1="104" x2="253.4" y2="378"/><line x1="257.7" y1="104" x2="258.6" y2="378"/><line x1="261.1" y1="104" x2="263.8" y2="378"/><line x1="264.5" y1="104" x2="269.0" y2="378"/></g>
+ </g>
+</svg>
