@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CDM Report a Bug (Castle Danger Music)
  * Description: Adds a "Report a bug" link to the top of every app and plugin page. It opens the feedback page with that app already selected.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: Castle Danger Music Company
  * Requires at least: 5.8
  * Requires PHP: 7.2
@@ -57,4 +57,20 @@ add_action( 'wp_head', function () {
 @media (max-width:600px){.cdm-bugbar a{top:10px;right:10px;padding:6px 10px;font-size:12px}}
 </style>
 	<?php
+} );
+
+/*
+ * The Liner Notes end row (from the CDM Liner Notes plugin) has a "Report a bug or idea" button.
+ * The bug tracker is for bugs only now, so point that button at the Contact page instead.
+ */
+function cdm_bug_link_fix_endrow( $html ) {
+	return str_replace(
+		'<a class="cdr-btn cdr-line" href="/feedback/">Report a bug or idea</a>',
+		'<a class="cdr-btn cdr-line" href="/contact/">Contact us</a>',
+		$html
+	);
+}
+add_filter( 'the_content', 'cdm_bug_link_fix_endrow', 999 );
+add_action( 'template_redirect', function () {
+	if ( is_singular( 'post' ) ) { ob_start( 'cdm_bug_link_fix_endrow' ); }
 } );
