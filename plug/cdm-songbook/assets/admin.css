@@ -1,0 +1,47 @@
+/* Songbook admin screen */
+.cdm-sb-admin .cdm-sb-intro{max-width:880px;font-size:14px}
+.cdm-sb-admin .sb-tab{margin-top:16px}
+.cdm-sb-admin .sb-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.cdm-sb-admin .sb-muted{color:#646970}
+.cdm-sb-admin .sb-table td{vertical-align:middle}
+.cdm-sb-admin .sb-actions{white-space:nowrap;text-align:right}
+.cdm-sb-admin .sb-del{color:#b32d2e}
+.cdm-sb-admin .sb-lv{display:inline-block;padding:1px 8px;border-radius:2px;font-size:12px;font-weight:600}
+.cdm-sb-admin .sb-lv1{background:#e7f6ea;color:#1f6b35}
+.cdm-sb-admin .sb-lv2{background:#fcf3dc;color:#8a5a00}
+.cdm-sb-admin .sb-lv3{background:#fbe7e6;color:#a01d22}
+.cdm-sb-admin .sb-toggle[aria-pressed="false"]{color:#646970}
+.cdm-sb-admin .sb-have{color:#1f6b35;font-weight:600}
+.cdm-sb-admin tr.sb-flash td{animation:sbflash 2s ease-out}
+@keyframes sbflash{from{background:#fff3c4}to{background:transparent}}
+.cdm-sb-admin #sb-inlib .notice{margin:0 0 12px}
+
+body.sb-modal-open{overflow:hidden}
+.sb-modal{position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto}
+.sb-modal[hidden]{display:none}
+.sb-modal-box{background:#fff;width:min(1400px,100%);box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.sb-modal-head,.sb-modal-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid #dcdcde}
+.sb-modal-foot{border-top:1px solid #dcdcde;border-bottom:0;position:sticky;bottom:0;background:#fff}
+.sb-modal-head h2{margin:0;font-size:20px}
+.sb-close{font-size:20px;text-decoration:none;color:#50575e}
+.sb-ed-grid{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:20px;padding:16px 20px}
+@media (max-width:1000px){.sb-ed-grid{grid-template-columns:1fr}}
+.sb-ed-form label{display:block;font-weight:600;margin:0 0 12px}
+.sb-ed-form label input,.sb-ed-form label select,.sb-ed-form label textarea{display:block;width:100%;margin-top:4px;font-weight:400}
+.sb-ed-form .sb-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sb-ed-form .sb-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.sb-ed-form textarea.code{font-family:Consolas,Monaco,monospace;font-size:12px}
+.sb-oct{margin:0 0 12px}
+.sb-help{font-size:13px;color:#50575e}
+.sb-help summary{cursor:pointer;font-weight:600}
+.sb-check .notice{margin:0 0 10px}
+.sb-stats{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 10px;font-size:13px}
+.sb-preview-wrap{background:#0f0c0a;padding:4px 20px 24px;min-height:200px}
+#ed-src select{vertical-align:middle}
+.cdm-sb-admin .sb-sources{display:flex;gap:8px;margin:0 0 12px}
+.cdm-sb-admin .sb-src[aria-pressed="true"]{background:#2271b1;border-color:#2271b1;color:#fff}
+.cdm-sb-admin .sb-src[aria-pressed="true"] .sb-muted{color:#dbe9f6}
+.cdm-sb-admin .sb-toolbar select{max-width:220px}
+.cdm-sb-admin .sb-pager{display:flex;gap:8px}
+.sb-midiopts{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin:0 0 12px;padding:10px;background:#f6f7f7;border:1px solid #dcdcde}
+.sb-midiopts label{margin:0}

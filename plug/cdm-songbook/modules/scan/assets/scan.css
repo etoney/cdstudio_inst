@@ -1,0 +1,27 @@
+/* Songbook Scan */
+#tab-photo{max-width:900px}
+.sbs-settings{background:#fff;border:1px solid #c3c4c7;border-radius:4px;padding:8px 12px;margin:12px 0}
+.sbs-settings summary{cursor:pointer;font-weight:600}
+.sbs-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:10px 0 4px}
+.sbs-row label,.sbs-opts label{display:flex;flex-direction:column;gap:4px;font-weight:600}
+.sbs-danger{color:#b32d2e}
+.sbs-pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 8px}
+.sbs-file{position:relative;overflow:hidden}
+.sbs-file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.sbs-pages{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:8px 0 14px;padding:0}
+.sbs-pages li{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;background:#fff;border:1px solid #dcdcde;border-radius:4px;padding:6px;width:150px}
+.sbs-pages img{width:100%;height:190px;object-fit:contain;background:#f6f7f7}
+.sbs-pbtns{display:flex;gap:6px;align-items:center}
+.sbs-opts{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:end;max-width:900px}
+.sbs-hint{font-weight:600}
+.sbs-status .spinner{float:none;margin:0 6px 0 0;vertical-align:middle}
+.sbs-tips{max-width:760px}
+.sbs-ednote{margin-bottom:10px}
+.sbs-edpages{display:flex;gap:6px;overflow-x:auto;margin-bottom:6px}
+.sbs-edpages img{height:120px;border:1px solid #dcdcde;background:#fff}
+@media (max-width:782px){
+  .sbs-opts{grid-template-columns:1fr}
+  .sbs-pick .button{font-size:15px;padding:6px 14px}
+  .sbs-pages li{width:calc(50% - 8px);box-sizing:border-box}
+  #sbs-go{width:100%}
+}
