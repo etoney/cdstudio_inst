@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CDM Community (Castle Danger Music)
  * Description: Admin notes about each app, then members vote thumbs up or down on each app and plugin (is it worth developing further?), suggest improvements, and vote on each other's suggestions. Scores show on the app cards. Settings → Community.
- * Version: 1.1.2
+ * Version: 1.1.3
  * Author: Castle Danger Music Company
  * Requires at least: 5.8
  * Requires PHP: 7.2
@@ -10,7 +10,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CDMC_COM_VER', '1.1.2' );
+define( 'CDMC_COM_VER', '1.1.3' );
 define( 'CDMC_COM_DB', 2 );
 define( 'CDMC_COM_MAX_PER_DAY', 5 );
 
@@ -288,7 +288,7 @@ function render(st){
 	var c=st.counts,tot=c.up+c.down,pct=tot?Math.round(c.up*100/tot):0;
 	host.appendChild(el('p',{'class':'cdmcom-k',text:'Community // Your vote counts'}));
 	var h=el('h2');h.appendChild(document.createTextNode('Worth '));h.appendChild(el('span',{'class':'r',text:'building?'}));host.appendChild(h);
-	host.appendChild(el('p',{text:'Should we keep developing '+title+'? Members vote, and the best ideas shape what we build next.'}));
+	host.appendChild(el('p',{text:'Should we keep developing '+title+'? Member votes and suggestions shape the future of its development.'}));
 	var err=el('p',{'class':'cdmcom-err',role:'status'});
 	/* Admin notes */
 	if(st.note||st.canNote){
