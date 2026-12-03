@@ -1,5 +1,5 @@
 === Castle Danger Site ===
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 Requires at least: 6.0
 Requires PHP: 7.4
 
@@ -12,10 +12,14 @@ The core of castledangermusic.com.
 * modules/updates.php: keeps Castle Danger's own plugins out of wordpress.org updates.
 * modules/mail-look.php: the branded email layout.
 * modules/speed.php: lazy-loads the homepage Tempus Tuner demo.
-* modules/member-links.php: quick links in the welcome email and on the Account page.
+* modules/brand/: logo, site icon and emblem (with its images).
+* modules/mail-sender.php, redirects.php, search-tidy.php, seo-tidy.php, essentials.php, bug-link.php, platforms.php, dev-apps.php, discord.php, conjure-tidy.php: the former separate plugins of the same names, code unchanged.
 * modules/downloads.php: Simple Download Monitor files only where downloads appear.
 
 == Changelog ==
+= 1.1.0 =
+* Merged in Castle Danger Brand, Mail Sender, Redirects, Search Tidy, SEO Tidy, Site Essentials, Report a Bug, Platforms, Dev Apps, Discord and Conjure Tidy. Their settings and data are unchanged.
+* Member quick links moved to Castle Danger Members.
 = 1.0.1 =
 * The CSS links are printed straight after Divi's critical style block, where Divi's Custom CSS used to be.
 = 1.0.0 =
