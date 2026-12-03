@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CDM Community (Castle Danger Music)
  * Description: Admin notes about each app, then members vote thumbs up or down on each app and plugin (is it worth developing further?), suggest improvements, and vote on each other's suggestions. Scores show on the app cards. Settings → Community.
- * Version: 1.1.3
+ * Version: 1.2.0
  * Author: Castle Danger Music Company
  * Requires at least: 5.8
  * Requires PHP: 7.2
@@ -10,7 +10,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CDMC_COM_VER', '1.1.3' );
+define( 'CDMC_COM_VER', '1.2.0' );
 define( 'CDMC_COM_DB', 2 );
 define( 'CDMC_COM_MAX_PER_DAY', 5 );
 
@@ -379,7 +379,9 @@ add_action( 'admin_post_cdmcom', function () {
 	if ( 'hide' === $do || 'show' === $do ) { $wpdb->update( cdmcom_t( 'sugg' ), array( 'status' => 'hide' === $do ? 'hidden' : 'live' ), array( 'id' => $id ) ); }
 	if ( 'delete' === $do ) { $wpdb->delete( cdmcom_t( 'svotes' ), array( 'sugg_id' => $id ) ); $wpdb->delete( cdmcom_t( 'sugg' ), array( 'id' => $id ) ); }
 	if ( 'words' === $do ) { update_option( 'cdmcom_blocked', sanitize_textarea_field( wp_unslash( $_POST['words'] ?? '' ) ), false ); }
-	wp_safe_redirect( admin_url( 'options-general.php?page=cdm-community&saved=1' ) ); exit;
+	$back = wp_validate_redirect( esc_url_raw( wp_unslash( $_POST['back'] ?? '' ) ), '' );
+	cdmcom_bust();
+	wp_safe_redirect( $back ? $back : admin_url( 'options-general.php?page=cdm-community&saved=1' ) ); exit;
 } );
 function cdmcom_admin() {
 	global $wpdb;
@@ -414,3 +416,98 @@ function cdmcom_admin() {
 		. '<textarea name="words" rows="6" class="large-text code">' . esc_textarea( (string) get_option( 'cdmcom_blocked', '' ) ) . '</textarea>' . get_submit_button( 'Save blocked words' ) . '</form>';
 	echo '</div>';
 }
+
+
+/* ---------- Reports page dashboard: [cdm_community_report] (admins only) ---------- */
+add_shortcode( 'cdm_community_report', function () {
+	if ( ! current_user_can( 'manage_options' ) ) { return ''; }
+	global $wpdb;
+	$V = cdmcom_t( 'votes' ); $S = cdmcom_t( 'sugg' );
+	$tot   = $wpdb->get_row( "SELECT SUM(vote=1) up, SUM(vote=-1) down, COUNT(DISTINCT user_id) voters FROM $V" );
+	$scnt  = $wpdb->get_row( "SELECT COUNT(*) n, SUM(status='live') live, SUM(created >= UTC_TIMESTAMP() - INTERVAL 7 DAY) wk FROM $S" );
+	$vwk   = (int) $wpdb->get_var( "SELECT COUNT(*) FROM $V WHERE created >= UTC_TIMESTAMP() - INTERVAL 7 DAY" );
+	$apps  = $wpdb->get_results( "SELECT a.app_id, SUM(a.up) up, SUM(a.down) down, SUM(a.sugg) sugg, MAX(a.last) last FROM (
+		SELECT app_id, SUM(vote=1) up, SUM(vote=-1) down, 0 sugg, MAX(created) last FROM $V GROUP BY app_id
+		UNION ALL SELECT app_id, 0, 0, COUNT(*), MAX(created) FROM $S GROUP BY app_id ) a GROUP BY a.app_id ORDER BY (SUM(a.up)-SUM(a.down)) DESC, SUM(a.sugg) DESC" );
+	$rows  = $wpdb->get_results( "SELECT * FROM $S ORDER BY created DESC LIMIT 100" );
+	$up = (int) $tot->up; $down = (int) $tot->down; $all = $up + $down;
+	$back = esc_url( get_permalink() . '#community' );
+	$form = function ( $do, $id, $label, $cls ) use ( $back ) {
+		return '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">' . wp_nonce_field( 'cdmcom', '_wpnonce', true, false )
+			. '<input type="hidden" name="action" value="cdmcom"><input type="hidden" name="do" value="' . esc_attr( $do ) . '"><input type="hidden" name="id" value="' . (int) $id . '"><input type="hidden" name="back" value="' . $back . '">'
+			. '<button type="submit" class="cdmcr-btn ' . esc_attr( $cls ) . '"' . ( 'delete' === $do ? ' onclick="return confirm(\'Delete this suggestion for good?\')"' : '' ) . '>' . esc_html( $label ) . '</button></form>';
+	};
+	$link = function ( $id ) {
+		$p = get_post( $id ); if ( ! $p ) { return '#' . (int) $id; }
+		return '<a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a>';
+	};
+	ob_start(); ?>
+<style>
+.cdmcr{--fg:#E9E2D0;--mut:#b3a893;--rust:#c8202a;--hl:#E8452C;--good:#7BD389;--line:rgba(233,226,208,.2);margin:0 0 80px;color:var(--fg);font-family:Oswald,"Arial Narrow",sans-serif;text-align:left}
+.cdmcr h2.cdr-dis{font-size:clamp(34px,4.2vw,56px);line-height:1}
+.cdmcr h3{font:400 20px/1.2 "Black Ops One",Impact,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--fg);margin:44px 0 14px;padding:0}
+.cdmcr-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:26px 0 0}
+.cdmcr-stats div{background:rgba(11,10,9,.55);border:1px solid var(--line);padding:16px 14px}
+.cdmcr-stats b{display:block;font:400 38px/1 Anton,Impact,sans-serif;color:var(--fg)}
+.cdmcr-stats b.up{color:var(--good)}.cdmcr-stats b.dn{color:var(--hl)}
+.cdmcr-stats span{display:block;margin-top:8px;font:700 11px/1.3 "Courier Prime",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.cdmcr-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.cdmcr table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px;border:0;margin:0}
+.cdmcr th{font:700 11px/1.3 "Courier Prime",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);text-align:left;padding:10px;border:0;border-bottom:1px solid var(--line);background:none}
+.cdmcr td{padding:12px 10px;border:0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--fg);background:none}
+.cdmcr td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.cdmcr a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--hl);text-underline-offset:3px}
+.cdmcr-bar{display:block;height:6px;width:120px;background:rgba(232,69,44,.55);margin-top:6px}
+.cdmcr-bar i{display:block;height:100%;background:var(--good)}
+.cdmcr-sg{list-style:none;margin:0;padding:0}
+.cdmcr-sg li{border-bottom:1px solid var(--line);padding:16px 0;display:grid;grid-template-columns:1fr auto;gap:8px 18px}
+.cdmcr-sg li.hid{opacity:.55}
+.cdmcr-sg p{margin:0;padding:0;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.cdmcr-meta{grid-column:1/-1;font:700 11px/1.5 "Courier Prime",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.cdmcr-meta em{font-style:normal;color:var(--hl)}
+.cdmcr-sc{font:400 26px/1 Anton,Impact,sans-serif;text-align:right}
+.cdmcr-act{grid-column:1/-1;display:flex;gap:8px}
+.cdmcr-act form{margin:0}
+.cdmcr .cdmcr-btn{cursor:pointer;background:transparent;color:var(--fg);border:1px solid rgba(233,226,208,.5);font:400 11px/1 "Black Ops One",Impact,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:0}
+.cdmcr .cdmcr-btn.del{border-color:var(--rust);color:var(--hl)}
+@media (hover:hover){.cdmcr .cdmcr-btn:hover{background:rgba(233,226,208,.12);color:var(--fg)}.cdmcr .cdmcr-btn.del:hover{background:var(--rust);color:#f4ecd8}}
+.cdmcr-none{color:var(--mut);margin:0}
+.cdmcr-more{display:inline-block;margin-top:18px;font:700 12px/1 "Courier Prime",monospace;letter-spacing:.14em;text-transform:uppercase;color:#9fd3ff!important;text-decoration:none!important}
+</style>
+<div class="cdmcr" id="community">
+<div class="cdr-sh"><div class="cdr-rigbar"><span class="cdr-rigeyebrow">Members // Votes + suggestions</span><span class="cdr-rigrule"></span><span class="cdr-rigmodel"><?php echo (int) count( $apps ); ?> apps rated</span></div>
+<h2 class="cdr-dis">Commu<span class="r">nity</span></h2>
+<p class="cdr-p">How members are voting on each app and plugin, and what they want next. Hide or delete a suggestion right here; blocked words and admin notes are under Settings → Community.</p></div>
+<div class="cdmcr-stats">
+<div><b><?php echo (int) $all; ?></b><span>Votes</span></div>
+<div><b class="up"><?php echo (int) $up; ?></b><span>👍 Keep going</span></div>
+<div><b class="dn"><?php echo (int) $down; ?></b><span>👎 Not for me</span></div>
+<div><b><?php echo (int) $tot->voters; ?></b><span>Members voting</span></div>
+<div><b><?php echo (int) $scnt->n; ?></b><span>Suggestions</span></div>
+<div><b><?php echo (int) ( $vwk + (int) $scnt->wk ); ?></b><span>Last 7 days</span></div>
+</div>
+<h3>Votes by app</h3>
+<?php if ( ! $apps ) : ?><p class="cdmcr-none">No votes or suggestions yet. They'll show up here as members weigh in.</p><?php else : ?>
+<div class="cdmcr-wrap"><table><thead><tr><th>App</th><th>👍</th><th>👎</th><th>Net</th><th>Yes %</th><th>Suggestions</th><th>Last activity</th></tr></thead><tbody>
+<?php foreach ( $apps as $a ) : $t = $a->up + $a->down; $pc = $t ? round( $a->up * 100 / $t ) : null; ?>
+<tr><td><?php echo $link( $a->app_id ); ?></td><td class="n"><?php echo (int) $a->up; ?></td><td class="n"><?php echo (int) $a->down; ?></td><td class="n"><?php $nt = $a->up - $a->down; echo ( $nt > 0 ? '+' : '' ) . (int) $nt; ?></td>
+<td class="n"><?php if ( null === $pc ) { echo '–'; } else { echo $pc . '%<span class="cdmcr-bar"><i style="width:' . (int) $pc . '%"></i></span>'; } ?></td>
+<td class="n"><?php echo (int) $a->sugg; ?></td><td class="n"><?php echo esc_html( get_date_from_gmt( $a->last, 'M j, Y' ) ); ?></td></tr>
+<?php endforeach; ?>
+</tbody></table></div>
+<?php endif; ?>
+<h3>Latest suggestions</h3>
+<?php if ( ! $rows ) : ?><p class="cdmcr-none">No suggestions yet.</p><?php else : ?>
+<ul class="cdmcr-sg">
+<?php foreach ( $rows as $r ) : $u = get_userdata( $r->user_id ); $live = 'live' === $r->status; ?>
+<li class="<?php echo $live ? '' : 'hid'; ?>"><p><?php echo esc_html( $r->body ); ?></p><span class="cdmcr-sc"><?php echo ( $r->score > 0 ? '+' : '' ) . (int) $r->score; ?></span>
+<span class="cdmcr-meta"><?php echo $link( $r->app_id ); ?> · <?php echo esc_html( $u ? $u->display_name : 'Deleted member' ); ?> · <?php echo esc_html( get_date_from_gmt( $r->created, 'M j, Y' ) ); ?><?php if ( ! $live ) { echo ' · <em>Hidden</em>'; } ?></span>
+<span class="cdmcr-act"><?php echo $form( $live ? 'hide' : 'show', $r->id, $live ? 'Hide' : 'Show', '' ); echo $form( 'delete', $r->id, 'Delete', 'del' ); ?></span></li>
+<?php endforeach; ?>
+</ul>
+<?php endif; ?>
+<a class="cdmcr-more" href="<?php echo esc_url( admin_url( 'options-general.php?page=cdm-community' ) ); ?>">Settings → Community &rarr;</a>
+</div>
+<?php
+	return ob_get_clean();
+} );
