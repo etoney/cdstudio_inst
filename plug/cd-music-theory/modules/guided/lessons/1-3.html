@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 1.3: The Piano Keyboard</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 1 · Foundations · Lesson 1.3</p>
+<h1>The Piano Keyboard</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle;
+var PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+function pc(m){return((m%12)+12)%12}
+function letterOf(m){for(var k in PC)if(PC[k]===pc(m))return k;return null}
+/* which group of black keys: 2 for C#/D#, 3 for F#/G#/A# */
+function group(m){var p=pc(m);return p===1||p===3?2:p===6||p===8||p===10?3:0}
+function four(ans){return shuffle([ans].concat(shuffle(["C","D","E","F","G","A","B"].filter(function(x){return x!==ans})).slice(0,3)))}
+var HINT={C:"C is the white key just left of the two black keys.",D:"D sits between the two black keys.",E:"E is just right of the two black keys.",F:"F is just left of the three black keys.",G:"G is between the first and second of the three black keys.",A:"A is between the second and third of the three black keys.",B:"B is just right of the three black keys."};
+
+G.lesson({id:"1-3",v:1,
+ terms:{
+  white:{t:"White keys",d:"The long keys. Each white key plays one of the seven letter names, A to G."},
+  black:{t:"Black keys",d:"The short raised keys. They sit between some white keys, in groups of two and three. You'll learn their names in Lesson 1.7."},
+  group:{t:"Black-key groups",d:"The black keys come in a repeating pattern: a group of 2, then a group of 3. It's the map you use to find every note.",e:"Pianists find notes by looking at the black keys, not by counting white keys."},
+  middlec:{t:"Middle C",d:"The C closest to the middle of the piano. It's the usual starting point for reading music and playing piano."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Finding notes on the piano",
+  html:"<p>You know the seven note names. Now let's find them on a piano. The piano is the easiest instrument to <i>see</i> music on: every note sits in a row, lowest on the left and highest on the right (remember Lesson 1.1).</p><p><b>In this lesson you'll learn:</b></p><ul><li>the pattern of white and black keys</li><li>how to find C, and then every other letter</li><li>what <b>middle C</b> is</li><li>how to play a simple tune by finding its notes</li></ul><p>No piano? No problem. The keyboard on screen works the same way, and you can tap it.</p>"},
+
+ {sec:"learn",kind:"explain",title:"White keys and black keys",terms:["white","black","group"],need:true,
+  html:"<p>A keyboard has long <b>white keys</b> and shorter <b>black keys</b>. Look at the black keys closely: they aren't evenly spaced. They come in a group of <b>two</b>, then a group of <b>three</b>, then two, then three, all the way along.</p><p>That pattern is your map. Once you can spot the groups of two and three, you can find any note without counting.</p>",
+  task:"",
+  build:function(c){var st=0,steps=["Tap a black key that's in a group of <b>two</b>.","Tap a black key that's in a group of <b>three</b>.","Tap a <b>white</b> key."];c.todo(steps,0);
+   var kb=G.keyboard(c.el,{lo:48,hi:71,onKey:function(m){
+    if(st===0){if(group(m)===2){kb.mark(m,"mk-good",500);st=1;c.todo(steps,1);c.say("<div class='v'>Group of two</div><p>Now find one in a group of three.</p>","good")}else{kb.mark(m,"mk-bad",400);c.say("<p>Look for two black keys sitting close together, then tap one of them.</p>","bad")}}
+    else if(st===1){if(group(m)===3){kb.mark(m,"mk-good",500);st=2;c.todo(steps,2);c.say("<div class='v'>Group of three</div><p>Last one: any white key.</p>","good")}else{kb.mark(m,"mk-bad",400);c.say("<p>Look for three black keys together.</p>","bad")}}
+    else if(st===2){if(!G.isBlack(m)){kb.mark(m,"mk-good",500);st=3;c.todo(steps,3);c.say("<div class='v'>Got it</div><p>You can read the keyboard's map: twos and threes.</p>","good");c.done()}}}});
+   if(c.isDone())c.todo(steps,3)}},
+
+ {sec:"learn",kind:"explain",title:"Finding C",need:true,needText:"Find 3 different C's to go on.",
+  html:"<p>Every white key has a letter name, and the easiest one to find is <b>C</b>. <b>C is the white key just to the left of each group of two black keys.</b></p><p>Because the pattern repeats, there's a C next to every group of two. A full-size piano has eight of them.</p>",
+  task:"Find <b>3 different C's</b> on the keyboard below. Every C you find lights up green.",
+  build:function(c){var found={};var kb=G.keyboard(c.el,{lo:48,hi:84,wide:true,onKey:function(m){if(pc(m)===0){kb.mark(m,"mk-good");found[m]=1;var n=Object.keys(found).length;
+    if(n>=3){c.say("<div class='v'>You found "+n+" C's</div><p>Notice they all sit in the same spot: just left of two black keys. They also sound alike, each one higher than the last.</p>","good");c.done()}else c.say("<p>That's a C. Find "+(3-n)+" more.</p>","good")}else{kb.mark(m,"mk-bad",400);c.say("<p>That's not a C. Find a group of <b>two</b> black keys and take the white key just to its left.</p>","bad")}}});
+   c.el.appendChild(h("p",{class:"g-cap"},"On a phone, swipe the keyboard sideways to see more."))}},
+
+ {sec:"learn",kind:"explain",title:"The rest of the white keys",need:true,needText:"Find D, E and F to go on.",
+  html:"<p>From C, just walk to the right through the musical alphabet: <b>C D E F G A B</b>, then C again. Each white key is the next letter.</p><p>A few handy landmarks:</p><ul><li><b>D</b> is between the two black keys.</li><li><b>E</b> is just right of the two black keys.</li><li><b>F</b> is just left of the three black keys.</li></ul><p>The keyboard below has letter names on it for now. Read them and listen.</p>",
+  task:"",
+  build:function(c){var targets=["D","E","F"],i=0;var steps=targets.map(function(t){return"Tap a <b>"+t+"</b>. "+HINT[t]});c.todo(steps,0);
+   var kb=G.keyboard(c.el,{lo:48,hi:71,labels:true,onKey:function(m){if(i>=3)return;if(letterOf(m)===targets[i]){kb.mark(m,"mk-good",500);i++;c.todo(steps,i);
+    if(i===3){c.say("<div class='v'>Nice</div><p>D, E and F found by their landmarks. Next, try it without the labels.</p>","good");c.done()}}else{kb.mark(m,"mk-bad",400);c.say("<p>"+HINT[targets[i]]+"</p>","bad")}}});
+   if(c.isDone())c.todo(steps,3)}},
+
+ {sec:"learn",kind:"try",title:"Find the note",need:true,needText:"Find 6 notes to go on.",
+  html:"<p>Now the labels are gone. Use the black-key groups to find each note. Any octave is fine: there's a C, D, E and so on next to every group.</p>",
+  task:"Read the letter, then tap that key on the keyboard. Find 6 notes. If you're stuck, a wrong tap shows a hint.",
+  build:function(c){var need=6,score=c.isDone()?6:0,tgt,last;var p=h("p",{class:"g-qq"});c.el.appendChild(p);
+   var st=h("div",{class:"g-stats"},'<div class="g-stat"><b class="sc">'+score+'</b><small>found of 6</small></div>');
+   function next(){do{tgt=pick(["C","D","E","F","G","A","B"])}while(tgt===last);last=tgt;p.innerHTML="Tap a <b style='font-size:1.4em'>"+tgt+"</b>"}
+   var kb=G.keyboard(c.el,{lo:48,hi:71,onKey:function(m){if(score>=need&&c.isDone())return;if(letterOf(m)===tgt){kb.mark(m,"mk-good",500);score++;$(".sc",st).textContent=Math.min(score,need);
+     if(score>=need){c.say("<div class='v'>You can find every white key</div><p>That's the whole keyboard: the same seven keys, repeated.</p>","good");c.done();p.innerHTML="Done!"}else{c.say("<p>Yes, that's "+tgt+".</p>","good");next()}}
+    else{kb.mark(m,"mk-bad",400);c.say("<p>That was "+(letterOf(m)||"a black key")+". "+HINT[tgt]+"</p>","bad")}}});
+   c.el.appendChild(st);next()}},
+
+ {sec:"learn",kind:"explain",title:"Middle C",terms:["middlec"],need:true,
+  html:"<p>With so many C's, musicians need a way to say which one. The most important is <b>middle C</b>: the C closest to the middle of the piano, right in front of you when you sit at it.</p><p>Middle C is a home base. Beginner piano music starts there, and it's the meeting point between the high notes (for your right hand) and the low notes (for your left hand).</p>",
+  task:"This keyboard shows four C's. Middle C is marked with a red dot. Tap <b>middle C</b>, then play the C below it and the C above it to compare.",
+  build:function(c){var did={};c.el.innerHTML="";var kb=G.keyboard(c.el,{lo:48,hi:84,wide:true,onKey:function(m){if(m===60){kb.mark(m,"mk-root",600);did.mid=1}else if(m===48){did.lo=1;kb.mark(m,"mk-note",500)}else if(m===72){did.hi=1;kb.mark(m,"mk-note",500)}
+    if(did.mid&&did.lo&&did.hi){c.say("<div class='v'>Middle C found</div><p>The C below sounds lower, the C above higher. Middle C sits in between.</p>","good");c.done()}else if(m===60)c.say("<p>That's middle C. Now try the C to its left and the C to its right.</p>","good")}});
+   var dot=h("span",{style:"position:absolute;left:50%;bottom:30px;width:12px;height:12px;border-radius:50%;background:#c1121f;transform:translateX(-50%);pointer-events:none"});kb.keys[60].appendChild(dot);
+   c.el.appendChild(h("p",{class:"g-cap"},"On a phone, swipe the keyboard sideways to see more."))}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"How are the black keys grouped?",choices:["In twos and threes","In fours","Evenly, one between every white key"],answer:"In twos and threes",why:"A group of two, then a group of three, repeating.",hint:"Picture the keyboard you've been tapping."},
+   {q:"Where is <b>C</b>?",choices:["Just left of two black keys","Just left of three black keys","Between two black keys"],answer:"Just left of two black keys",why:"Left of the group of two. (Left of three is F.)",hint:"Remember the very first landmark."},
+   {q:"Which note is <b>between</b> the two black keys?",choices:["D","E","G"],answer:"D",why:"C, D, E around the group of two: D in the middle.",hint:"C is on the left, then comes the next letter."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["white","black","group","middlec"],
+  html:"<ul class='check'><li>Black keys come in groups of 2 and 3; that pattern is your map.</li><li>C is just left of each group of two. D is between them, E just right.</li><li>F is just left of each group of three, then G, A, B.</li><li>The white keys repeat C D E F G A B all the way along.</li><li>Middle C is the C nearest the middle of the piano.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Free play",
+  html:"<p>A full keyboard to explore. Turn the labels on or off.</p>",
+  task:"<ul class='g-todo'><li>Find every C, from lowest to highest.</li><li>Play C D E F G A B C going up from middle C.</li><li>Play only the black keys, one group at a time. (It sounds like a lot of folk music!)</li></ul>",
+  build:function(c){var on=false,host=h("div");var b=h("button",{class:"cd-button",type:"button","aria-pressed":"false"},"Show letter names");c.el.appendChild(b);c.el.appendChild(host);
+   function draw(){host.innerHTML="";G.keyboard(host,{lo:36,hi:84,labels:on,wide:true})}b.addEventListener("click",function(){on=!on;b.setAttribute("aria-pressed",String(on));draw()});draw()}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions; some ask you to tap the keyboard. You need <b>6 right</b>.</p>",
+  build:function(c){function find(){var t=pick(["C","D","E","F","G","A","B"]);return{custom:function(host,done){host.appendChild(h("p",{class:"g-qq"},"Tap any <b>"+t+"</b>. You get one try."));var tried=false,msg=h("div",{class:"msg g-msg"});msg.hidden=true;
+    var kb=G.keyboard(host,{lo:48,hi:71,onKey:function(m){if(tried)return;tried=true;var ok=letterOf(m)===t;kb.mark(m,ok?"mk-good":"mk-bad");msg.hidden=false;msg.className="msg g-msg "+(ok?"good":"bad");msg.innerHTML="<div class='v'>"+(ok?"Right":"Not quite")+"</div><p>"+HINT[t]+"</p>";if(!ok)for(var k in kb.keys)if(letterOf(+k)===t)kb.mark(+k,"mk-good");done(ok)}});host.appendChild(msg)}}}
+   function name(){var m=pick([48,50,52,53,55,57,59,60,62,64,65,67,69,71]),t=letterOf(m);return{custom:function(host,done){host.appendChild(h("p",{class:"g-qq"},"What's the name of the red key?"));var kb=G.keyboard(host,{lo:48,hi:71});kb.mark(m,"mk-root");
+    G.question(host,{q:"",choices:four(t),answer:t,why:HINT[t],once:true,play:function(){note(m,.9)},playLabel:"Hear it"},function(f){done(f)})}}}
+   G.test(c,{n:8,pass:6,gen:[find,find,find,name,name],bank:[
+    {q:"The black keys are grouped in…",choices:["twos and threes","fours and fives","pairs only"],answer:"twos and threes",why:"Two, three, two, three…"},
+    {q:"Which white key is just left of the <b>three</b> black keys?",choices:["F","C","B"],answer:"F",why:"F, then G and A between the three, then B."},
+    {q:"Moving to the right on a keyboard makes notes…",choices:["higher","lower"],answer:"higher",why:"Low on the left, high on the right."},
+    {q:"What is middle C?",choices:["The C nearest the middle of the piano","The only C on the piano","The highest C"],answer:"The C nearest the middle of the piano",why:"There are many C's; middle C is the central one."},
+    {q:"Which note comes right after <b>B</b> on the white keys?",choices:["C","A","H"],answer:"C",why:"B, then the letters start over at C (just left of two black keys)."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: Hot Cross Buns",need:true,needText:"Play the whole tune to go on.",
+  html:"<p>“Hot Cross Buns” is an old English street-seller's song, and it uses just three notes: <b>E, D and C</b>. Find them on the keyboard and you can play it.</p>",
+  task:"Play the tune by tapping the notes in order. The next note to play is shown in red in the list. There are no labels on the keyboard, so use the two black keys to find E, D and C.",
+  build:function(c){var TUNE=["E","D","C","E","D","C","C","C","C","C","D","D","D","D","E","D","C"],W=["Hot","cross","buns","Hot","cross","buns","One","a","pen","-ny","two","a","pen","-ny","hot","cross","buns"],i=0;
+   var row=h("div",{class:"tiles"});TUNE.forEach(function(l,k){var t=h("span",{class:"tile sm",style:"flex-direction:column;min-width:40px"},"<span style='font-size:20px;line-height:1'>"+l+"</span><span style='font:600 10px/1.2 var(--font-sans)'>"+W[k]+"</span>");row.appendChild(t)});c.el.appendChild(row);
+   var ts=$$(".tile",row);ts[0].classList.add("lit");
+   var kb=G.keyboard(c.el,{lo:48,hi:71,onKey:function(m){if(i>=TUNE.length)return;if(letterOf(m)===TUNE[i]){ts[i].classList.remove("lit");ts[i].classList.add("good");i++;if(i<TUNE.length)ts[i].classList.add("lit");c.say("");
+     if(i===TUNE.length){c.say("<div class='v'>You played Hot Cross Buns</div><p>Three notes, found by their landmarks. Listen back to the whole tune.</p>","good");c.done();G.playNotes([64,62,60,null,64,62,60,null,60,60,60,60,62,62,62,62,64,62,60],.32)}}
+    else{kb.mark(m,"mk-bad",400);c.say("<p>The next note is <b>"+TUNE[i]+"</b>. "+HINT[TUNE[i]]+"</p>","bad")}}});
+   c.el.firstChild.style.marginBottom="14px"}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 1.3 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>use the groups of two and three black keys as a map</li><li>find C and every other white key</li><li>find middle C</li><li>play a simple tune on the keyboard from its note names</li></ul><p style='margin-top:16px'><b>Coming up in Lesson 1.4, Half Steps &amp; Whole Steps:</b> how to measure the distance from one key to the next.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

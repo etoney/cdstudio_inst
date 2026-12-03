@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 5.8: Rhythm, Melody &amp; Form in Practice</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 5 · Rhythm, Melody &amp; Form · Lesson 5.8</p>
+<h1>Rhythm, Melody &amp; Form in Practice</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle;
+/* ---- Level 5 rhythm tools ----
+ items: {d:beats, r:rest, tie:tie to next, trip:"s"|"m"|"e" (triplet start/middle/end), acc:accent, m:midi, bar:true, lab:"count label"} */
+var RCOL={cur:"#e5303a",dim:"#6d665b",good:"#7bd389"};
+function rbase(d){var b=[4,2,1,.5,.25],i;for(i=0;i<b.length;i++){if(Math.abs(d-b[i])<1e-6)return{b:b[i],dot:false};if(Math.abs(d-b[i]*1.5)<1e-6)return{b:b[i],dot:true}}if(Math.abs(d-1/3)<1e-3)return{b:.5,dot:false};return{b:1,dot:false}}
+function rglyph(x,y,it,col){var s="",B=rbase(it.d),d=B.b,r=it.r;col=col||"#E9E2D0";
+ if(r){if(d===4)s+='<rect x="'+(x-9)+'" y="'+(y-10)+'" width="18" height="7" fill="'+col+'"/>';else if(d===2)s+='<rect x="'+(x-9)+'" y="'+(y-7)+'" width="18" height="7" fill="'+col+'"/>';
+  else if(d===1)s+='<path d="M'+(x-3)+" "+(y-22)+' l8 10 l-7 7 l7 10 c-6-3-11 1-6 7 c-9-4-7-14 1-12 l-8-11 l7-7z" fill="'+col+'"/>';
+  else{s+='<circle cx="'+(x-3)+'" cy="'+(y-6)+'" r="3.5" fill="'+col+'"/><path d="M'+(x-3)+" "+(y-3)+' q6 0 8-6 l-6 18" stroke="'+col+'" stroke-width="2.2" fill="none"/>';if(d===.25)s+='<circle cx="'+(x-6)+'" cy="'+(y+3)+'" r="3.5" fill="'+col+'"/><path d="M'+(x-6)+" "+(y+6)+' q6 0 9-5" stroke="'+col+'" stroke-width="2.2" fill="none"/>'}
+  if(B.dot)s+='<circle cx="'+(x+12)+'" cy="'+(y-4)+'" r="2.6" fill="'+col+'"/>';return s}
+ var filled=d<=1;s+='<ellipse cx="'+x+'" cy="'+y+'" rx="8.5" ry="6.2" transform="rotate(-22 '+x+" "+y+')" fill="'+(filled?col:"none")+'" stroke="'+col+'" stroke-width="'+(filled?0:2.6)+'"/>';
+ if(d<4)s+='<line x1="'+(x+7.6)+'" y1="'+(y-2)+'" x2="'+(x+7.6)+'" y2="'+(y-40)+'" stroke="'+col+'" stroke-width="2"/>';
+ if(d<=.5)s+='<path d="M'+(x+7.6)+" "+(y-40)+' q4 10 12 16 q4 6 0 14 q2-9-12-17" fill="'+col+'"/>';
+ if(d===.25)s+='<path d="M'+(x+7.6)+" "+(y-30)+' q4 10 12 16 q4 6 0 14 q2-9-12-17" fill="'+col+'"/>';
+ if(B.dot)s+='<circle cx="'+(x+14)+'" cy="'+(y-3)+'" r="2.8" fill="'+col+'"/>';
+ if(it.acc)s+='<path d="M'+(x-8)+" "+(y+14)+' l14 4 l-14 4" stroke="'+col+'" stroke-width="2" fill="none"/>';
+ return s}
+function rhythm(items,o){o=o||{};var sp=o.sp||26,x=o.ts?60:22,y=50,W,parts=[],xs=[],tripS=null,hasLab=items.some(function(it){return it.lab});
+ items.forEach(function(it,i){if(it.bar){parts.push('<line x1="'+(x+4)+'" x2="'+(x+4)+'" y1="'+(y-18)+'" y2="'+(y+18)+'" stroke="#E9E2D0" stroke-width="2"/>');x+=20;xs.push(null);return}
+  var nx=x+8;xs.push(nx);parts.push(rglyph(nx,y,it,RCOL[it.cls]));
+  if(it.lab)parts.push('<text x="'+nx+'" y="'+(y+40)+'" font-size="13" text-anchor="middle" fill="'+(RCOL[it.cls]||"#a39c8e")+'" font-family="monospace">'+it.lab+"</text>");
+  if(it.trip==="s")tripS=nx;if(it.trip==="e"&&tripS!=null){parts.push('<path d="M'+(tripS-2)+" "+(y-48)+" v-6 h"+(nx-tripS+14)+' v6" stroke="#E9E2D0" stroke-width="1.5" fill="none"/><text x="'+((tripS+nx)/2+6)+'" y="'+(y-58)+'" font-size="13" text-anchor="middle" fill="#E9E2D0" font-family="Anton,Impact,sans-serif">3</text>');tripS=null}
+  x+=Math.max(it.trip?28:34,it.d*sp*1.6)+(rbase(it.d).dot?10:0)});
+ items.forEach(function(it,i){if(it.tie&&xs[i]!=null){var j=i+1;while(j<items.length&&xs[j]==null)j++;if(j<items.length){var a=xs[i],b=xs[j];parts.push('<path d="M'+(a+2)+" "+(y+9)+" Q"+((a+b)/2)+" "+(y+24)+" "+(b-2)+" "+(y+9)+'" stroke="#E9E2D0" stroke-width="2" fill="none"/>')}}});
+ W=Math.max(o.w||0,x+12);var H=hasLab?116:100,s='<svg viewBox="0 '+(-24)+" "+W+" "+H+'" style="width:100%;max-width:'+W+'px;height:auto;display:block" role="img" aria-label="rhythm"><line x1="8" x2="'+(W-6)+'" y1="'+y+'" y2="'+y+'" stroke="#a39c8e" stroke-width="1.4"/>';
+ if(o.ts)s+='<text x="26" y="'+(y-3)+'" font-size="26" text-anchor="middle" fill="#E9E2D0" font-family="Anton,Impact,sans-serif">'+o.ts[0]+'</text><text x="26" y="'+(y+24)+'" font-size="26" text-anchor="middle" fill="#E9E2D0" font-family="Anton,Impact,sans-serif">'+o.ts[1]+"</text>";
+ if(o.end)s+='<line x1="'+(W-12)+'" x2="'+(W-12)+'" y1="'+(y-18)+'" y2="'+(y+18)+'" stroke="#E9E2D0" stroke-width="2"/><line x1="'+(W-6)+'" x2="'+(W-6)+'" y1="'+(y-18)+'" y2="'+(y+18)+'" stroke="#E9E2D0" stroke-width="5"/>';
+ return s+parts.join("")+"</svg>"}
+/* Onsets in beats for each non-bar item. Swing (0.5 = straight, .667 = triplet swing) moves off-beat eighths. */
+function onsets(items,sw){var t=0,out=[];items.forEach(function(it){if(it.bar)return;out.push({it:it,t:t});t+=it.d});
+ function map(b){if(!sw||sw===.5)return b;var f=Math.floor(b+1e-6),fr=b-f;if(Math.abs(fr-.5)<1e-6)return f+sw;return b}
+ out.forEach(function(o){o.st=map(o.t)});for(var i=0;i<out.length;i++){var nx=i+1<out.length?out[i+1].st:map(out[i].t+out[i].it.d);out[i].len=nx-out[i].st}out.total=t;return out}
+/* Play a rhythm. o: bpm, swing, pitch, click (true), bar (beats per bar for accents), pulse (click spacing in beats), onNote(i) */
+function playR(items,o){o=o||{};var c=G.ac();if(!c)return 0;var bt=60/(o.bpm||90),t0=.25,ons=onsets(items,o.swing),k=0;
+ ons.forEach(function(n,i){var it=n.it;if(it.r)return;var prev=i>0?ons[i-1].it:null;if(prev&&prev.tie&&!prev.r)return;var len=n.len,j=i;while(ons[j]&&ons[j].it.tie&&ons[j+1]){j++;len+=ons[j].len}
+  G.note(it.m||o.pitch||67,Math.max(.12,len*bt*.9),t0+n.st*bt,it.acc?.3:.17);if(o.onNote)setTimeout(function(){o.onNote(items.indexOf(it))},(t0+n.st*bt)*1000)});
+ if(o.click!==false){var pulse=o.pulse||1,bar=o.bar||4,tot=Math.ceil(ons.total/pulse-1e-6);for(var i=0;i<tot;i++)G.click(t0+i*pulse*bt,(i*pulse)%bar<1e-6)}
+ return t0+ons.total*bt}
+function N(d,x){var o={d:d};if(x)for(var k in x)o[k]=x[k];return o}
+function R(d){return{d:d,r:true}}
+var BAR={bar:true};
+/* chords: names like "C","Am","G7" */
+var RT={C:48,"C♯":49,"D♭":49,D:50,"E♭":51,E:52,F:53,"F♯":54,G:55,"A♭":56,A:57,"B♭":58,B:59};
+var QL={"":[0,4,7],m:[0,3,7],"7":[0,4,7,10],m7:[0,3,7,10],maj7:[0,4,7,11],dim:[0,3,6]};
+function chordM(n){var m=n.match(/^([A-G][♯♭]?)(.*)$/),r=RT[m[1]];return{bass:r-12,up:QL[m[2]].map(function(s){var x=r+12+s;while(x<55)x+=12;while(x>67)x-=12;return x})}}
+function strum(n,when,dur,vol){var v=chordM(n);G.note(v.bass,dur,when,(vol||.2)+.06);v.up.forEach(function(m,i){G.note(m,dur,when+i*.012,vol||.14)})}
+/* Play melody [[midi|null, beats],...] optionally over chords [[name,beats],...] */
+function playMel(mel,o){o=o||{};var bt=60/(o.bpm||100),t=.25+(o.pick||0)*bt;var t0=t;mel.forEach(function(x,i){if(x[0]!=null)G.note(x[0],Math.max(.12,x[1]*bt*.92),t,.2);if(o.onNote)(function(i,t){setTimeout(function(){o.onNote(i)},t*1000)})(i,t);t+=x[1]*bt});
+ if(o.chords){var tc=t0;o.chords.forEach(function(ch){if(ch[0])strum(ch[0],tc,ch[1]*bt*.95,.12);tc+=ch[1]*bt})}
+ if(o.click){var b=o.bar||4;for(var i=0;i<Math.round((t-t0)/bt);i++)G.click(t0+i*bt,i%b===0)}return t}
+var RCSS='<style>.g-rh{background:#0d0c0b;border:1px solid rgba(233,226,208,.16);padding:8px 12px;overflow-x:auto;margin:10px 0}.g-opt{display:block;width:100%;text-align:left;cursor:pointer;background:#0d0c0b;border:2px solid rgba(233,226,208,.16);padding:6px 10px;color:inherit}.g-opt.right{border-color:#7bd389}.g-opt.wrong{border-color:#E8452C}.g-lights{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.g-light{min-width:40px;height:40px;padding:0 6px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(233,226,208,.3);font:400 18px/1 Anton,Impact,sans-serif;color:#a39c8e}.g-light.sub{min-width:30px;height:30px;font-size:13px;opacity:.85}.g-light.on{background:#E9E2D0;color:#000}.g-light.one{background:#c1121f;color:#E9E2D0;border-color:#c1121f}.g-grid{display:grid;gap:6px;margin:12px 0}.g-cell{height:44px;border:1px solid rgba(233,226,208,.3);background:#0d0c0b;color:#a39c8e;font:700 13px/1 monospace;cursor:pointer;touch-action:manipulation}.g-cell.on{background:#c1121f;color:#E9E2D0;border-color:#c1121f}.g-cell.now{outline:2px solid #E9E2D0}.g-cell.off{border-style:dashed}.g-big{font:700 18px/1.6 var(--font-mono,monospace)}.g-form{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;min-height:48px}.g-blk{padding:10px 12px;border:1px solid rgba(233,226,208,.3);font:400 15px/1 Anton,Impact,sans-serif;letter-spacing:.04em}.g-blk.now{background:#E9E2D0;color:#000}.g-blk b{color:#c1121f;margin-right:6px}</style>';
+/* lights */
+function lights(host,labels,subs){var r=h("div",{class:"g-lights"});labels.forEach(function(l,i){r.appendChild(h("span",{class:"g-light"+(subs&&subs[i]?" sub":"")},String(l)))});host.appendChild(r);return{set:function(k){[].forEach.call(r.children,function(x,j){x.classList.toggle("on",j===k);x.classList.toggle("one",j===k&&k===0)})},el:r}}
+/* choice question with rhythm pictures as options */
+function rq(host,o,onDone){var box=h("div",{class:"g-q"});host.appendChild(box);box.appendChild(h("p",{class:"g-qq"},o.q));if(o.play){var pb=h("button",{class:"cd-button is-on",type:"button",style:"margin-bottom:10px"},"▶ "+(o.playLabel||"Play"));pb.addEventListener("click",o.play);box.appendChild(pb)}
+ var msg=h("div",{class:"msg g-msg"});msg.hidden=true;var grid=h("div",{style:"display:grid;gap:10px"});box.appendChild(grid);box.appendChild(msg);var done=false,tries=0;
+ o.options.forEach(function(op,i){var b=h("button",{class:"g-opt",type:"button"},rhythm(op,{ts:o.ts,w:300}));b.addEventListener("click",function(){if(done)return;tries++;var ok=i===o.answer;b.classList.add(ok?"right":"wrong");msg.hidden=false;msg.className="msg g-msg "+(ok?"good":"bad");
+  if(ok||o.once){done=true;if(!ok)grid.children[o.answer].classList.add("right");msg.innerHTML="<div class='v'>"+(ok?"Right":"Not quite")+"</div><p>"+o.why+"</p>";onDone&&onDone(ok&&tries===1)}else msg.innerHTML="<div class='v'>Not quite</div><p>"+(o.hint||"Try another one.")+"</p>"});grid.appendChild(b)});return box}
+/* a two-button compare step: done when both played */
+function compare(c,pairs,after){var did={},r=h("div",{class:"g-row"});c.el.appendChild(r);pairs.forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){var dur=x[1]()||0;did[i]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length===pairs.length&&!c.isDone())setTimeout(function(){if(c.isDone())return;if(after)c.say(after,"good");c.done()},Math.min(4000,Math.max(300,dur*1000)))});r.appendChild(b)});return r}
+
+function box(items,o){return'<div class="g-rh">'+rhythm(items,o||{ts:[4,4],w:300})+"</div>"}
+/* meters: bass pattern + clicks */
+function meter(k,o){o=o||{};var T=.25,i,t;if(k==="6/8"){var e=60/200;for(i=0;i<18;i++){t=T+i*e;G.click(t,i%6===0);if(i%3===0)note(i%6===0?43:50,e*2,t,.24)}return T+18*e}var n=+k[0],bt=60/(o.bpm||110);for(i=0;i<n*3;i++){t=T+i*bt;G.click(t,i%n===0);note(i%n===0?43:50,bt*.8,t,i%n===0?.26:.16)}return T+n*3*bt}
+var WALK=[48,52,55,57,58,57,55,52,53,57,60,62,63,62,60,57];
+function feel(k){var bt=60/112,T=.25,sw=k==="Swung"?.667:.5;if(k==="Syncopated"){var sl=[1,0,0,1,0,0,1,0];for(var b=0;b<2;b++)for(var i=0;i<8;i++){var t=T+(b*8+i)*bt/2;if(i%2===0)G.click(t,i===0);if(sl[i])strum("Am",t,bt*.45,.13)}return T+8*bt}
+ for(var k2=0;k2<16;k2++){var beat=Math.floor(k2/2),t2=T+(beat+(k2%2?sw:0))*bt;note(WALK[k2]+12,bt*(k2%2?1-sw:sw)*.95,t2,.2);if(k2%2===0)G.click(t2,k2%8===0)}return T+8*bt}
+var SCL=[48,50,52,53,55,57,59,60,62,64,65,67,69,71,72,74,76,77,79];function dm(d){return SCL[Math.max(0,Math.min(SCL.length-1,d+7))]}
+var MOT=[[[0,.5],[1,.5],[2,.5],[0,.5]],[[4,.5],[3,.5],[2,1]],[[0,.5],[2,.5],[4,.5],[2,.5]],[[4,.75],[5,.25],[4,.5],[2,.5]]];
+function mel(mo,s,inv){var b=mo[0][0];return mo.map(function(x){var d=inv?b-(x[0]-b):x[0];return[dm(d+(s||0)),x[1]]})}
+function two(a,b){var la=a.reduce(function(s,x){return s+x[1]},0);playMel(a,{bpm:104});playMel(b,{bpm:104,pick:la+.5})}
+function devQ(){var k=pick(["Repetition","Sequence","Inversion"]),mo=pick(MOT),a=mel(mo,0),b=k==="Repetition"?mel(mo,0):k==="Sequence"?mel(mo,pick([1,2,-1])):mel(mo,0,true);return{k:k,play:function(){two(a,b)}}}
+var LEN=[[[N(3)],"3"],[[N(1.5),N(.5)],"2"],[[N(2,{tie:true}),N(1)],"3"],[[N(.75),N(.25),N(1)],"2"],[[N(1.5),N(1.5),N(1)],"4"],[[N(4,{tie:true}),N(2)],"6"]];
+var AG=[[67,1],[72,2],[76,.5],[72,.5],[76,2],[74,1],[72,2],[69,1],[67,2],[67,1],[72,2],[76,.5],[72,.5],[76,2],[74,1],[79,3]];
+var AGC=[[null,1],["C",3],["C",3],["F",3],["C",3],["C",3],["C",3],["G",3]];
+
+G.lesson({id:"5-8",v:1,
+ terms:{
+  groove:{t:"Groove",d:"The overall rhythmic feel of a piece: its meter, tempo, straight or swung eighths, and syncopation all working together."},
+  analysis:{t:"Listening analysis",d:"Breaking a piece down by ear: meter, feel, rhythm, melody shape, phrases and form."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Putting Level 5 together",
+  html:RCSS+"<p>You've learned meter, dots and ties, syncopation, swing, melody, motifs, phrases and form. This lesson ties them together into one listening routine you can use on any song.</p><p><b>In this lesson you'll:</b></p><ul><li>practice the <b>listening checklist</b></li><li>review each skill by ear and by eye</li><li>analyze a famous hymn</li><li>take the <b>Level 5 test</b></li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"The listening checklist",terms:["groove","analysis"],
+  html:RCSS+"<p>When you hear a new song, ask six questions in order:</p><ol><li><b>Meter</b>: does it count in 2, 3, 4, or in big beats of three (6/8)?</li><li><b>Feel</b>: straight, swung, syncopated?</li><li><b>Rhythm</b>: long notes, dotted long-short, fast sixteenths, triplets?</li><li><b>Melody</b>: steps or leaps? What shape? Where's the climax?</li><li><b>Phrases</b>: where are the breaths? Question and answer?</li><li><b>Form</b>: which sections repeat? Verse-chorus, AABA, blues?</li></ol><p>Musicians run through this almost without thinking. Let's practice each one.</p>"},
+
+ {sec:"learn",kind:"try",title:"1 · Meter",need:true,needText:"Get 4 right to go on.",
+  html:RCSS+"<p>Count the clicks between the low notes. 3 = <b>3/4</b>, 4 = <b>4/4</b>, two big beats each split in three = <b>6/8</b>.</p>",
+  task:"Listen and name the meter. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var k=pick(["3/4","4/4","6/8"]);return{q:"Which meter?",play:function(){meter(k)},playLabel:"Play",choices:["3/4","4/4","6/8"],keep:true,answer:k,why:{"3/4":"ONE two three.","4/4":"ONE two three four.","6/8":"ONE two three FOUR five six."}[k],hint:"Count from one low note to the next."}}})}},
+
+ {sec:"learn",kind:"try",title:"2 · Feel",need:true,needText:"Get 4 right to go on.",
+  html:RCSS+"<p><b>Straight</b>: even eighths. <b>Swung</b>: long-short eighths. <b>Syncopated</b>: hits that land between the clicks and hold.</p>",
+  task:"Listen and choose. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var k=pick(["Straight","Swung","Syncopated"]);return{q:"What's the feel?",play:function(){feel(k)},playLabel:"Play",choices:["Straight","Swung","Syncopated"],keep:true,answer:k,why:{Straight:"Even pairs of eighths.",Swung:"Long-short pairs.",Syncopated:"Chords on off-beats, held over the beat."}[k],hint:"Even, bouncing, or fighting the clicks?"}}})}},
+
+ {sec:"learn",kind:"try",title:"3 · Rhythm",need:true,needText:"Get 4 right to go on.",
+  html:RCSS+"<p>Add up the beats (quarter note = 1). A dot adds half; a tie joins notes.</p>",
+  task:"How many beats in total? Get 4 right.",
+  build:function(c){G.drill(c,{need:4,autoplay:false,make:function(){var x=pick(LEN);return{q:"How many beats in total?",visual:function(el){el.innerHTML=box(x[0],{w:220})},play:function(){playR(x[0],{bpm:84})},playLabel:"Hear it",choices:["2","3","4","6"],keep:true,answer:x[1],why:"It adds up to "+x[1]+".",hint:"Dotted half 3, dotted quarter 1½, dotted eighth ¾."}}})}},
+
+ {sec:"learn",kind:"try",title:"4 · Melody",need:true,needText:"Get 4 right to go on.",
+  html:RCSS+"<p>A motif, then a second fragment. <b>Repetition</b> (same), <b>sequence</b> (same shape, new pitch) or <b>inversion</b> (upside down)?</p>",
+  task:"Listen and choose. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var d=devQ();return{q:"What happened to the motif?",play:d.play,playLabel:"Play",choices:["Repetition","Sequence","Inversion"],keep:true,answer:d.k,why:{Repetition:"Exactly the same.",Sequence:"Moved to a new pitch.",Inversion:"Flipped upside down."}[d.k],hint:"Same, moved, or flipped?"}}})}},
+
+ {sec:"learn",kind:"check",title:"5 & 6 · Phrases and form",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"A phrase that ends away from the home note is a…",choices:["question","answer","chorus"],answer:"question",why:"It sounds unfinished.",hint:"Does it feel finished?"},
+   {q:"Verse, chorus, verse, chorus, bridge, chorus is…",choices:["verse-chorus form","AABA","strophic"],answer:"verse-chorus form",why:"A B A B C B.",hint:"Look at the names."},
+   {q:"Bar 9 of a 12-bar blues is…",choices:["V","IV","I"],answer:"V",why:"I I I I · IV IV I I · V IV I I.",hint:"The last line starts on V."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["groove","analysis"],
+  html:"<ul class='check'><li><b>Meter</b>: simple (2/4, 3/4, 4/4), compound (6/8, 12/8), odd (5/4).</li><li><b>Rhythm</b>: sixteenths, ties, dots, triplets.</li><li><b>Feel</b>: syncopation, pushes, swing and shuffle.</li><li><b>Melody</b>: contour, steps and leaps, chord tones, climax.</li><li><b>Development</b>: motifs, sequence, inversion, question and answer.</li><li><b>Form</b>: verse-chorus, AABA, strophic, ternary, 12-bar blues.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Groove jam",
+  html:RCSS+"<p>Mix and match: play a 12-bar blues with different feels.</p>",
+  task:"<ul class='g-todo'><li>Play it straight, then swung. Which sounds more like blues?</li><li>Add pushes and hear the chords arrive early.</li></ul>",
+  build:function(c){var sw=false,push=false,r=h("div",{class:"g-row"}),L=null,host=h("div");c.el.appendChild(r);c.el.appendChild(host);var BL=["I","I","I","I","IV","IV","I","I","V","IV","I","I"],K={I:"C7",IV:"F7",V:"G7"},R0={C7:36,F7:41,G7:43};L=lights(host,BL);
+   function tog(lbl,fn){var b=h("button",{class:"cd-button small",type:"button","aria-pressed":"false"},lbl);b.addEventListener("click",function(){var v=fn();b.classList.toggle("is-on",v);b.setAttribute("aria-pressed",v?"true":"false")});r.appendChild(b)}
+   tog("Swing",function(){sw=!sw;return sw});tog("Pushes",function(){push=!push;return push});
+   var p=h("button",{class:"cd-button is-on",type:"button"},"▶ Play");r.appendChild(p);p.addEventListener("click",function(){var bt=60/130,T=.25,s=sw?.667:.5;BL.forEach(function(rn,bar){var ch=K[rn],nx=K[BL[(bar+1)%12]];for(var k=0;k<8;k++){var beat=bar*4+Math.floor(k/2),t=T+(beat+(k%2?s:0))*bt;note(R0[ch]+[0,0,4,4,7,7,9,9][k],bt*(k%2?1-s:s)*.9,t,.2);if(k%2===0)G.click(t,k===0)}
+     [0,1,2,3].forEach(function(q){if(push&&q===3&&nx!==ch)strum(nx,T+(bar*4+3+s)*bt,bt*.5,.09);else strum(ch,T+(bar*4+q)*bt,bt*.3,.08)});setTimeout(function(){L.set(bar)},(T+bar*4*bt)*1000)});setTimeout(function(){L.set(-1)},(T+48*bt)*1000)})}},
+
+ {sec:"test",kind:"test",title:"Level 5 test",need:true,needText:"Pass the test (7 of 10) to go on.",
+  html:"<p>Ten questions covering all of Level 5. You need <b>7 right</b>.</p>",
+  build:function(c){function mt(){var k=pick(["3/4","4/4","6/8"]);return{q:"Which meter?",play:function(){meter(k)},playLabel:"Play",choices:["3/4","4/4","6/8"],shuffle:false,answer:k,why:k+"."}}
+   function fl(){var k=pick(["Straight","Swung","Syncopated"]);return{q:"What's the feel?",play:function(){feel(k)},playLabel:"Play",choices:["Straight","Swung","Syncopated"],shuffle:false,answer:k,why:k+"."}}
+   function dv(){var d=devQ();return{q:"What happened to the motif?",play:d.play,playLabel:"Play",choices:["Repetition","Sequence","Inversion"],shuffle:false,answer:d.k,why:d.k+"."}}
+   G.test(c,{n:10,pass:7,gen:[mt,fl,dv],bank:[
+    {q:"A dotted quarter note lasts…",choices:["1½ beats","2 beats","¾ beat"],answer:"1½ beats",why:"1 + ½."},
+    {q:"Which is a compound meter?",choices:["12/8","4/4","3/4"],answer:"12/8",why:"Beats split in three."},
+    {q:"Sixteenth notes are counted…",choices:["1 e & a","1 trip let","1 & 2 &"],answer:"1 e & a",why:"Four per beat."},
+    {q:"Swung eighths are played…",choices:["long-short","short-long","even"],answer:"long-short",why:"Built on the triplet."},
+    {q:"A note on the “& of 4” held over the bar line is a…",choices:["push (anticipation)","downbeat","cadence"],answer:"push (anticipation)",why:"It arrives early."},
+    {q:"A melody built mostly from next-door notes moves by…",choices:["steps","leaps","sequences"],answer:"steps",why:"Conjunct motion."},
+    {q:"Repeating a motif starting a step higher is a…",choices:["sequence","inversion","period"],answer:"sequence",why:"Same shape, new pitch."},
+    {q:"A A B A is…",choices:["32-bar form","strophic","12-bar blues"],answer:"32-bar form",why:"Four 8-bar sections."},
+    {q:"In a 12-bar blues in G, bar 5 is…",choices:["C7","G7","D7"],answer:"C7",why:"IV in G."},
+    {q:"Which section usually keeps the same words every time?",choices:["chorus","verse","bridge"],answer:"chorus",why:"The hook."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: Amazing Grace",need:true,needText:"Finish both tasks to go on.",
+  html:RCSS+"<p><b>Amazing Grace</b> (words 1779, tune “New Britain” 1829). Here's its first phrase: “Amazing grace, how sweet the sound, that saved a wretch like me.” Run the checklist.</p>",
+  task:"",
+  build:function(c){var steps=["Name the meter.","Is the phrase a question or an answer?"];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   function play(){var bt=60/120;playMel(AG,{bpm:120,chords:AGC});for(var i=0;i<21;i++)G.click(.25+bt+i*bt,i%3===0)}
+   G.question(a,{q:"What's the meter?",play:play,playLabel:"Play Amazing Grace",choices:["3/4","4/4","6/8"],shuffle:false,answer:"3/4",why:"It sways in three, starting with a one-beat pickup on “A-”."},function(){c.todo(steps,1);var a2=h("div");a.appendChild(a2);
+    G.question(a2,{q:"The phrase ends on G over a G chord, not on the home note C. So it's a…",choices:["question","answer"],shuffle:false,answer:"question",why:"Ending on 5 over V leaves it hanging; the next phrase (“I once was lost…”) answers it by coming home to C."},function(){c.todo(steps,2);c.say("<div class='v'>Checklist complete</div><p>3/4, straight feel, mostly steps with a leap up to the climax on “me”, and a question phrase waiting for its answer.</p>","good");c.done()})})}},
+
+ {sec:"apply",kind:"finish",title:"Level 5 complete",
+  html:"<p><b>Congratulations, you've finished Level 5: Rhythm, Melody &amp; Form.</b> You can now:</p><ul class='check'><li>read any time signature, simple or compound</li><li>read dots, ties, sixteenths and triplets</li><li>hear and play syncopation and swing</li><li>shape melodies with steps, leaps and a climax</li><li>develop motifs into question-and-answer phrases</li><li>map out a song's form</li></ul><p style='margin-top:14px'>That completes the Music Theory course so far. Keep using the sandboxes and the apps to put it into practice.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 3.1 — Triads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cd-music-theory/courses/cd-course.css">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/" target="_top">← Music Theory</a> · Castle Danger Music Company · Level 3 Chords & Harmony · Lesson 3.1 of 34</div>
+  <h1>Triads</h1>
+  <p class="lead">Three notes stacked in thirds: the triad is the basic unit of harmony. Build the four kinds on any root, spell them correctly, and learn to hear the difference in a second.</p>
+  <nav class="parts" id="parts" aria-label="Course parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Course progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+    <div class="lesson" data-l="0"><div class="card stack">
+      <div><div class="caption">Lesson 1 of 5</div><h3>Stack thirds</h3><p>Take any note, skip a letter, take the next, skip again: <b>C</b> (d) <b>E</b> (f) <b>G</b>. Every other letter is a 3rd apart, and three of them make a <b>triad</b>. The bottom note is the <b>root</b>, then the <b>3rd</b> and the <b>5th</b>.</p><p class="muted">Tap a letter to build a triad on it.</p></div>
+<div class="tiles" id="l0Tiles"></div>
+<div class="panel"><div id="kb0"></div></div>
+<div class="readout"><span class="big" id="l0Big">C E G</span><span class="sub" id="l0Sub">root · 3rd · 5th</span></div>
+    </div></div>
+    <div class="lesson" data-l="1"><div class="card stack">
+      <div><div class="caption">Lesson 2 of 5</div><h3>Major and minor</h3><p>A triad is two 3rds stacked. A <b>major</b> triad puts the Major 3rd on the bottom (4 half steps) and a minor 3rd on top (3). A <b>minor</b> triad flips them: 3 then 4. Both have a Perfect 5th from root to top. Only the middle note moves.</p></div>
+<div class="panel"><div id="kb1"></div></div>
+<div class="row"><button class="cd-button is-on" id="l1Maj">▶ C major</button><button class="cd-button" id="l1Min">▶ C minor</button><button class="cd-button small" id="l1Flip">▶ Flip back and forth</button></div>
+<div class="readout"><span class="big" id="l1Big">C E G</span><span class="sub" id="l1Sub">4 + 3 half steps</span></div>
+    </div></div>
+    <div class="lesson" data-l="2"><div class="card stack">
+      <div><div class="caption">Lesson 3 of 5</div><h3>Diminished and augmented</h3><p>Stack two minor 3rds and the 5th shrinks to a tritone: <b>diminished</b> (C E♭ G♭), tense and unstable. Stack two Major 3rds and it grows: <b>augmented</b> (C E G♯), dreamy and unresolved. These are the four triad qualities.</p></div>
+<div class="pcards" id="l2Cards"></div>
+<div class="panel"><div id="kb2"></div></div>
+<div class="readout"><span class="big" id="l2Big">Tap a card</span><span class="sub" id="l2Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="3"><div class="card stack">
+      <div><div class="caption">Lesson 4 of 5</div><h3>Spell it right</h3><p>Triads always use <b>three letters, every other one</b>. That's why the 3rd of E major is G♯, not A♭, and G♯ major is spelled G♯ B♯ D♯. B♯ looks odd, but it keeps the letters stacked in 3rds, which is how the chord is read on the staff.</p></div>
+<div class="row"><label class="cd-field">Root<select class="cd-select" id="l3Root"></select></label><label class="cd-field">Quality<select class="cd-select" id="l3Q"><option value="maj">Major</option><option value="min">Minor</option><option value="dim">Diminished</option><option value="aug">Augmented</option></select></label></div>
+<div class="panel staffbox" id="st3"></div>
+<div class="readout"><span class="big" id="l3Big">—</span><span class="sub" id="l3Sub"></span></div>
+<div class="deeper"><span class="k">Go deeper</span>Augmented triads are <b>symmetrical</b>: C+ (C E G♯), E+ (E G♯ B♯) and A♭+ (A♭ C E) are the same three keys. Only four different augmented triads exist. Try it above.</div>
+    </div></div>
+    <div class="lesson" data-l="4"><div class="card stack">
+      <div><div class="caption">Lesson 5 of 5</div><h3>Hear the quality</h3><p>Each quality has a sound: <b>major</b> bright and settled, <b>minor</b> darker and sadder, <b>diminished</b> small and tense, <b>augmented</b> wide and floating. Listen for the 3rd first (bright or dark), then the 5th (normal, squeezed or stretched).</p><p class="muted">Play a mystery triad and name it.</p></div>
+<div class="row"><button class="cd-button is-on" id="l4Go">▶ Mystery triad</button><button class="cd-button small" id="l4Re">▶ Again</button><button class="cd-button small" id="l4Arp">▶ Note by note</button></div>
+<div class="choices" id="l4Ch" style="margin:0"></div>
+<div class="msg" id="l4Msg"><span class="v">Press play</span></div>
+    </div></div>
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">Chord finder: tap any three keys and it names the triad, in any order and any octave. Or pick a root and quality to hear it.</p>
+    <div class="stack">
+<div class="panel"><div id="kbP"></div></div>
+<div class="row"><button class="cd-button small" id="pClear">Clear</button><button class="cd-button small" id="pHear">▶ Hear it</button></div>
+<div class="readout"><span class="big" id="pBig">Tap 3 keys</span><span class="sub" id="pSub"></span></div>
+<div class="stats" id="pStats"></div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div><h3>12 questions · pass at 80%</h3><p>Spell triads, name them from the staff, know the interval stacks, and identify qualities by ear.</p><p class="muted" style="margin:0">Miss one and a similar question comes back later.</p></div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3><div id="tArea"></div><div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end"><div class="scorebig" id="tPct">0%</div><div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div></div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Build chords fast, then train your ear until the four qualities are automatic.</p>
+    <div class="stack">
+<div class="card stack"><div><h3>1 · Chord builder sprint</h3><p class="muted">A chord symbol appears. Tap its three notes on the keyboard, in any octave. Ten chords; get 8 right.</p></div>
+<div class="row"><button class="cd-button play is-on" id="sGo">Start sprint</button><span class="status" id="sStat"></span></div>
+<div class="readout"><span class="big" id="sBig">—</span><span class="sub" id="sSub"></span></div>
+<div class="panel"><div id="kbS"></div></div>
+<div class="msg" id="sMsg"><span class="v">Press start</span></div></div>
+<div class="card stack"><div><h3>2 · Ear streak</h3><p class="muted">Name triads by ear. It starts with major and minor, adds diminished at a streak of 3 and augmented at 6. Reach a streak of 10.</p></div>
+<div class="stats" id="eStats"></div>
+<div class="row"><button class="cd-button play is-on" id="eGo">▶ Next chord</button><button class="cd-button small" id="eRe">▶ Again</button></div>
+<div class="choices" id="eCh" style="margin:0"></div>
+<div class="msg" id="eMsg"><span class="v">Press next chord</span></div></div>
+<div class="status" id="aStat"></div>
+    </div>
+  </section>
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card"><h3>You can now</h3><ul class="check"><li>Build a triad by stacking thirds on any root</li><li>Tell major, minor, diminished and augmented apart by their thirds</li><li>Spell any triad with the right letters and accidentals</li><li>Name a triad from any three notes, in any order</li><li>Hear the four qualities and name them</li></ul><p class="status" id="nextStatus" style="margin:14px 0 0"></p></div>
+      <div class="card stack">
+<div><div class="caption">Coming up · Lesson 3.2</div><h3>Inversions &amp; voice leading</h3><p class="muted">The same three notes can be stacked three ways. Pick the right one and chords glide into each other instead of jumping.</p></div>
+<div class="row"><button class="cd-button is-on" id="nGo">▶ C major, three ways</button></div><p class="status" id="nMsg" style="margin:0"></p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <a class="cd-button big is-on" href="/music-theory/inversions-voice-leading/" target="_top">Start Lesson 3.2 →</a>
+      <a class="cd-button" href="/music-theory/" target="_top">All courses</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 3.1</div>
+</div>
+<script>window.CD_COURSE={"key": "cd-theory-course-3-1", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "play": false, "test": false, "best": 0, "apply": false, "next": false, "x": {}}};</script>
+<script src="../../cd-music-theory/courses/cd-course.js"></script>
+<script src="cd-level.js?v=2.0.0"></script>
+<script>
+cdLessons(['Stack thirds','Major & minor','Dim & aug','Spelling','By ear']);
+const QS=['maj','min','dim','aug'],QN={maj:'Major',min:'Minor',dim:'Diminished',aug:'Augmented'};
+const STACK={maj:'M3 + m3 (4 + 3)',min:'m3 + M3 (3 + 4)',dim:'m3 + m3 (3 + 3)',aug:'M3 + M3 (4 + 4)'};
+const ROOTS=['C','C♯','D♭','D','E♭','E','F','F♯','G♭','G','A♭','A','B♭','B'];
+const tri=(r,q)=>spellChord(r,q,octFor(r));
+const midis=ns=>ns.map(n=>n.m);
+/* name a set of pitch classes as a triad (any order); returns {root,q,inv} or null */
+function nameTriad(ms){const pcs=[...new Set(ms.map(m=>((m%12)+12)%12))];if(pcs.length!==3)return null;
+  const bass=((Math.min.apply(null,ms)%12)+12)%12;
+  for(const r of pcs){const iv=pcs.filter(p=>p!==r).map(p=>(p-r+12)%12).sort((a,b)=>a-b).join(',');
+    const q=({'4,7':'maj','3,7':'min','3,6':'dim','4,8':'aug'})[iv];if(q){const rn=q==='aug'?bass:r;const third=(rn+(q==='maj'||q==='aug'?4:3))%12;
+      return{root:rn,q,inv:bass===rn?'root position':bass===third?'1st inversion':'2nd inversion'}}}
+  return null}
+const pcName=(pc,q)=>(q==='min'||q==='dim')?['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'][pc]:['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'][pc];
+
+/* L1 stack thirds */
+(function(){const kb=makeKeyboard($('#kb0'),{start:60,end:84,labels:'letters',minKeyW:30,centerOn:67});
+  $('#l0Tiles').innerHTML=LET7.map((L,i)=>`<button class="tile" data-i="${i}">${L}</button>`).join('');
+  function build(i){const sc=spell('C',MAJ,4).slice(0,7);const two=sc.concat(sc.map(n=>({name:n.name,m:n.m+12})));const ns=[two[i],two[i+2],two[i+4]];
+    $$('#l0Tiles .tile').forEach((t,j)=>t.classList.toggle('lit',[i,(i+2)%7,(i+4)%7].includes(j)));
+    kb.clear();ns.forEach((n,j)=>kb.mark(n.m,j?'note':'root'));const q=qualityOf(midis(ns));
+    $('#l0Big').textContent=ns.map(n=>n.name).join(' ');$('#l0Sub').textContent=`root · 3rd · 5th · ${Q[q].n}`;
+    playSeq(ns.map(n=>({m:n.m,beats:1})).concat([{m:0,beats:0}]),.28);setTimeout(()=>strum(midis(ns),1.4),900)}
+  $$('#l0Tiles .tile').forEach(t=>t.addEventListener('click',()=>build(+t.dataset.i)));
+  build(0);
+})();
+/* L2 major/minor */
+(function(){const kb=makeKeyboard($('#kb1'),{start:60,end:72,labels:'letters',minKeyW:34,height:150});
+  function set(q,silent){kb.clear();const ns=tri('C',q);ns.forEach((n,j)=>kb.mark(n.m,j?'note':'root'));$('#l1Maj').classList.toggle('is-on',q==='maj');$('#l1Min').classList.toggle('is-on',q==='min');
+    $('#l1Big').textContent=ns.map(n=>n.name).join(' ');$('#l1Sub').textContent=`${STACK[q]} · ${q==='maj'?'bright':'dark'}`;if(!silent)strum(midis(ns),1.6)}
+  $('#l1Maj').addEventListener('click',()=>set('maj'));$('#l1Min').addEventListener('click',()=>set('min'));
+  $('#l1Flip').addEventListener('click',()=>{const tk=++playToken;['maj','min','maj','min'].forEach((q,i)=>setTimeout(()=>{if(tk===playToken)set(q)},i*1100))});
+  set('maj',true);
+})();
+/* L3 four qualities */
+(function(){const kb=makeKeyboard($('#kb2'),{start:60,end:72,labels:'letters',minKeyW:34,height:150});
+  const cards=paperCards($('#l2Cards'),QS.map(q=>({rn:'C'+Q[q].sym||'C',sy:QN[q],sub:STACK[q].split(' (')[0]})),i=>{const q=QS[i];cards.mark(i,'on');kb.clear();const ns=tri('C',q);ns.forEach((n,j)=>kb.mark(n.m,j?'note':'root'));
+    $('#l2Big').textContent=ns.map(n=>n.name).join(' ');$('#l2Sub').textContent=`${STACK[q]} · ${({maj:'bright, settled',min:'dark, sad',dim:'small, tense',aug:'wide, floating'})[q]}`;strum(midis(ns),1.8)});
+  $$('#l2Cards .rn').forEach((e,i)=>e.textContent='C'+Q[QS[i]].sym);
+})();
+/* L4 spelling */
+(function(){const st=makeStaff($('#st3'),{clef:'treble',width:300,single:true,labels:false,minScale:.8});
+  $('#l3Root').innerHTML=ROOTS.map(r=>`<option${r==='E'?' selected':''}>${r}</option>`).join('');
+  function go(play){const r=$('#l3Root').value,q=$('#l3Q').value,ns=tri(r,q);st.render(chordStaffNotes(ns,170));
+    $('#l3Big').textContent=ns.map(n=>n.name).join(' ');$('#l3Sub').textContent=`${cname(r,q)} · letters ${ns.map(n=>n.L).join('-')}`+(ns.some(n=>Math.abs(n.a)>1||['B♯','E♯','C♭','F♭'].includes(n.name))?' · unusual spelling, still correct':'');if(play)strum(midis(ns),1.5)}
+  $('#l3Root').addEventListener('change',()=>go(true));$('#l3Q').addEventListener('change',()=>go(true));go(false);
+})();
+/* L5 by ear */
+(function(){let cur=null,done=true;
+  $('#l4Ch').innerHTML=QS.map(q=>`<button class="cd-button" data-q="${q}">${QN[q]}</button>`).join('');
+  const play=arp=>{if(!cur)return;const ms=midis(cur.ns);arp?playSeq(ms.map(m=>({m,beats:1})),.35):strum(ms,1.6)};
+  $('#l4Go').addEventListener('click',()=>{const q=pick(QS),r=pick(['C','D','E','F','G','A','B♭','E♭']);cur={q,r,ns:tri(r,q)};done=false;$$('#l4Ch .cd-button').forEach(b=>b.classList.remove('right','wrong'));$('#l4Msg').className='msg';$('#l4Msg').innerHTML='<span class="v">Which quality?</span>';play()});
+  $('#l4Re').addEventListener('click',()=>play());$('#l4Arp').addEventListener('click',()=>play(true));
+  $$('#l4Ch .cd-button').forEach(b=>b.addEventListener('click',()=>{if(done||!cur)return;done=true;const ok=b.dataset.q===cur.q;b.classList.add(ok?'right':'wrong');if(!ok)$(`#l4Ch [data-q="${cur.q}"]`).classList.add('right');
+    $('#l4Msg').className='msg '+(ok?'good':'bad');$('#l4Msg').innerHTML=`<span class="v">${cname(cur.r,cur.q)}</span> ${QN[cur.q]}: ${cur.ns.map(n=>n.name).join(' ')} · ${STACK[cur.q]}`}));
+})();
+
+/* PLAY */
+(function(){let sel=[];
+  const kb=makeKeyboard($('#kbP'),{start:48,end:84,labels:'letters',minKeyW:26,centerOn:64,onPress:m=>{
+    if(sel.includes(m))sel=sel.filter(x=>x!==m);else{if(sel.length>=3)sel=[];sel.push(m)}draw()}});
+  function draw(){kb.clear();sel.forEach(m=>kb.mark(m,'note'));
+    if(sel.length<3){$('#pBig').textContent=sel.length?sel.map(m=>nm(m,false)).join(' '):'Tap 3 keys';$('#pSub').textContent=`${3-sel.length} more`;return}
+    const t=nameTriad(sel);if(!t){$('#pBig').textContent='Not a triad';$('#pSub').textContent='three notes that don\'t stack in 3rds (a cluster or a sus chord)';return}
+    const rn=pcName(t.root,t.q);kb.clear();sel.forEach(m=>kb.mark(m,((m%12)+12)%12===t.root?'root':'note'));
+    $('#pBig').textContent=cname(rn,t.q);$('#pSub').textContent=`${QN[t.q]} · ${t.inv}`;strum(sel,1.6);
+    const x=X();x.pq=x.pq||{};x.pq[t.q]=1;x.pn=x.pn||{};x.pn[rn+t.q]=1;check()}
+  $('#pClear').addEventListener('click',()=>{sel=[];draw()});$('#pHear').addEventListener('click',()=>{if(sel.length)strum(sel,1.6)});
+  function check(){const q=Object.keys(X().pq||{}).length,n=Object.keys(X().pn||{}).length;stats($('#pStats'),[['Qualities found',q+'/4'],['Chords named',n],['Goal',n>=6&&q>=4?'✓':'6 + 4']]);
+    playStatus([['find all 4 qualities',q>=4,`${q}/4`],['name 6 different triads',n>=6,`${Math.min(n,6)}/6`]])}
+  draw();check();
+})();
+
+/* TEST */
+cdTest({timed:true,
+  types:{spell:'Spell it',name:'Name it',stack:'Interval stack',ear:'By ear',fix:'Spelling check'},
+  queue:['spell','spell','spell','name','name','name','stack','stack','ear','ear','ear','fix'],
+  gen(type){
+    const r=pick(['C','D','E','F','G','A','B♭','E♭','A♭','D♭','F♯','B']),q=type==='ear'?pick(QS):pick(['maj','min','maj','min','dim','aug']),ns=tri(r,q),ans=ns.map(n=>n.name).join(' ');
+    if(type==='spell'){const opts=new Set([ans]);QS.filter(x=>x!==q).forEach(x=>opts.add(tri(r,x).map(n=>n.name).join(' ')));
+      return{prompt:`Which notes spell ${cname(r,q)}?`,choices:shuffle([...opts]).slice(0,4),answer:ans,explain:`${cname(r,q)} = ${ans}: ${STACK[q]}.`}}
+    if(type==='name'){let st;const a=cname(r,q);const opts=shuffle([a,...QS.filter(x=>x!==q).map(x=>cname(r,x))]);
+      return{prompt:'Name this triad.',choices:opts,answer:a,setup:A=>{const p=document.createElement('div');p.className='panel staffbox';A.appendChild(p);st=makeStaff(p,{clef:'treble',width:260,single:true});st.render(chordStaffNotes(ns,150))},explain:`${ans}: root ${r}, ${STACK[q]} → ${QN[q].toLowerCase()}.`}}
+    if(type==='stack'){const qq=pick(QS);return{prompt:`A ${STACK[qq].split(' (')[0].replace('M3','Major 3rd').replace(/m3/g,'minor 3rd').replace('M3','Major 3rd')} stack makes which triad?`,choices:QS.map(x=>QN[x]),answer:QN[qq],explain:`${QN[qq]} = ${STACK[qq]}.`}}
+    if(type==='ear'){const go=()=>strum(midis(ns),1.6);return{prompt:'Listen. Which quality?',choices:QS.map(x=>QN[x]),answer:QN[q],setup:A=>{const b=document.createElement('button');b.className='cd-button small';b.textContent='▶ Play again';b.onclick=go;A.appendChild(b);go()},explain:`${cname(r,q)}: ${({maj:'bright and settled',min:'dark',dim:'tense, with a squeezed 5th',aug:'floating, with a stretched 5th'})[q]}.`}}
+    const rr=pick(['E','A','B','F♯','D♭','A♭']),qq=pick(['maj','min']),good=tri(rr,qq);const wrongs=good.map((n,i)=>i===1?{name:({0:'C',1:'D',2:'E',3:'F',4:'G',5:'A',6:'B'})[(LET7.indexOf(n.L)+1)%7]+'',bad:1}:n);
+    const enh=n=>{const pc=parseName(n.name).pc;const alt=LET7.map(L=>{const d=((pc-NAT[L])%12+12)%12;return d===0?L:d===1?L+'♯':d===11?L+'♭':null}).filter(x=>x&&x!==n.name);return alt[0]||n.name};
+    const bad=good.map((n,i)=>i===1?enh(n):n.name).join(' '),ok=good.map(n=>n.name).join(' ');
+    return{prompt:`Which is the correct spelling of ${cname(rr,qq)}?`,choices:shuffle([ok,bad]),answer:ok,explain:`Triads skip letters: ${good.map(n=>n.L).join('-')}. So it's ${ok}, not ${bad}.`};
+  }});
+
+/* APPLY */
+function checkApply(){applyStatus('#aStat',[['sprint 8/10',!!X().sp,X().spBest!=null?`best ${X().spBest}/10`:''],['ear streak 10',(X().eBest||0)>=10,`best ${X().eBest||0}`]])}
+(function(){let q=0,score=0,cur=null,got=new Set(),running=false;
+  const kb=makeKeyboard($('#kbS'),{start:48,end:84,labels:'none',minKeyW:24,centerOn:64,onPress:m=>{if(!running||!cur)return;const pc=((m%12)+12)%12;
+    if(cur.pcs.includes(pc)){if(!got.has(pc)){got.add(pc);kb.mark(m,'good');tone(m,.4)}}else{kb.mark(m,'bad');setTimeout(()=>kb.mark(m,null),400);cur.miss=true}
+    if(got.size===3){if(!cur.miss)score++;$('#sMsg').className='msg '+(cur.miss?'bad':'good');$('#sMsg').innerHTML=`<span class="v">${cur.miss?'Got there':'Clean'}</span> ${cur.sym} = ${cur.ns.map(n=>n.name).join(' ')}`;strum(midis(cur.ns),1.2);q++;setTimeout(next,1100)}}});
+  function next(){kb.clear();got=new Set();if(q>=10){running=false;X().spBest=Math.max(X().spBest||0,score);if(score>=8)X().sp=true;checkApply();$('#sBig').textContent=`${score}/10`;$('#sSub').textContent=score>=8?'passed':'8 to pass';$('#sMsg').className='msg '+(score>=8?'good':'bad');$('#sMsg').innerHTML=`<span class="v">${score>=8?'Sprint passed':'Try again'}</span>`;return}
+    const r=pick(['C','D','E','F','G','A','B','B♭','E♭','A♭','F♯','D♭']),qq=pick(['maj','min','maj','min','dim','aug']),ns=tri(r,qq);cur={sym:cname(r,qq),ns,pcs:ns.map(n=>((n.m%12)+12)%12),miss:false};
+    $('#sBig').textContent=cur.sym;$('#sSub').textContent=QN[qq];$('#sStat').textContent=`${q+1} of 10 · score ${score}`;$('#sMsg').className='msg';$('#sMsg').innerHTML='<span class="v">Tap the three notes</span>'}
+  $('#sGo').addEventListener('click',()=>{q=0;score=0;running=true;next()});
+})();
+(function(){let cur=null,done=true,streak=0;const pool=()=>streak>=6?QS:streak>=3?['maj','min','dim']:['maj','min'];
+  function draw(){$('#eCh').innerHTML=pool().map(q=>`<button class="cd-button" data-q="${q}">${QN[q]}</button>`).join('');
+    $$('#eCh .cd-button').forEach(b=>b.addEventListener('click',()=>answer(b)));stats($('#eStats'),[['Streak',streak],['Best',X().eBest||0],['Qualities',pool().length]])}
+  const play=()=>{if(cur)strum(midis(cur.ns),1.6)};
+  function answer(b){if(done||!cur)return;done=true;const ok=b.dataset.q===cur.q;b.classList.add(ok?'right':'wrong');
+    if(ok){streak++;X().eBest=Math.max(X().eBest||0,streak);checkApply()}else streak=0;
+    $('#eMsg').className='msg '+(ok?'good':'bad');$('#eMsg').innerHTML=`<span class="v">${ok?'Yes':'No'} · ${cname(cur.r,cur.q)}</span> ${QN[cur.q]}${ok?'':' · streak reset'}`;
+    setTimeout(()=>{const keep=$('#eMsg').innerHTML;draw();$('#eMsg').innerHTML=keep},300)}
+  $('#eGo').addEventListener('click',()=>{const q=pick(pool()),r=pick(['C','D','E','F','G','A','B♭','E♭']);cur={q,r,ns:tri(r,q)};done=false;draw();$('#eMsg').className='msg';$('#eMsg').innerHTML='<span class="v">Which quality?</span>';play()});
+  $('#eRe').addEventListener('click',play);draw();checkApply();
+})();
+
+/* NEXT */
+function renderNextStatus(){cdNextStatus('Lesson 3.1')}
+$('#nGo').addEventListener('click',()=>{const v=[[60,64,67],[64,67,72],[67,72,76]],n=['root position: C E G','1st inversion: E G C','2nd inversion: G C E'];playVoicings(v,1.2,i=>{if(i>=0)$('#nMsg').textContent=n[i]},{bass:false})});
+cdReset();goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>

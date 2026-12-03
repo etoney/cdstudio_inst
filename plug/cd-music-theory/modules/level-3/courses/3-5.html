@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 3.5 — Progressions &amp; Cadences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cd-music-theory/courses/cd-course.css">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/diatonic-harmony/" target="_top">← Lesson 3.4</a> · Castle Danger Music Company · Level 3 Chords & Harmony · Lesson 3.5 of 34</div>
+  <h1>Progressions<br>&amp; Cadences</h1>
+  <p class="lead">Chords become music when they move. Learn the progressions behind most of the songs you know, the four ways a phrase can end, and how to read any song as a string of numerals.</p>
+  <nav class="parts" id="parts" aria-label="Course parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Course progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+    <div class="lesson" data-l="0"><div class="card stack">
+      <div><div class="caption">Lesson 1 of 5</div><h3>Progressions that work</h3><p>Good progressions follow the jobs: <b>home → away → pull → home</b>. A few patterns turn up everywhere: I–IV–V–I (folk, rock, gospel), I–vi–IV–V (fifties doo-wop), I–V–vi–IV (modern pop), ii–V–I (jazz), and the <b>circle</b> vi–ii–V–I, where each root falls a 5th.</p><p class="muted">Pick a key and tap a progression.</p></div>
+<div class="row"><label class="cd-field">Key<select class="cd-select" id="l0Key"></select></label></div>
+<div class="pcards" id="l0Cards"></div>
+<div class="slots" id="l0Slots"></div>
+<div class="readout"><span class="big" id="l0Big">—</span><span class="sub" id="l0Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="1"><div class="card stack">
+      <div><div class="caption">Lesson 2 of 5</div><h3>Four cadences</h3><p>A <b>cadence</b> is how a phrase ends. <b>Authentic</b> V–I: full stop. <b>Plagal</b> IV–I: the gospel "Amen". <b>Half</b> cadence: ends on V, a comma or a question. <b>Deceptive</b> V–vi: you expect home and land somewhere else.</p></div>
+<div class="pcards" id="l1Cards"></div>
+<div class="slots" id="l1Slots"></div>
+<div class="readout"><span class="big" id="l1Big">—</span><span class="sub" id="l1Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="2"><div class="card stack">
+      <div><div class="caption">Lesson 3 of 5</div><h3>Strong and weak endings</h3><p>Not every V–I is equally final. A <b>perfect authentic</b> cadence has both chords in root position and the tonic on top. Put the 3rd on top, or invert a chord, and it's <b>imperfect</b>: it closes, but leaves the door ajar. Composers save the perfect one for the real ending.</p></div>
+<div class="panel staffbox" id="st2"></div>
+<div class="row"><button class="cd-button" id="l2Imp">▶ Imperfect</button><button class="cd-button is-on" id="l2Per">▶ Perfect</button></div>
+<div class="readout"><span class="big" id="l2Big">—</span><span class="sub" id="l2Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="3"><div class="card stack">
+      <div><div class="caption">Lesson 4 of 5</div><h3>Loops and the blues</h3><p>Many songs loop four chords. Start the same loop on a different chord and it feels different: I–V–vi–IV is bright, vi–IV–I–V is moodier, though it's the same four chords. The <b>12-bar blues</b> uses dominant 7ths on I, IV and V, so every chord has bite.</p></div>
+<div class="row"><button class="cd-button is-on" id="l3A">▶ I–V–vi–IV</button><button class="cd-button" id="l3B">▶ vi–IV–I–V</button><button class="cd-button" id="l3C">▶ 12-bar blues</button><button class="cd-button small" id="l3Stop">■ Stop</button></div>
+<div class="slots" id="l3Slots"></div>
+<div class="readout"><span class="big" id="l3Big">—</span><span class="sub" id="l3Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="4"><div class="card stack">
+      <div><div class="caption">Lesson 5 of 5</div><h3>Reading a song in numerals</h3><p>To analyze a progression: find the <b>key</b> (the chord that feels like home, usually the first or last, and the key signature), then number each chord by its root's degree. Once a song is in numerals you can play it in any key and see why it works.</p><p class="muted">Guess the key, then reveal the numerals.</p></div>
+<div class="slots" id="l4Slots"></div>
+<div class="choices" id="l4Ch" style="margin:0"></div>
+<div class="row"><button class="cd-button play is-on" id="l4Go">▶ New progression</button><button class="cd-button small" id="l4Re">▶ Again</button></div>
+<div class="msg" id="l4Msg"><span class="v">Press new progression</span></div>
+<div class="deeper"><span class="k">Go deeper</span>A chord outside the key is a clue, not a mistake. A D major chord in C (II instead of ii) is usually a <b>secondary dominant</b>, V of V, pointing at G. That's where Level 4 begins.</div>
+    </div></div>
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">Progression lab: set a key and tempo, choose a preset or build your own with numerals, and loop it with a band groove. The lab names the cadence at the end of your loop.</p>
+    <div class="stack">
+<div class="row"><label class="cd-field">Key<select class="cd-select" id="pKey"></select></label><label class="cd-field">Preset<select class="cd-select" id="pPre"></select></label></div>
+<div class="row"><input type="range" id="pBpm" min="60" max="140" step="4" value="92" style="flex:1;min-width:160px"><span class="status" id="pBpmT">92 BPM</span></div>
+<div class="pcards" id="pCards"></div>
+<div class="slots" id="pSlots"></div>
+<div class="row"><button class="cd-button play is-on" id="pGo">▶ Loop it</button><button class="cd-button small" id="pStop">■ Stop</button><button class="cd-button small" id="pUndo">Undo</button><button class="cd-button small" id="pClr">Clear</button></div>
+<div class="readout"><span class="big" id="pBig">—</span><span class="sub" id="pSub"></span></div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div><h3>12 questions · pass at 80%</h3><p>Name cadences from numerals and by ear, fill in progressions, analyze chords in a key, and know the blues form.</p><p class="muted" style="margin:0">Miss one and a similar question comes back later.</p></div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3><div id="tArea"></div><div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end"><div class="scorebig" id="tPct">0%</div><div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div></div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Train your ear on cadences, then write endings to order.</p>
+    <div class="stack">
+<div class="card stack"><div><h3>1 · Cadence ear trainer</h3><p class="muted">A short phrase plays. Name its ending. Ten phrases; get 8.</p></div>
+<div class="stats" id="eStats"></div>
+<div class="row"><button class="cd-button play is-on" id="eGo">Start</button><button class="cd-button small" id="eRe">▶ Again</button></div>
+<div class="choices" id="eCh" style="margin:0"></div>
+<div class="msg" id="eMsg"><span class="v">Press start</span></div></div>
+<div class="card stack"><div><h3>2 · Write the ending</h3><p class="muted">The phrase is started for you. Pick the last two chords to make the cadence asked for. Do 4.</p></div>
+<div class="readout"><span class="big" id="wBig">—</span><span class="sub" id="wSub"></span></div>
+<div class="slots" id="wSlots"></div>
+<div class="pcards" id="wCards"></div>
+<div class="row"><button class="cd-button play is-on" id="wGo">New task</button><button class="cd-button small" id="wClr">Clear ending</button><span class="status" id="wStat"></span></div>
+<div class="msg" id="wMsg"><span class="v">Press new task</span></div></div>
+<div class="status" id="aStat"></div>
+    </div>
+  </section>
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card"><h3>You can now</h3><ul class="check"><li>Use the home, away, pull, home pattern to write progressions</li><li>Play the classic progressions in any key</li><li>Name authentic, plagal, half and deceptive cadences by sight and sound</li><li>Tell perfect from imperfect authentic cadences</li><li>Find a song's key and write its chords as numerals</li></ul><p class="status" id="nextStatus" style="margin:14px 0 0"></p></div>
+      <div class="card stack">
+<div><div class="caption">Coming up · Lesson 3.6</div><h3>Color chords &amp; extensions</h3><p class="muted">Sus chords, add9s, sixths, ninths, up to 13ths and altered dominants: the colours that make a progression sound like a record.</p></div>
+<div class="row"><button class="cd-button is-on" id="nGo">▶ Plain → coloured</button></div><p class="status" id="nMsg" style="margin:0"></p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <a class="cd-button big is-on" href="/music-theory/color-chords-extensions/" target="_top">Start Lesson 3.6 →</a>
+      <a class="cd-button" href="/music-theory/" target="_top">All courses</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 3.5</div>
+</div>
+<script>window.CD_COURSE={"key": "cd-theory-course-3-5", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "play": false, "test": false, "best": 0, "apply": false, "next": false, "x": {}}};</script>
+<script src="../../cd-music-theory/courses/cd-course.js"></script>
+<script src="cd-level.js?v=2.0.0"></script>
+<script>
+cdLessons(['Progressions','Cadences','Strong endings','Loops & blues','Analysis']);
+const KEYS5=['C','G','D','A','E','F','B♭','E♭'];
+const PRE=[['I–IV–V–I',[0,3,4,0],'folk, rock, gospel'],['I–vi–IV–V',[0,5,3,4],'fifties doo-wop'],['I–V–vi–IV',[0,4,5,3],'modern pop'],['ii–V–I',[1,4,0],'jazz'],['vi–ii–V–I',[5,1,4,0],'circle of fifths'],['I–IV–vi–V',[0,3,5,4],'pop-punk'],['I–iii–IV–V',[0,2,3,4],'sixties ballad']];
+const CAD=[['Authentic','V → I','full stop'],['Plagal','IV → I','the "Amen"'],['Half','… → V','a comma or question'],['Deceptive','V → vi','a surprise']];
+const vlead=(chords,low)=>{const v=[closeVoicing(pcsOf(chords[0].notes),low||57)];for(let i=1;i<chords.length;i++)v.push(leadTo(v[i-1],pcsOf(chords[i].notes)));return v};
+function cadenceOf(a,b){if(b===0&&a===4||b===0&&a===6)return 0;if(b===0&&a===3)return 1;if(b===4)return 2;if(a===4&&b===5)return 3;return -1}
+function slotsHtml(el,list,hi,showSym){$(el).innerHTML=list.map((c,i)=>`<div class="slot${hi===i?' on':''}">${c.roman}<small>${showSym===false?'':c.sym}</small></div>`).join('')}
+/* band groove: bass on 1 and 3, chord on 2 and 4; returns stop() */
+let grooveStop=null;
+function groove(list,bpm,onBar){if(grooveStop)grooveStop();const c=ac();if(!c)return()=>{};let stop=false,bar=0;const spb=60/bpm;const vs=vlead(list,55);
+  function play(){if(stop)return;const i=bar%list.length,v=vs[i],root=Math.min.apply(null,v.map(m=>m));let b=48+((pcsOf(list[i].notes)[0]-48)%12+12)%12;if(b>52)b-=12;onBar&&onBar(i);
+    for(let k=0;k<4;k++){const t=k*spb;click(t,k===0);if(k%2===0)tone(b,spb*.9,t,.26);else strum(v,spb*.6,t,.012)}bar++;setTimeout(play,spb*4*1000)}
+  play();grooveStop=()=>{stop=true};return grooveStop}
+function quiet(){if(grooveStop){grooveStop();grooveStop=null}}
+window.addEventListener('hashchange',quiet);document.addEventListener('click',e=>{if(e.target.closest('.pill'))quiet()});
+
+/* L1 */
+(function(){$('#l0Key').innerHTML=KEYS5.map(k=>`<option>${k}</option>`).join('');
+  const cards=paperCards($('#l0Cards'),PRE.map(p=>({rn:p[0],sub:p[2]})),i=>{cards.mark(i,'on');const d=diatonic($('#l0Key').value,'maj',false),ch=PRE[i][1].map(k=>d[k]);
+    $('#l0Big').textContent=ch.map(c=>c.sym).join(' – ');$('#l0Sub').textContent=PRE[i][2];playVoicings(vlead(ch),.95,j=>slotsHtml('#l0Slots',ch,j>=0?j:null))});
+  $$('#l0Cards .rn').forEach(e=>e.style.fontSize='22px');
+})();
+/* L2 */
+(function(){const d=diatonic('C','maj',false);const PH=[[0,3,4,0],[0,4,3,0],[0,5,1,4],[0,3,4,5]];
+  const cards=paperCards($('#l1Cards'),CAD.map(c=>({rn:c[0],sy:c[1],sub:c[2]})),i=>{cards.mark(i,'on');const ch=PH[i].map(k=>d[k]);$('#l1Big').textContent=CAD[i][0];$('#l1Sub').textContent=`${ch.map(c=>c.roman).join(' – ')} · ${CAD[i][2]}`;
+    playVoicings(vlead(ch),1,j=>slotsHtml('#l1Slots',ch,j>=0?j:null))});
+  $$('#l1Cards .rn').forEach(e=>e.style.fontSize='22px');
+})();
+/* L3 PAC vs IAC */
+(function(){const G=spellChord('G','maj',3),C=spellChord('C','maj',4);
+  const imp=[[43,59,67,74],[48,60,67,76]],per=[[43,55,62,71],[48,55,64,72]];
+  const spellBoth=(v,i)=>toNotes(v,i?C:G);
+  function show(v,hi,t){const st=makeStaff($('#st2'),{clef:'grand',width:380,labels:true,minScale:.8});let out=[];v.forEach((ms,i)=>{const n=chordStaffNotes(spellBoth(ms,i),150+i*120,{cls:hi===i?'cur':''});n[0].label=i?'I':'V';out=out.concat(n)});st.render(out);$('#l2Big').textContent=t[0];$('#l2Sub').textContent=t[1]}
+  const P=['Perfect authentic','root-position V → I, B rises to the tonic C on top: final'],I=['Imperfect authentic','V → I with E (the 3rd) on top: it closes, but softly'];
+  $('#l2Per').addEventListener('click',()=>{$('#l2Per').classList.add('is-on');$('#l2Imp').classList.remove('is-on');playVoicings(per,1.3,i=>show(per,i>=0?i:null,P),{bass:false})});
+  $('#l2Imp').addEventListener('click',()=>{$('#l2Imp').classList.add('is-on');$('#l2Per').classList.remove('is-on');playVoicings(imp,1.3,i=>show(imp,i>=0?i:null,I),{bass:false})});
+  show(per,null,P);
+})();
+/* L4 loops & blues */
+(function(){const d=diatonic('G','maj',false);const d7=['G','C','D'].map(r=>({roman:'',sym:r+'7',notes:spellChord(r,'dom7',3)}));
+  const A=[0,4,5,3].map(k=>d[k]),B=[5,3,0,4].map(k=>d[k]);const bl=[0,0,0,0,1,1,0,0,2,1,0,2].map((k,i)=>Object.assign({},d7[k],{roman:['I7','IV7','V7'][k]}));
+  function run(list,id,big,sub){['#l3A','#l3B','#l3C'].forEach(x=>$(x).classList.toggle('is-on',x===id));$('#l3Big').textContent=big;$('#l3Sub').textContent=sub;groove(list,id==='#l3C'?100:92,i=>slotsHtml('#l3Slots',list,i))}
+  $('#l3A').addEventListener('click',()=>run(A,'#l3A','G – D – Em – C','starts at home: bright'));
+  $('#l3B').addEventListener('click',()=>run(B,'#l3B','Em – C – G – D','same chords from vi: moodier'));
+  $('#l3C').addEventListener('click',()=>run(bl,'#l3C','12-bar in G','I7 ×4 · IV7 ×2 · I7 ×2 · V7 · IV7 · I7 · V7 (turnaround)'));
+  $('#l3Stop').addEventListener('click',quiet);slotsHtml('#l3Slots',A,null);
+})();
+/* L5 analysis */
+(function(){let cur=null,done=true;
+  function play(){if(cur)playVoicings(vlead(cur.ch),.9,i=>slotsHtml('#l4Slots',cur.ch.map(c=>({roman:'?',sym:c.sym})),i>=0?i:null))}
+  $('#l4Go').addEventListener('click',()=>{const key=pick(KEYS5),d=diatonic(key,'maj',false),p=pick(PRE);let rot=p[1];if(Math.random()<.4&&rot.length===4)rot=rot.slice(1).concat(rot[0]);
+    cur={key,ch:rot.map(k=>d[k])};done=false;const opts=shuffle([key,...shuffle(KEYS5.filter(k=>k!==key&&cur.ch.some(c=>c.root===k))).slice(0,2),...shuffle(KEYS5.filter(k=>k!==key)).slice(0,1)]).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4);
+    $('#l4Ch').innerHTML=opts.map(k=>`<button class="cd-button">${k} major</button>`).join('');$('#l4Msg').className='msg';$('#l4Msg').innerHTML='<span class="v">Which key?</span> listen for home';
+    $$('#l4Ch .cd-button').forEach(b=>b.addEventListener('click',()=>{if(done)return;done=true;const ok=b.textContent===key+' major';b.classList.add(ok?'right':'wrong');slotsHtml('#l4Slots',cur.ch,null);
+      $('#l4Msg').className='msg '+(ok?'good':'bad');$('#l4Msg').innerHTML=`<span class="v">${key} major · ${cur.ch.map(c=>c.roman).join(' – ')}</span> ${ok?'':'Find the chord that sounds like rest, and check which chords are minor: in a major key the minors are ii, iii and vi.'}`}));play()});
+  $('#l4Re').addEventListener('click',play);
+})();
+
+/* PLAY */
+(function(){let prog=[],d;$('#pKey').innerHTML=KEYS5.map(k=>`<option>${k}</option>`).join('');$('#pPre').innerHTML='<option value="-1">Build your own</option>'+PRE.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join('');
+  const bpm=()=>+$('#pBpm').value;let cards,running=false;
+  function setKey(){const nums=prog.map(c=>c.deg);d=diatonic($('#pKey').value,'maj',false);prog=nums.map(k=>d[k]);
+    cards=paperCards($('#pCards'),d.map(c=>({rn:c.roman,sy:c.sym,sub:FUNC_NAME[c.fn]})),i=>{prog.push(d[i]);strum(d[i].notes.map(n=>n.m),1,0,.03);render();if(running)go()});render()}
+  function render(hi){slotsHtml('#pSlots',prog,hi);$('#pBig').textContent=prog.length?prog.map(c=>c.roman).join(' – '):'Tap chords';
+    if(prog.length>=2){const k=cadenceOf(prog[prog.length-2].deg,prog[prog.length-1].deg);$('#pSub').textContent=k>=0?`ends with a ${CAD[k][0].toLowerCase()} cadence`:prog[prog.length-1].deg===0?'ends at home':'open ending, it loops back'}else $('#pSub').textContent=''}
+  function go(){if(!prog.length)return;running=true;groove(prog,bpm(),i=>render(i));const x=X();if(prog.length>=2){const k=cadenceOf(prog[prog.length-2].deg,prog[prog.length-1].deg);if(k>=0){x.pc=x.pc||{};x.pc[k]=1}}x.pl=(x.pl||0)+1;check()}
+  $('#pPre').addEventListener('change',()=>{const i=+$('#pPre').value;if(i>=0){prog=PRE[i][1].map(k=>d[k]);render();if(running)go()}});
+  $('#pKey').addEventListener('change',()=>{setKey();if(running)go()});$('#pBpm').addEventListener('input',()=>$('#pBpmT').textContent=bpm()+' BPM');$('#pBpm').addEventListener('change',()=>{if(running)go()});
+  $('#pGo').addEventListener('click',go);$('#pStop').addEventListener('click',()=>{running=false;quiet();render()});
+  $('#pUndo').addEventListener('click',()=>{prog.pop();render()});$('#pClr').addEventListener('click',()=>{prog=[];render()});
+  function check(){const c=Object.keys(X().pc||{}).length;playStatus([['loop 3 progressions',(X().pl||0)>=3,`${Math.min(X().pl||0,3)}/3`],['end loops on 3 different cadences',c>=3,`${c}/3`]])}
+  setKey();check();
+})();
+
+/* TEST */
+const PH_ALL=[[[0,3,4,0],0],[[0,5,4,0],0],[[0,4,3,0],1],[[0,1,3,0],1],[[0,5,1,4],2],[[0,3,0,4],2],[[0,3,4,5],3],[[0,1,4,5],3]];
+cdTest({timed:true,
+  types:{cad:'Cadence',ear:'By ear',fill:'Fill the gap',anal:'Analysis',blues:'Blues & loops'},
+  queue:['cad','cad','cad','ear','ear','ear','fill','fill','anal','anal','blues','blues'],
+  gen(type){const key=pick(KEYS5),d=diatonic(key,'maj',false);
+    if(type==='cad'){const[p,k]=pick(PH_ALL);return{prompt:`Which cadence ends ${p.map(i=>d[i].roman).join(' – ')}?`,choices:CAD.map(c=>c[0]),answer:CAD[k][0],explain:`${CAD[k][0]}: ${CAD[k][1]}, ${CAD[k][2]}.`}}
+    if(type==='ear'){const[p,k]=pick(PH_ALL);const go=()=>playVoicings(vlead(p.map(i=>d[i])),.85,null);return{prompt:'Listen. How does the phrase end?',choices:CAD.map(c=>c[0]),answer:CAD[k][0],setup:A=>{const b=document.createElement('button');b.className='cd-button small';b.textContent='▶ Play again';b.onclick=go;A.appendChild(b);go()},explain:`${p.map(i=>d[i].roman).join(' – ')}: ${CAD[k][0].toLowerCase()}, ${CAD[k][2]}.`}}
+    if(type==='fill'){const a=pick([3,1]);return{prompt:`Best chord for the gap, as a predominant: I – ? – V – I`,choices:shuffle([d[a].roman,d[6].roman,d[4].roman,d[0].roman]),answer:d[a].roman,explain:'Predominant chords (IV and ii) lead naturally into V.'}}
+    if(type==='anal'){const p=pick(PRE)[1];const ch=p.map(k=>d[k]);const a=ch.map(c=>c.roman).join(' – ');const wrong=ch.map(c=>c.roman.toUpperCase()).join(' – ');const w2=p.map(k=>d[(k+1)%7].roman).join(' – ');
+      return{prompt:`In ${key} major, write ${ch.map(c=>c.sym).join(' – ')} in numerals.`,choices:shuffle([a,wrong,w2].filter((x,i,arr)=>arr.indexOf(x)===i)),answer:a,explain:`Number each root by its degree in ${key}, lowercase for minor: ${a}.`}}
+    const k=pick([1,5,9,12]);const BAR=[0,0,0,0,1,1,0,0,2,1,0,2],nm7=['I7','IV7','V7'];if(Math.random()<.6)return{prompt:`In a 12-bar blues, which chord is bar ${k}?`,choices:nm7,answer:nm7[BAR[k-1]],explain:'I7 I7 I7 I7 · IV7 IV7 I7 I7 · V7 IV7 I7 V7.'};
+    return{prompt:'I–V–vi–IV started from vi becomes…',choices:['vi–IV–I–V','vi–V–IV–I','vi–ii–V–I'],answer:'vi–IV–I–V',explain:'A rotation keeps the order: vi, then IV, then I, then V.'};
+  }});
+
+/* APPLY */
+function checkApply(){applyStatus('#aStat',[['cadence ear 8/10',!!X().ce,X().ceBest!=null?`best ${X().ceBest}/10`:''],['write 4 endings',(X().we||0)>=4,`${Math.min(X().we||0,4)}/4`]])}
+(function(){let q=0,score=0,cur=null,done=true;
+  const play=()=>{if(cur)playVoicings(vlead(cur.p.map(i=>cur.d[i])),.85,null)};
+  function draw(){$('#eCh').innerHTML=CAD.map((c,i)=>`<button class="cd-button" data-k="${i}">${c[0]}</button>`).join('');$$('#eCh .cd-button').forEach(b=>b.addEventListener('click',()=>answer(b)));stats($('#eStats'),[['Phrase',Math.min(q+1,10)+'/10'],['Score',score],['Best',X().ceBest||0]])}
+  function next(){if(q>=10){X().ceBest=Math.max(X().ceBest||0,score);if(score>=8)X().ce=true;checkApply();draw();$('#eCh').innerHTML='';$('#eMsg').className='msg '+(score>=8?'good':'bad');$('#eMsg').innerHTML=`<span class="v">${score}/10</span> ${score>=8?'Passed.':'8 to pass.'}`;done=true;return}
+    const[p,k]=pick(PH_ALL);cur={p,k,d:diatonic(pick(KEYS5),'maj',false)};done=false;draw();$('#eMsg').className='msg';$('#eMsg').innerHTML='<span class="v">How does it end?</span>';play()}
+  function answer(b){if(done)return;done=true;const ok=+b.dataset.k===cur.k;if(ok)score++;b.classList.add(ok?'right':'wrong');$('#eMsg').className='msg '+(ok?'good':'bad');$('#eMsg').innerHTML=`<span class="v">${CAD[cur.k][0]}</span> ${cur.p.map(i=>cur.d[i].roman).join(' – ')}`;q++;setTimeout(next,1300)}
+  $('#eGo').addEventListener('click',()=>{q=0;score=0;next()});$('#eRe').addEventListener('click',play);draw();
+})();
+(function(){let task=null,end=[],done=true,d=null,cards;
+  const ok=()=>{const k=cadenceOf(end[0],end[1]);return k===task.k};
+  function slots(){const ch=task.start.map(k=>d[k]).concat(end.map(k=>d[k]));$('#wSlots').innerHTML=ch.map((c,i)=>`<div class="slot${i>=task.start.length?' on':''}">${c.roman}<small>${c.sym}</small></div>`).join('')+(end.length<2?'<div class="slot"><small>?</small></div>'.repeat(2-end.length):'')}
+  $('#wGo').addEventListener('click',()=>{const key=pick(KEYS5);d=diatonic(key,'maj',false);task={k:rand(0,3),start:pick([[0,5],[0,3],[0,1],[0,2]])};end=[];done=false;
+    $('#wBig').textContent=`Make a ${CAD[task.k][0].toLowerCase()} cadence`;$('#wSub').textContent=`key of ${key} · ${CAD[task.k][2]}`;$('#wMsg').className='msg';$('#wMsg').innerHTML='<span class="v">Pick two chords</span>';
+    cards=paperCards($('#wCards'),d.map(c=>({rn:c.roman,sy:c.sym})),i=>{if(done||end.length>=2)return;end.push(i);strum(d[i].notes.map(n=>n.m),1);slots();if(end.length===2){const g=ok();
+      playVoicings(vlead(task.start.concat(end).map(k=>d[k])),.85,null);
+      if(g){done=true;X().we=(X().we||0)+1;checkApply();$('#wStat').textContent=`${X().we} written`;$('#wMsg').className='msg good';$('#wMsg').innerHTML=`<span class="v">${CAD[task.k][0]}</span> ${d[end[0]].roman} → ${d[end[1]].roman}`}
+      else{const k=cadenceOf(end[0],end[1]);$('#wMsg').className='msg bad';$('#wMsg').innerHTML=`<span class="v">${k>=0?'That\'s '+CAD[k][0].toLowerCase():'Not a cadence'}</span> ${CAD[task.k][0]} is ${CAD[task.k][1]}. Clear and try again.`}}});slots()});
+  $('#wClr').addEventListener('click',()=>{if(!task||done)return;end=[];slots();$('#wMsg').className='msg';$('#wMsg').innerHTML='<span class="v">Pick two chords</span>'});
+  $('#wStat').textContent=`${X().we||0} written`;checkApply();
+})();
+
+/* NEXT */
+function renderNextStatus(){cdNextStatus('Lesson 3.5')}
+$('#nGo').addEventListener('click',()=>{const plain=[spellChord('C','maj',4),spellChord('A','min',3),spellChord('F','maj',3),spellChord('G','maj',3)],col=[spellChord('C','maj9',3),spellChord('A','min9',3),spellChord('F','six',3),spellChord('G','sus4',3)];
+  const v=[...plain,...col].map(n=>n.map(x=>x.m));playVoicings(v,.9,i=>{if(i>=0)$('#nMsg').textContent=i<4?['C','Am','F','G'][i]+' (plain)':['Cmaj9','Am9','F6','Gsus4'][i-4]+' (coloured)'})});
+cdReset();goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>

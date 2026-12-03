@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.3 — The Keyboard &amp; Fretboard Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cd-course.css?v=1.1.0">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/reading-the-staff/" target="_top">← Lesson 1.2</a> · Castle Danger Music Company · Level 1 Foundations · Lesson 1.3 of 34</div>
+  <h1>The Keyboard<br>&amp; Fretboard Map</h1>
+  <p class="lead">You can name a note and read it on the staff. Now find it on an instrument, fast. Learn the landmarks on piano, the open strings on guitar, and how the same note shows up in several places.</p>
+
+  <nav class="parts" id="parts" aria-label="Lesson parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Lesson progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+
+    <div class="lesson" data-l="0">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 1 of 5</div>
+          <h3>Piano landmarks</h3>
+          <p>The black keys come in <b>groups of two and three</b>. That pattern repeats every octave, and it's your map. <b>C</b> sits just left of every group of two. <b>F</b> sits just left of every group of three.</p>
+          <p class="muted">Light up the groups, then find every C and F.</p>
+        </div>
+        <div class="panel"><div id="kb0"></div></div>
+        <div class="readout"><span class="big" id="l0Big">Tap a key</span><span class="sub" id="l0Sub"></span></div>
+        <div class="row">
+          <button class="cd-button small" id="l0Two">Groups of 2</button>
+          <button class="cd-button small" id="l0Three">Groups of 3</button>
+          <button class="cd-button small" id="l0C">Every C</button>
+          <button class="cd-button small" id="l0F">Every F</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="1">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 2 of 5</div>
+          <h3>Every white key</h3>
+          <p>From C, walk up: <b>C D E</b> wrap around the two black keys. <b>F G A B</b> wrap around the three. Then it starts again at C.</p>
+          <p class="muted">Labels are off. Name each key in your head, then tap it to check.</p>
+        </div>
+        <div class="panel"><div id="kb1"></div></div>
+        <div class="readout"><span class="big" id="l1Big">Tap a key</span><span class="sub" id="l1Sub">labels hidden</span></div>
+        <div class="row"><button class="cd-button" id="l1Walk">▶ Walk C to C</button><button class="cd-button small" id="l1Labels" aria-pressed="false">Show labels</button></div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="2">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 3 of 5</div>
+          <h3>Guitar open strings</h3>
+          <p>A guitar in standard tuning has six strings. From the thickest (lowest) to the thinnest: <b>E A D G B E</b>. Try "<b>E</b>ddie <b>A</b>te <b>D</b>ynamite, <b>G</b>ood <b>B</b>ye <b>E</b>ddie."</p>
+          <p class="muted">The thickest string is drawn at the bottom, the way you see it looking down at your guitar. Tap a string to hear it open.</p>
+        </div>
+        <div class="panel fb" id="fb2"></div>
+        <div class="readout"><span class="big" id="l2Big">Tap a string</span><span class="sub" id="l2Sub"></span></div>
+        <div class="row"><button class="cd-button" id="l2Strum">▶ Low to high</button></div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="3">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 4 of 5</div>
+          <h3>Up the neck</h3>
+          <p>Each fret is one half step, so a string climbs the alphabet as you move up: from E, fret 1 is F, fret 3 is G. Watch for the spots with <b>no fret in between</b>: E to F and B to C, just like the piano.</p>
+          <p class="muted">Pick a string to see its natural notes (the white-key letters) from fret 0 to 12.</p>
+        </div>
+        <div class="row" id="l3Strings"></div>
+        <div class="panel fb" id="fb3"></div>
+        <div class="readout"><span class="big" id="l3Big">Pick a string</span><span class="sub" id="l3Sub"></span></div>
+        <div class="row"><button class="cd-button" id="l3Run">▶ Climb this string</button></div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="4">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 5 of 5</div>
+          <h3>Same note, many places</h3>
+          <p>On guitar, one pitch can be played on several strings. The rule of thumb: <b>fret 5 of a string equals the next string open</b>, except on the G string, where it's <b>fret 4</b>. That's how guitarists tune by ear.</p>
+          <p class="muted">Tap a key to see every place that exact note lives on the neck. Or tap the neck and find it on the keyboard.</p>
+        </div>
+        <div class="panel"><div id="kb4"></div></div>
+        <div class="panel fb" id="fb4"></div>
+        <div class="readout"><span class="big" id="l4Big">Tap a key or a fret</span><span class="sub" id="l4Sub"></span></div>
+        <div class="row"><button class="cd-button small" id="l4Five">▶ The fret-5 rule</button></div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">Piano and guitar, linked. Play either one and the other shows you where you are.</p>
+    <div class="stack">
+      <div class="row">
+        <label class="cd-field">Light up every
+          <select class="cd-select" id="pLetter"><option value="">— none —</option></select>
+        </label>
+        <label class="cd-field">Fretboard labels
+          <select class="cd-select" id="pFbLab"><option value="on">Note names</option><option value="off">Dots only</option></select>
+        </label>
+      </div>
+      <div class="panel"><div id="kbP"></div></div>
+      <div class="panel fb" id="fbP"></div>
+      <div class="readout"><span class="big" id="pBig">—</span><span class="sub" id="pSub">tap a key or a fret</span></div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div>
+        <h3>12 questions · pass at 80% · speed counts</h3>
+        <p>Name piano keys and guitar notes, find letters on the keyboard, name open strings, and match a fretboard note to the exact piano key.</p>
+        <p class="muted" style="margin:0">Miss one and a similar question comes back later.</p>
+      </div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3>
+      <div id="tArea"></div>
+      <div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end">
+        <div class="scorebig" id="tPct">0%</div>
+        <div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div>
+      </div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Use the map on real music.</p>
+    <div class="stack">
+      <div class="card stack">
+        <div>
+          <h3>1 · Play a tune on guitar</h3>
+          <p class="muted">"Mary Had a Little Lamb" is a folk tune from the 1830s. The next note's name is shown; tap that exact pitch anywhere on the neck. It all fits on the top two strings.</p>
+        </div>
+        <div class="tiles" id="mTiles"></div>
+        <div class="panel fb" id="fbM"></div>
+        <div class="row"><button class="cd-button small" id="mHint">Show where</button><button class="cd-button small" id="mHear">▶ Hear it</button><button class="cd-button small" id="mReset">Start over</button><span class="status" id="mStat"></span></div>
+      </div>
+      <div class="card stack">
+        <div>
+          <h3>2 · Fretboard scavenger hunt</h3>
+          <p class="muted">Find every place a letter lives on frets 0 to 12, on all six strings. Two rounds to finish.</p>
+        </div>
+        <div class="readout"><span class="big" id="hBig">—</span><span class="sub" id="hSub"></span></div>
+        <div class="panel fb" id="fbH"></div>
+        <div class="row"><button class="cd-button is-on" id="hNew">New letter</button><button class="cd-button small" id="hGive">Show the rest</button><span class="status" id="hStat"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>You can now</h3>
+        <ul class="check">
+          <li>Find any C or F on a piano by the black-key groups</li>
+          <li>Name every white key without labels</li>
+          <li>Name the guitar's open strings: E A D G B E</li>
+          <li>Find natural notes up any string, frets 0 to 12</li>
+          <li>Find the same pitch in several places on the neck</li>
+        </ul>
+        <p class="status" id="nextStatus" style="margin:14px 0 0"></p>
+      </div>
+      <div class="card stack">
+        <div>
+          <div class="caption">Coming up · Lesson 1.4</div>
+          <h3>Sharps, flats &amp; enharmonics</h3>
+          <p class="muted">So far we've skipped the black keys. Each one has two names. Tap one and see both, written on the staff.</p>
+        </div>
+        <div class="panel"><div id="kbN"></div></div>
+        <div class="panel staffbox" id="stN"></div>
+        <p class="status" id="nMsg" style="margin:0">Tap a black key</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <a class="cd-button big is-on" href="/music-theory/sharps-flats-enharmonics/" target="_top">Start Lesson 1.4 →</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 1.3</div>
+</div>
+
+<script>window.CD_COURSE={"key": "cd-theory-course-1-3", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "taps": 0, "lit": false, "play": false, "test": false, "best": 0, "apply": false, "mary": false, "hunts": 0, "next": false}};</script>
+<script src="cd-course.js?v=1.1.0"></script>
+<script>
+/* =============== LEARN =============== */
+cdLessons(['Landmarks','White keys','Open strings','Up the neck','Same note']);
+const STR_NAMES=['high E','B','G','D','A','low E'];
+const lab=m=>nm(m,false);
+
+/* L1 landmarks */
+(function(){
+  const kb=makeKeyboard($('#kb0'),{start:48,end:83,labels:'none',minKeyW:28,centerOn:60,onPress:m=>{
+    $('#l0Big').textContent=isBlack(m)?'Black key':nm(m);
+    $('#l0Sub').textContent=isBlack(m)?'names for black keys come in Lesson 1.4':(pc(m)===0?'left of a group of two':pc(m)===5?'left of a group of three':'')}});
+  const mark=(f,cls)=>{kb.clear();for(let m=48;m<=83;m++)if(f(m))kb.mark(m,cls)};
+  $('#l0Two').addEventListener('click',()=>{mark(m=>[1,3].includes(pc(m)),'note');$('#l0Big').textContent='Groups of 2';$('#l0Sub').textContent='C♯ and D♯ — C is just left of them'});
+  $('#l0Three').addEventListener('click',()=>{mark(m=>[6,8,10].includes(pc(m)),'note');$('#l0Big').textContent='Groups of 3';$('#l0Sub').textContent='F♯ G♯ A♯ — F is just left of them'});
+  $('#l0C').addEventListener('click',()=>{mark(m=>pc(m)===0||[1,3].includes(pc(m)),'note');for(let m=48;m<=83;m++)if(pc(m)===0)kb.mark(m,'root');playSeq([48,60,72].map(m=>({m,beats:1})),.4);$('#l0Big').textContent='Every C';$('#l0Sub').textContent='always just left of the two'});
+  $('#l0F').addEventListener('click',()=>{mark(m=>[6,8,10].includes(pc(m)),'note');for(let m=48;m<=83;m++)if(pc(m)===5)kb.mark(m,'root');playSeq([53,65,77].map(m=>({m,beats:1})),.4);$('#l0Big').textContent='Every F';$('#l0Sub').textContent='always just left of the three'});
+})();
+
+/* L2 white keys */
+(function(){
+  let labels=false;
+  const kb=makeKeyboard($('#kb1'),{start:60,end:83,labels:'none',minKeyW:34,centerOn:66,onPress:m=>{
+    $('#l1Big').textContent=isBlack(m)?'Black key':nm(m,false);$('#l1Sub').textContent=isBlack(m)?'skip these for now':(pc(m)<5?'part of C D E, around the two':'part of F G A B, around the three')}});
+  $('#l1Walk').addEventListener('click',()=>{const seq=[60,62,64,65,67,69,71,72].map(m=>({m,beats:1}));
+    playSeq(seq,.42,(i,s)=>{kb.clear();if(i<0)return;kb.mark(s.m,'root');kb.flash(s.m);$('#l1Big').textContent=nm(s.m,false);$('#l1Sub').textContent=i<3?'C D E — around the two':i<7?'F G A B — around the three':'back to C'})});
+  $('#l1Labels').addEventListener('click',e=>{labels=!labels;e.currentTarget.setAttribute('aria-pressed',labels);kb.setLabels(labels?'letters':'none');$('#l1Sub').textContent=labels?'labels on':'labels hidden'});
+})();
+
+/* L3 open strings */
+(function(){
+  const fb=makeFretboard($('#fb2'),{frets:12,onTap:(s)=>hit(s)});
+  function draw(on){fb.render(OPEN.map((m,s)=>({s,f:0,label:lab(m),root:s===on,dim:on!=null&&s!==on})))}
+  function hit(s){draw(s);tone(OPEN[s]);$('#l2Big').textContent=nm(OPEN[s]);$('#l2Sub').textContent=`string ${s+1} · the ${STR_NAMES[s]} string${s===5?' (thickest)':s===0?' (thinnest)':''}`}
+  $('#l2Strum').addEventListener('click',()=>{const seq=[5,4,3,2,1,0].map(s=>({m:OPEN[s],s,beats:1}));playSeq(seq,.45,(i,x)=>{if(i<0){draw(null);return}draw(x.s);$('#l2Big').textContent=['E','A','D','G','B','E'][i];$('#l2Sub').textContent=['Eddie','Ate','Dynamite','Good','Bye','Eddie'][i]})});
+  draw(null);
+})();
+
+/* L4 up the neck */
+(function(){
+  let str=5,sel=null;
+  const fb=makeFretboard($('#fb3'),{frets:12,onTap:(s,f)=>{if(s!==str){pickStr(s)}hit(f)}});
+  $('#l3Strings').innerHTML=[5,4,3,2,1,0].map(s=>`<button class="cd-button small" data-s="${s}">${STR_NAMES[s]}</button>`).join('');
+  function draw(){const notes=[];for(let f=0;f<=12;f++){const m=OPEN[str]+f;if(!isBlack(m)||f===sel)notes.push({s:str,f,label:lab(m),root:f===sel,dim:sel!=null&&f!==sel&&isBlack(m)})}fb.render(notes)}
+  function pickStr(s){str=s;sel=null;$$('#l3Strings .cd-button').forEach(b=>b.classList.toggle('is-on',+b.dataset.s===s));draw();$('#l3Big').textContent=STR_NAMES[s]+' string';$('#l3Sub').textContent='natural notes, frets 0 to 12'}
+  function hit(f){sel=f;draw();const m=OPEN[str]+f;tone(m);const prev=OPEN[str]+f-1;
+    $('#l3Big').textContent=nm(m);$('#l3Sub').textContent=`fret ${f}${f>0&&!isBlack(m)&&!isBlack(prev)?' · right next to '+lab(prev)+', no fret between':''}${f===12?' · the octave':''}`}
+  $$('#l3Strings .cd-button').forEach(b=>b.addEventListener('click',()=>pickStr(+b.dataset.s)));
+  $('#l3Run').addEventListener('click',()=>{const seq=[];for(let f=0;f<=12;f++){const m=OPEN[str]+f;if(!isBlack(m))seq.push({m,f,beats:1})}
+    playSeq(seq,.42,(i,x)=>{if(i<0)return;sel=x.f;draw();$('#l3Big').textContent=nm(x.m);$('#l3Sub').textContent='fret '+x.f})});
+  pickStr(5);
+})();
+
+/* L5 same note */
+(function(){
+  let kb;
+  const fb=makeFretboard($('#fb4'),{frets:12,onTap:(s,f,m)=>{show(m,{s,f});tone(m)}});
+  function show(m,from){kb.clear();kb.mark(m,'root');kb.center(m);
+    const pos=positionsOf(m,12);fb.render(pos.map(p=>({s:p.s,f:p.f,label:lab(m),root:!from||(p.s===from.s&&p.f===from.f)})));
+    $('#l4Big').textContent=nm(m);$('#l4Sub').textContent=pos.length?`${pos.length} place${pos.length>1?'s':''} on frets 0–12: `+pos.map(p=>`${STR_NAMES[p.s]} fret ${p.f}`).join(' · '):'not on the first 12 frets'}
+  kb=makeKeyboard($('#kb4'),{start:40,end:76,labels:'letters',minKeyW:26,height:130,centerOn:55,onPress:m=>show(m)});
+  $('#l4Five').addEventListener('click',()=>{const seq=[];[5,4,3,2,1].forEach(s=>{const f=s===2?4:5;seq.push({m:OPEN[s]+f,s,f,beats:1},{m:OPEN[s-1],s:s-1,f:0,beats:1.4})});
+    playSeq(seq,.45,(i,x)=>{if(i<0)return;show(x.m,{s:x.s,f:x.f});$('#l4Sub').textContent=x.f?`${STR_NAMES[x.s]} string, fret ${x.f} …`:`… equals the ${STR_NAMES[x.s]} string open${x.s===1?' (G string uses fret 4)':''}`})});
+})();
+
+/* =============== PLAY =============== */
+(function(){
+  let kb,labels=true;
+  const fb=makeFretboard($('#fbP'),{frets:12,onTap:(s,f,m)=>{tone(m);hit(m,{s,f})}});
+  $('#pLetter').innerHTML+=LET7.map(l=>`<option value="${l}">${l}</option>`).join('');
+  function draw(m,from){
+    const L=$('#pLetter').value;kb.clear();const notes=[];
+    if(L){for(let x=40;x<=76;x++)if(NAMES[pc(x)]===L)kb.mark(x,'note');OPEN.forEach((o,s)=>{for(let f=0;f<=12;f++)if(NAMES[pc(o+f)]===L)notes.push({s,f,label:labels?L:'',root:false})})}
+    if(m!=null){kb.mark(m,'root');positionsOf(m,12).forEach(p=>{const i=notes.findIndex(n=>n.s===p.s&&n.f===p.f);if(i>=0)notes.splice(i,1);notes.push({s:p.s,f:p.f,label:labels?lab(m):'',root:true})})}
+    fb.render(notes);
+  }
+  function hit(m,from){draw(m,from);$('#pBig').textContent=nm(m);const pos=positionsOf(m,12);
+    $('#pSub').textContent=pos.length?`${pos.length} place${pos.length>1?'s':''} on the neck`:'below the guitar\'s range';S.taps=(S.taps||0)+1;check()}
+  kb=makeKeyboard($('#kbP'),{start:40,end:76,labels:'letters',minKeyW:28,centerOn:55,onPress:m=>{hit(m);kb.center(m)}});
+  $('#pLetter').addEventListener('change',()=>{if($('#pLetter').value){S.lit=true;check()}draw(null)});
+  $('#pFbLab').addEventListener('change',e=>{labels=e.target.value==='on';draw(null)});
+  function check(){const a=Math.min(S.taps||0,12);if(!S.play&&a>=12&&S.lit)S.play=true;
+    $('#playStatus').innerHTML=S.play?'<span class="ok">✓ Play complete</span> · keep exploring, or head to the test':
+      `To complete: play 12 notes <span class="${a>=12?'ok':''}">(${a}/12)</span> · light up a letter everywhere <span class="${S.lit?'ok':''}">(${S.lit?'done':'not yet'})</span>`;save()}
+  draw(null);check();
+})();
+
+/* =============== TEST =============== */
+cdTest({timed:true,
+  types:{keyName:'Name the key',findKey:'Find on the keyboard',fretName:'Name the fret',openStr:'Open strings',match:'Guitar to piano'},
+  queue:['keyName','keyName','keyName','findKey','findKey','fretName','fretName','fretName','openStr','openStr','match','match'],
+  gen(type){
+    const whites=[];for(let m=48;m<=83;m++)if(!isBlack(m))whites.push(m);
+    if(type==='keyName'){const m=pick(whites),a=lab(m);let kb;return{prompt:'Name the red key.',choices:letterChoices(a),answer:a,
+      setup:A=>{const d=document.createElement('div');d.className='panel';A.appendChild(d);kb=makeKeyboard(d,{start:48,end:83,labels:'none',minKeyW:26,height:130,interactive:false,centerOn:m});kb.mark(m,'root')},
+      after:()=>{kb.setLabels('letters');tone(m)},explain:`It's ${a}. ${pc(m)===0?'Left of the two black keys.':pc(m)===5?'Left of the three black keys.':`Count from ${pc(m)<5?'C (left of the two)':'F (left of the three)'}.`}`}}
+    if(type==='findKey'){const L=pick(LET7);let kb;return{prompt:`Tap any ${L}.`,choices:[],answer:L,
+      setup:(A,submit)=>{const d=document.createElement('div');d.className='panel';A.appendChild(d);kb=makeKeyboard(d,{start:48,end:83,labels:'none',minKeyW:26,height:140,centerOn:62,onPress:m=>{
+        for(let x=48;x<=83;x++)if(NAMES[pc(x)]===L)kb.mark(x,'good');if(NAMES[pc(m)]!==L)kb.mark(m,'bad');kb.setLabels('letters');submit(NAMES[pc(m)]===L)}})},
+      explain:`Every ${L} is lit. ${L==='C'||L==='D'||L==='E'?'C D E sit around the group of two.':'F G A B sit around the group of three.'}`}}
+    if(type==='fretName'){const s=rand(0,5);let f,m;do{f=rand(0,12);m=OPEN[s]+f}while(isBlack(m));const a=lab(m);let fb;
+      return{prompt:'Name the note on the neck.',choices:letterChoices(a),answer:a,
+      setup:A=>{const d=document.createElement('div');d.className='panel fb';A.appendChild(d);fb=makeFretboard(d,{frets:12});fb.render([{s,f,label:'?',root:true}])},
+      after:()=>{fb.render([{s,f,label:a,root:true},{s,f:0,label:lab(OPEN[s]),root:false}]);tone(m)},explain:`${a}: the ${STR_NAMES[s]} string, fret ${f}. Count up from the open ${lab(OPEN[s])}, one fret per half step.`}}
+    if(type==='openStr'){const s=rand(0,5),a=lab(OPEN[s]);let fb;return{prompt:'Which open string is this?',choices:shuffle(['E','A','D','G','B']),answer:a,
+      setup:A=>{const d=document.createElement('div');d.className='panel fb';A.appendChild(d);fb=makeFretboard(d,{frets:12});fb.render([{s,f:0,label:'?',root:true}])},
+      after:()=>{tone(OPEN[s]);fb.render([{s,f:0,label:a,root:true}])},explain:`Low to high: E A D G B E. This is the ${STR_NAMES[s]} string.`}}
+    const s=rand(0,5);let f,m;do{f=rand(0,12);m=OPEN[s]+f}while(isBlack(m)||m<48);let kb;
+    return{prompt:'Play this exact note on the piano. Octave counts.',choices:[],answer:nm(m),
+      setup:(A,submit)=>{const d=document.createElement('div');d.className='panel fb';A.appendChild(d);makeFretboard(d,{frets:12}).render([{s,f,label:'',root:true}]);
+        const k=document.createElement('div');k.className='panel';k.style.marginTop='12px';A.appendChild(k);
+        kb=makeKeyboard(k,{start:48,end:83,labels:'conly',minKeyW:26,height:130,centerOn:66,onPress:x=>{kb.mark(m,'good');if(x!==m)kb.mark(x,'bad');kb.setLabels('octave');submit(x===m)}})},
+      explain:`That's ${nm(m)} (${STR_NAMES[s]} string, fret ${f}). Open strings in octave numbers: E2 A2 D3 G3 B3 E4.`};
+  }});
+
+/* =============== APPLY =============== */
+function checkApply(){if(!S.apply&&S.mary&&(S.hunts||0)>=2)S.apply=true;save()}
+(function(){
+  const MEL=[64,62,60,62,64,64,64,62,62,62,64,67,67,64,62,60,62,64,64,64,64,62,62,64,62,60];
+  const BEATS=[1,1,1,1,1,1,2,1,1,2,1,1,2,1,1,1,1,1,1,1,1,1,1,1,1,4];
+  let i=0,hint=false;
+  const fb=makeFretboard($('#fbM'),{frets:12,onTap:(s,f,m)=>{tone(m);if(i>=MEL.length)return;
+    if(m===MEL[i]){i++;flash(s,f,true);if(i>=MEL.length){S.mary=true;checkApply();playSeq(MEL.map((m,j)=>({m,beats:BEATS[j]})),.32,(k)=>tiles(k))}}
+    else{flash(s,f,false);$('#mStat').textContent=`That was ${nm(m)}. Look for ${nm(MEL[i])}.`}}});
+  function tiles(cur){$('#mTiles').innerHTML=MEL.map((m,j)=>`<span class="tile sm ${j<i&&cur==null?'good':''} ${j===(cur!=null?cur:i)?'lit':''}">${lab(m)}</span>`).join('');
+    $('#mStat').textContent=i>=MEL.length?'✓ Played the whole tune':`Note ${i+1} of ${MEL.length}: ${nm(MEL[i])}`}
+  function flash(s,f,ok){const n=[{s,f,label:'',root:!ok}];if(hint&&i<MEL.length)positionsOf(MEL[i],12).forEach(p=>n.push({s:p.s,f:p.f,label:lab(MEL[i]),root:false}));fb.render(n);tiles()}
+  function draw(){const n=[];if(hint&&i<MEL.length)positionsOf(MEL[i],12).forEach(p=>n.push({s:p.s,f:p.f,label:lab(MEL[i]),root:false}));fb.render(n);tiles()}
+  $('#mHint').addEventListener('click',e=>{hint=!hint;e.currentTarget.classList.toggle('is-on',hint);draw()});
+  $('#mHear').addEventListener('click',()=>playSeq(MEL.map((m,j)=>({m,beats:BEATS[j]})),.32,k=>tiles(k>=0?k:null)));
+  $('#mReset').addEventListener('click',()=>{i=0;draw()});
+  if(S.mary)i=MEL.length;draw();
+})();
+(function(){
+  let L=null,found=[],all=[];
+  const fb=makeFretboard($('#fbH'),{frets:12,onTap:(s,f,m)=>{if(!L)return;tone(m);
+    if(NAMES[pc(m)]===L){if(!found.some(p=>p.s===s&&p.f===f))found.push({s,f});draw();
+      if(found.length===all.length){S.hunts=(S.hunts||0)+1;checkApply();$('#hSub').textContent=`All ${all.length} found!`;status()}}
+    else{$('#hSub').textContent=`That's ${lab(m)}. Keep looking for ${L}.`}}});
+  function draw(extra){fb.render([...found.map(p=>({s:p.s,f:p.f,label:L,root:true})),...(extra||[])]);$('#hBig').textContent=L?`Find every ${L}`:'—';if(L&&found.length<all.length)$('#hSub').textContent=`${found.length} of ${all.length} found`}
+  function status(){$('#hStat').textContent=(S.hunts||0)>=2?'Complete ✓':`Round ${Math.min(2,(S.hunts||0)+1)} of 2`}
+  $('#hNew').addEventListener('click',()=>{L=pick(LET7.filter(x=>x!==L));found=[];all=[];OPEN.forEach((o,s)=>{for(let f=0;f<=12;f++)if(NAMES[pc(o+f)]===L)all.push({s,f})});draw();status()});
+  $('#hGive').addEventListener('click',()=>{if(!L)return;draw(all.filter(p=>!found.some(q=>q.s===p.s&&q.f===p.f)).map(p=>({s:p.s,f:p.f,label:L,root:false,dim:false})));$('#hSub').textContent='Blue dots are the ones you missed. New letter to try again.';L=null});
+  draw();status();
+})();
+
+/* =============== NEXT =============== */
+function renderNextStatus(){cdNextStatus('Lesson 1.3')}
+(function(){
+  const st=makeStaff($('#stN'),{clef:'treble',width:360});
+  const kb=makeKeyboard($('#kbN'),{start:60,end:72,labels:'letters',minKeyW:34,height:130,onPress:m=>{
+    if(!isBlack(m)){st.render([{m,cls:'cur',label:nm(m,false),x:200}]);$('#nMsg').textContent=nm(m,false)+' · one name. Try a black key.';return}
+    const flatName=NAMES[pc(m+1)]+'♭';st.render([{m,cls:'cur',x:130,acc:'♯'},{m,dn:dnOf(m)+1,cls:'note',x:250,acc:'♭'}]);
+    $('#nMsg').textContent=`${nm(m,false)} = ${flatName} · same key, two names`}});
+  st.render([]);cdReset();
+})();
+
+/* boot */
+goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>

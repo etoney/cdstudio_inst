@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 4.5: Modes in Practice</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 4 · Advanced Harmony · Lesson 4.5</p>
+<h1>Modes in Practice</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function pc(m){return((m%12)+12)%12}
+var FL=["C","D♭","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
+function nm(m){return G.NAMES[pc(m)]}
+function chord(ms,dur,when){ms.forEach(function(m,i){note(m,dur||1.1,(when||0)+i*.03,.18)})}
+function tri(r,minor){return[r,r+(minor?3:4),r+7]}
+/* vamps on tonic D: [name, scale, chords:[root offset, minor?], charNote, mood] */
+var V={Dorian:[[0,2,3,5,7,9,10,12],[[0,1],[5,0]],"natural 6 (in the IV chord)","cool, soulful, funky","i – IV"],Mixolydian:[[0,2,4,5,7,9,10,12],[[0,0],[-2,0]],"♭7 (root of ♭VII)","bluesy, rock, folk","I – ♭VII"],Lydian:[[0,2,4,6,7,9,11,12],[[0,0],[2,0]],"♯4 (in the II chord)","dreamy, floating, cinematic","I – II"],Phrygian:[[0,1,3,5,7,8,10,12],[[0,1],[1,0]],"♭2 (root of ♭II)","dark, Spanish, metal","i – ♭II"]};
+var OFF={Ionian:0,Dorian:2,Phrygian:4,Lydian:5,Mixolydian:7,Aeolian:9};
+function vamp(mode,t,bars,beat){var v=V[mode];for(var i=0;i<bars;i++){var ch=v[1][i%2],r=t+ch[0];note(r-12,beat*1.9,i*beat*2,.26);chord(tri(r,ch[1]),beat*1.9,i*beat*2)}}
+
+G.lesson({id:"4-5",v:1,
+ terms:{
+  vamp:{t:"Vamp",d:"A short chord pattern, often just two chords, repeated over and over as a backing for soloing or singing."},
+  modal:{t:"Modal harmony",d:"Harmony that establishes a mode by repeating its tonic chord next to the chord containing the mode's characteristic note, and avoiding a strong V → I."},
+  parent:{t:"Parent scale",d:"The major scale that contains the same notes as a mode. D Dorian's parent is C major."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Making modes sound like modes",
+  html:"<p>In Lesson 4.4 you heard the modes as scales. But play D Dorian over a C major chord progression and it just sounds like C major. To make a mode come alive, you need <b>modal harmony</b>.</p><p><b>In this lesson you'll learn:</b></p><ul><li>how vamps establish a mode</li><li>the signature vamps for Dorian, Mixolydian, Lydian and Phrygian</li><li>how to find a mode's parent scale</li><li>how to solo with modes</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"The modal vamp",terms:["vamp","modal"],need:true,needText:"Play all four vamps to go on.",
+  html:"<p>The recipe: repeat the <b>tonic chord</b> next to the chord that holds the mode's <b>characteristic note</b>. Avoid V → I, which would pull you back to plain major or minor.</p><ul><li><b>Dorian</b>: i – IV (Dm – G)</li><li><b>Mixolydian</b>: I – ♭VII (D – C)</li><li><b>Lydian</b>: I – II (D – E)</li><li><b>Phrygian</b>: i – ♭II (Dm – E♭)</li></ul>",
+  task:"Play each vamp on D and feel its mood.",
+  build:function(c){var r=h("div",{class:"g-row"}),out=h("p",{class:"g-qq"}),seen={};c.el.appendChild(r);c.el.appendChild(out);Object.keys(V).forEach(function(k){var b=h("button",{class:"cd-button small",type:"button"},"▶ D "+k);b.addEventListener("click",function(){vamp(k,62,4,.6);out.innerHTML="<b>D "+k+"</b> ("+V[k][4]+"): "+V[k][3]+". Key note: "+V[k][2]+".";seen[k]=1;if(Object.keys(seen).length===4&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Find the parent scale",terms:["parent"],need:true,needText:"Get 4 right to go on.",
+  html:"<p>Every mode borrows its notes from a major scale, its <b>parent</b>. Count down from the mode's tonic:</p><ul><li>Dorian: down a whole step (D Dorian → C major)</li><li>Phrygian: down a major 3rd (E Phrygian → C)</li><li>Lydian: down a perfect 4th (F Lydian → C)</li><li>Mixolydian: down a perfect 5th (G Mixolydian → C)</li><li>Aeolian: up a minor 3rd (A Aeolian → C)</li></ul><p>Knowing the parent tells you exactly which notes to play.</p>",
+  task:"Name the parent major scale. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,autoplay:false,make:function(){var t=pick([60,62,64,65,67,69]),m=pick(["Dorian","Mixolydian","Lydian","Phrygian","Aeolian"]),p=pc(t-OFF[m]),ans=FL[p]+" major",ch=[ans];while(ch.length<4){var w=FL[pc(t-pick([2,4,5,7,9,0,3]))]+" major";if(ch.indexOf(w)<0)ch.push(w)}return{q:"What is the parent scale of <b>"+nm(t)+" "+m+"</b>?",choices:shuffle(ch),answer:ans,why:nm(t)+" "+m+" uses the notes of "+ans+".",hint:m+" is degree "+({Dorian:2,Phrygian:3,Lydian:4,Mixolydian:5,Aeolian:6})[m]+" of its parent."}}})}},
+
+ {sec:"learn",kind:"try",title:"Which mode is the vamp?",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Listen for two things: is the tonic chord <b>major or minor</b>? Then, what's the second chord?</p><ul><li>Major + chord a whole step <b>down</b>: Mixolydian</li><li>Major + chord a whole step <b>up</b>: Lydian</li><li>Minor + major chord a 4th up: Dorian</li><li>Minor + chord a half step up: Phrygian</li></ul>",
+  task:"Listen and name the mode. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var k=pick(Object.keys(V)),t=pick([57,60,62]);return{q:"Which mode?",play:function(){vamp(k,t,4,.55)},playLabel:"Play vamp",choices:Object.keys(V),shuffle:false,keep:true,answer:k,why:k+": "+V[k][4]+".",hint:"Major or minor tonic? Then up or down?"}}})}},
+
+ {sec:"learn",kind:"explain",title:"Soloing with modes",need:true,
+  html:"<p>Over a modal vamp, improvise with the mode's notes and lean on the <b>characteristic note</b>. Over D – C (Mixolydian), play D Mixolydian (the notes of G major) and land on <b>C</b>, the ♭7.</p><p>Guitarists often think of it as the parent scale's pattern, but centered on the new tonic.</p>",
+  task:"Play the vamp, then hear a short Mixolydian phrase that lands on the ♭7.",
+  build:function(c){var b=h("button",{class:"cd-button is-on",type:"button"},"▶ D Mixolydian vamp + phrase");b.addEventListener("click",function(){vamp("Mixolydian",62,4,.6);var ph=[74,76,78,79,81,79,76,72];G.playNotes(ph,.3);setTimeout(function(){c.say("<p>That final C (the ♭7) is what makes it sound Mixolydian rather than D major.</p>","good");c.done()},4800)});c.el.appendChild(b)}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"A Mixolydian vamp is…",choices:["I – ♭VII","i – IV","I – V"],answer:"I – ♭VII",why:"The ♭VII holds the ♭7.",hint:"♭7."},
+   {q:"The parent scale of E Dorian is…",choices:["D major","E major","G major"],answer:"D major",why:"Down a whole step.",hint:"Dorian is degree 2."},
+   {q:"Why avoid V → I in modal music?",choices:["It pulls the sound back to plain major/minor","It's too quiet","It's not allowed"],answer:"It pulls the sound back to plain major/minor",why:"The leading tone takes over.",hint:"Think about the leading tone."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["vamp","modal","parent"],
+  html:"<ul class='check'><li>Modes need <b>modal harmony</b>: tonic + characteristic chord.</li><li>Vamps: Dorian i–IV, Mixolydian I–♭VII, Lydian I–II, Phrygian i–♭II.</li><li>Find the <b>parent scale</b> to know the notes.</li><li>Solo with the mode and lean on its characteristic note.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Modal jam",
+  html:"<p>Pick a mode, start the vamp and improvise on the keyboard. The mode's notes are marked; the characteristic note is red.</p>",
+  task:"<ul class='g-todo'><li>Start each phrase on the tonic (gold).</li><li>End phrases on the characteristic note (red).</li></ul>",
+  build:function(c){var mode="Dorian",tm=null,r=h("div",{class:"g-row"}),r2=h("div",{class:"g-row",style:"margin-top:8px"});c.el.appendChild(r);c.el.appendChild(r2);var kb=G.keyboard(c.el,{lo:62,hi:86,labels:true,wide:true});var CH={Dorian:9,Mixolydian:10,Lydian:6,Phrygian:1};
+   function mark(){kb.clear();V[mode][0].forEach(function(s){[0,12].forEach(function(o){if(62+s+o<=86)kb.mark(62+s+o,s%12===CH[mode]?"mk-bad":(s%12===0?"mk-root":"mk-note"))})})}mark();
+   Object.keys(V).forEach(function(k){var b=h("button",{class:"cd-button small",type:"button"},"D "+k);b.addEventListener("click",function(){mode=k;mark()});r.appendChild(b)});
+   function loop(){vamp(mode,50,4,.65);tm=setTimeout(loop,4*1300)}
+   var go=h("button",{class:"cd-button is-on",type:"button"},"▶ Start vamp"),st=h("button",{class:"cd-button",type:"button"},"■ Stop");go.addEventListener("click",function(){clearTimeout(tm);loop()});st.addEventListener("click",function(){clearTimeout(tm)});r2.appendChild(go);r2.appendChild(st);c.onLeave(function(){clearTimeout(tm)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function ear(){var k=pick(Object.keys(V));return{q:"Which mode?",play:function(){vamp(k,60,4,.55)},playLabel:"Play",choices:Object.keys(V),shuffle:false,answer:k,why:V[k][4]+"."}}
+   function par(){var t=pick([60,62,67,69]),m=pick(["Dorian","Mixolydian","Lydian"]),a=FL[pc(t-OFF[m])]+" major";return{q:"Parent scale of "+nm(t)+" "+m+"?",choices:shuffle([a,nm(t)+" major",FL[pc(t-OFF[m]+7)]+" major"]),answer:a,why:"Degree "+({Dorian:2,Lydian:4,Mixolydian:5})[m]+" of "+a+"."}}
+   G.test(c,{n:8,pass:6,gen:[ear,ear,ear,par,par],bank:[
+    {q:"A Dorian vamp in A is…",choices:["Am – D","Am – E","A – G"],answer:"Am – D",why:"i – IV."},
+    {q:"The characteristic note of Lydian is…",choices:["♯4","♭7","♭2"],answer:"♯4",why:"Dreamy and floating."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: the Mixolydian rock riff",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>Countless classic rock songs ride on <b>D – C – G – D</b>. It sounds bluesy and open, never quite like a normal major key. That's Mixolydian at work.</p>",
+  task:"",
+  build:function(c){var steps=["Name the borrowed-looking chord.","Name the mode."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   var pb=h("button",{class:"cd-button",type:"button"},"▶ D – C – G – D");pb.addEventListener("click",function(){[[62,0],[60,0],[55,0],[62,0]].forEach(function(x,i){note(x[0]-12,.95,i,.26);chord(tri(x[0],x[1]),.95,i)})});a.appendChild(pb);
+   var q1=h("div");a.appendChild(q1);G.question(q1,{q:"Which chord is NOT in D major?",choices:["C","G","D"],answer:"C",why:"D major has C♯. C major is ♭VII."},function(){c.todo(steps,1);var q2=h("div");a.appendChild(q2);G.question(q2,{q:"D major with a ♭VII and a ♭7 is which mode?",choices:["D Mixolydian","D Dorian","D Lydian"],answer:"D Mixolydian",why:"Major with a ♭7: the notes of G major centered on D."},function(){c.todo(steps,2);c.done()})})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 4.5 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>establish a mode with a vamp</li><li>find any mode's parent scale</li><li>hear Dorian, Mixolydian, Lydian and Phrygian vamps</li><li>solo modally using the characteristic note</li></ul><p style='margin-top:14px'><b>Next, Lesson 4.6:</b> <b>modulation</b>: changing key.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

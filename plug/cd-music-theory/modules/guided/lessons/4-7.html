@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 4.7: Chord Substitutions</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 4 · Advanced Harmony · Lesson 4.7</p>
+<h1>Chord Substitutions</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function pc(m){return((m%12)+12)%12}
+var FL=["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"];
+function chord(ms,dur,when){ms.forEach(function(m,i){note(m,dur||1.1,(when||0)+i*.03,.17)})}
+var ROOT={C:60,"C♯":61,"D♭":61,D:62,"E♭":63,E:64,F:65,"F♯":66,"G♭":66,G:67,"A♭":68,A:69,"B♭":70,B:71};
+var Q={"":[0,4,7],m:[0,3,7],"7":[0,4,7,10],m7:[0,3,7,10],maj7:[0,4,7,11],dim7:[0,3,6,9]};
+function parse(n){var m=n.match(/^([A-G][♯♭]?)(.*)$/);return{r:ROOT[m[1]],q:Q[m[2]]}}
+function cm(n){var p=parse(n),ms=p.q.map(function(s){return p.r+s}),up=ms.map(function(m){while(m<57)m+=12;while(m>72)m-=12;return m}).sort(function(a,b){return a-b});return{bass:p.r-24,up:up}}
+function play(list,beat,onStep){list.forEach(function(n,i){var v=cm(n);note(v.bass,beat*.95,i*beat,.26);chord(v.up,beat*.95,i*beat);if(onStep)setTimeout(function(){onStep(n,i)},i*beat*1000)})}
+var DSUB=[["C (I)","Am","Em"],["F (IV)","Dm",null],["G (V)","Bdim",null]];
+
+G.lesson({id:"4-7",v:1,
+ terms:{
+  substitution:{t:"Chord substitution",d:"Replacing a chord with a different chord that shares notes or does the same job (function), to add color or variety."},
+  tritonesub:{t:"Tritone substitution",d:"Replacing a dominant 7th with the dominant 7th a tritone (6 half steps) away. G7 and D♭7 share the same tritone (B/C♭ and F), so either can resolve to C."},
+  passingdim:{t:"Passing diminished chord",d:"A diminished 7th chord placed between two chords to connect them with a chromatic bass line, like C – C♯dim7 – Dm."},
+  reharm:{t:"Reharmonization",d:"Giving an existing melody new chords, often using substitutions."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Same job, new chord",
+  html:"<p>You know which chords belong in a key and how they function (tonic, predominant, dominant). Musicians often <b>swap</b> a chord for another that does the same job. It's how jazz players, arrangers and songwriters keep familiar progressions fresh.</p><p><b>In this lesson you'll learn:</b></p><ul><li>diatonic substitutes that share notes</li><li>the tritone substitution</li><li>passing diminished chords</li><li>how to reharmonize a progression</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Chords that share notes",terms:["substitution"],need:true,needText:"Play both to go on.",
+  html:"<p>Chords a 3rd apart share <b>two of their three notes</b>, so they can often stand in for each other:</p><ul><li><b>C</b> (C E G) ↔ <b>Am</b> (A C E) or <b>Em</b> (E G B): all tonic function</li><li><b>F</b> (F A C) ↔ <b>Dm</b> (D F A): both predominant</li></ul><p>Swap them and the progression keeps its story but changes color.</p>",
+  task:"Compare the plain and substituted versions.",
+  build:function(c){var did={},r=h("div",{class:"g-row"}),lab=h("div",{class:"readout"},"<span class='big'>–</span><span class='sub'>chord</span>");c.el.appendChild(r);c.el.appendChild(lab);
+   [["C – F – G – C",["C","F","G","C"]],["C – Dm – G – Am",["C","Dm","G","Am"]]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){play(x[1],.95,function(n){lab.querySelector(".big").textContent=n});did[i]=1;if(did[0]&&did[1]&&!c.isDone())setTimeout(function(){c.say("<p>Dm stands in for F, and Am for the final C: same shape, new shading.</p>","good");c.done()},3900)});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Find a diatonic substitute",need:true,needText:"Get 4 right to go on.",
+  html:"<p>A good diatonic substitute shares two notes with the original and has the same function. The chord a 3rd <b>below</b> (C → Am, F → Dm, G → Em) is the most common choice.</p>",
+  task:"Pick the substitute that shares two notes. Get 4 right.",
+  build:function(c){var S=[["C","Am",["Dm","G","F"]],["C","Em",["Dm","F","B♭"]],["F","Dm",["G","Em","E"]],["F","Am",["G","Bdim","D"]],["G","Em",["F","Dm","C"]],["Am","C",["Dm","G","E"]]];G.drill(c,{need:4,autoplay:false,make:function(){var x=pick(S),ch=[x[1]].concat(shuffle(x[2]).slice(0,2));return{q:"In C major, which chord shares two notes with <b>"+x[0]+"</b> and can replace it?",choices:shuffle(ch),answer:x[1],why:"A 3rd apart: two common tones.",hint:"Count down or up a 3rd from "+x[0]+"."}}})}},
+
+ {sec:"learn",kind:"explain",title:"The tritone substitution",terms:["tritonesub"],need:true,
+  html:"<p>G7 (G B D F) pulls to C because of its tritone, <b>B and F</b> (Lesson 3.5). The dominant 7th a tritone away, <b>D♭7</b> (D♭ F A♭ C♭), contains the <b>same tritone</b>: F and C♭ (= B).</p><p>So D♭7 can replace G7. The bonus: the bass now slides down a half step, D♭ → C. Jazz players love this.</p>",
+  task:"Compare G7 → C and D♭7 → C.",
+  build:function(c){var did={},r=h("div",{class:"g-row"});c.el.appendChild(r);[["Dm7 – G7 – C",["Dm7","G7","Cmaj7"]],["Dm7 – D♭7 – C",["Dm7","D♭7","Cmaj7"]]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){play(x[1],1.1);did[i]=1;if(did[0]&&did[1]&&!c.isDone())setTimeout(function(){c.say("<div class='v'>D – D♭ – C</div><p>The tritone sub turns the bass into a smooth chromatic slide.</p>","good");c.done()},3500)});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Find the tritone sub",need:true,needText:"Get 4 right to go on.",
+  html:"<p>For any dominant 7th, count up (or down) <b>6 half steps</b>. That's its tritone substitute. G7 → D♭7, C7 → G♭7, D7 → A♭7, A7 → E♭7.</p>",
+  task:"Name each tritone substitute. Get 4 right.",
+  build:function(c){var R=["G","C","D","A","E","F","B♭"];G.drill(c,{need:4,autoplay:false,make:function(){var r=pick(R),p=ROOT[r],a=FL[pc(p+6)]+"7",ch=[a,FL[pc(p+5)]+"7",FL[pc(p+7)]+"7"];return{q:"Tritone substitute for <b>"+r+"7</b>?",choices:shuffle(ch),answer:a,why:r+" up 6 half steps is "+a.replace("7","")+".",hint:"Count 6 half steps."}}})}},
+
+ {sec:"learn",kind:"explain",title:"Passing diminished chords",terms:["passingdim"],need:true,
+  html:"<p>Between two chords whose roots are a whole step apart, slip in a <b>diminished 7th</b> on the note in between. C – <b>C♯dim7</b> – Dm makes the bass climb C, C♯, D.</p><p>The diminished chord acts like a stand-in for A7 (V7/ii), pointing at Dm.</p>",
+  task:"Compare C – Dm with C – C♯dim7 – Dm.",
+  build:function(c){var did={},r=h("div",{class:"g-row"});c.el.appendChild(r);[["C – Dm",["C","Dm"]],["C – C♯dim7 – Dm",["C","C♯dim7","Dm"]]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){play(x[1],1);did[i]=1;if(did[0]&&did[1]&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Hear the tritone sub",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Listen to the bass under the chord before Cmaj7. Does it jump down a 5th (G7) or slide down a half step (D♭7)?</p>",
+  task:"Listen and choose. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var t=Math.random()<.5;return{q:"G7 or D♭7?",play:function(){play(["Dm7",t?"D♭7":"G7","Cmaj7"],.95)},playLabel:"Play",choices:["G7","D♭7 (tritone sub)"],shuffle:false,keep:true,answer:t?"D♭7 (tritone sub)":"G7",why:t?"The bass slid D – D♭ – C.":"The bass leapt D – G – C.",hint:"Follow the lowest note."}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"Am can substitute for C because…",choices:["They share two notes","They have the same root","Am is a dominant"],answer:"They share two notes",why:"C and E.",hint:"Common tones."},
+   {q:"The tritone sub for G7 is…",choices:["D♭7","D7","C7"],answer:"D♭7",why:"6 half steps from G.",hint:"6 half steps."},
+   {q:"C – C♯dim7 – Dm uses a…",choices:["Passing diminished chord","Borrowed chord","Pivot chord"],answer:"Passing diminished chord",why:"Chromatic bass C – C♯ – D.",hint:"Chromatic bass."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["substitution","tritonesub","passingdim","reharm"],
+  html:"<ul class='check'><li><b>Diatonic subs</b>: chords a 3rd apart share two notes (C ↔ Am, F ↔ Dm).</li><li><b>Tritone sub</b>: replace X7 with the dominant 7th 6 half steps away.</li><li><b>Passing diminished</b> chords make chromatic bass lines.</li><li>Together they're the tools of <b>reharmonization</b>.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Reharmonization lab",
+  html:"<p>Start from a plain ii – V – I – vi turnaround in C, then switch on substitutions one at a time.</p>",
+  task:"<ul class='g-todo'><li>Turn on each sub alone, then all together.</li><li>Follow the bass line each time.</li></ul>",
+  build:function(c){var on={tri:false,dim:false,vi:false},r=h("div",{class:"g-row"}),out=h("p",{class:"g-qq",style:"font:700 16px/1.6 var(--font-mono)"}),go=h("button",{class:"cd-button is-on",type:"button"},"▶ Play");c.el.appendChild(r);c.el.appendChild(out);c.el.appendChild(go);
+   function prog(){var p=["Dm7",on.tri?"D♭7":"G7","Cmaj7"];if(on.dim)p.push("C♯dim7");p.push(on.vi?"A7":"Am");return p}function show(){out.textContent=prog().join(" – ")}show();
+   [["tri","Tritone sub"],["dim","Passing dim"],["vi","A7 (V7/ii) for Am"]].forEach(function(x){var b=h("button",{class:"cd-button small",type:"button","aria-pressed":"false"},x[1]);b.addEventListener("click",function(){on[x[0]]=!on[x[0]];b.setAttribute("aria-pressed",on[x[0]]?"true":"false");b.classList.toggle("is-on",on[x[0]]);show()});r.appendChild(b)});
+   go.addEventListener("click",function(){play(prog(),1)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function ts(){var r=pick(["G","C","D","A","F"]),p=ROOT[r],a=FL[pc(p+6)]+"7";return{q:"Tritone sub for "+r+"7?",choices:shuffle([a,FL[pc(p+5)]+"7",FL[pc(p+7)]+"7"]),answer:a,why:"6 half steps away."}}
+   function ear(){var t=Math.random()<.5;return{q:"G7 or D♭7?",play:function(){play(["Dm7",t?"D♭7":"G7","Cmaj7"],.95)},playLabel:"Play",choices:["G7","D♭7 (tritone sub)"],shuffle:false,answer:t?"D♭7 (tritone sub)":"G7",why:t?"Half-step bass.":"Bass leapt."}}
+   G.test(c,{n:8,pass:6,gen:[ts,ts,ear,ear],bank:[
+    {q:"Which chord can substitute for F in C major?",choices:["Dm","G","E"],answer:"Dm",why:"Shares F and A."},
+    {q:"G7 and D♭7 share…",choices:["The same tritone","The same root","No notes"],answer:"The same tritone",why:"F and B/C♭."},
+    {q:"Giving a melody new chords is called…",choices:["Reharmonization","Modulation","Inversion"],answer:"Reharmonization",why:"New harmony, same tune."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: a jazz ending",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>A classic jazz cadence: <b>Dm7 – D♭7 – Cmaj7</b>. It's a ii – V – I with the V swapped for its tritone sub, so the bass walks D – D♭ – C.</p>",
+  task:"",
+  build:function(c){var steps=["Name the substitution.","Hear the bass line."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   G.question(a,{q:"D♭7 is standing in for which chord?",choices:["G7","Dm7","C7"],answer:"G7",why:"D♭7 is G7's tritone sub."},function(){c.todo(steps,1);var b=h("button",{class:"cd-button is-on",type:"button"},"▶ Dm7 – D♭7 – Cmaj7");a.appendChild(b);b.addEventListener("click",function(){play(["Dm7","D♭7","Cmaj7"],1.2);setTimeout(function(){if(!c.isDone()){c.todo(steps,2);c.say("<div class='v'>D – D♭ – C</div><p>Smooth, sophisticated, unmistakably jazz.</p>","good");c.done()}},3800)})})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 4.7 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>swap chords that share notes</li><li>use tritone substitutions</li><li>add passing diminished chords</li><li>reharmonize a simple progression</li></ul><p style='margin-top:14px'><b>Next, Lesson 4.8:</b> putting all of Level 4 together.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

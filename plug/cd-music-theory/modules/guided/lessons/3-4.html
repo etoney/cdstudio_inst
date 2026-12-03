@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 3.4: Chord Shapes on the Guitar</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 3 · Chords &amp; Harmony · Lesson 3.4</p>
+<h1>Chord Shapes on the Guitar</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,pick=G.pick,shuffle=G.shuffle;
+function pc(m){return((m%12)+12)%12}
+function nm(m){return G.NAMES[pc(m)]}
+/* shapes: fret per string, index 0 = high E ... 5 = low E, -1 = don't play */
+var SH={C:[0,1,0,2,3,-1],A:[0,2,2,2,0,-1],Am:[0,1,2,2,0,-1],D:[2,3,2,0,-1,-1],Dm:[1,3,2,0,-1,-1],E:[0,0,1,2,2,0],Em:[0,0,0,2,2,0],G:[3,0,0,0,2,3]};
+var ROOTPC={C:0,A:9,Am:9,D:2,Dm:2,E:4,Em:4,G:7};
+function strum(sh,base){var k=0;for(var s=5;s>=0;s--){if(sh[s]<0)continue;(function(m,d){setTimeout(function(){G.pluck(G.hz(m),2)},d)})(G.OPEN[s]+sh[s]+(base||0),k*45);k++}}
+function show(fb,sh,rootPc,base){fb.clear();for(var s=0;s<6;s++){var f=sh[s];if(f<0){fb.mark(s,0,"#555","X");continue}var fr=f+(base||0),m=G.OPEN[s]+fr;fb.mark(s,fr,pc(m)===rootPc?"#e5303a":(fr===0?"#3a3a3a":"#2f8f4e"),fr===0?"O":nm(m))}}
+var NOTE_FRET={"E":0,"F":1,"F♯":2,"G":3,"G♯":4,"A":5,"A♯":6,"B":7,"C":8,"C♯":9,"D":10,"D♯":11};
+
+G.lesson({id:"3-4",v:1,
+ terms:{
+  shape:{t:"Chord shape",d:"The pattern of fingers on the fretboard that plays a chord."},
+  openchord:{t:"Open chord",d:"A chord shape near the nut that uses some open (unfretted) strings, like C, G or Em."},
+  strum:{t:"Strum",d:"Brushing the pick or fingers across the strings so they ring together."},
+  barre:{t:"Barre chord",d:"A movable chord where one finger presses all the strings across a fret, replacing the nut. Slide it to change the chord."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Chords under your fingers",
+  html:"<p>You can now build any triad. On guitar, chords are played with <b>shapes</b>, fixed finger patterns. Every shape is just a triad's root, 3rd and 5th spread across the strings.</p><p><b>In this lesson you'll learn:</b></p><ul><li>how to read a chord shape on the fretboard</li><li>the eight essential open chords</li><li>why a chord shape contains repeated notes</li><li>movable barre chords</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Reading a chord shape",terms:["shape","strum"],need:true,
+  html:"<p>This fretboard is drawn sideways, like looking down at your guitar: the <b>high E string is on top</b>, the low E at the bottom, and the nut (fret 0) on the left.</p><ul><li><b>Green dots</b>: fretted notes (press there).</li><li><b>Red dots</b>: the chord's root.</li><li><b>O</b>: play the string open.</li><li><b>X</b>: don't play that string.</li></ul>",
+  task:"This is the C major chord. Press <b>Strum</b> to hear it.",
+  build:function(c){var fb=G.fretboard(c.el,{frets:5});show(fb,SH.C,0);var b=h("button",{class:"cd-button is-on",type:"button",style:"margin-top:8px"},"▶ Strum C");b.addEventListener("click",function(){strum(SH.C);c.say("<p>Five strings ring; the low E (X) stays silent.</p>","good");c.done()});c.el.appendChild(b)}},
+
+ {sec:"learn",kind:"explain",title:"The eight open chords",terms:["openchord"],need:true,needText:"Try at least 6 chords to go on.",
+  html:"<p>These <b>open chords</b> are the foundation of guitar playing. With them you can play thousands of songs.</p><p>Notice that minor shapes look almost the same as major ones: <b>one finger moves</b>, just as the 3rd moves in a triad.</p>",
+  task:"Tap each chord to see its shape and strum it. Try at least 6.",
+  build:function(c){var r=h("div",{class:"g-row"}),out=h("p",{class:"g-qq"}),seen={};c.el.appendChild(r);var fb=G.fretboard(c.el,{frets:5});c.el.appendChild(out);
+   Object.keys(SH).forEach(function(k){var b=h("button",{class:"cd-button small",type:"button"},k);b.addEventListener("click",function(){show(fb,SH[k],ROOTPC[k]);strum(SH[k]);var ns=[];for(var s=5;s>=0;s--)if(SH[k][s]>=0){var n=nm(G.OPEN[s]+SH[k][s]);if(ns.indexOf(n)<0)ns.push(n)}out.innerHTML="<b>"+k+"</b> uses "+ns.join(", ");seen[k]=1;if(Object.keys(seen).length>=6&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Why notes repeat",need:true,needText:"Tap all five notes to go on.",
+  html:"<p>A C chord only has three notes, C, E and G, but you strum five strings. So some notes appear twice in different octaves. Doubling notes makes the chord sound fuller.</p>",
+  task:"Tap each of the five notes in the C shape (open strings at fret 0 count too) and see which chord tone it is.",
+  build:function(c){var want={"4:3":1,"3:2":1,"2:0":1,"1:1":1,"0:0":1},got={},rd=h("div",{class:"readout"},"<span class='big'>–</span><span class='sub'>tap a note</span>");var fb=G.fretboard(c.el,{frets:5,onTap:function(s,f,m){var k=s+":"+f;if(!want[k]){c.say("<p>That spot isn't part of the C shape. Tap the dots.</p>","bad");return}G.pluck(G.hz(m),1.2);var role={0:"root",4:"3rd",7:"5th"}[pc(m)];rd.querySelector(".big").textContent=nm(m);rd.querySelector(".sub").textContent="the "+role;got[k]=1;if(Object.keys(got).length===5&&!c.isDone()){c.say("<div class='v'>C E G C E</div><p>Root and 3rd appear twice. Still only three different notes.</p>","good");c.done()}}});show(fb,SH.C,0);c.el.appendChild(rd)}},
+
+ {sec:"learn",kind:"try",title:"One finger: minor to major",need:true,needText:"Finish both changes to go on.",
+  html:"<p>E minor uses two fingers. Add one finger on the <b>G string, fret 1</b> and the G becomes G♯: the 3rd moves up a half step and Em becomes <b>E major</b>.</p><p>The same idea turns Am into A: on the B string, move from fret 1 (C) to fret 2 (C♯).</p>",
+  task:"",
+  build:function(c){var steps=["Turn Em into E: tap the G string, fret 1.","Turn Am into A: tap the B string, fret 2."];c.todo(steps,0);var stage=0;var fb=G.fretboard(c.el,{frets:5,onTap:function(s,f){if(stage===0&&s===2&&f===1){show(fb,SH.E,4);strum(SH.Em);setTimeout(function(){strum(SH.E)},900);stage=1;c.todo(steps,1);setTimeout(function(){show(fb,SH.Am,9)},2000)}else if(stage===1&&s===1&&f===2){show(fb,SH.A,9);strum(SH.Am);setTimeout(function(){strum(SH.A)},900);stage=2;c.todo(steps,2);c.say("<p>Major and minor shapes differ by just the 3rd.</p>","good");c.done()}else c.say("<p>"+(stage===0?"G string (3rd from the top), fret 1.":"B string (2nd from the top), fret 2.")+"</p>","bad")}});show(fb,SH.Em,4)}},
+
+ {sec:"learn",kind:"try",title:"Hear major or minor",need:true,needText:"Get 5 right to go on.",
+  html:"<p>Same ear skill as Lesson 3.1, now on guitar.</p>",
+  task:"Listen to each strum and choose <b>Major</b> or <b>Minor</b>. Get 5 right.",
+  build:function(c){G.drill(c,{need:5,make:function(){var p=pick([["E","Em"],["A","Am"],["D","Dm"]]),mj=Math.random()<.5,k=mj?p[0]:p[1];return{q:"Major or minor?",play:function(){strum(SH[k])},playLabel:"Strum",choices:["Major","Minor"],shuffle:false,keep:true,answer:mj?"Major":"Minor",why:"That was "+k+".",hint:"Bright or dark?"}}})}},
+
+ {sec:"learn",kind:"explain",title:"Barre chords: movable shapes",terms:["barre"],need:true,needText:"Get 4 right to go on.",
+  html:"<p>Take the E major shape, slide it up one fret, and lay your first finger across all six strings at fret 1. That's an <b>F major barre chord</b>. Your finger replaces the nut.</p><p>Because the root is on the <b>low E string</b>, the chord is named by that fret: fret 3 = G, fret 5 = A, fret 7 = B, fret 8 = C.</p>",
+  task:"Name each barre chord from its fret. Get 4 right. (The low E string: E 0, F 1, G 3, A 5, B 7, C 8, D 10.)",
+  build:function(c){var fb=G.fretboard(c.el,{frets:12});var LIST=[["F",1],["G",3],["A",5],["B",7],["C",8],["D",10]];G.drill(c,{need:4,autoplay:false,make:function(){var x=pick(LIST);show(fb,SH.E,pc(G.OPEN[5]+x[1]),x[1]);var ch=[x[0]];while(ch.length<3){var y=pick(LIST)[0];if(ch.indexOf(y)<0)ch.push(y)}return{q:"E-shape barre with the root at <b>fret "+x[1]+"</b>. Which chord?",play:function(){strum(SH.E,x[1])},playLabel:"Strum",choices:shuffle(ch.map(function(n){return n+" major"})),answer:x[0]+" major",why:"Low E string, fret "+x[1]+" is "+x[0]+".",hint:"Find fret "+x[1]+" on the low E string."}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"An X above a string means…",choices:["Don't play it","Play it open","Barre it"],answer:"Don't play it",why:"X = muted or skipped.",hint:"X marks the skip."},
+   {q:"Em becomes E major when you…",choices:["Add the G string, fret 1","Lift all fingers","Move to fret 5"],answer:"Add the G string, fret 1",why:"G → G♯, the major 3rd.",hint:"One finger, the 3rd."},
+   {q:"An E-shape barre at fret 5 is…",choices:["A major","E major","D major"],answer:"A major",why:"Fret 5 on the low E string is A.",hint:"Low E string, fret 5."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["shape","openchord","strum","barre"],
+  html:"<ul class='check'><li>Shapes show green fretted notes, O for open, X for skip.</li><li>Eight open chords: C, A, Am, D, Dm, E, Em, G.</li><li>Shapes double some chord tones.</li><li>Major and minor shapes differ by the 3rd.</li><li><b>Barre chords</b> move anywhere; the root on the low E names them.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Chord change trainer",
+  html:"<p>Practice switching between two chords in time. Pick a pair and press start; strum on each click.</p>",
+  task:"<ul class='g-todo'><li>Start at 60 bpm, changing chord every 4 beats.</li><li>Pairs to master: Em–G, C–G, Am–Em, D–A, C–Am.</li><li>Keep the fingers that stay the same planted.</li></ul>",
+  build:function(c){var pairs=[["Em","G"],["C","G"],["Am","Em"],["D","A"],["C","Am"]],cur=pairs[0],mt=null,r=h("div",{class:"g-row"}),r2=h("div",{class:"g-row",style:"margin-top:8px"}),lab=h("div",{class:"readout"},"<span class='big'>Em</span><span class='sub'>now</span>");c.el.appendChild(r);c.el.appendChild(r2);c.el.appendChild(lab);var fb=G.fretboard(c.el,{frets:5});show(fb,SH.Em,4);
+   pairs.forEach(function(p){var b=h("button",{class:"cd-button small",type:"button"},p.join(" – "));b.addEventListener("click",function(){cur=p;show(fb,SH[p[0]],ROOTPC[p[0]]);lab.querySelector(".big").textContent=p[0]});r.appendChild(b)});
+   var go=h("button",{class:"cd-button is-on",type:"button"},"▶ Start (60 bpm)"),st=h("button",{class:"cd-button",type:"button"},"■ Stop");r2.appendChild(go);r2.appendChild(st);
+   go.addEventListener("click",function(){if(mt)mt.stop();var bar=0;mt=G.metro({bpm:60,beats:4,onBeat:function(b){if(b===0){var k=cur[bar%2];bar++;show(fb,SH[k],ROOTPC[k]);lab.querySelector(".big").textContent=k;strum(SH[k])}}})});st.addEventListener("click",function(){if(mt)mt.stop()});c.onLeave(function(){if(mt)mt.stop()})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function ear(){var p=pick([["E","Em"],["A","Am"],["D","Dm"]]),mj=Math.random()<.5,k=mj?p[0]:p[1];return{q:"Strummed chord: major or minor?",play:function(){strum(SH[k])},playLabel:"Strum",choices:["Major","Minor"],shuffle:false,answer:mj?"Major":"Minor",why:"That was "+k+"."}}
+   function bar(){var x=pick([["G",3],["A",5],["C",8],["F",1]]);return{q:"E-shape barre at fret "+x[1]+" is…",choices:shuffle([x[0],x[0]==="G"?"A":"G",x[0]==="C"?"D":"C"]),answer:x[0],why:"Low E string, fret "+x[1]+" = "+x[0]+"."}}
+   G.test(c,{n:8,pass:6,gen:[ear,ear,ear,bar,bar],bank:[
+    {q:"Which string is on top in this lesson's fretboard?",choices:["High E","Low E","G"],answer:"High E",why:"Like looking down at your guitar."},
+    {q:"Which chord uses no fretted note on the G string and two fingers total?",choices:["Em","C","D"],answer:"Em",why:"Em: A string fret 2, D string fret 2."},
+    {q:"A barre chord is useful because it…",choices:["Can move to any fret","Uses only open strings","Has no root"],answer:"Can move to any fret",why:"No open strings, fully movable."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: House of the Rising Sun",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>“The House of the Rising Sun” is a traditional American folk song. Its famous version uses five open chords: <b>Am · C · D · F · Am · C · E · E</b>. (F can be the barre at fret 1.)</p>",
+  task:"",
+  build:function(c){var steps=["Spot the minor chord.","Play through the progression."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   G.question(a,{q:"Which chord in this song is minor?",choices:["Am","C","E"],answer:"Am",why:"The m means minor: A C E."},function(){c.todo(steps,1);setTimeout(s2,1000)});
+   function s2(){a.innerHTML='<p class="g-qq">Press play and follow the shapes. Then try it on your guitar.</p>';var lab=h("div",{class:"readout"},"<span class='big'>–</span><span class='sub'>chord</span>");a.appendChild(lab);var fb=G.fretboard(a,{frets:5});var b=h("button",{class:"cd-button is-on",type:"button"},"▶ Play");a.appendChild(b);
+    var P=[["Am"],["C"],["D"],["F"],["Am"],["C"],["E"],["E"]],FS=[1,1,2,3,3,1];
+    b.addEventListener("click",function(){P.forEach(function(p,i){setTimeout(function(){var k=p[0];lab.querySelector(".big").textContent=k;if(k==="F"){show(fb,[0,0,1,2,2,0],5,1);strum([0,0,1,2,2,0],1)}else{show(fb,SH[k],ROOTPC[k]);strum(SH[k])}},i*1300)});setTimeout(function(){if(!c.isDone()){c.todo(steps,2);c.say("<div class='v'>Five chords, one classic</div><p>Practice it slowly with the chord change trainer.</p>","good");c.done()}},P.length*1300+400)})}}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 3.4 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>read chord shapes</li><li>play the eight open chords</li><li>explain repeated notes in a shape</li><li>name and move barre chords</li></ul><p style='margin-top:14px'><b>Next, Lesson 3.5:</b> adding a fourth note: <b>seventh chords</b>.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

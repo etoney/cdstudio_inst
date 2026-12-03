@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 4.8: Advanced Harmony in Practice</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 4 · Advanced Harmony · Lesson 4.8</p>
+<h1>Advanced Harmony in Practice</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function chord(ms,dur,when){ms.forEach(function(m,i){note(m,dur||1.1,(when||0)+i*.03,.17)})}
+var ROOT={C:60,"C♯":61,"D♭":61,D:62,"E♭":63,E:64,F:65,"F♯":66,"G♭":66,G:67,"A♭":68,A:69,"B♭":70,B:71};
+var Q={"":[0,4,7],m:[0,3,7],"7":[0,4,7,10],m7:[0,3,7,10],maj7:[0,4,7,11],dim7:[0,3,6,9],dim:[0,3,6]};
+function cm(n){var m=n.match(/^([A-G][♯♭]?)(.*)$/),r=ROOT[m[1]],up=Q[m[2]].map(function(s){var x=r+s;while(x<57)x+=12;while(x>72)x-=12;return x}).sort(function(a,b){return a-b});return{bass:r-24,up:up}}
+function play(list,beat,onStep){list.forEach(function(n,i){var v=cm(n);note(v.bass,beat*.95,i*beat,.26);chord(v.up,beat*.95,i*beat);if(onStep)setTimeout(function(){onStep(n,i)},i*beat*1000)})}
+var KINDS=["Diatonic","Secondary dominant","Borrowed chord","Tritone sub"];
+// [chord in C major, kind, explanation]
+var CH=[["Dm","Diatonic","ii in C."],["Am","Diatonic","vi in C."],["F","Diatonic","IV in C."],["E7","Secondary dominant","V7/vi, pulls to Am."],["A7","Secondary dominant","V7/ii, pulls to Dm."],["D7","Secondary dominant","V7/V, pulls to G."],["C7","Secondary dominant","V7/IV, pulls to F."],["Fm","Borrowed chord","iv from C minor."],["B♭","Borrowed chord","♭VII from C minor."],["A♭","Borrowed chord","♭VI from C minor."],["D♭7","Tritone sub","Stands in for G7."]];
+var MODES=[["Dorian","minor with a bright natural 6"],["Mixolydian","major with a flat 7"],["Lydian","major with a raised 4"],["Phrygian","minor with a flat 2"]];
+
+G.lesson({id:"4-8",v:1,
+ terms:{
+  chromatic:{t:"Chromatic chord",d:"A chord that uses a note outside the key: secondary dominants, borrowed chords and tritone subs are all chromatic."},
+  analysis:{t:"Harmonic analysis",d:"Labeling each chord with its Roman numeral and its job, so you can see how a piece works."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Putting Level 4 together",
+  html:"<p>You've learned the colors musicians add on top of basic diatonic harmony. This lesson pulls them together so you can recognize them in real songs.</p><p><b>In this lesson you'll:</b></p><ul><li>sort chords into diatonic, secondary, borrowed and substitute</li><li>analyze a chromatic progression</li><li>name modes from their sound</li><li>take the Level 4 test</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Four questions for an outside chord",terms:["chromatic","analysis"],
+  html:"<p>When a chord has a note that's not in the key, ask:</p><ol><li><b>Is it a dominant 7th pointing at a chord in the key?</b> Then it's a <b>secondary dominant</b> (V7/x).</li><li><b>Is it a dominant 7th a half step above where it lands?</b> Then it's a <b>tritone sub</b>.</li><li><b>Does it belong to the parallel minor?</b> Then it's a <b>borrowed chord</b> (iv, ♭VI, ♭VII).</li><li><b>Does the music now stay in a new key?</b> Then it's a <b>modulation</b>.</li></ol>"},
+
+ {sec:"learn",kind:"try",title:"Sort the chords",need:true,needText:"Get 5 right to go on.",
+  html:"<p>All in <b>C major</b>. Is the chord diatonic, a secondary dominant, borrowed from C minor, or a tritone sub?</p>",
+  task:"Sort each chord. Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var x=pick(CH);return{q:"In C major: <b>"+x[0]+"</b>",play:function(){play([x[0]],1.2)},playLabel:"Hear it",choices:KINDS,shuffle:false,answer:x[1],why:x[2],hint:"Use the four questions."}}})}},
+
+ {sec:"learn",kind:"try",title:"Analyze a progression",need:true,needText:"Answer both questions to go on.",
+  html:"<p>Here's a progression in C: <b>C – E7 – Am – Fm – C</b>. Label the two chromatic chords.</p>",
+  task:"Play it, then answer both questions.",
+  build:function(c){var b=h("button",{class:"cd-button is-on",type:"button"},"▶ C – E7 – Am – Fm – C"),a=h("div");c.el.appendChild(b);c.el.appendChild(a);b.addEventListener("click",function(){play(["C","E7","Am","Fm","C"],1)});
+   G.question(a,{q:"E7 is…",choices:["V7/vi","V7","Borrowed ♭III"],answer:"V7/vi",why:"E7 pulls to Am, the vi chord."},function(){var a2=h("div");a.appendChild(a2);G.question(a2,{q:"Fm is…",choices:["Borrowed iv","V7/IV","Tritone sub"],answer:"Borrowed iv",why:"F minor comes from C minor."},function(){c.say("<p>That's a full chromatic analysis: I – V7/vi – vi – iv – I.</p>","good");c.done()})})}},
+
+ {sec:"learn",kind:"try",title:"Name the mode",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Each mode has one signature note. Read the description and name the mode.</p>",
+  task:"Get 4 right.",
+  build:function(c){G.drill(c,{need:4,autoplay:false,make:function(){var x=pick(MODES);return{q:"Which mode sounds <b>"+x[1]+"</b>?",choices:MODES.map(function(m){return m[0]}),shuffle:false,answer:x[0],why:x[0]+": "+x[1]+".",hint:"Think of the characteristic note."}}})}},
+
+ {sec:"learn",kind:"try",title:"Hear the color",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Listen: <b>C – ? – C</b>. Is the middle chord the plain IV (F) or the borrowed iv (Fm)?</p>",
+  task:"Listen and choose. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var t=Math.random()<.5;return{q:"F or Fm?",play:function(){play(["C",t?"Fm":"F","C"],1)},playLabel:"Play",choices:["F (IV)","Fm (borrowed iv)"],shuffle:false,keep:true,answer:t?"Fm (borrowed iv)":"F (IV)",why:t?"The darker A♭ gave it away.":"Bright A natural.",hint:"Bright or dark?"}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"D7 in C major is usually…",choices:["V7/V","Borrowed","Tritone sub"],answer:"V7/V",why:"It pulls to G.",hint:"Where does it point?"},
+   {q:"A pivot chord belongs to…",choices:["Both keys","Neither key","Only the new key"],answer:"Both keys",why:"That's what makes it smooth.",hint:"Lesson 4.6."},
+   {q:"B♭ in C major is…",choices:["♭VII, borrowed","V7/IV","Diatonic"],answer:"♭VII, borrowed",why:"From C minor.",hint:"Parallel minor."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["chromatic","analysis"],
+  html:"<ul class='check'><li><b>Secondary dominants</b> point at chords in the key.</li><li><b>Borrowed chords</b> come from the parallel minor.</li><li><b>Modes</b> each have a signature note.</li><li><b>Modulation</b> moves the home key, often through a pivot.</li><li><b>Substitutions</b> swap chords that share notes or a tritone.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Chromatic sandbox",
+  html:"<p>Build a progression in C from diatonic and chromatic chords. Tap chords to add them, then play.</p>",
+  task:"<ul class='g-todo'><li>Try I – V7/V – V – I.</li><li>Try I – ♭VI – ♭VII – I.</li><li>Try ii – ♭II7 – I.</li></ul>",
+  build:function(c){var seq=[],pal=[["C","I"],["Dm","ii"],["Em","iii"],["F","IV"],["G7","V7"],["Am","vi"],["A7","V7/ii"],["D7","V7/V"],["E7","V7/vi"],["Fm","iv"],["A♭","♭VI"],["B♭","♭VII"],["D♭7","♭II7"]],r=h("div",{class:"g-row"}),out=h("p",{class:"g-qq",style:"font:700 16px/1.6 var(--font-mono)"}),r2=h("div",{class:"g-row"});c.el.appendChild(r);c.el.appendChild(out);c.el.appendChild(r2);
+   function show(){out.textContent=seq.length?seq.map(function(x){return x[1]}).join(" – "):"Tap chords to build a progression."}show();
+   pal.forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},x[1]);b.addEventListener("click",function(){if(seq.length<8)seq.push(x);play([x[0]],.9);show()});r.appendChild(b)});
+   var p=h("button",{class:"cd-button is-on",type:"button"},"▶ Play"),cl=h("button",{class:"cd-button",type:"button"},"Clear");r2.appendChild(p);r2.appendChild(cl);
+   p.addEventListener("click",function(){if(seq.length)play(seq.map(function(x){return x[0]}),1,function(n,i){out.innerHTML=seq.map(function(x,j){return j===i?"<span style='color:var(--rust)'>"+x[1]+"</span>":x[1]}).join(" – ")})});cl.addEventListener("click",function(){seq=[];show()})}},
+
+ {sec:"test",kind:"test",title:"Level 4 test",need:true,needText:"Pass the test (7 of 10) to go on.",
+  html:"<p>Ten questions covering all of Level 4. You need <b>7 right</b>.</p>",
+  build:function(c){function sort(){var x=pick(CH);return{q:"In C major, "+x[0]+" is a…",choices:KINDS,shuffle:false,answer:x[1],why:x[2]}}
+   function ear(){var t=Math.random()<.5;return{q:"F or Fm?",play:function(){play(["C",t?"Fm":"F","C"],1)},playLabel:"Play",choices:["F (IV)","Fm (borrowed iv)"],shuffle:false,answer:t?"Fm (borrowed iv)":"F (IV)",why:t?"Dark A♭.":"Bright A."}}
+   function md(){var x=pick(MODES);return{q:"Which mode is "+x[1]+"?",choices:MODES.map(function(m){return m[0]}),shuffle:false,answer:x[0],why:x[1]}}
+   G.test(c,{n:10,pass:7,gen:[sort,sort,ear,md],bank:[
+    {q:"In A minor, the V7 chord is…",choices:["E7","Em7","G7"],answer:"E7",why:"Raised 7th, G♯."},
+    {q:"The tritone sub for G7 is…",choices:["D♭7","D7","C♯m"],answer:"D♭7",why:"6 half steps away."},
+    {q:"C major to G major is a move to the…",choices:["Dominant key","Relative minor","Parallel minor"],answer:"Dominant key",why:"G is V of C."},
+    {q:"In C – Am – Dm – G, which chord could be a pivot into G major?",choices:["Am","Dm","G"],answer:"Am",why:"vi in C, ii in G."},
+    {q:"D Dorian uses the notes of…",choices:["C major","D major","G major"],answer:"C major",why:"White keys from D."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: a turnaround to analyze",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>This is a classic songwriter's ending in C: <b>C – A7 – Dm – Fm – C</b>. It uses two different chromatic chords.</p>",
+  task:"",
+  build:function(c){var steps=["Hear it.","Label the chromatic chords."];c.todo(steps,0);var b=h("button",{class:"cd-button is-on",type:"button"},"▶ C – A7 – Dm – Fm – C"),a=h("div");c.el.appendChild(b);c.el.appendChild(a);var asked=false;
+   b.addEventListener("click",function(){play(["C","A7","Dm","Fm","C"],1);if(asked)return;asked=true;c.todo(steps,1);
+    G.question(a,{q:"A7 and Fm are…",choices:["V7/ii and borrowed iv","Both borrowed","Both secondary dominants"],answer:"V7/ii and borrowed iv",why:"A7 points at Dm; Fm comes from C minor."},function(){c.todo(steps,2);c.say("<div class='v'>I – V7/ii – ii – iv – I</div><p>You can read chromatic harmony now.</p>","good");c.done()})})}},
+
+ {sec:"apply",kind:"finish",title:"Level 4 complete",
+  html:"<p><b>Congratulations, you've finished Level 4: Advanced Harmony.</b> You can now:</p><ul class='check'><li>use secondary dominants and harmony in minor keys</li><li>borrow chords from the parallel minor</li><li>hear and use the modes</li><li>modulate with pivot chords</li><li>substitute and reharmonize</li></ul><p style='margin-top:14px'>Keep using the sandboxes and the apps to put it into practice.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

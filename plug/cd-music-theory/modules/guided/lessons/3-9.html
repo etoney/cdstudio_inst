@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 3.9: Harmony in Practice</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 3 · Chords &amp; Harmony · Lesson 3.9</p>
+<h1>Harmony in Practice</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function chord(ms,dur,when){ms.forEach(function(m,i){note(m,dur||1.2,(when||0)+i*.03,.2)})}
+var RN=["I","ii","iii","IV","V","vi","vii°"],SUF=["","m","m","","","m","°"];
+var KEYS={C:["C",0,60],G:["G",0,55],D:["D",0,62],F:["F",0,53],A:["A",0,57]};
+function scale(k){var x=KEYS[k];return G.spell(x[0],x[1],4,G.MAJ)}
+function voice(k,d){var sc=scale(k),base=KEYS[k][2],ms=[];for(var i=0;i<3;i++){var j=d+i*2;var m=sc[j%7].m-sc[0].m+base+(j>=7?12:0);while(m>72)m-=12;while(m<58)m+=12;ms.push(m)}ms.sort(function(a,b){return a-b});return{ms:ms,bass:sc[d].m-sc[0].m+base-12-(base>=60?12:0)}}
+function playProg(k,ds,beat,onStep){ds.forEach(function(d,i){var v=voice(k,d);chord(v.ms,beat*.95,i*beat);note(v.bass,beat*.95,i*beat,.28);if(onStep)setTimeout(function(){onStep(i,d)},i*beat*1000)})}
+function cname(k,d){return scale(k)[d].name+SUF[d]}
+function rn(ds){return ds.map(function(d){return RN[d]}).join(" – ")}
+var PROGS=[[0,3,4,0],[0,4,5,3],[1,4,0],[0,5,3,4],[5,3,0,4]];
+
+G.lesson({id:"3-9",v:1,
+ terms:{
+  analysis:{t:"Harmonic analysis",d:"Working out a song's key, labeling its chords with Roman numerals, and noting their functions and cadences."},
+  harmonize:{t:"Harmonize",d:"Choose chords to accompany a melody. A chord fits when it contains the important melody notes."},
+  transpose:{t:"Transpose",d:"Move music to a different key. With Roman numerals, the numerals stay the same and only the chord names change."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Putting it all together",
+  html:"<p>You've built triads, inversions, seventh and color chords, learned diatonic harmony, progressions and cadences. This final lesson of Level 3 puts those skills to work the way musicians actually use them.</p><p><b>In this lesson you'll:</b></p><ul><li>analyze a song's harmony in three steps</li><li>find a song's key from its chords</li><li>harmonize a melody</li><li>write and transpose your own progression</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Analysis in three steps",terms:["analysis"],need:true,needText:"Reveal all three steps to go on.",
+  html:"<p><b>Harmonic analysis</b> means understanding what the chords are doing. Example progression: <b>D – A – Bm – G – D – G – A – D</b>.</p>",
+  task:"Reveal each step of the analysis.",
+  build:function(c){var S=[["1. Find the key","Look at the first and last chords (D) and the chord list. D, A, Bm and G all belong to <b>D major</b>."],["2. Write the numerals","D = I, A = V, Bm = vi, G = IV. So: <b>I – V – vi – IV – I – IV – V – I</b>."],["3. Functions and cadences","Starts with the four-chord pop progression, then ends <b>IV – V – I</b>: predominant, dominant, home. The last two chords form an <b>authentic cadence</b>."]],n=0;var box=h("div");c.el.appendChild(box);var b=h("button",{class:"cd-button is-on",type:"button"},"Reveal step 1");b.addEventListener("click",function(){if(n>=3)return;var p=h("div",{class:"panel",style:"margin:8px 0;padding:10px 12px"},"<b>"+S[n][0]+"</b><br>"+S[n][1]);box.appendChild(p);n++;if(n<3)b.textContent="Reveal step "+(n+1);else{b.textContent="▶ Hear it";b.onclick=function(){playProg("D",[0,4,5,3,0,3,4,0],.8)};c.done()}});c.el.appendChild(b)}},
+
+ {sec:"learn",kind:"try",title:"Find the key",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Tips for finding the key from a chord list:</p><ul><li>The first and last chords are often I.</li><li>Every chord must belong to the key.</li><li>Look for a V → I pair (like A → D).</li></ul>",
+  task:"Name the major key of each progression. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,autoplay:false,make:function(){var k=pick(Object.keys(KEYS)),p=pick(PROGS),ch=[k];while(ch.length<3){var w=pick(Object.keys(KEYS));if(ch.indexOf(w)<0)ch.push(w)}return{q:"Which key? <b>"+p.map(function(d){return cname(k,d)}).join(" – ")+"</b>",play:function(){playProg(k,p,.8)},playLabel:"Hear it",choices:shuffle(ch.map(function(x){return x+" major"})),answer:k+" major",why:"In "+k+" major these are "+rn(p)+".",hint:"Which key contains every one of these chords?"}}})}},
+
+ {sec:"learn",kind:"try",title:"Harmonize a melody note",terms:["harmonize"],need:true,needText:"Get 5 right to go on.",
+  html:"<p>To <b>harmonize</b> a melody, pick a chord that contains the melody note. In C major:</p><ul><li><b>C</b> chord: C E G</li><li><b>F</b> chord: F A C</li><li><b>G</b> chord: G B D</li></ul><p>Most melody notes fit at least one of these three.</p>",
+  task:"For each melody note, choose the chord (C, F or G) that contains it. Get 5 right.",
+  build:function(c){var T={C:"C",D:"G",E:"C",F:"F",G:"C",A:"F",B:"G"},CM={C:[48,52,55],F:[41,45,48],G:[43,47,50]};G.drill(c,{need:5,make:function(){var n=pick(["D","E","F","A","B"]),m=G.midiOf(n,5,0),a=T[n];return{q:"Melody note <b>"+n+"</b>. Which chord fits?",play:function(){note(m,1.2,0,.3);chord(CM[a].map(function(x){return x+12}),1.2,0)},playLabel:"Hear the match",choices:["C","F","G"],shuffle:false,answer:a,why:n+" is in the "+a+" chord.",hint:"Which chord's three notes include "+n+"?"}}})}},
+
+ {sec:"learn",kind:"try",title:"Write your own progression",need:true,needText:"Write and play a valid progression to go on.",
+  html:"<p>Now compose. Build a 4-chord progression in C major using these guidelines:</p><ul><li>Start on <b>I</b>.</li><li>Use at least one predominant (ii or IV) and the dominant (V).</li><li>End on <b>I</b> (finished) or <b>V</b> (to loop back).</li></ul>",
+  task:"Tap numerals to fill the four slots, then press Play.",
+  build:function(c){var slots=[],out=h("p",{class:"g-qq",style:"font:700 18px/1.6 var(--font-mono)"},"_ – _ – _ – _"),r=h("div",{class:"g-row"}),r2=h("div",{class:"g-row",style:"margin-top:8px"});c.el.appendChild(out);c.el.appendChild(r);c.el.appendChild(r2);
+   function show(){out.textContent=[0,1,2,3].map(function(i){return slots[i]!=null?RN[slots[i]]:"_"}).join(" – ")}
+   [0,1,2,3,4,5].forEach(function(d){var b=h("button",{class:"cd-button",type:"button"},RN[d]);b.addEventListener("click",function(){if(slots.length<4){slots.push(d);var v=voice("C",d);chord(v.ms,.8);show()}});r.appendChild(b)});
+   var cl=h("button",{class:"cd-button small",type:"button"},"Clear"),pl=h("button",{class:"cd-button is-on",type:"button"},"▶ Play");cl.addEventListener("click",function(){slots=[];show()});
+   pl.addEventListener("click",function(){if(slots.length<4){c.say("<p>Fill all four slots first.</p>","bad");return}var ok=slots[0]===0&&(slots.indexOf(1)>=0||slots.indexOf(3)>=0)&&slots.indexOf(4)>=0&&(slots[3]===0||slots[3]===4);playProg("C",slots,1);if(ok){c.say("<div class='v'>"+rn(slots)+"</div><p>That follows the tonic → predominant → dominant story. You're writing harmony!</p>","good");c.done()}else c.say("<p>Check the guidelines: start on I, include ii or IV, include V, and end on I or V.</p>","bad")});r2.appendChild(pl);r2.appendChild(cl)}},
+
+ {sec:"learn",kind:"try",title:"Name that progression",need:true,needText:"Get 3 right to go on.",
+  html:"<p>Time to test your ear on the famous progressions from Lesson 3.7.</p>",
+  task:"Listen and pick the progression. Get 3 right.",
+  build:function(c){var OPT=[[0,3,4,0],[0,4,5,3],[0,5,3,4]];G.drill(c,{need:3,make:function(){var p=pick(OPT);return{q:"Which progression?",play:function(){playProg("C",p,.9)},playLabel:"Play",choices:OPT.map(rn),shuffle:false,keep:true,answer:rn(p),why:rn(p)+".",hint:"Is the second chord IV, V or vi (minor)?"}}})}},
+
+ {sec:"learn",kind:"try",title:"Transpose",terms:["transpose"],need:true,needText:"Get 4 right to go on.",
+  html:"<p>To <b>transpose</b>, keep the numerals and swap the chord names. I – V – vi – IV in C is C – G – Am – F; in D it's D – A – Bm – G.</p>",
+  task:"Transpose each progression. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,autoplay:false,make:function(){var k=pick(["G","D","F","A"]),p=pick(PROGS),ans=p.map(function(d){return cname(k,d)}).join(" – "),ch=[ans];while(ch.length<3){var k2=pick(["G","D","F","A","C"]);var w=p.map(function(d){return cname(k2,d)}).join(" – ");if(ch.indexOf(w)<0)ch.push(w)}return{q:"<b>"+p.map(function(d){return cname("C",d)}).join(" – ")+"</b> in C. What is it in <b>"+k+"</b>?",choices:shuffle(ch),answer:ans,why:"Numerals "+rn(p)+" in "+k+".",hint:"Write the numerals first."}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"The first step of harmonic analysis is to…",choices:["Find the key","Add 7ths","Transpose"],answer:"Find the key",why:"Numerals need a key.",hint:"Where are we?"},
+   {q:"In C, which chord harmonizes the melody note A?",choices:["F","G","C"],answer:"F",why:"F A C contains A.",hint:"Which chord contains A?"},
+   {q:"When you transpose, the Roman numerals…",choices:["Stay the same","All change","Become lower case"],answer:"Stay the same",why:"Only the chord names change.",hint:"That's why numerals are useful."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["analysis","harmonize","transpose"],
+  html:"<ul class='check'><li><b>Analysis</b>: key → numerals → functions and cadences.</li><li>Find the key from the first/last chords and V → I pairs.</li><li><b>Harmonize</b> by choosing chords that contain the melody notes.</li><li>Write progressions with the tonic → predominant → dominant story.</li><li><b>Transpose</b> by keeping the numerals.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Songwriting sandbox",
+  html:"<p>Pick a key, build a progression of up to 8 chords, and loop it. Sing or play a melody over the top.</p>",
+  task:"<ul class='g-todo'><li>Write a verse (ending on V) and a chorus (ending on I).</li><li>Try the same progression in three keys.</li></ul>",
+  build:function(c){var k="C",seq=[],tm=null,r0=h("div",{class:"g-row"}),out=h("p",{class:"g-qq",style:"font:700 16px/1.6 var(--font-mono)"},"(empty)"),r=h("div",{class:"g-row"}),r2=h("div",{class:"g-row",style:"margin-top:8px"});[r0,out,r,r2].forEach(function(x){c.el.appendChild(x)});
+   function show(){out.textContent=seq.length?rn(seq)+"  =  "+seq.map(function(d){return cname(k,d)}).join(" – "):"(empty)"}
+   Object.keys(KEYS).forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},x);b.addEventListener("click",function(){k=x;show()});r0.appendChild(b)});
+   RN.forEach(function(n,d){var b=h("button",{class:"cd-button",type:"button"},n);b.addEventListener("click",function(){if(seq.length<8){seq.push(d);chord(voice(k,d).ms,.8);show()}});r.appendChild(b)});
+   function loop(){if(!seq.length)return;playProg(k,seq,1.2);tm=setTimeout(loop,seq.length*1200)}
+   [["▶ Loop",function(){clearTimeout(tm);loop()}],["■ Stop",function(){clearTimeout(tm)}],["Clear",function(){clearTimeout(tm);seq=[];show()}]].forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},x[0]);b.addEventListener("click",x[1]);r2.appendChild(b)});c.onLeave(function(){clearTimeout(tm)})}},
+
+ {sec:"test",kind:"test",title:"Level 3 test",need:true,needText:"Pass the test (7 of 10) to go on.",
+  html:"<p>A review of all of Level 3. Ten questions; you need <b>7 right</b>.</p>",
+  build:function(c){function ky(){var k=pick(Object.keys(KEYS)),p=pick(PROGS),ch=[k];while(ch.length<3){var w=pick(Object.keys(KEYS));if(ch.indexOf(w)<0)ch.push(w)}return{q:"Key of "+p.map(function(d){return cname(k,d)}).join(" – ")+"?",choices:shuffle(ch.map(function(x){return x+" major"})),answer:k+" major",why:rn(p)+" in "+k+"."}}
+   function tr(){var k=pick(["G","D","F"]),p=[0,3,4,0],ans=p.map(function(d){return cname(k,d)}).join(" – ");return{q:"I – IV – V – I in "+k+" is…",choices:shuffle([ans,[0,4,5,0].map(function(d){return cname(k,d)}).join(" – "),p.map(function(d){return cname("C",d)}).join(" – ")]),answer:ans,why:k+" major degrees 1, 4, 5."}}
+   G.test(c,{n:10,pass:7,gen:[ky,ky,tr,tr],bank:[
+    {q:"A minor triad is…",choices:["Root, minor 3rd, perfect 5th","Root, major 3rd, perfect 5th","Root, minor 3rd, diminished 5th"],answer:"Root, minor 3rd, perfect 5th",why:"3 + 4 half steps."},
+    {q:"E G C is C major in…",choices:["1st inversion","2nd inversion","Root position"],answer:"1st inversion",why:"3rd in the bass."},
+    {q:"G7 → C is which cadence?",choices:["Authentic","Plagal","Deceptive"],answer:"Authentic",why:"V(7) → I."},
+    {q:"In a major key, vi is…",choices:["Minor","Major","Diminished"],answer:"Minor",why:"Lower case."},
+    {q:"Csus4 contains…",choices:["C F G","C E G","C E♭ G"],answer:"C F G",why:"4th replaces the 3rd."},
+    {q:"Which chord type is written with a plain 7, like D7?",choices:["Dominant 7th","Major 7th","Minor 7th"],answer:"Dominant 7th",why:"A plain 7 = dominant."},
+    {q:"An E-shape barre at fret 3 is…",choices:["G major","F major","A major"],answer:"G major",why:"Low E string, fret 3 = G."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: analyze Silent Night",need:true,needText:"Finish all three tasks to go on.",
+  html:"<p>“Silent Night” (Franz Gruber, 1818) in C major: <b>C · C · G · C · F · C · F · C · G · C</b>. Analyze it like a pro.</p>",
+  task:"",
+  build:function(c){var steps=["Find the key.","Name F as a numeral.","Name the final cadence."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);var SN=[0,0,4,0,3,0,3,0,4,0];
+   var pb=h("button",{class:"cd-button",type:"button"},"▶ Hear the chords");pb.addEventListener("click",function(){playProg("C",SN,.75)});a.appendChild(pb);
+   var q1=h("div");a.appendChild(q1);G.question(q1,{q:"What key is it in?",choices:["C major","G major","F major"],answer:"C major",why:"Starts and ends on C; C, F and G all belong to C major."},function(){c.todo(steps,1);var q2=h("div");a.appendChild(q2);G.question(q2,{q:"In C major, F is…",choices:["IV","V","ii"],answer:"IV",why:"Degree 4: the predominant."},function(){c.todo(steps,2);var q3=h("div");a.appendChild(q3);G.question(q3,{q:"The song ends G → C. Which cadence?",choices:["Authentic","Plagal","Half"],answer:"Authentic",why:"V → I. The whole song uses just I, IV and V."},function(){c.todo(steps,3);c.done()})})})}},
+
+ {sec:"apply",kind:"finish",title:"Level 3 complete",
+  html:"<p><b>Congratulations, you've finished Level 3: Chords &amp; Harmony.</b> You can now:</p><ul class='check'><li>build and hear every triad and seventh chord</li><li>use inversions, voice leading and guitar chord shapes</li><li>read and write Roman numerals in any key</li><li>recognize progressions and cadences</li><li>analyze, harmonize, compose and transpose</li></ul><p style='margin-top:14px'>That completes the Music Theory course so far. Keep using the sandbox and the apps to put it into practice.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

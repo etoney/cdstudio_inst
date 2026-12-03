@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.2 — The Major Scale</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cd-music-theory/courses/cd-course.css">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/intervals/" target="_top">← Lesson 2.1</a> · Castle Danger Music Company · Level 2 Intervals, Scales & Keys · Lesson 2.2 of 34</div>
+  <h1>The Major<br>Scale</h1>
+  <p class="lead">Nearly every song you know is built on the major scale. Learn its formula, the numbers and names of its notes, and how to build it from any starting note.</p>
+  <nav class="parts" id="parts" aria-label="Lesson parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Lesson progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+    <div class="lesson" data-l="0"><div class="card stack">
+      <div><div class="caption">Lesson 1 of 5</div><h3>W W H W W W H</h3><p>A major scale is eight notes from one letter to the same letter an octave up, following one pattern of steps: <b>whole, whole, half, whole, whole, whole, half</b>. From C it uses only white keys.</p><p class="muted">Step through it and watch the half steps land on E–F and B–C.</p></div>
+<div class="panel"><div id="kb0"></div></div>
+<div class="readout"><span class="big" id="l0Big">C major</span><span class="sub" id="l0Sub"></span></div>
+<div class="row"><button class="cd-button" id="l0Go">▶ Step through</button></div>
+    </div></div>
+    <div class="lesson" data-l="1"><div class="card stack">
+      <div><div class="caption">Lesson 2 of 5</div><h3>Scale degrees</h3><p>Each note gets a number, its <b>scale degree</b>: 1 to 7, then 1 again. Degree 1 is the <b>tonic</b>, home base. Singers use <b>do re mi fa sol la ti do</b> for the same thing.</p><p class="muted">Tap a degree. Hear how 7 pulls up to 1 and 4 leans down to 3.</p></div>
+<div class="row" id="l1Deg"></div>
+<div class="panel staffbox" id="st1"></div>
+<div class="readout"><span class="big" id="l1Big">—</span><span class="sub" id="l1Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="2"><div class="card stack">
+      <div><div class="caption">Lesson 3 of 5</div><h3>Starting on G</h3><p>Start the same pattern on G and you hit a problem at the end: E to F is only a half step, but the formula needs a whole step. Raise F to <b>F♯</b> and it works. G major has one sharp.</p></div>
+<div class="panel"><div id="kb2"></div></div>
+<div class="panel staffbox" id="st2"></div>
+<div class="row"><button class="cd-button" id="l2Go">▶ Build G major</button></div>
+<div class="readout"><span class="big" id="l2Big">—</span><span class="sub" id="l2Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="3"><div class="card stack">
+      <div><div class="caption">Lesson 4 of 5</div><h3>Starting on F</h3><p>From F, the 4th note comes out too far: A to B is a whole step, but the formula needs a half. Lower B to <b>B♭</b>. F major has one flat.</p></div>
+<div class="panel"><div id="kb3"></div></div>
+<div class="panel staffbox" id="st3"></div>
+<div class="row"><button class="cd-button" id="l3Go">▶ Build F major</button></div>
+<div class="readout"><span class="big" id="l3Big">—</span><span class="sub" id="l3Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="4"><div class="card stack">
+      <div><div class="caption">Lesson 5 of 5</div><h3>Any note, one rule</h3><p>Two rules build every major scale: follow <b>W W H W W W H</b>, and use <b>each letter once</b>. That's why D major has F♯ and C♯, not G♭ and D♭. A key either uses sharps or flats, never both.</p></div>
+<div class="row" id="l4Roots"></div>
+<div class="panel staffbox" id="st4"></div>
+<div class="readout"><span class="big" id="l4Big">Pick a root</span><span class="sub" id="l4Sub"></span></div>
+    </div></div>
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">Scale builder. Pick any root, see and hear its major scale, or build it yourself step by step.</p>
+    <div class="stack">
+<div class="row" id="pRoots"></div>
+<div class="panel staffbox" id="stP"></div>
+<div class="panel"><div id="kbP"></div></div>
+<div class="row"><button class="cd-button is-on" id="pPlay">▶ Play scale</button><button class="cd-button small" id="pBuild">Build it myself</button></div>
+<div class="readout"><span class="big" id="pBig">—</span><span class="sub" id="pSub"></span></div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div><h3>12 questions · pass at 80%</h3><p>Find the next step in the formula, name scale degrees, spot each key's sharps or flats, and pick the correctly spelled scale.</p><p class="muted" style="margin:0">Miss one and a similar question comes back later.</p></div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3><div id="tArea"></div><div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end"><div class="scorebig" id="tPct">0%</div><div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div></div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Play real scales, and a real tune made from one.</p>
+    <div class="stack">
+<div class="card stack"><div><h3>1 · Build three scales</h3><p class="muted">Tap all eight notes of each scale, bottom to top. A wrong key tells you whether you needed a whole or half step.</p></div>
+<div class="row" id="bRoots"></div><div class="panel staffbox" id="stB"></div><div class="panel"><div id="kbB"></div></div><div class="status" id="bStat"></div></div>
+<div class="card stack"><div><h3>2 · "Joy to the World"</h3><p class="muted">This 18th-century carol opens with a major scale walking straight down from the top. Play it in D major: D C♯ B A G F♯ E D.</p></div>
+<div class="panel staffbox scroll" id="stJ"></div><div class="panel"><div id="kbJ"></div></div>
+<div class="row"><button class="cd-button small" id="jHear">▶ Hear it</button><button class="cd-button small" id="jReset">Start over</button><span class="status" id="jStat"></span></div></div>
+<div class="status" id="aStat"></div>
+    </div>
+  </section>
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card"><h3>You can now</h3><ul class="check"><li>Build a major scale with W W H W W W H</li><li>Name scale degrees and the tonic</li><li>Explain why G has F♯ and F has B♭</li><li>Spell any major scale with each letter once</li><li>Play a tune built from the scale</li></ul><p class="status" id="nextStatus" style="margin:14px 0 0"></p></div>
+      <div class="card stack">
+<div><div class="caption">Coming up · Lesson 2.3</div><h3>Minor scales</h3><p class="muted">Lower three notes and the mood flips. Hear C major, then C minor.</p></div>
+<div class="row"><button class="cd-button is-on" id="nMaj">▶ C major</button><button class="cd-button" id="nMin">▶ C minor</button></div><p class="status" id="nMsg" style="margin:0"></p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <a class="cd-button big is-on" href="/music-theory/minor-scales/" target="_top">Start Lesson 2.3 →</a>
+      <a class="cd-button" href="/music-theory/" target="_top">All lessons</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 2.2</div>
+</div>
+<script>window.CD_COURSE={"key": "cd-theory-course-2-2", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "play": false, "test": false, "best": 0, "apply": false, "next": false, "x": {}}};</script>
+<script src="../../cd-music-theory/courses/cd-course.js"></script>
+<script src="cd-level.js?v=1.0.0"></script>
+<script>
+cdLessons(['Formula','Degrees','From G','From F','Any note']);
+const ROOTS=['C','G','D','A','E','B','F♯','F','B♭','E♭','A♭','D♭'];
+const STEPW=['','W','W','H','W','W','W','H'];
+const scaleStaff=(host,w)=>makeStaff(host,{clef:'treble',width:w||470,step:44,labels:true,minScale:.7});
+const showScale=(st,sc,cur,extra)=>st.render(sc.map((n,i)=>sNote(n,{label:n.name,cls:i===cur?'cur':(extra&&extra[i])||''})));
+const playScale=(sc,onStep)=>playSeq(sc.map(n=>({m:n.m,beats:1})),.4,onStep);
+
+/* L1 formula */
+(function(){const kb=makeKeyboard($('#kb0'),{start:60,end:72,labels:'letters',minKeyW:34,height:150});const sc=spell('C',MAJ);
+  $('#l0Go').addEventListener('click',()=>{kb.clear();playScale(sc,(i)=>{if(i<0)return;kb.mark(sc[i].m,i?'note':'root');kb.flash(sc[i].m);$('#l0Big').textContent=sc[i].name;$('#l0Sub').textContent=i?`${STEPW[i]==='W'?'whole step':'half step'} from ${sc[i-1].name}${STEPW[i]==='H'?' — no black key between':''}`:'start on the tonic'})});
+})();
+/* L2 degrees */
+(function(){const sc=spell('C',MAJ),st=scaleStaff($('#st1'));const SOL=['do','re','mi','fa','sol','la','ti','do'];
+  $('#l1Deg').innerHTML=sc.map((n,i)=>`<button class="cd-button small" data-i="${i}">${i===7?'8 (1)':i+1}</button>`).join('');
+  $$('#l1Deg .cd-button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;showScale(st,sc,i);tone(sc[i].m,.8);
+    if(i===6)tone(72,.9,.8);if(i===3)tone(64,.9,.8);
+    $('#l1Big').textContent=`Degree ${i===7?1:i+1} · ${SOL[i]}`;$('#l1Sub').textContent=[`${sc[i].name}: the tonic, home`,'','','leans down to 3','strong, the dominant','','the leading tone, pulls up to 1','the tonic again, an octave up'][i]||sc[i].name}));
+  showScale(st,sc);
+})();
+/* L3/L4 build G and F */
+function buildLesson(kbId,stId,btn,big,sub,root,fixIdx,note){
+  const sc=spell(root,MAJ);const kb=makeKeyboard($('#'+kbId),{start:60,end:84,labels:'letters',minKeyW:28,height:140,centerOn:sc[3].m}),st=scaleStaff($('#'+stId));
+  $('#'+btn).addEventListener('click',()=>{kb.clear();playScale(sc,i=>{if(i<0){showScale(st,sc,null,{[fixIdx]:'note'});$('#'+big).textContent=root+' major';$('#'+sub).textContent=note;return}
+    kb.mark(sc[i].m,i===fixIdx?'note':'root');kb.flash(sc[i].m);st.render(sc.slice(0,i+1).map((n,j)=>sNote(n,{label:n.name,cls:j===i?'cur':''})));
+    $('#'+big).textContent=sc[i].name;$('#'+sub).textContent=i?`${STEPW[i]} step${i===fixIdx?' — this is where the accidental is needed':''}`:'tonic'})});
+  st.render([]);
+}
+buildLesson('kb2','st2','l2Go','l2Big','l2Sub','G',6,'one sharp: F♯, so E→F♯ is a whole step and F♯→G a half step');
+buildLesson('kb3','st3','l3Go','l3Big','l3Sub','F',3,'one flat: B♭, so A→B♭ is a half step');
+/* L5 any root */
+(function(){const st=scaleStaff($('#st4'));
+  $('#l4Roots').innerHTML=ROOTS.map(r=>`<button class="cd-button small">${r}</button>`).join('');
+  $$('#l4Roots .cd-button').forEach(b=>b.addEventListener('click',()=>{$$('#l4Roots .cd-button').forEach(x=>x.classList.toggle('is-on',x===b));const sc=spell(b.textContent,MAJ);
+    const accs=sc.slice(0,7).filter(n=>n.acc).map(n=>n.name);showScale(st,sc);playScale(sc,i=>{if(i>=0)showScale(st,sc,i);else showScale(st,sc)});
+    $('#l4Big').textContent=b.textContent+' major';$('#l4Sub').textContent=`${sc.map(n=>n.name).join(' ')} · ${accs.length?accs.length+' '+(accs[0].includes('♯')?'sharp':'flat')+(accs.length>1?'s':''):'no sharps or flats'} · every letter used once`}));
+  st.render([]);
+})();
+
+/* PLAY */
+(function(){let root='C',sc=spell('C',MAJ),ex=null;const st=scaleStaff($('#stP'));
+  const kb=makeKeyboard($('#kbP'),{start:60,end:84,labels:'letters',minKeyW:28,centerOn:66,onPress:m=>{if(ex)ex.press(m)}});
+  $('#pRoots').innerHTML=ROOTS.map(r=>`<button class="cd-button small">${r}</button>`).join('');
+  function set(r){root=r;sc=spell(r,MAJ);ex=null;$$('#pRoots .cd-button').forEach(x=>x.classList.toggle('is-on',x.textContent===r));kb.clear();sc.forEach((n,i)=>kb.mark(n.m,i%7?'note':'root'));showScale(st,sc);kb.center(sc[3].m);
+    $('#pBig').textContent=r+' major';$('#pSub').textContent=sc.map(n=>n.name).join(' ');X().roots=X().roots||{};X().roots[r]=1;check()}
+  $$('#pRoots .cd-button').forEach(b=>b.addEventListener('click',()=>set(b.textContent)));
+  $('#pPlay').addEventListener('click',()=>playScale(sc,i=>{if(i>=0){showScale(st,sc,i);kb.flash(sc[i].m)}else showScale(st,sc)}));
+  $('#pBuild').addEventListener('click',()=>{kb.clear();kb.mark(sc[0].m,'root');st.render([sNote(sc[0],{label:sc[0].name})]);$('#pBig').textContent='Your turn';$('#pSub').textContent=`start on ${sc[0].name}: next is a whole step`;
+    ex=tapExercise(kb,sc.slice(1).map(n=>n.m),i=>{tone(sc[i].m,.5);kb.mark(sc[i].m,'note');st.render(sc.slice(0,i+1).map(n=>sNote(n,{label:n.name})));$('#pSub').textContent=i<7?`next: a ${STEPW[i+1]==='W'?'whole':'half'} step`:''},
+      ()=>{$('#pBig').textContent='Built it!';X().built=true;check()},(m,w)=>{$('#pSub').textContent=`not ${nm(m,false)} — the next step is a ${STEPW[sc.findIndex(n=>n.m===w)]==='W'?'whole':'half'} step`})});
+  function check(){const n=Object.keys(X().roots||{}).length;playStatus([['explore 5 roots',n>=5,`${Math.min(n,5)}/5`],['build one yourself',!!X().built]])}
+  set('C');
+})();
+
+/* TEST */
+cdTest({
+  types:{formula:'The formula',degree:'Scale degrees',acc:'Sharps & flats',spell:'Spelling'},
+  queue:['formula','formula','formula','degree','degree','degree','acc','acc','acc','spell','spell','spell'],
+  gen(type){
+    if(type==='formula'){const i=rand(1,7);return{prompt:`In W W H W W W H, what is step ${i} (from degree ${i} to ${i+1})?`,choices:['Whole step','Half step'],answer:STEPW[i]==='W'?'Whole step':'Half step',explain:`Steps: W W H W W W H. The half steps are 3→4 and 7→8.`}}
+    if(type==='degree'){const r=pick(['C','G','D','F','B♭','A','E♭','E']),sc=spell(r,MAJ),d=rand(2,7),a=sc[d-1].name;const opts=shuffle([a,...shuffle(sc.slice(0,7).map(n=>n.name).filter(x=>x!==a)).slice(0,3)]);
+      return{prompt:`What is degree ${d} of ${r} major?`,choices:opts,answer:a,after:()=>playScale(sc.slice(0,d)),explain:`${r} major: ${sc.slice(0,7).map((n,i)=>(i+1)+'='+n.name).join(' ')}.`}}
+    if(type==='acc'){const r=pick(['G','D','A','E','F','B♭','E♭','A♭']),sc=spell(r,MAJ),accs=sc.slice(0,7).filter(n=>n.acc).map(n=>n.name);const a=accs.join(' ');
+      const fake=()=>{const t=accs[0].includes('♯')?'♯':'♭';return shuffle(LET7).slice(0,accs.length).map(x=>x+t).join(' ')};const opts=[a];let g=0;while(opts.length<4&&g++<50){const f=fake();if(!opts.includes(f))opts.push(f)}
+      return{prompt:`Which accidentals does ${r} major need?`,choices:shuffle(opts),answer:a,explain:`${r} major: ${sc.map(n=>n.name).join(' ')}.`}}
+    const r=pick(['D','A','B♭','E♭','E','F']),sc=spell(r,MAJ),good=sc.map(n=>n.name).join(' ');
+    const bad1=sc.map(n=>isBlack(n.m)?(n.acc.includes('♯')?flatName(n.m):sharpName(n.m)):n.name).join(' ');
+    const bad2=sc.map((n,i)=>i===3?nm(n.m+1,false):n.name).join(' ');const bad3=sc.map((n,i)=>i===2?(n.a?n.L:n.name+'♯'):n.name).join(' ');
+    return{prompt:`Which is ${r} major, spelled correctly?`,choices:shuffle([...new Set([good,bad1,bad2,bad3])]),answer:good,explain:`W W H W W W H, each letter once: ${good}.`};
+  }});
+
+/* APPLY */
+function checkApply(){applyStatus('#aStat',[['build 3 scales',(X().b||[]).length>=3,`${(X().b||[]).length}/3`],['play "Joy to the World"',!!X().joy]])}
+(function(){const R=['D','B♭','E'];let sc,ex;const st=scaleStaff($('#stB'));
+  const kb=makeKeyboard($('#kbB'),{start:60,end:84,labels:'letters',minKeyW:28,centerOn:66,onPress:m=>{if(ex)ex.press(m)}});
+  $('#bRoots').innerHTML=R.map(r=>`<button class="cd-button small">${r} major</button>`).join('');
+  function start(r){sc=spell(r,MAJ);kb.clear();st.render([]);$$('#bRoots .cd-button').forEach(x=>x.classList.toggle('is-on',x.textContent.startsWith(r+' ')));$('#bStat').textContent=`Tap ${sc[0].name} to start`;
+    ex=tapExercise(kb,sc.map(n=>n.m),i=>{tone(sc[i-1].m,.5);kb.mark(sc[i-1].m,'note');st.render(sc.slice(0,i).map(n=>sNote(n,{label:n.name})));$('#bStat').textContent=i<8?`${i}/8 · next: ${STEPW[i]==='W'?'whole':'half'} step`:''},
+      ()=>{X().b=X().b||[];if(!X().b.includes(r))X().b.push(r);checkApply();$('#bStat').innerHTML=`<span class="ok">✓ ${r} major: ${sc.map(n=>n.name).join(' ')}</span>`;playScale(sc)},
+      (m,w)=>{const i=sc.findIndex(n=>n.m===w);$('#bStat').textContent=i===0?`start on ${sc[0].name}`:`not ${nm(m,false)} — you need a ${STEPW[i]==='W'?'whole':'half'} step up from ${sc[i-1].name}`})}
+  $$('#bRoots .cd-button').forEach((b,i)=>b.addEventListener('click',()=>start(R[i])));start('D');
+})();
+(function(){const sc=spell('D',MAJ).slice().reverse();const BEATS=[1.5,.5,1.5,.5,3,1,2,4];let i=0;const st=makeStaff($('#stJ'),{clef:'treble',grow:true,width:520,step:46,labels:true,minScale:.85});
+  function draw(hi){st.render(sc.map((n,j)=>sNote(n,{label:j<i||hi!=null?n.name:'',cls:hi===j?'cur':j<i?'good':j===i&&hi==null?'cur':''})));$('#jStat').innerHTML=i>=8?'<span class="ok">✓ Played it</span>':`Note ${i+1} of 8`}
+  const kb=makeKeyboard($('#kbJ'),{start:60,end:76,labels:'letters',minKeyW:30,centerOn:68,onPress:m=>{if(i>=8)return;if(m===sc[i].m){kb.mark(m,'good');setTimeout(()=>kb.mark(m,null),250);i++;draw();if(i>=8){X().joy=true;checkApply();playSeq(sc.map((n,j)=>({m:n.m,beats:BEATS[j]})),.32,k=>draw(k>=0?k:null))}}else{kb.mark(m,'bad');setTimeout(()=>kb.mark(m,null),300);$('#jStat').textContent=`That was ${nm(m)}. Next is ${sc[i].name}.`}}});
+  $('#jHear').addEventListener('click',()=>playSeq(sc.map((n,j)=>({m:n.m,beats:BEATS[j]})),.32,k=>draw(k>=0?k:null)));
+  $('#jReset').addEventListener('click',()=>{i=0;draw()});if(X().joy)i=8;draw();checkApply();
+})();
+
+/* NEXT */
+function renderNextStatus(){cdNextStatus('Lesson 2.2')}
+$('#nMaj').addEventListener('click',()=>{playScale(spell('C',MAJ));$('#nMsg').textContent='C D E F G A B C — bright'});
+$('#nMin').addEventListener('click',()=>{playScale(spell('C',NMIN));$('#nMsg').textContent='C D E♭ F G A♭ B♭ C — darker'});
+cdReset();goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>

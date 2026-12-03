@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 6.2: Intervals as Shapes</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 6 · Fretboard Mastery · Lesson 6.2</p>
+<h1>Intervals as Shapes</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle;
+/* ---- Level 6 fretboard tools ---- strings: 0 = high E ... 5 = low E */
+var OP=G.OPEN,SN=["high E","B","G","D","A","low E"];
+function pc(m){return((m%12)+12)%12}
+var NM=["C","C♯","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
+function nm(m){return NM[pc(m)]}
+var KEYS=["C","G","D","A","E","F","B♭"],KPC={C:0,"C♯":1,D:2,"E♭":3,E:4,F:5,"F♯":6,G:7,"A♭":8,A:9,"B♭":10,B:11};
+var COL={R:"#c1121f",3:"#2f6fb0",b3:"#2f6fb0",5:"#2e8b57",b5:"#2e8b57","#5":"#2e8b57",7:"#7b4bb0",b7:"#7b4bb0",n:"#5b5248",hi:"#e5303a",ok:"#2f8f4e"};
+var DEG={0:"R",1:"♭2",2:"2",3:"♭3",4:"3",5:"4",6:"♭5",7:"5",8:"♭6",9:"6",10:"♭7",11:"7"};
+function degCol(d){return d==="R"?COL.R:/3/.test(d)?COL[3]:/5/.test(d)?COL[5]:/7/.test(d)?COL[7]:COL.n}
+function pluck(m,d,w){if(w)setTimeout(function(){G.pluck(G.hz(m),d||.9)},w*1000);else G.pluck(G.hz(m),d||.9)}
+/* Draw a fretboard with marks: list of {s,f,c,t} */
+function board(host,o){o=o||{};var fb=G.fretboard(host,{frets:o.frets||12,strings:o.strings,minW:o.minW,onTap:o.onTap});fb.show=function(list){fb.clear();(list||[]).forEach(function(p){fb.mark(p.s,p.f,p.c||COL.hi,p.t||"")})};fb.scrollTo=function(fr){var w=fb.el,N=o.frets||12;function go(){if(w&&w.scrollWidth>w.clientWidth)w.scrollTo({left:Math.max(0,w.scrollWidth*(fr/(N+1))-w.clientWidth/2),behavior:"smooth"})}go();requestAnimationFrame(go);setTimeout(go,400)};if(o.marks)fb.show(o.marks);return fb}
+/* All positions of a pitch class in a fret range */
+function where(p,lo,hi,strs){var out=[];(strs||[0,1,2,3,4,5]).forEach(function(s){for(var f=lo;f<=hi;f++)if(pc(OP[s]+f)===p)out.push({s:s,f:f})});return out}
+/* Walk up a scale (pitch classes, root first) placing n notes per string from a starting midi on low E */
+function walk(scale,startM,per){var all=[];for(var m=startM;m<startM+40;m++)if(scale.indexOf(pc(m))>=0)all.push(m);var out=[],k=0;[5,4,3,2,1,0].forEach(function(s){for(var i=0;i<per;i++){var m=all[k++];out.push({s:s,f:m-OP[s],m:m})}});return out}
+/* Pentatonic / 3nps position: key pc, scale intervals, position number (1-based) */
+function position(key,ints,pos,per){var scale=ints.map(function(i){return(key+i)%12}),r=(key-4+12)%12,root=40+r,all=[];for(var m=root;m<root+30;m++)if(scale.indexOf(pc(m))>=0)all.push(m);var st=all[pos-1];var pts=walk(scale,st,per);var mn=Math.min.apply(null,pts.map(function(p){return p.f}));if(mn>=12)pts=walk(scale,st-12,per);if(minF(pts)<0)pts=walk(scale,st+12,per);
+ return pts.map(function(p){var d=DEG[pc(p.m-key)];return{s:p.s,f:p.f,m:p.m,d:d,c:degCol(d),t:d}})}
+function playLine(pts,o){o=o||{};var gap=o.gap||.22;pts.forEach(function(p,i){pluck(p.m||OP[p.s]+p.f,.6,i*gap)});return pts.length*gap+.4}
+function strumPts(pts,o){o=o||{};var arr=pts.slice().sort(function(a,b){return b.s-a.s});arr.forEach(function(p,i){pluck(OP[p.s]+p.f,1.6,(o.when||0)+i*.03)});return 1.8}
+function minF(pts){return Math.min.apply(null,pts.map(function(p){return p.f}))}
+var FCSS='<style>.g-leg{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;font:700 12px/1 monospace}.g-leg span{display:inline-flex;align-items:center;gap:6px}.g-leg i{width:14px;height:14px;border-radius:50%;display:inline-block}.g-big{font:700 18px/1.6 var(--font-mono,monospace)}</style>';
+function legend(items){return'<div class="g-leg">'+items.map(function(x){return'<span><i style="background:'+x[1]+'"></i>'+x[0]+"</span>"}).join("")+"</div>"}
+/* Compare-style step: done when every button has been pressed */
+function compare(c,pairs,after,host){var did={},r=h("div",{class:"g-row"});(host||c.el).appendChild(r);pairs.forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){var dur=x[1]()||0;did[i]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length===pairs.length&&!c.isDone())setTimeout(function(){if(c.isDone())return;if(after)c.say(after,"good");c.done()},Math.min(3500,Math.max(300,dur*1000)))});r.appendChild(b)});return r}
+/* Tap task on a board: need n correct taps; check(s,f,m) returns true/false/"dup" */
+function tapTask(c,fb,o){var got=0,seen={};return function(s,f,m){var k=s+":"+f;if(seen[k])return;var ok=o.check(s,f,m);if(ok){seen[k]=1;got++;fb.mark(s,f,COL.ok,o.label?o.label(s,f,m):nm(m));if(o.onRight)o.onRight(got);if(got>=o.need&&!c.isDone()){c.say(o.doneText||"<div class='v'>Nice</div>","good");c.done()}}else{fb.mark(s,f,"#7a1a12","✕",500);c.say(o.miss||"<p>Not that one. Try again.</p>","bad")}}}
+
+var IV=[["Major 2nd",2],["Minor 3rd",3],["Major 3rd",4],["Perfect 4th",5],["Tritone",6],["Perfect 5th",7],["Major 6th",9],["Minor 7th",10],["Octave",12]];
+/* positions of root+semis near the root: same string or up to 2 strings higher, within 4 frets */
+function near(rs,rf,semis){var m=OP[rs]+rf+semis,out=[];for(var s=rs;s>=Math.max(0,rs-2);s--){var f=m-OP[s];if(f>=0&&f<=15&&Math.abs(f-rf)<=4)out.push({s:s,f:f})}return out}
+function shape(rs,rf,semis,lab){return[{s:rs,f:rf,c:COL.R,t:"R"}].concat(near(rs,rf,semis).map(function(p){return{s:p.s,f:p.f,c:COL[5],t:lab}}))}
+function ab(n){return{"Major 2nd":"2","Minor 3rd":"♭3","Major 3rd":"3","Perfect 4th":"4","Tritone":"♭5","Perfect 5th":"5","Major 6th":"6","Minor 7th":"♭7","Octave":"8"}[n]}
+
+G.lesson({id:"6-2",v:1,
+ terms:{
+  intervalshape:{t:"Interval shape",d:"The fixed finger pattern for an interval on the guitar. Because the strings are tuned evenly (mostly in 4ths), a shape works in any key: move it and the interval stays the same."},
+  bshift:{t:"B-string shift",d:"The G and B strings are a major 3rd apart instead of a perfect 4th, so any shape that crosses from the G string to the B string moves up one fret."},
+  powerchord:{t:"Power chord",d:"A two-note chord of a root and a perfect 5th (often with the octave added), written like E5 or A5. Neither major nor minor; the backbone of rock guitar."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Distances you can see",
+  html:FCSS+"<p>On a piano, intervals look different in every key. On a guitar they don't: every interval is a <b>shape</b> you can slide anywhere. Learn a handful of shapes and you can build any scale, chord or melody by sight.</p><p><b>In this lesson you'll learn:</b></p><ul><li>interval <b>shapes</b> on one and two strings</li><li>the <b>B-string shift</b></li><li>naming intervals by their shape</li><li>the <b>power chord</b></li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"The basic shapes",terms:["intervalshape"],need:true,needText:"Try 5 intervals to go on.",
+  html:FCSS+"<p>The root (red) is C on the A string, fret 3. Each button shows where an interval above it lives, on the same string or the next two. Key shapes from a root on the low E, A or D string:</p><ul><li><b>Perfect 4th</b>: next string, same fret.</li><li><b>Perfect 5th</b>: next string, two frets up.</li><li><b>Major 3rd</b>: next string, one fret <i>down</i>.</li><li><b>Octave</b>: two strings up, two frets up.</li></ul>",
+  task:"Press at least 5 interval buttons and watch the shapes.",
+  build:function(c){var r=h("div",{class:"g-row"}),did={};c.el.appendChild(r);var fb=board(c.el,{marks:[{s:4,f:3,c:COL.R,t:"R"}]});fb.scrollTo(3);
+   IV.forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},x[0]);b.addEventListener("click",function(){var sh=shape(4,3,x[1],ab(x[0]));fb.show(sh);pluck(48);pluck(48+x[1],1,.5);did[x[0]]=1;if(Object.keys(did).length>=5&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Tap the interval",need:true,needText:"Get 5 right to go on.",
+  html:FCSS+"<p>Use the shapes. Any correct spot counts: the same string or a higher one.</p>",
+  task:"Tap the interval above the red root. Get 5 right.",
+  build:function(c){var host=h("div"),info=h("p",{class:"g-big"});c.el.appendChild(info);c.el.appendChild(host);var n=0;
+   function round(){host.innerHTML="";var rs=pick([5,4]),rf=pick([2,3,5,7]),iv=pick(IV.filter(function(x){return x[1]>=3})),rm=OP[rs]+rf;info.textContent=iv[0]+" above "+nm(rm)+" · "+n+" of 5";
+    var fb=board(host,{marks:[{s:rs,f:rf,c:COL.R,t:"R"}],onTap:function(s,f,m){if(m===rm+iv[1]&&s<=rs){fb.mark(s,f,COL.ok,ab(iv[0]));n++;if(n>=5&&!c.isDone()){c.say("<div class='v'>Shape master</div><p>Shapes stay the same in every key.</p>","good");c.done();info.textContent="Done: 5 of 5"}else{c.say("<p>Right: "+nm(rm+iv[1])+".</p>","good");setTimeout(round,900)}}else c.say("<p>That's "+nm(m)+". Look for the "+iv[0].toLowerCase()+" shape.</p>","bad")}});fb.scrollTo(rf)}round()}},
+
+ {sec:"learn",kind:"explain",title:"The B-string shift",terms:["bshift"],need:true,needText:"Play both to go on.",
+  html:FCSS+"<p>Every other pair of neighboring strings is a <b>perfect 4th</b> apart. The <b>G and B</b> strings are only a <b>major 3rd</b> apart. So whenever a shape crosses from G to B, move the upper note <b>one fret higher</b>.</p><p>Compare a perfect 5th from the D string (two frets up) with one from the G string (three frets up).</p>",
+  task:"Hear both 5ths and compare the shapes.",
+  build:function(c){var fb=board(c.el,{marks:[{s:3,f:5,c:COL.R,t:"R"},{s:2,f:7,c:COL[5],t:"5"},{s:2,f:9,c:COL.R,t:"R"},{s:1,f:12,c:COL[5],t:"5"}]});fb.scrollTo(8);
+   compare(c,[["D string: G → D (+2 frets)",function(){pluck(55);pluck(62,1,.5);return 1.4}],["G string: E → B (+3 frets)",function(){pluck(64);pluck(71,1,.5);return 1.4}]],"<p>Same interval, one fret further on the B string. That one exception is why some shapes look different on the top strings.</p>")}},
+
+ {sec:"learn",kind:"try",title:"Name the shape",need:true,needText:"Get 5 right to go on.",
+  html:FCSS+"<p>Red is the root, green the other note. Name the interval from its shape. (These are on the low strings, so no B-string shift.)</p>",
+  task:"Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var rs=pick([5,4]),rf=pick([3,5,7]),iv=pick(IV),ps=near(rs,rf,iv[1]),p=ps.length?pick(ps):{s:rs,f:rf+iv[1]},ch=[iv[0]];while(ch.length<4){var x=pick(IV)[0];if(ch.indexOf(x)<0)ch.push(x)}
+   return{q:"What interval is this shape?",visual:function(el){var fb=board(el,{marks:[{s:rs,f:rf,c:COL.R,t:"R"},{s:p.s,f:p.f,c:COL[5],t:"?"}]});fb.scrollTo(rf)},play:function(){pluck(OP[rs]+rf);pluck(OP[rs]+rf+iv[1],1,.5)},playLabel:"Hear it",choices:ch,answer:iv[0],why:"That's the "+iv[0].toLowerCase()+" shape: "+iv[1]+" half steps.",hint:"Next string same fret = 4th; +2 = 5th; −1 = major 3rd."}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"From a root on the A string, the next string at the same fret is a…",choices:["perfect 4th","perfect 5th","major 3rd"],answer:"perfect 4th",why:"Strings are tuned in 4ths.",hint:"Tuning."},
+   {q:"A shape crossing from the G to the B string must move…",choices:["up one fret","down one fret","nowhere"],answer:"up one fret",why:"G–B is a 3rd, not a 4th.",hint:"The B-string shift."},
+   {q:"Next string, two frets up (from low E) is a…",choices:["perfect 5th","major 6th","minor 3rd"],answer:"perfect 5th",why:"5 + 2 = 7 half steps.",hint:"Power chord."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["intervalshape","bshift","powerchord"],
+  html:"<ul class='check'><li>Every interval is a movable <b>shape</b>.</li><li>Next string: same fret = 4th, +2 = 5th, −1 = major 3rd, −2 = minor 3rd.</li><li>Two strings up, +2 = octave.</li><li>Crossing <b>G → B</b>, add one fret.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Interval explorer",
+  html:FCSS+"<p>Tap any fret to set the root, then pick an interval to see its shapes.</p>",
+  task:"<ul class='g-todo'><li>Set a root on the G string and look at the 5th. Spot the shift.</li><li>Compare the major 3rd and minor 3rd shapes.</li></ul>",
+  build:function(c){var r=h("div",{class:"g-row"}),root={s:4,f:3},cur=IV[5];c.el.appendChild(r);var fb=board(c.el,{frets:15,onTap:function(s,f){root={s:s,f:f};draw()}});
+   function draw(){fb.show(shape(root.s,root.f,cur[1],ab(cur[0])));pluck(OP[root.s]+root.f);pluck(OP[root.s]+root.f+cur[1],1,.5)}
+   IV.forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},x[0]);b.addEventListener("click",function(){cur=x;draw()});r.appendChild(b)});fb.show(shape(4,3,7,"5"))}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function sq(){var rs=pick([5,4]),rf=pick([3,5]),iv=pick(IV),ps=near(rs,rf,iv[1]),p=ps.length?ps[0]:{s:rs,f:rf+iv[1]},ch=[iv[0]];while(ch.length<4){var x=pick(IV)[0];if(ch.indexOf(x)<0)ch.push(x)}return{q:"What interval is this shape?",visual:function(el){board(el,{marks:[{s:rs,f:rf,c:COL.R,t:"R"},{s:p.s,f:p.f,c:COL[5],t:"?"}]})},choices:ch,answer:iv[0],why:iv[1]+" half steps."}}
+   G.test(c,{n:8,pass:6,gen:[sq,sq,sq,sq],bank:[
+    {q:"Next string, one fret down (from low E or A) is a…",choices:["major 3rd","minor 3rd","perfect 4th"],answer:"major 3rd",why:"5 − 1 = 4 half steps."},
+    {q:"The octave shape from the low E string is…",choices:["two strings up, two frets up","one string up, same fret","two strings up, three frets down"],answer:"two strings up, two frets up",why:"12 half steps."},
+    {q:"Which two strings are a major 3rd apart?",choices:["G and B","A and D","D and G"],answer:"G and B",why:"The odd pair."},
+    {q:"A power chord contains…",choices:["root, 5th (and octave)","root, 3rd, 5th","root and 3rd"],answer:"root, 5th (and octave)",why:"No 3rd, so neither major nor minor."},
+    {q:"Moving one fret along a string changes the pitch by…",choices:["a half step","a whole step","a 4th"],answer:"a half step",why:"One fret = one half step."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: power chords",need:true,needText:"Finish both tasks to go on.",
+  html:FCSS+"<p>The <b>power chord</b> is a root, a 5th and an octave. It's the sound of rock, punk and metal, and it's built entirely from two shapes you just learned.</p>",
+  task:"",
+  build:function(c){var steps=["Tap the 5th above the A-string root.","Tap the octave."],st=0;c.todo(steps,0);var fb=board(c.el,{marks:[{s:4,f:5,c:COL.R,t:"R"}],onTap:function(s,f,m){if(st===0&&s===3&&f===7){fb.mark(s,f,COL[5],"5");st=1;c.todo(steps,1)}else if(st===1&&s===2&&f===7){fb.mark(s,f,COL.R,"R");st=2;c.todo(steps,2);[[40,47,52],[43,50,55],[45,52,57],[40,47,52]].forEach(function(ch,i){ch.forEach(function(m,j){pluck(m,.5,.3+i*.5+j*.015)})});c.say("<div class='v'>D5</div><p>Slide that three-note shape anywhere: E5, G5, A5… Every rock riff you know starts here.</p>","good");c.done()}else c.say(st===0?"<p>Next string, two frets up.</p>":"<p>Two strings up, two frets up from the root.</p>","bad")}});fb.scrollTo(5)}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 6.2 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>see intervals as movable shapes</li><li>adjust for the B-string shift</li><li>name intervals by sight</li><li>play power chords anywhere</li></ul><p style='margin-top:14px'><b>Next, Lesson 6.3:</b> triads on string sets.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

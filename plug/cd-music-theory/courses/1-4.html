@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.4 — Sharps, Flats &amp; Enharmonics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cd-course.css?v=1.1.0">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/keyboard-fretboard-map/" target="_top">← Lesson 1.3</a> · Castle Danger Music Company · Level 1 Foundations · Lesson 1.4 of 34</div>
+  <h1>Sharps, Flats<br>&amp; Enharmonics</h1>
+  <p class="lead">Time for the black keys. Learn what a sharp and a flat do, why every black key has two names, and how to read accidentals on the staff.</p>
+
+  <nav class="parts" id="parts" aria-label="Lesson parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Lesson progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+
+    <div class="lesson" data-l="0">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 1 of 5</div>
+          <h3>Sharp ♯ — up a half step</h3>
+          <p>A <b>sharp (♯)</b> raises a note by one half step: the very next key to the right. C♯ is the black key just right of C.</p>
+          <p class="muted">Tap a white key, then press ♯ to see where it lands.</p>
+        </div>
+        <div class="panel"><div id="kb0"></div></div>
+        <div class="readout"><span class="big" id="l0Big">Tap a white key</span><span class="sub" id="l0Sub"></span></div>
+        <div class="row"><button class="cd-button big" id="l0Sharp">♯ Sharp it</button></div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="1">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 2 of 5</div>
+          <h3>Flat ♭ — down a half step</h3>
+          <p>A <b>flat (♭)</b> lowers a note by one half step: the very next key to the left. B♭ is the black key just left of B.</p>
+          <p class="muted">Tap a white key, then press ♭.</p>
+        </div>
+        <div class="panel"><div id="kb1"></div></div>
+        <div class="readout"><span class="big" id="l1Big">Tap a white key</span><span class="sub" id="l1Sub"></span></div>
+        <div class="row"><button class="cd-button big" id="l1Flat">♭ Flat it</button></div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="2">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 3 of 5</div>
+          <h3>Two names, one key</h3>
+          <p>The black key between C and D is C raised <b>and</b> D lowered, so it's both <b>C♯</b> and <b>D♭</b>. Two names for the same sound are called <b>enharmonics</b>.</p>
+          <p class="muted">Tap any black key. Both spellings appear on the staff: one on C's spot with a sharp, one on D's spot with a flat.</p>
+        </div>
+        <div class="panel"><div id="kb2"></div></div>
+        <div class="panel staffbox" id="st2"></div>
+        <div class="readout"><span class="big" id="l2Big">Tap a black key</span><span class="sub" id="l2Sub"></span></div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="3">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 4 of 5</div>
+          <h3>Sharps on white keys</h3>
+          <p>Where there's no black key between two letters, a sharp or flat lands on a white key. <b>E♯ is F</b>, <b>F♭ is E</b>, <b>B♯ is C</b> and <b>C♭ is B</b>. Rare, but real: you'll meet them in some keys.</p>
+        </div>
+        <div class="panel"><div id="kb3"></div></div>
+        <div class="panel staffbox" id="st3"></div>
+        <div class="readout"><span class="big" id="l3Big">Pick one</span><span class="sub" id="l3Sub"></span></div>
+        <div class="row">
+          <button class="cd-button small" data-we="64,1">E♯</button>
+          <button class="cd-button small" data-we="65,-1">F♭</button>
+          <button class="cd-button small" data-we="71,1">B♯</button>
+          <button class="cd-button small" data-we="72,-1">C♭</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="4">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 5 of 5</div>
+          <h3>Accidentals on the staff</h3>
+          <p>On the staff, the sign goes <b>before</b> the note, on the same line or space. It lasts until the end of the measure. A <b>natural (♮)</b> cancels it and sends the note back to its white key.</p>
+          <p class="muted">Pick a note, then add ♯, ♭ or ♮ and listen.</p>
+        </div>
+        <div class="row" id="l4Notes"></div>
+        <div class="panel staffbox" id="st4"></div>
+        <div class="readout"><span class="big" id="l4Big">—</span><span class="sub" id="l4Sub"></span></div>
+        <div class="row">
+          <button class="cd-button" data-acc="♯">♯ Sharp</button>
+          <button class="cd-button" data-acc="♭">♭ Flat</button>
+          <button class="cd-button" data-acc="♮">♮ Natural</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">Spelling sandbox. Every key you play is written on the staff, spelled the way you choose.</p>
+    <div class="stack">
+      <div class="row">
+        <button class="cd-button is-on" id="pSharps">Spell with ♯</button>
+        <button class="cd-button" id="pFlats">Spell with ♭</button>
+        <button class="cd-button small" id="pClear">Clear</button>
+        <button class="cd-button small" id="pPlay">▶ Play it</button>
+      </div>
+      <div class="panel staffbox scroll" id="stP"></div>
+      <div class="panel"><div id="kbP"></div></div>
+      <div class="readout"><span class="big" id="pBig">—</span><span class="sub" id="pSub">tap a key</span></div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div>
+        <h3>12 questions · pass at 80%</h3>
+        <p>Raise and lower notes, name black keys both ways, spot enharmonics, and read accidentals on the staff.</p>
+        <p class="muted" style="margin:0">Miss one and a similar question comes back later.</p>
+      </div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3>
+      <div id="tArea"></div>
+      <div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end">
+        <div class="scorebig" id="tPct">0%</div>
+        <div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div>
+      </div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Put every key to work.</p>
+    <div class="stack">
+      <div class="card stack">
+        <div>
+          <h3>1 · The chromatic scale</h3>
+          <p class="muted">Play all 12 keys in a row, black and white, from C4 up to C5. Going up, musicians spell with sharps. Then come back down: going down, they spell with flats.</p>
+        </div>
+        <div class="panel staffbox scroll" id="stC"></div>
+        <div class="panel"><div id="kbC"></div></div>
+        <div class="row"><span class="status" id="cStat"></span><button class="cd-button small" id="cReset">Start over</button></div>
+      </div>
+      <div class="card stack">
+        <div>
+          <h3>2 · Read "Für Elise"</h3>
+          <p class="muted">The opening of Beethoven's piano piece (1810) rocks between E and D♯. Read it off the treble staff and play it, one note at a time.</p>
+        </div>
+        <div class="panel staffbox scroll" id="stE"></div>
+        <div class="panel"><div id="kbE"></div></div>
+        <div class="row"><button class="cd-button small" id="eHear">▶ Hear it</button><button class="cd-button small" id="ePeek" aria-pressed="false">Peek at letters</button><button class="cd-button small" id="eReset">Start over</button><span class="status" id="eStat"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>You can now</h3>
+        <ul class="check">
+          <li>Raise a note with ♯ and lower it with ♭</li>
+          <li>Give every black key both of its names</li>
+          <li>Spot white-key enharmonics: E♯ F♭ B♯ C♭</li>
+          <li>Read ♯ ♭ ♮ on the staff</li>
+          <li>Play and spell the chromatic scale both ways</li>
+        </ul>
+        <p class="status" id="nextStatus" style="margin:14px 0 0"></p>
+      </div>
+      <div class="card stack">
+        <div>
+          <div class="caption">Coming up · Lesson 1.5</div>
+          <h3>Rhythm basics</h3>
+          <p class="muted">You know which notes. Next: when, and for how long. Start the beat and tap along.</p>
+        </div>
+        <div class="row"><button class="cd-button is-on" id="nGo">▶ Start the beat</button><button class="cd-button big" id="nTap">TAP</button></div>
+        <p class="status" id="nMsg" style="margin:0">Tap on each click</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <a class="cd-button big is-on" href="/music-theory/rhythm-basics/" target="_top">Start Lesson 1.5 →</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 1.4</div>
+</div>
+
+<script>window.CD_COURSE={"key": "cd-theory-course-1-4", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "spelled": 0, "play": false, "test": false, "best": 0, "apply": false, "chromUp": false, "chromDown": false, "elise": false, "next": false}};</script>
+<script src="cd-course.js?v=1.1.0"></script>
+<script>
+/* =============== LEARN =============== */
+cdLessons(['Sharp','Flat','Enharmonics','White-key ♯♭','On the staff']);
+
+/* L1 / L2: raise and lower */
+function shiftLesson(kbId,btnId,bigId,subId,dir){
+  let base=null;
+  const kb=makeKeyboard($('#'+kbId),{start:60,end:72,labels:'letters',minKeyW:36,height:150,onPress:m=>{
+    if(isBlack(m)){$('#'+bigId).textContent=dir>0?sharpName(m):flatName(m);$('#'+subId).textContent='tap a white key to start';return}
+    base=m;kb.clear();kb.mark(m,'root');$('#'+bigId).textContent=nm(m,false);$('#'+subId).textContent=`now press ${dir>0?'♯':'♭'}`}});
+  $('#'+btnId).addEventListener('click',()=>{if(base==null){base=dir>0?60:71;kb.mark(base,'root')}
+    const t=base+dir;if(t<60||t>72){$('#'+subId).textContent='off the edge — pick another key';return}
+    kb.clear();kb.mark(base,'root');kb.mark(t,'note');tone(base,.5,0);tone(t,.7,.5);setTimeout(()=>kb.flash(t),500);
+    const L=NAMES[pc(base)],name=L+(dir>0?'♯':'♭');
+    $('#'+bigId).textContent=`${L} → ${name}`;
+    $('#'+subId).textContent=isBlack(t)?`one key ${dir>0?'right':'left'}: the black key`:`no black key there, so ${name} lands on the white key ${NAMES[pc(t)]}`});
+}
+shiftLesson('kb0','l0Sharp','l0Big','l0Sub',1);
+shiftLesson('kb1','l1Flat','l1Big','l1Sub',-1);
+
+/* L3 enharmonics */
+(function(){
+  const st=makeStaff($('#st2'),{clef:'treble',width:360});
+  const kb=makeKeyboard($('#kb2'),{start:60,end:72,labels:'letters',blackLabels:true,minKeyW:36,height:150,onPress:m=>{
+    if(!isBlack(m)){st.render([{m,cls:'cur',label:nm(m,false),x:200}]);$('#l2Big').textContent=nm(m,false);$('#l2Sub').textContent='white keys usually go by one name';return}
+    st.render([{m,cls:'cur',x:130,acc:'♯',label:sharpName(m)},{m,dn:dnOf(m)+1,cls:'note',x:255,acc:'♭',label:flatName(m)}]);
+    $('#l2Big').textContent=`${sharpName(m)} = ${flatName(m)}`;$('#l2Sub').textContent=`${NAMES[pc(m-1)]} raised, or ${NAMES[pc(m+1)]} lowered — same key`}});
+  kb.setLabels('letters');for(const k in kb.keys){if(isBlack(+k))kb.keys[k].querySelector('.kl').textContent=''}
+  st.render([]);
+})();
+
+/* L4 white-key enharmonics */
+(function(){
+  const st=makeStaff($('#st3'),{clef:'treble',width:360});
+  const kb=makeKeyboard($('#kb3'),{start:60,end:72,labels:'letters',minKeyW:36,height:140,interactive:false});
+  st.render([]);
+  $$('[data-we]').forEach(b=>b.addEventListener('click',()=>{const[w,d]=b.dataset.we.split(',').map(Number);const t=w+d,L=NAMES[pc(w)],acc=d>0?'♯':'♭';
+    st.render([{m:t,dn:dnOf(w),cls:'cur',acc,label:L+acc,x:140},{m:t,cls:'note',label:NAMES[pc(t)],x:260}]);
+    kb.clear();kb.mark(w,'note');kb.mark(t,'root');tone(t);
+    $('#l3Big').textContent=`${L}${acc} = ${NAMES[pc(t)]}`;$('#l3Sub').textContent=`no black key between ${d>0?L+' and '+NAMES[pc(t)]:NAMES[pc(t)]+' and '+L}, so the half step lands on a white key`}));
+})();
+
+/* L5 accidentals on the staff */
+(function(){
+  const NOTES=[62,64,65,67,69,71];let base=65,acc='';
+  const st=makeStaff($('#st4'),{clef:'treble',width:360,single:true});
+  $('#l4Notes').innerHTML=NOTES.map(m=>`<button class="cd-button small" data-n="${m}">${nm(m,false)}</button>`).join('');
+  function draw(){const off=acc==='♯'?1:acc==='♭'?-1:0,m=base+off;
+    st.render([{m,dn:dnOf(base),acc:acc,cls:'cur',label:NAMES[pc(base)]+(acc==='♮'?'':acc)}]);tone(m);
+    $('#l4Big').textContent=NAMES[pc(base)]+(acc==='♮'?'':acc);
+    $('#l4Sub').textContent=acc==='♯'?'sign before the note: up a half step':acc==='♭'?'sign before the note: down a half step':acc==='♮'?'natural: back to the plain white key':'no sign: the plain note';
+    $$('#l4Notes .cd-button').forEach(b=>b.classList.toggle('is-on',+b.dataset.n===base))}
+  $$('#l4Notes .cd-button').forEach(b=>b.addEventListener('click',()=>{base=+b.dataset.n;acc='';draw()}));
+  $$('[data-acc]').forEach(b=>b.addEventListener('click',()=>{acc=b.dataset.acc;draw()}));
+  st.render([{m:base,cls:'plain'}]);
+})();
+
+/* =============== PLAY =============== */
+(function(){
+  let flats=false,written=[];
+  const st=makeStaff($('#stP'),{clef:'treble',grow:true,width:520,step:46,labels:true,minScale:.8});
+  function spelled(m){return isBlack(m)?(flats?{m,dn:dnOf(m)+1,acc:'♭',label:flatName(m)}:{m,acc:'♯',label:sharpName(m)}):{m,label:NAMES[pc(m)]}}
+  function draw(cur){st.render(written.map((m,i)=>Object.assign(spelled(m),{cls:i===cur?'cur':''})));const sc=$('#stP');sc.scrollLeft=sc.scrollWidth}
+  const kb=makeKeyboard($('#kbP'),{start:60,end:79,labels:'letters',minKeyW:32,height:150,onPress:m=>{
+    written.push(m);if(written.length>16)written.shift();draw(written.length-1);
+    $('#pBig').textContent=isBlack(m)?`${sharpName(m)} / ${flatName(m)}`:NAMES[pc(m)];
+    $('#pSub').textContent=isBlack(m)?`written as ${flats?flatName(m):sharpName(m)}`:'white key';
+    if(isBlack(m)){S.spelled=(S.spelled||0)+1;S['used'+(flats?'F':'S')]=true}check()}});
+  const setMode=f=>{flats=f;$('#pSharps').classList.toggle('is-on',!f);$('#pFlats').classList.toggle('is-on',f);draw()};
+  $('#pSharps').addEventListener('click',()=>setMode(false));$('#pFlats').addEventListener('click',()=>setMode(true));
+  $('#pClear').addEventListener('click',()=>{written=[];draw()});
+  $('#pPlay').addEventListener('click',()=>{const list=written.slice();playSeq(list.map(m=>({m,beats:1})),.4,i=>{if(i>=0)draw(i);else draw()})});
+  function check(){const a=Math.min(S.spelled||0,8);if(!S.play&&a>=8&&S.usedS&&S.usedF)S.play=true;
+    $('#playStatus').innerHTML=S.play?'<span class="ok">✓ Play complete</span> · keep spelling, or head to the test':
+      `To complete: play 8 black keys <span class="${a>=8?'ok':''}">(${a}/8)</span> · write some with ♯ <span class="${S.usedS?'ok':''}">(${S.usedS?'done':'not yet'})</span> and some with ♭ <span class="${S.usedF?'ok':''}">(${S.usedF?'done':'not yet'})</span>`;save()}
+  draw();check();
+})();
+
+/* =============== TEST =============== */
+cdTest({
+  types:{raise:'Raise with ♯',lower:'Lower with ♭',names:'Both names',enh:'Enharmonics',staff:'Read the staff'},
+  queue:['raise','raise','lower','lower','names','names','names','enh','enh','staff','staff','staff'],
+  gen(type){
+    const ALL=['C','C♯','D♭','D','D♯','E♭','E','F','F♯','G♭','G','G♯','A♭','A','A♯','B♭','B'];
+    if(type==='raise'||type==='lower'){const d=type==='raise'?1:-1;const w=pick(LET7);const m=60+[0,2,4,5,7,9,11][LET7.indexOf(w)]+d;
+      const a=isBlack(m)?(d>0?sharpName(m):flatName(m)):NAMES[pc(m)];const truth=isBlack(m)?a:NAMES[pc(m)];
+      return{prompt:`${w}${d>0?'♯':'♭'} is which key?`,choices:shuffle([truth,...shuffle(ALL.filter(x=>x!==truth&&x!==sharpName(m)&&x!==flatName(m))).slice(0,3)]),answer:truth,
+        setup:A=>{},after:()=>tone(m),explain:isBlack(m)?`${w}${d>0?'♯':'♭'} is the black key just ${d>0?'right':'left'} of ${w}.`:`No black key next to ${w} on that side, so ${w}${d>0?'♯':'♭'} is the white key ${NAMES[pc(m)]}.`}}
+    if(type==='names'){const m=pick([61,63,66,68,70]);const a=`${sharpName(m)} / ${flatName(m)}`;
+      const wrong=[61,63,66,68,70].filter(x=>x!==m).map(x=>`${sharpName(x)} / ${flatName(x)}`);
+      const mix=`${sharpName(m)} / ${flatName(pick([61,63,66,68,70].filter(x=>x!==m)))}`;let kb;
+      return{prompt:'Which two names fit the red key?',choices:shuffle([a,mix,...shuffle(wrong).slice(0,2)]),answer:a,
+        setup:A=>{const d=document.createElement('div');d.className='panel';A.appendChild(d);kb=makeKeyboard(d,{start:60,end:72,labels:'letters',minKeyW:34,height:130,interactive:false});kb.mark(m,'root')},
+        after:()=>tone(m),explain:`${NAMES[pc(m-1)]} raised is ${sharpName(m)}; ${NAMES[pc(m+1)]} lowered is ${flatName(m)}. Same key.`}}
+    if(type==='enh'){const o=pick([[61,1],[63,1],[66,1],[68,1],[70,1],[61,-1],[63,-1],[66,-1],[68,-1],[70,-1],[65,0],[64,2],[72,0],[71,2]]);let q,a,ex;
+      const m=o[0];
+      if(o[1]===1){q=sharpName(m);a=flatName(m)}else if(o[1]===-1){q=flatName(m);a=sharpName(m)}
+      else if(o[1]===0){q=m===65?'E♯':'B♯';a=NAMES[pc(m)]}else{q=m===64?'F♭':'C♭';a=NAMES[pc(m)]}
+      ex=`${q} and ${a} are the same key: enharmonics.`;
+      return{prompt:`Which note is the same key as ${q}?`,choices:shuffle([a,...shuffle(ALL.filter(x=>x!==a&&x!==q)).slice(0,3)]),answer:a,after:()=>tone(m),explain:ex}}
+    const base=pick([62,64,65,67,69,71,72,74]);const acc=pick(['♯','♭','♮']);const m=base+(acc==='♯'?1:acc==='♭'?-1:0);
+    const a=NAMES[pc(base)]+(acc==='♮'?'':acc);let st;
+    const opts=shuffle([a,...shuffle([NAMES[pc(base)]+(acc==='♯'?'♭':'♯'),LET7[(LET7.indexOf(NAMES[pc(base)])+1)%7]+acc.replace('♮',''),LET7[(LET7.indexOf(NAMES[pc(base)])+6)%7]+acc.replace('♮',''),NAMES[pc(base)]+(acc==='♮'?'♯':'')].filter(x=>x!==a)).slice(0,3)]);
+    return{prompt:'Name this note, with its sign.',choices:[...new Set(opts)],answer:a,
+      setup:A=>{const d=document.createElement('div');d.className='panel staffbox';A.appendChild(d);st=makeStaff(d,{clef:'treble',width:300,single:true});st.render([{m,dn:dnOf(base),acc,cls:'plain'}])},
+      after:ok=>{st.render([{m,dn:dnOf(base),acc,cls:ok?'good':'bad',label:a}]);tone(m)},explain:`The note sits ${where('treble',base)}, so it's ${NAMES[pc(base)]}; the ${acc==='♯'?'sharp':acc==='♭'?'flat':'natural'} makes it ${a}.`};
+  }});
+
+/* =============== APPLY =============== */
+function checkApply(){if(!S.apply&&S.chromUp&&S.chromDown&&S.elise)S.apply=true;save()}
+(function(){
+  const UP=[60,61,62,63,64,65,66,67,68,69,70,71,72],DOWN=UP.slice().reverse();
+  let dir='up',i=0;
+  const st=makeStaff($('#stC'),{clef:'treble',grow:true,width:560,step:36,labels:true,minScale:.85});
+  const seq=()=>dir==='up'?UP:DOWN;
+  function spelled(m){return isBlack(m)?(dir==='up'?{m,acc:'♯',label:sharpName(m)}:{m,dn:dnOf(m)+1,acc:'♭',label:flatName(m)}):{m,label:NAMES[pc(m)]}}
+  function draw(){st.render(seq().slice(0,i).map((m,j)=>Object.assign(spelled(m),{cls:'good'})));const sc=$('#stC');sc.scrollLeft=sc.scrollWidth;
+    $('#cStat').innerHTML=S.chromUp&&S.chromDown?'<span class="ok">✓ Up with sharps, down with flats</span>':`${dir==='up'?'Going up from C4':'Coming down from C5'} · ${i} of 13`}
+  const kb=makeKeyboard($('#kbC'),{start:60,end:72,labels:'letters',minKeyW:36,height:140,onPress:m=>{
+    const want=seq()[i];if(want==null)return;
+    if(m===want){i++;draw();if(i>=13){if(dir==='up'){S.chromUp=true;dir='down';i=0;checkApply();setTimeout(()=>{draw();$('#cStat').textContent='Now come back down, C5 to C4 — watch the flats'},700)}else{S.chromDown=true;checkApply();draw()}}}
+    else{kb.mark(m,'bad');setTimeout(()=>kb.mark(m,null),300);$('#cStat').textContent=`Next is ${nm(want)} — every key, black and white, in order`}}});
+  $('#cReset').addEventListener('click',()=>{dir='up';i=0;draw()});
+  draw();
+})();
+(function(){
+  const MEL=[76,75,76,75,76,71,74,72,69];const BEATS=[.5,.5,.5,.5,.5,.5,.5,.5,2];let i=0,peek=false;
+  const st=makeStaff($('#stE'),{clef:'treble',grow:true,width:520,step:46,labels:true,minScale:.85});
+  function draw(hi){st.render(MEL.map((m,j)=>({m,acc:isBlack(m)?'♯':'',cls:hi===j?'cur':j<i?'good':j===i&&hi==null?'cur':'',label:peek||j<i?sharpName(m):''})));
+    $('#eStat').innerHTML=i>=MEL.length?'<span class="ok">✓ Played the opening</span>':`Note ${i+1} of ${MEL.length}`}
+  const kb=makeKeyboard($('#kbE'),{start:67,end:79,labels:'conly',minKeyW:36,height:140,onPress:m=>{if(i>=MEL.length)return;
+    if(m===MEL[i]){kb.mark(m,'good');setTimeout(()=>kb.mark(m,null),250);i++;draw();if(i>=MEL.length){S.elise=true;checkApply();playSeq(MEL.map((m,j)=>({m,beats:BEATS[j]})),.5,k=>draw(k>=0?k:null))}}
+    else{kb.mark(m,'bad');setTimeout(()=>kb.mark(m,null),350);$('#eStat').textContent=`That was ${nm(m)}. The red note is ${where('treble',MEL[i])}${isBlack(MEL[i])?', with a sharp':''}.`}}});
+  $('#eHear').addEventListener('click',()=>playSeq(MEL.map((m,j)=>({m,beats:BEATS[j]})),.5,k=>draw(k>=0?k:null)));
+  $('#ePeek').addEventListener('click',e=>{peek=!peek;e.currentTarget.setAttribute('aria-pressed',peek);draw()});
+  $('#eReset').addEventListener('click',()=>{i=0;draw()});
+  if(S.elise)i=MEL.length;draw();
+})();
+
+/* =============== NEXT =============== */
+function renderNextStatus(){cdNextStatus('Lesson 1.4')}
+(function(){
+  let timer=null,beats=[],hits=0,total=0;
+  $('#nGo').addEventListener('click',e=>{if(timer){clearInterval(timer);timer=null;e.currentTarget.textContent='▶ Start the beat';return}
+    ac();beats=[];hits=0;total=0;let n=0;const tick=()=>{click(0,n%4===0);beats.push(performance.now());n++};tick();timer=setInterval(tick,600);e.currentTarget.textContent='■ Stop'});
+  $('#nTap').addEventListener('pointerdown',e=>{e.preventDefault();if(!beats.length){$('#nMsg').textContent='Start the beat first';return}
+    const t=performance.now();const near=beats.reduce((a,b)=>Math.abs(b-t)<Math.abs(a-t)?b:a);const off=t-near;total++;if(Math.abs(off)<90)hits++;
+    $('#nMsg').textContent=`${Math.abs(off)<90?'On the beat!':off<0?'A little early':'A little late'} (${Math.round(off)} ms) · ${hits}/${total} on time`});
+  cdReset();
+})();
+
+/* boot */
+goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>

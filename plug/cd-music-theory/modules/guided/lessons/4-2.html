@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 4.2: Harmony in Minor Keys</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 4 · Advanced Harmony · Lesson 4.2</p>
+<h1>Harmony in Minor Keys</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function chord(ms,dur,when){ms.forEach(function(m,i){note(m,dur||1.1,(when||0)+i*.03,.19)})}
+var RN=["i","ii°","III","iv","v","VI","VII"],QL=["minor","diminished","major","minor","minor","major","major"],SUF=["m","°","","m","m","",""];
+var KEYS={A:["A",0,57],E:["E",0,52],D:["D",0,50],G:["G",0,55],C:["C",0,48]};
+function sc(k){var x=KEYS[k];return G.spell(x[0],x[1],3,G.NMIN)}
+function tri(k,d,raise){var s=sc(k),b=KEYS[k][2],ms=[];for(var i=0;i<3;i++){var j=d+i*2,m=s[j%7].m-s[0].m+b+(j>=7?12:0);if(raise&&j%7===6)m+=1;ms.push(m)}return ms}
+function voice(ms){var up=ms.map(function(m){while(m<57)m+=12;while(m>72)m-=12;return m}).sort(function(a,b){return a-b});return{bass:ms[0]-12,up:up}}
+function pl(k,list,beat){list.forEach(function(x,i){var d=typeof x==="number"?x:x[0],r=typeof x!=="number",ms=tri(k,d,r);if(r&&x[1]===7)ms=ms.concat([ms[0]+10]);var v=voice(ms);note(v.bass,beat*.95,i*beat,.26);chord(v.up,beat*.95,i*beat)})}
+function cname(k,d,raise){var s=sc(k)[d];if(raise&&d===4)return s.name;return s.name+SUF[d]}
+
+G.lesson({id:"4-2",v:1,
+ terms:{
+  minorkey:{t:"Minor key",d:"A key whose home chord is minor. Its basic notes come from the natural minor scale (Lesson 2.6)."},
+  raised7:{t:"Raised 7th",d:"In a minor key, the 7th scale degree is often raised a half step (G → G♯ in A minor) to create a leading tone. This is where harmonic minor comes from."},
+  andalusian:{t:"Andalusian cadence",d:"The descending progression i – VII – VI – V (Am – G – F – E). Named after Andalusia in Spain; central to flamenco and heard in countless pop and rock songs."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"The dark side of harmony",
+  html:"<p>Lesson 3.6 built chords from the major scale. Minor keys have their own family of chords, plus one important twist.</p><p><b>In this lesson you'll learn:</b></p><ul><li>the diatonic chords of a minor key</li><li>Roman numerals in minor</li><li>why the V chord in minor is usually major</li><li>common minor-key progressions</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Chords in A minor",terms:["minorkey"],need:true,needText:"Play all seven chords to go on.",
+  html:"<p>Build a triad on each note of A natural minor (A B C D E F G):</p><p style='font:700 16px/1.7 var(--font-mono)'>Am · B° · C · Dm · Em · F · G</p><p>These are the same chords as C major (its relative, Lesson 2.7). The difference is the <b>home chord</b>: Am instead of C.</p>",
+  task:"Tap each chord.",
+  build:function(c){var r=h("div",{class:"g-row"}),out=h("p",{class:"g-qq"}),seen={};c.el.appendChild(r);c.el.appendChild(out);for(var d=0;d<7;d++)(function(d){var b=h("button",{class:"cd-button small",type:"button"},cname("A",d));b.addEventListener("click",function(){pl("A",[d],1.2);out.innerHTML="Degree "+(d+1)+": <b>"+cname("A",d)+"</b> ("+QL[d]+")";seen[d]=1;if(Object.keys(seen).length===7&&!c.isDone())c.done()});r.appendChild(b)})(d)}},
+
+ {sec:"learn",kind:"explain",title:"Numerals in minor",need:true,needText:"Get 5 right to go on.",
+  html:"<p>Minor-key numerals use the same case rules (upper = major, lower = minor, ° = diminished):</p><p style='font:700 18px/1.7 var(--font-mono)'>i · ii° · III · iv · v · VI · VII</p><p>Compare major's I ii iii IV V vi vii°: the qualities shift because the half steps sit in different places.</p>",
+  task:"Answer each question about the minor-key pattern. Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var d=Math.floor(Math.random()*7),k=pick(Object.keys(KEYS));if(Math.random()<.5)return{q:"In a natural minor key, the chord on degree <b>"+(d+1)+"</b> is…",choices:["major","minor","diminished"],shuffle:false,answer:QL[d],why:"Degree "+(d+1)+" = "+RN[d]+".",hint:"i ii° III iv v VI VII."};var a=cname(k,d),ch=[a,cname(k,(d+2)%7),cname(k,(d+4)%7)];return{q:"In <b>"+k+" minor</b>, what is <b>"+RN[d]+"</b>?",choices:shuffle(ch),answer:a,why:k+" minor: "+[0,1,2,3,4,5,6].map(function(x){return cname(k,x)}).join(" "),hint:"Write the "+k+" natural minor scale and count up."}}})}},
+
+ {sec:"learn",kind:"explain",title:"Raising the 7th",terms:["raised7"],need:true,
+  html:"<p>In natural minor, v is a <b>minor</b> chord (Em in A minor). It lacks a leading tone, so v → i sounds weak.</p><p>The fix: raise the 7th degree (G → <b>G♯</b>). Now the chord on E becomes <b>E major</b> (or <b>E7</b>), a true dominant: <b>V</b>. This is exactly why the harmonic minor scale exists (Lesson 2.6).</p>",
+  task:"Compare Em → Am with E7 → Am.",
+  build:function(c){var did={},r=h("div",{class:"g-row"});c.el.appendChild(r);[["v → i (Em → Am)",[4,0]],["V7 → i (E7 → Am)",[[4,7],0]]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){pl("A",x[1],1.2);did[i]=1;if(did[0]&&did[1]&&!c.isDone())setTimeout(function(){c.say("<div class='v'>G♯ → A</div><p>With the raised 7th, the resolution is much stronger.</p>","good");c.done()},2400)});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Find V in minor",need:true,needText:"Get 4 right to go on.",
+  html:"<p>In any minor key, V is the chord a 5th above the tonic, made <b>major</b> by raising the 7th. V7 adds the minor 7th on top.</p><p>A minor → <b>E7</b> · D minor → <b>A7</b> · E minor → <b>B7</b></p>",
+  task:"Name V7 in each minor key. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,autoplay:false,make:function(){var k=pick(Object.keys(KEYS)),s=sc(k),a=s[4].name+"7",ch=[a,s[4].name+"m7",s[3].name+"7"];return{q:"In <b>"+k+" minor</b>, what is <b>V7</b>?",play:function(){pl(k,[[4,7],0],1.1)},playLabel:"Hear V7 → i",choices:shuffle(ch),answer:a,why:"A 5th above "+k+" is "+s[4].name+"; the raised 7th makes it major.",hint:"Count up a 5th from "+k+"."}}})}},
+
+ {sec:"learn",kind:"try",title:"Hear v or V",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Listen to the chord before the final Am. Is it the soft minor <b>v</b> (Em) or the strong major <b>V</b> (E)?</p>",
+  task:"Listen and choose. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var V=Math.random()<.5;return{q:"Which came before Am?",play:function(){pl("A",[0,3,V?[4,0]:4,0],.9)},playLabel:"Play",choices:["v (Em)","V (E major)"],shuffle:false,keep:true,answer:V?"V (E major)":"v (Em)",why:V?"Major, with G♯ leading up to A.":"Minor, no leading tone.",hint:"Does it pull hard into Am?"}}})}},
+
+ {sec:"learn",kind:"explain",title:"Minor-key progressions",terms:["andalusian"],need:true,needText:"Play all three to go on.",
+  html:"<ul><li><b>i – iv – V – i</b>: the classical minor progression.</li><li><b>i – VI – III – VII</b>: an epic pop/rock sound (Am – F – C – G).</li><li><b>i – VII – VI – V</b>: the <b>Andalusian cadence</b> (Am – G – F – E), stepping down to a major V.</li></ul>",
+  task:"Play all three progressions in A minor.",
+  build:function(c){var seen={},r=h("div",{class:"g-row"});c.el.appendChild(r);[["i – iv – V – i",[0,3,[4,0],0]],["i – VI – III – VII",[0,5,2,6]],["i – VII – VI – V",[0,6,5,[4,0]]]].forEach(function(x,i){var b=h("button",{class:"cd-button small",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){pl("A",x[1],1);seen[i]=1;if(Object.keys(seen).length===3&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"The home chord of a minor key is written…",choices:["i","I","vi"],answer:"i",why:"Lower case = minor.",hint:"Lower case."},
+   {q:"Why raise the 7th in a minor key?",choices:["To make V major with a leading tone","To make i major","To avoid sharps"],answer:"To make V major with a leading tone",why:"G♯ pulls up to A.",hint:"Think V → i."},
+   {q:"Am – G – F – E is called…",choices:["The Andalusian cadence","A plagal cadence","The circle progression"],answer:"The Andalusian cadence",why:"i – VII – VI – V.",hint:"From Spain."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["minorkey","raised7","andalusian"],
+  html:"<ul class='check'><li>Minor-key chords: <b>i ii° III iv v VI VII</b>.</li><li>Relative major and minor share chords, with a different home.</li><li>Raising the 7th turns v into <b>V</b> (and V7).</li><li>Progressions: i–iv–V–i, i–VI–III–VII, i–VII–VI–V.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Minor key explorer",
+  html:"<p>Pick a minor key and tap numerals. The <b>V</b> button uses the raised 7th.</p>",
+  task:"<ul class='g-todo'><li>Write a 4-chord minor progression ending on V.</li><li>Compare v and V in every key.</li></ul>",
+  build:function(c){var k="A",r1=h("div",{class:"g-row"}),r2=h("div",{class:"g-row",style:"margin-top:8px"}),out=h("p",{class:"g-qq"});c.el.appendChild(r1);c.el.appendChild(r2);c.el.appendChild(out);
+   function lab(){out.innerHTML="<b>"+k+" minor</b>: "+RN.map(function(n,d){return n+"="+cname(k,d)}).join(" · ")+" · V="+cname(k,4,true)}lab();
+   Object.keys(KEYS).forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},x+" minor");b.addEventListener("click",function(){k=x;lab()});r1.appendChild(b)});
+   RN.concat(["V"]).forEach(function(n,d){var b=h("button",{class:"cd-button",type:"button"},n);b.addEventListener("click",function(){pl(k,[d===7?[4,0]:d],1.2)});r2.appendChild(b)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function kn(){var k=pick(Object.keys(KEYS)),d=pick([0,2,3,5,6]),a=cname(k,d);return{q:"In "+k+" minor, "+RN[d]+" is…",choices:shuffle([a,cname(k,(d+1)%7),cname(k,(d+3)%7)]),answer:a,why:k+" natural minor degree "+(d+1)+"."}}
+   function vv(){var k=pick(Object.keys(KEYS)),s=sc(k);return{q:"In "+k+" minor, V7 is…",choices:shuffle([s[4].name+"7",s[4].name+"m7",s[6].name+"7"]),answer:s[4].name+"7",why:"Raised 7th makes it major."}}
+   G.test(c,{n:8,pass:6,gen:[kn,kn,vv,vv],bank:[
+    {q:"In natural minor, the chord on degree 2 is…",choices:["diminished","minor","major"],answer:"diminished",why:"ii°."},
+    {q:"Which scale gives minor keys their major V?",choices:["Harmonic minor","Natural minor","Major pentatonic"],answer:"Harmonic minor",why:"It raises the 7th."},
+    {q:"i – VI – III – VII in A minor is…",choices:["Am – F – C – G","Am – Dm – Em – Am","Am – G – F – E"],answer:"Am – F – C – G",why:"Degrees 1, 6, 3, 7."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: the Andalusian cadence",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>Flamenco guitarists have played <b>Am – G – F – E</b> for centuries, and pop and rock songs keep borrowing it. Notice the last chord: E <b>major</b>, not Em.</p>",
+  task:"",
+  build:function(c){var steps=["Write it in numerals.","Explain the E major."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   var pb=h("button",{class:"cd-button",type:"button"},"▶ Am – G – F – E");pb.addEventListener("click",function(){pl("A",[0,6,5,[4,0]],1)});a.appendChild(pb);
+   var q1=h("div");a.appendChild(q1);G.question(q1,{q:"In A minor, Am – G – F – E is…",choices:["i – VII – VI – V","i – ii – iii – IV","vi – V – IV – III"],answer:"i – VII – VI – V",why:"Degrees 1, 7, 6, 5 of A minor."},function(){c.todo(steps,1);var q2=h("div");a.appendChild(q2);G.question(q2,{q:"Why is the last chord E major instead of Em?",choices:["The 7th (G) is raised to G♯","It's borrowed from C major","It's a mistake"],answer:"The 7th (G) is raised to G♯",why:"Harmonic minor's raised 7th makes a major V that leads back to Am."},function(){c.todo(steps,2);c.done()})})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 4.2 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>build the chords of a minor key</li><li>use minor-key Roman numerals</li><li>explain and hear the major V in minor</li><li>play classic minor progressions</li></ul><p style='margin-top:14px'><b>Next, Lesson 4.3:</b> <b>borrowed chords</b>: mixing major and minor.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

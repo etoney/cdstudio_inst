@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 4.1: Secondary Dominants</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 4 · Advanced Harmony · Lesson 4.1</p>
+<h1>Secondary Dominants</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function pc(m){return((m%12)+12)%12}
+function nm(m){return G.NAMES[pc(m)]}
+function chord(ms,dur,when){ms.forEach(function(m,i){note(m,dur||1.1,(when||0)+i*.03,.19)})}
+/* chord = [bass, [upper]] in C */
+var CH={C:[48,[64,67,72]],Dm:[50,[65,69,74]],D:[50,[66,69,74]],D7:[50,[66,69,72]],Em:[52,[64,67,71]],E7:[52,[62,68,71]],F:[41,[65,69,72]],G:[43,[62,67,71]],G7:[43,[62,65,71]],Am:[45,[64,69,72]],A7:[45,[64,67,73]],C7:[48,[64,70,72]],B7:[47,[63,66,69]]};
+function play(list,beat){list.forEach(function(k,i){var c=CH[k];note(c[0],beat*.95,i*beat,.26);chord(c[1],beat*.95,i*beat)})}
+var KEYS={C:0,G:7,F:5,D:2};
+var LET="CDEFGAB";
+/* secondary dominant of degree d (1-based, 2..6) in key k: root a P5 above that degree's root */
+function deg(k,d){return G.spell(k[0],k.length>1?(k[1]==="♯"?1:-1):0,4,G.MAJ)[d-1]}
+function secdom(k,d){var t=deg(k,d),r=G.spell(t.l,t.a,4,[0,7],[0,4])[1];return r.name+"7"}
+var TARGETS=[[2,"ii"],[3,"iii"],[4,"IV"],[5,"V"],[6,"vi"]];
+
+G.lesson({id:"4-1",v:1,
+ terms:{
+  chromatic:{t:"Chromatic chord",d:"A chord that uses a note outside the current key. Also called a non-diatonic chord."},
+  secdom:{t:"Secondary dominant",d:"A dominant (major or dominant 7th) chord that resolves to a chord other than I. It borrows the power of V → I and points it at another chord in the key."},
+  vofv:{t:"V/V (“five of five”)",d:"The dominant of the dominant. In C major, V is G, and the dominant of G is D (or D7). Written V/V or V7/V."},
+  tonicize:{t:"Tonicize",d:"To make a chord sound like a temporary home by approaching it with its own dominant."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Welcome to Level 4",
+  html:"<p>In Level 3 every chord came from the key's own scale. Real songs often break that rule on purpose. Level 4 is about the chords that live <b>outside the key</b> and why they sound so good.</p><p><b>In this lesson you'll learn:</b></p><ul><li>what a chromatic chord is</li><li>secondary dominants, starting with V of V</li><li>how to find a secondary dominant in any key</li><li>how to hear them in real music</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"A note from outside",terms:["chromatic"],need:true,
+  html:"<p>In C major the chord on D is <b>D minor</b> (D F A). But many songs play <b>D major</b> (D <b>F♯</b> A) instead. F♯ isn't in C major, so D major is a <b>chromatic chord</b>.</p><p>Why would anyone do that? Listen.</p>",
+  task:"Play both versions and compare the second chord.",
+  build:function(c){var did={},r=h("div",{class:"g-row"}),lab=h("div",{class:"readout"},"<span class='big'>–</span><span class='sub'>chord</span>");c.el.appendChild(r);c.el.appendChild(lab);
+   [["C – Dm – G – C",["C","Dm","G","C"]],["C – D – G – C",["C","D","G","C"]]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){play(x[1],.95);x[1].forEach(function(k,j){setTimeout(function(){lab.querySelector(".big").textContent=k},j*950)});did[i]=1;if(did[0]&&did[1]&&!c.isDone())setTimeout(function(){c.say("<p>With D major, the move to G sounds stronger and brighter. That F♯ is pulling up to G.</p>","good");c.done()},3900)});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"explain",title:"The dominant of the dominant",terms:["secdom","vofv","tonicize"],need:true,
+  html:"<p>Remember V → I (Lesson 3.6): the dominant pulls home. In C, G is V. Now treat G as a temporary home: its own dominant is <b>D</b> (or <b>D7</b>). So D7 is “the dominant of the dominant”, written <b>V7/V</b>.</p><p>Chords like this are <b>secondary dominants</b>: dominant chords aimed at something other than I. They <b>tonicize</b> their target, making it feel like home for a moment.</p>",
+  task:"Play D7 → G, then G7 → C. Same pull, two different targets.",
+  build:function(c){var b=h("button",{class:"cd-button is-on",type:"button"},"▶ D7 → G → G7 → C");b.addEventListener("click",function(){play(["D7","G","G7","C"],1.05);setTimeout(function(){c.say("<div class='v'>V7/V → V → V7 → I</div><p>A chain of dominants, each resolving down a 5th.</p>","good");c.done()},4400)});c.el.appendChild(b)}},
+
+ {sec:"learn",kind:"try",title:"The leading tone",need:true,needText:"Tap the leading tone to go on.",
+  html:"<p>A secondary dominant works because it contains a <b>leading tone</b>: a note a half step below its target's root. In D7 (D F♯ A C), <b>F♯</b> is a half step below G, so it pulls up into G.</p><p>That leading tone is always the chromatic note: the one that's not in the key.</p>",
+  task:"D7 is shown. Tap its leading tone: the note a half step below G.",
+  build:function(c){var kb=G.keyboard(c.el,{lo:60,hi:79,labels:true,wide:true,onKey:function(m){if(pc(m)===6){kb.mark(m,"mk-good");G.playNotes([m,m+1],.5);c.say("<div class='v'>F♯ → G</div><p>The leading tone resolves up a half step to the target's root.</p>","good");c.done()}else{kb.mark(m,"mk-bad",400);c.say("<p>Which note in D7 is one key below G?</p>","bad")}}});[62,66,69,72].forEach(function(m){kb.mark(m,"mk-note")})}},
+
+ {sec:"learn",kind:"try",title:"Find secondary dominants",need:true,needText:"Get 5 right to go on.",
+  html:"<p>To find <b>V7/x</b>:</p><ol><li>Find the target chord's root (x).</li><li>Go up a perfect 5th (7 half steps). That's the secondary dominant's root.</li><li>Make it a dominant 7th chord.</li></ol><p>In C: V7/ii = A7, V7/iii = B7, V7/IV = C7, V7/V = D7, V7/vi = E7.</p>",
+  task:"Name each secondary dominant. Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var k=pick(Object.keys(KEYS)),t=pick(TARGETS),ans=secdom(k,t[0]),ch=[ans];TARGETS.forEach(function(x){var w=secdom(k,x[0]);if(ch.indexOf(w)<0&&ch.length<4)ch.push(w)});return{q:"In <b>"+k+" major</b>, what is <b>V7/"+t[1]+"</b>?",choices:shuffle(ch),answer:ans,why:t[1]+" in "+k+" is "+deg(k,t[0]).name+"; a 5th above it is "+ans.replace("7","")+".",hint:"Find the "+t[1]+" chord's root, then count up a 5th."}}})}},
+
+ {sec:"learn",kind:"try",title:"Hear the difference",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Listen to the chord before G. Is it the plain diatonic <b>Dm</b> (ii), or the brighter, pulling <b>D7</b> (V7/V)?</p>",
+  task:"Listen and choose. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var sd=Math.random()<.5;return{q:"Which chord came before G?",play:function(){play(["C",sd?"D7":"Dm","G","C"],.9)},playLabel:"Play",choices:["Dm (ii)","D7 (V7/V)"],shuffle:false,keep:true,answer:sd?"D7 (V7/V)":"Dm (ii)",why:sd?"The F♯ made it major and bright, pulling up to G.":"It was minor: plain diatonic ii.",hint:"Major and bright, or minor and soft?"}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"A secondary dominant resolves to…",choices:["A chord other than I","Always the I chord","A diminished chord"],answer:"A chord other than I",why:"It aims the V → I pull at another chord.",hint:"Secondary means…"},
+   {q:"In C major, V7/V is…",choices:["D7","G7","A7"],answer:"D7",why:"V is G; a 5th above G is D.",hint:"Dominant of G."},
+   {q:"The leading tone of D7 is…",choices:["F♯","D","C"],answer:"F♯",why:"Half step below G.",hint:"The note outside C major."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["chromatic","secdom","vofv","tonicize"],
+  html:"<ul class='check'><li><b>Chromatic chords</b> use notes outside the key.</li><li>A <b>secondary dominant</b> is V(7) of a chord other than I.</li><li><b>V7/V</b> in C is D7; V7/vi is E7; V7/ii is A7.</li><li>Its chromatic note is a leading tone to the target.</li><li>It <b>tonicizes</b> the target for a moment.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Secondary dominant lab",
+  html:"<p>Tap a target to hear its secondary dominant resolve into it (in C major).</p>",
+  task:"<ul class='g-todo'><li>Try every target and listen for the leading tone.</li><li>Play E7 → Am, then A7 → Dm: a chain of 5ths.</li></ul>",
+  build:function(c){var r=h("div",{class:"g-row"}),lab=h("p",{class:"g-qq"});c.el.appendChild(r);c.el.appendChild(lab);
+   [["V7/ii → Dm","A7","Dm"],["V7/iii → Em","B7","Em"],["V7/IV → F","C7","F"],["V7/V → G","D7","G"],["V7/vi → Am","E7","Am"]].forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},x[0]);b.addEventListener("click",function(){play([x[1],x[2]],1.1);lab.innerHTML="<b>"+x[1]+"</b> → <b>"+x[2]+"</b>"});r.appendChild(b)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function fd(){var k=pick(Object.keys(KEYS)),t=pick(TARGETS),a=secdom(k,t[0]),ch=[a];TARGETS.forEach(function(x){var w=secdom(k,x[0]);if(ch.indexOf(w)<0&&ch.length<3)ch.push(w)});return{q:"In "+k+" major, V7/"+t[1]+" is…",choices:shuffle(ch),answer:a,why:"A 5th above "+deg(k,t[0]).name+"."}}
+   function ear(){var sd=Math.random()<.5;return{q:"Before G: Dm or D7?",play:function(){play(["C",sd?"D7":"Dm","G","C"],.9)},playLabel:"Play",choices:["Dm (ii)","D7 (V7/V)"],shuffle:false,answer:sd?"D7 (V7/V)":"Dm (ii)",why:sd?"Major with F♯.":"Minor, diatonic."}}
+   G.test(c,{n:8,pass:6,gen:[fd,fd,fd,ear,ear],bank:[
+    {q:"“Tonicize” means…",choices:["Make a chord feel like home briefly","Play the tonic louder","Change key permanently"],answer:"Make a chord feel like home briefly",why:"Approach it with its own dominant."},
+    {q:"Which note makes D7 chromatic in C major?",choices:["F♯","A","C"],answer:"F♯",why:"F♯ isn't in C major."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: the ragtime progression",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>Ragtime and early jazz tunes love a chain of secondary dominants: <b>C – A7 – D7 – G7 – C</b>. Each chord is the dominant of the next, walking around the circle of fifths back home.</p>",
+  task:"",
+  build:function(c){var steps=["Label A7.","Listen to the chain."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   G.question(a,{q:"In C major, A7 resolves to D7 here. As a secondary dominant of the ii chord, A7 is…",choices:["V7/ii","V7/V","V7/vi"],answer:"V7/ii",why:"A is a 5th above D, the ii root."},function(){c.todo(steps,1);var b=h("button",{class:"cd-button is-on",type:"button"},"▶ C – A7 – D7 – G7 – C");a.appendChild(b);b.addEventListener("click",function(){play(["C","A7","D7","G7","C"],1);setTimeout(function(){if(!c.isDone()){c.todo(steps,2);c.say("<div class='v'>Dominants all the way home</div><p>Every chord pulls to the next, down a 5th each time.</p>","good");c.done()}},5200)})})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 4.1 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>spot chromatic chords</li><li>explain and build secondary dominants</li><li>find V7/x in any major key</li><li>hear a secondary dominant pulling to its target</li></ul><p style='margin-top:14px'><b>Next, Lesson 4.2:</b> harmony in <b>minor keys</b>.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

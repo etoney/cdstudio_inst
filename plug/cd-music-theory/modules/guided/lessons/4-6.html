@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 4.6: Modulation</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 4 · Advanced Harmony · Lesson 4.6</p>
+<h1>Modulation: Changing Key</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function pc(m){return((m%12)+12)%12}
+function chord(ms,dur,when){ms.forEach(function(m,i){note(m,dur||1.1,(when||0)+i*.03,.18)})}
+var ROOT={"C♯":61,"G♯":68,"D♯":63,C:60,"D♭":61,D:62,"E♭":63,E:64,F:65,"F♯":66,G:67,"A♭":68,A:69,"B♭":70,B:71};
+function cm(name){var minor=/m$/.test(name)&&!/dim/.test(name),seven=/7$/.test(name),r=name.replace(/m$|7$/,""),b=ROOT[r];var ms=[b,b+(minor?3:4),b+7];if(seven)ms.push(b+10);var up=ms.map(function(m){while(m<57)m+=12;while(m>71)m-=12;return m}).sort(function(a,b){return a-b});return{bass:b-24,up:up}}
+function play(list,beat,onStep){list.forEach(function(n,i){var v=cm(n);note(v.bass,beat*.95,i*beat,.26);chord(v.up,beat*.95,i*beat);if(onStep)setTimeout(function(){onStep(n,i)},i*beat*1000)})}
+var DIA={C:["C","Dm","Em","F","G","Am"],G:["G","Am","Bm","C","D","Em"],F:["F","Gm","Am","B♭","C","Dm"],D:["D","Em","F♯m","G","A","Bm"],A:["A","Bm","C♯m","D","E","F♯m"],"B♭":["B♭","Cm","Dm","E♭","F","Gm"]};
+var CIRCLE=["C","G","D","A","E","B","F♯","D♭","A♭","E♭","B♭","F"];
+
+G.lesson({id:"4-6",v:1,
+ terms:{
+  modulation:{t:"Modulation",d:"Changing from one key to another and staying there long enough for the new tonic to feel like home. (A brief visit, like a secondary dominant, is tonicization.)"},
+  related:{t:"Closely related keys",d:"Keys whose signatures differ by at most one sharp or flat: the neighbors on the circle of fifths and their relative minors. From C: G, F, Am, Em, Dm."},
+  pivot:{t:"Pivot chord",d:"A chord that belongs to both the old and new key, used as a smooth bridge between them. In C → G, Am is vi in C and ii in G."},
+  direct:{t:"Direct modulation",d:"Jumping straight into the new key with no pivot. The famous “truck driver's modulation” shifts everything up a half or whole step for a final chorus."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Moving to a new home",
+  html:"<p>Secondary dominants (Lesson 4.1) visit another chord for a moment. <b>Modulation</b> goes further: the music actually moves to a new key and settles there.</p><p><b>In this lesson you'll learn:</b></p><ul><li>what modulation is, and how it differs from tonicization</li><li>closely related keys</li><li>pivot-chord modulation</li><li>direct modulation and the key change in a final chorus</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Tonicize or modulate?",terms:["modulation"],need:true,needText:"Play both to go on.",
+  html:"<p>Both examples visit G. In the first, G is only <b>tonicized</b>: we quickly return to C. In the second, the music <b>modulates</b>: it confirms G with a cadence and stays there, so G becomes the new home.</p>",
+  task:"Play both and notice where “home” ends up.",
+  build:function(c){var did={},r=h("div",{class:"g-row"}),lab=h("div",{class:"readout"},"<span class='big'>–</span><span class='sub'>chord</span>");c.el.appendChild(r);c.el.appendChild(lab);
+   [["Tonicize G",["C","D7","G","G7","C"]],["Modulate to G",["C","Am","D7","G","C","D7","G"]]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){play(x[1],.85,function(n){lab.querySelector(".big").textContent=n});did[i]=1;if(did[0]&&did[1]&&!c.isDone())setTimeout(function(){c.say("<p>The second one ends feeling at home in G. That's a modulation.</p>","good");c.done()},6200)});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Closely related keys",terms:["related"],need:true,needText:"Get 4 right to go on.",
+  html:"<p>The smoothest modulations go to <b>closely related keys</b>: keys whose signatures differ by at most one sharp or flat. On the circle of fifths (Lesson 2.5) they're the two neighbors, plus the relative minors of all three.</p><p>From C major: <b>G, F, Am, Em, Dm</b>.</p>",
+  task:"Pick the closely related key each time. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,autoplay:false,make:function(){var k=pick(["C","G","D","F","A"]),i=CIRCLE.indexOf(k),good=[CIRCLE[(i+1)%12],CIRCLE[(i+11)%12]],far=[CIRCLE[(i+3)%12],CIRCLE[(i+5)%12],CIRCLE[(i+7)%12],CIRCLE[(i+9)%12]];var ans=pick(good)+" major",ch=[ans];shuffle(far).slice(0,2).forEach(function(x){ch.push(x+" major")});return{q:"Which key is <b>closely related</b> to <b>"+k+" major</b>?",choices:shuffle(ch),answer:ans,why:"Its neighbors on the circle are "+good.join(" and ")+".",hint:"Find "+k+" on the circle of fifths. Which keys sit right next to it?"}}})}},
+
+ {sec:"learn",kind:"explain",title:"The pivot chord",terms:["pivot"],need:true,
+  html:"<p>A <b>pivot chord</b> belongs to both keys, so the ear accepts it in either. Then a cadence in the new key confirms the move.</p><p>C → G: <b>Am</b> is vi in C and ii in G. So: C – F – <b>Am</b> – D7 – G. The Am starts out as vi of C, then gets reheard as ii of G when D7 – G arrives.</p>",
+  task:"Play the pivot modulation and watch the numerals change meaning.",
+  build:function(c){var lab=h("div",{class:"readout"},"<span class='big'>–</span><span class='sub'>numeral</span>");c.el.appendChild(lab);var N=["I in C","IV in C","vi in C = ii in G","V7 in G","I in G"];var b=h("button",{class:"cd-button is-on",type:"button"},"▶ C – F – Am – D7 – G");b.addEventListener("click",function(){play(["C","F","Am","D7","G"],1.1,function(n,i){lab.querySelector(".big").textContent=n;lab.querySelector(".sub").textContent=N[i]});setTimeout(function(){c.done()},5800)});c.el.appendChild(b)}},
+
+ {sec:"learn",kind:"try",title:"Find a pivot chord",need:true,needText:"Get 4 right to go on.",
+  html:"<p>List the diatonic chords of both keys and look for chords they share. Any shared chord can be a pivot.</p>",
+  task:"Pick the chord that belongs to both keys. Get 4 right.",
+  build:function(c){var P=[["C","G"],["C","F"],["G","D"],["D","A"],["F","B♭"],["G","C"]];G.drill(c,{need:4,autoplay:false,make:function(){var p=pick(P),A=DIA[p[0]],B=DIA[p[1]],shared=A.filter(function(x){return B.indexOf(x)>=0}),ans=pick(shared),notB=A.filter(function(x){return B.indexOf(x)<0}),notA=B.filter(function(x){return A.indexOf(x)<0});var ch=[ans,pick(notB),pick(notA)];return{q:"Which chord is in both <b>"+p[0]+" major</b> and <b>"+p[1]+" major</b>?",choices:shuffle(ch),answer:ans,why:p[0]+": "+A.join(" ")+" · "+p[1]+": "+B.join(" "),hint:"Write both chord lists."}}})}},
+
+ {sec:"learn",kind:"explain",title:"Direct modulation",terms:["direct"],need:true,
+  html:"<p>Sometimes a song simply <b>jumps</b> to the new key with no pivot. The most famous version is the <b>truck driver's modulation</b>: the last chorus repeats a half step or whole step higher for an energy boost.</p><p>Often a single dominant chord of the new key acts as a springboard.</p>",
+  task:"Hear a phrase in C, then the same phrase jumped up to D.",
+  build:function(c){var b=h("button",{class:"cd-button is-on",type:"button"},"▶ C, then up to D");b.addEventListener("click",function(){var ph=[60,62,64,65,67,65,64,62,60];G.playNotes(ph.concat([null]).concat(ph.map(function(m){return m+2})).filter(function(x){return x!==null}),.28);setTimeout(function(){c.say("<p>Same tune, a whole step higher: instant lift.</p>","good");c.done()},5400)});c.el.appendChild(b)}},
+
+ {sec:"learn",kind:"try",title:"Did it change key?",need:true,needText:"Get 3 right to go on.",
+  html:"<p>Listen to the end of each progression. Does it come home to <b>C</b>, or settle in a <b>new key</b> (G)?</p>",
+  task:"Listen and choose. Get 3 right.",
+  build:function(c){G.drill(c,{need:3,make:function(){var mod=Math.random()<.5,seq=mod?["C","Am","D7","G","Em","Am","D7","G"]:["C","Am","D7","G","F","Dm","G7","C"];return{q:"Where does it end up?",play:function(){play(seq,.7)},playLabel:"Play",choices:["Home in C","New key (G)"],shuffle:false,keep:true,answer:mod?"New key (G)":"Home in C",why:mod?"It cadenced twice in G (D7 → G).":"It returned to C with G7 → C.",hint:"Hum the starting C. Does the ending feel like that, or somewhere new?"}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"A pivot chord…",choices:["Belongs to both keys","Is always V7","Is never diatonic"],answer:"Belongs to both keys",why:"It's heard one way, then reinterpreted.",hint:"Shared."},
+   {q:"Which key is closely related to C major?",choices:["G major","E♭ major","A major"],answer:"G major",why:"One sharp away.",hint:"Circle neighbor."},
+   {q:"A final chorus jumping up a whole step is…",choices:["A direct (truck driver's) modulation","A plagal cadence","A borrowed chord"],answer:"A direct (truck driver's) modulation",why:"No pivot, just a jump.",hint:"No pivot."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["modulation","related","pivot","direct"],
+  html:"<ul class='check'><li><b>Modulation</b> moves to a new key and stays; tonicization only visits.</li><li><b>Closely related keys</b> differ by one sharp or flat.</li><li><b>Pivot chords</b> are shared by both keys.</li><li><b>Direct modulation</b> jumps without a pivot.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Modulation player",
+  html:"<p>Choose a destination key from C. The player uses a pivot chord when one exists, then a V7 – I cadence in the new key.</p>",
+  task:"<ul class='g-todo'><li>Compare modulating to G, F and Am.</li><li>Try the distant jump to E♭ and notice the surprise.</li></ul>",
+  build:function(c){var lab=h("div",{class:"readout"},"<span class='big'>–</span><span class='sub'>chord</span>"),r=h("div",{class:"g-row"});c.el.appendChild(r);c.el.appendChild(lab);
+   var R={"G major":["C","F","Am","D7","G"],"F major":["C","Am","Dm","C7","F"],"A minor":["C","F","Dm","E7","Am"],"D major":["C","Em","A7","D"],"E♭ major":["C","G","B♭7","E♭"]};
+   Object.keys(R).forEach(function(k){var b=h("button",{class:"cd-button small",type:"button"},"C → "+k);b.addEventListener("click",function(){play(R[k],1,function(n){lab.querySelector(".big").textContent=n})});r.appendChild(b)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function pv(){var P=[["C","G"],["C","F"],["G","D"],["D","A"]],p=pick(P),A=DIA[p[0]],B=DIA[p[1]],sh=A.filter(function(x){return B.indexOf(x)>=0}),a=pick(sh);return{q:"A pivot chord between "+p[0]+" and "+p[1]+" major:",choices:shuffle([a,pick(A.filter(function(x){return B.indexOf(x)<0})),pick(B.filter(function(x){return A.indexOf(x)<0}))]),answer:a,why:"It's in both keys."}}
+   function ear(){var mod=Math.random()<.5;return{q:"Home in C or new key?",play:function(){play(mod?["C","Am","D7","G","Em","D7","G"]:["C","Am","D7","G","G7","C"],.7)},playLabel:"Play",choices:["Home in C","New key (G)"],shuffle:false,answer:mod?"New key (G)":"Home in C",why:mod?"Cadenced in G.":"Back to C."}}
+   G.test(c,{n:8,pass:6,gen:[pv,pv,pv,ear,ear],bank:[
+    {q:"Closely related keys to G major include…",choices:["D major","B♭ major","E major"],answer:"D major",why:"Circle neighbor."},
+    {q:"Visiting G briefly with D7 → G, then returning to C, is…",choices:["Tonicization","Modulation","A pivot"],answer:"Tonicization",why:"It doesn't stay."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: the final-chorus lift",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>Singers often repeat “Happy Birthday” a step higher for an extra-loud last round. That's a direct modulation, just like a pop song's final chorus.</p>",
+  task:"",
+  build:function(c){var steps=["Hear both rounds.","Name the change."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   var HB=[[67,.5],[67,.5],[69,1],[67,1],[72,1],[71,2]];var b=h("button",{class:"cd-button is-on",type:"button"},"▶ Round 1 in C, round 2 higher");a.appendChild(b);var q=h("div");a.appendChild(q);
+   b.addEventListener("click",function(){var t=0,bt=.4;[0,2].forEach(function(sh){HB.forEach(function(x){note(x[0]+sh,x[1]*bt,t,.3);t+=x[1]*bt});t+=.4});if(!q.dataset.s){q.dataset.s=1;setTimeout(function(){c.todo(steps,1);G.question(q,{q:"Round 2 moved from C to which key, and how?",choices:["D major, direct modulation","G major, pivot chord","C minor, borrowed chord"],answer:"D major, direct modulation",why:"Up a whole step with no pivot: the classic final-chorus lift."},function(){c.todo(steps,2);c.done()})},t*1000)}})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 4.6 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>tell modulation from tonicization</li><li>name closely related keys</li><li>modulate with a pivot chord</li><li>recognize a direct modulation</li></ul><p style='margin-top:14px'><b>Next, Lesson 4.7:</b> <b>chord substitutions</b>.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

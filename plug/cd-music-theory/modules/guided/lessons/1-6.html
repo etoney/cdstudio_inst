@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 1.6: Notes on the Guitar</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 1 · Foundations · Lesson 1.6</p>
+<h1>Notes on the Guitar</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function pc(m){return((m%12)+12)%12}
+var N=G.NAMES,OPEN=G.OPEN,SN=["high E","B","G","D","A","low E"];
+function nm(m){return N[pc(m)]}
+
+G.lesson({id:"1-6",v:1,
+ terms:{
+  string:{t:"Strings",d:"A guitar has six strings. Thicker strings vibrate more slowly, so they sound lower."},
+  open:{t:"Open string",d:"A string played without pressing it down anywhere. Each open string has a fixed note."},
+  tuning:{t:"Standard tuning",d:"The usual notes for the six open strings, from lowest (thickest) to highest: E A D G B E.",e:"Memory trick: Eddie Ate Dynamite, Good Bye Eddie."},
+  fret:{t:"Fret",d:"The metal strips across the guitar's neck. Pressing a string just behind a fret makes its note higher. Each fret = one half step."},
+  tab:{t:"Fret numbers",d:"Fret 0 means the open string, fret 1 is the first fret, and so on. Fret 12 is one octave above the open string."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Same notes, new instrument",
+  html:"<p>Everything you've learned so far (the musical alphabet, half and whole steps, octaves) works on every instrument. In this lesson you'll see it on the guitar, which lays notes out differently from the piano.</p><p><b>In this lesson you'll learn:</b></p><ul><li>the names of the six open strings</li><li>how frets work, one half step each</li><li>how to find notes on a string by counting half steps</li><li>why the same note can be played in more than one place</li></ul><p>On the diagram, the top line is the thinnest, highest string, the way guitarists usually draw it.</p>"},
+
+ {sec:"learn",kind:"explain",title:"Six strings: E A D G B E",terms:["string","open","tuning"],need:true,
+  html:"<p>A guitar has six <b>strings</b>. Played without pressing anything down (an <b>open string</b>), each one plays a set note. From the thickest, lowest string to the thinnest, highest: <b>E, A, D, G, B, E</b>. That's called <b>standard tuning</b>.</p><p>Both outside strings are E, two octaves apart. Guitarists call them “low E” and “high E”.</p>",
+  task:"Tap the open string (fret 0, the left edge) of all six strings, starting from the <b>bottom</b> (low E) and going up.",
+  build:function(c){var exp=5,steps=SN.slice().reverse().map(function(s){return"Play the open "+s+" string"});c.todo(steps,0);
+   var fb=G.fretboard(c.el,{frets:5,onTap:function(s,f){if(exp<0)return;if(s===exp&&f===0){fb.mark(s,0,"#7bd389",G.SNAME[s]);exp--;c.todo(steps,5-exp);if(exp<0){c.say("<div class='v'>E A D G B E</div><p>Low to high. Remember it with <b>Eddie Ate Dynamite, Good Bye Eddie</b>.</p>","good");c.done()}}
+    else c.say("<p>Tap the <b>open</b> (fret 0) part of the "+SN[exp]+" string: the left edge, by the nut"+(exp===5?", on the bottom string":"")+".</p>","bad")}});
+   if(c.isDone())c.todo(steps,6)}},
+
+ {sec:"learn",kind:"explain",title:"Frets: one half step each",terms:["fret","tab"],need:true,needText:"Find fret 12 and fret 5 to go on.",
+  html:"<p>Press a string down behind a <b>fret</b> and its note goes up. Each fret raises the note by exactly <b>one half step</b>, just like moving one key to the right on a piano.</p><p>So 12 frets = 12 half steps = one <b>octave</b>. Fret 12 (with the double dots) plays the same letter as the open string, an octave higher.</p>",
+  task:"",
+  build:function(c){var st=0,steps=["On the low E string, play the open string, then <b>fret 12</b>. Same letter?","Now play <b>fret 5</b> on the low E string. Count the half steps: E, F, F♯, G, G♯, A."];c.todo(steps,0);var rd=h("div",{class:"readout"},'<span class="big">—</span><span class="sub">tap a fret</span>');
+   var fb=G.fretboard(c.el,{strings:[5],frets:12,onTap:function(s,f,m){$(".big",rd).textContent=nm(m);$(".sub",rd).textContent="fret "+f;
+    if(st===0&&f===12){fb.mark(5,12,"#7bd389","E");st=1;c.todo(steps,1);c.say("<div class='v'>E again</div><p>Twelve frets up, same letter: an octave.</p>","good")}
+    else if(st===1&&f===5){fb.mark(5,5,"#7bd389","A");st=2;c.todo(steps,2);c.say("<div class='v'>A</div><p>Five half steps up from E is A. Remember this one; it matters in a minute.</p>","good");c.done()}}});
+   c.el.appendChild(rd);if(c.isDone())c.todo(steps,2)}},
+
+ {sec:"learn",kind:"try",title:"Find it on the low E string",need:true,needText:"Find 5 notes to go on.",
+  html:"<p>To find a note on a string, start from the open note and count up in half steps, one fret at a time. Remember there's no black-key gap between <b>E–F</b> and <b>B–C</b>, so those are just one fret apart. (The ♯ sign, called <b>sharp</b>, names the in-between notes, the black keys on a piano. Lesson 1.7 explains them.)</p><p>Low E string: E (0), F (1), F♯ (2), G (3), G♯ (4), A (5), A♯ (6), B (7), C (8), C♯ (9), D (10), D♯ (11), E (12).</p>",
+  task:"Tap the fret where the named note lives on the low E string. Find 5.",
+  build:function(c){var need=5,score=c.isDone()?5:0,tgt,last,FR={F:1,G:3,A:5,B:7,C:8,D:10};var p=h("p",{class:"g-qq"});c.el.appendChild(p);var stt=h("div",{class:"g-stats"},'<div class="g-stat"><b class="sc">'+score+'</b><small>found of 5</small></div>');
+   var fb=G.fretboard(c.el,{strings:[5],frets:12,onTap:function(s,f,m){if(nm(m)===tgt&&f>0){fb.mark(5,f,"#7bd389",tgt,700);score++;$(".sc",stt).textContent=Math.min(score,need);if(score>=need){c.say("<div class='v'>Nice counting</div><p>You can find any note on a string by counting half steps from the open note.</p>","good");c.done()}else{c.say("<p>Yes, "+tgt+" is fret "+f+".</p>","good");setTimeout(next,600)}}
+    else{fb.mark(5,f,"#ff6b6b",nm(m),500);c.say("<p>That's "+nm(m)+" (fret "+f+"). "+tgt+" is "+(FR[tgt]>f?"higher up the neck, to the right":"lower, to the left")+". Count from E: E F F♯ G…</p>","bad")}}});
+   c.el.appendChild(stt);function next(){do{tgt=pick(["F","G","A","B","C","D"])}while(tgt===last);last=tgt;p.innerHTML="Find <b style='font-size:1.4em'>"+tgt+"</b> on the low E string"}next()}},
+
+ {sec:"learn",kind:"explain",title:"The same note in two places",need:true,needText:"Play both A's to go on.",
+  html:"<p>Here's something the piano can't do. On guitar, the same note can often be played in <b>more than one place</b>.</p><p>You found that fret 5 on the low E string is <b>A</b>. The next string up is the open <b>A</b> string. They're the exact same note, same octave. Guitarists use this to tune: play fret 5 on one string and match it to the next open string.</p>",
+  task:"Play <b>fret 5 on the low E string</b>, then the <b>open A string</b>. Listen: they should match perfectly.",
+  build:function(c){var a=0,b=0;var fb=G.fretboard(c.el,{strings:[1,2,3,4,5],frets:7,onTap:function(s,f,m){if(s===5&&f===5){a=1;fb.mark(5,5,"#e5303a","A")}if(s===4&&f===0){b=1;fb.mark(4,0,"#e5303a","A")}if(a&&b){c.say("<div class='v'>A and A</div><p>Same pitch, two places. This works between most neighbouring strings: fret 5 matches the next open string (except G to B, where it's fret 4).</p>","good");c.done()}}})}},
+
+ {sec:"learn",kind:"try",title:"Find it on the A string",need:true,needText:"Find 4 notes to go on.",
+  html:"<p>Same method on another string. The A string starts on A, so count from A: A (0), A♯ (1), B (2), C (3), C♯ (4), D (5), D♯ (6), E (7)…</p>",
+  task:"Tap the fret where the named note lives on the A string. Find 4.",
+  build:function(c){var need=4,score=c.isDone()?4:0,tgt,last;var p=h("p",{class:"g-qq"});c.el.appendChild(p);var stt=h("div",{class:"g-stats"},'<div class="g-stat"><b class="sc">'+score+'</b><small>found of 4</small></div>');
+   var fb=G.fretboard(c.el,{strings:[4],frets:12,onTap:function(s,f,m){if(nm(m)===tgt&&f>0){fb.mark(4,f,"#7bd389",tgt,700);score++;$(".sc",stt).textContent=Math.min(score,need);if(score>=need){c.say("<div class='v'>Great</div><p>Two strings learned, same method each time.</p>","good");c.done()}else{c.say("<p>Yes, fret "+f+".</p>","good");setTimeout(next,600)}}
+    else{fb.mark(4,f,"#ff6b6b",nm(m),500);c.say("<p>That's "+nm(m)+". Count from the open A: A, A♯, B, C…</p>","bad")}}});
+   c.el.appendChild(stt);function next(){do{tgt=pick(["B","C","D","E","F","G"])}while(tgt===last);last=tgt;p.innerHTML="Find <b style='font-size:1.4em'>"+tgt+"</b> on the A string"}next()}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"What are the open strings, low to high?",choices:["E A D G B E","E B G D A E","A B C D E F"],answer:"E A D G B E",why:"Eddie Ate Dynamite, Good Bye Eddie.",hint:"Remember the memory trick."},
+   {q:"Moving up one fret raises a note by…",choices:["a half step","a whole step","an octave"],answer:"a half step",why:"One fret = one half step.",hint:"It's the smallest step."},
+   {q:"Fret 12 on any string plays…",choices:["the same letter, one octave higher","the next string's note","a C"],answer:"the same letter, one octave higher",why:"12 frets = 12 half steps = an octave.",hint:"How many half steps make an octave?"}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["string","open","tuning","fret","tab"],
+  html:"<ul class='check'><li>Open strings, low to high: <b>E A D G B E</b>.</li><li>Each fret raises the note by one half step.</li><li>Fret 12 is the octave of the open string.</li><li>Find a note by counting half steps up from the open string.</li><li>The same note can be in more than one place, like fret 5 on low E = open A.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Explore the fretboard",
+  html:"<p>Tap anywhere to hear the note and see its name.</p>",
+  task:"<ul class='g-todo'><li>Find every E you can (there are lots!).</li><li>Play fret 5 on each string and compare it with the next open string.</li><li>Play C D E F G A B C going up the B string.</li></ul>",
+  build:function(c){var rd=h("div",{class:"readout"},'<span class="big">—</span><span class="sub">tap a fret</span>');var fb=G.fretboard(c.el,{frets:12,onTap:function(s,f,m){fb.clear();fb.mark(s,f,"#e5303a",nm(m));$(".big",rd).textContent=nm(m)+(Math.floor(m/12)-1);$(".sub",rd).textContent=SN[s]+" string, fret "+f}});c.el.appendChild(rd);c.el.appendChild(h("p",{class:"g-cap"},"On a phone, swipe the fretboard sideways."))}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions, some on the fretboard. You need <b>6 right</b>.</p>",
+  build:function(c){function find(){var s=pick([5,4]),t=pick(s===5?["F","G","A","B","C","D"]:["B","C","D","E","F","G"]);return{custom:function(host,done){host.appendChild(h("p",{class:"g-qq"},"Tap <b>"+t+"</b> on the "+SN[s]+" string. One try."));var tried=false,msg=h("div",{class:"msg g-msg"});msg.hidden=true;
+    var fb=G.fretboard(host,{strings:[s],frets:12,onTap:function(ss,f,m){if(tried)return;tried=true;var ok=nm(m)===t&&f>0;fb.mark(s,f,ok?"#7bd389":"#ff6b6b",nm(m));if(!ok){for(var k=1;k<=12;k++)if(nm(OPEN[s]+k)===t)fb.mark(s,k,"#7bd389",t)}msg.hidden=false;msg.className="msg g-msg "+(ok?"good":"bad");msg.innerHTML="<div class='v'>"+(ok?"Right":"Not quite")+"</div><p>"+t+" is shown in green.</p>";done(ok)}});host.appendChild(msg)}}}
+   G.test(c,{n:8,pass:6,gen:[find,find,find],bank:[
+    {q:"Which string is the thickest and lowest?",choices:["Low E","High E","G"],answer:"Low E",why:"The thickest string, low E."},
+    {q:"What note is fret 5 on the low E string?",choices:["A","G","B"],answer:"A",why:"E + 5 half steps = A, the same as the open A string."},
+    {q:"What is the open string between D and B?",choices:["G","A","C"],answer:"G",why:"E A D G B E."},
+    {q:"Each fret adds…",choices:["one half step","one whole step"],answer:"one half step",why:"One fret, one half step."},
+    {q:"On the low E string, F is at fret…",choices:["1","2","3"],answer:"1",why:"E to F is a half step: one fret."},
+    {q:"Fret 12 on the A string plays…",choices:["A, an octave up","E","the same A, same octave"],answer:"A, an octave up",why:"12 frets = an octave."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: Ode to Joy on one string",need:true,needText:"Play the whole phrase to go on.",
+  html:"<p>Beethoven's “Ode to Joy” (from his 9th Symphony, 1824) is one of the most famous tunes ever written, and its first phrase fits on a single string. The notes are written below as letters, the way a beginner songbook might. Find each one on the <b>B string</b> by counting from B: B (0), C (1), C♯ (2), D (3), D♯ (4), E (5), F (6), F♯ (7), G (8).</p>",
+  task:"Play the phrase by finding each note on the B string, in order. The next note is shown in red.",
+  build:function(c){var T=["E","E","F","G","G","F","E","D","C","C","D","E","E","D","D"],FR={C:1,D:3,E:5,F:6,G:8},i=0;var row=h("div",{class:"tiles",style:"margin-bottom:14px"});T.forEach(function(l){row.appendChild(h("span",{class:"tile sm"},l))});c.el.appendChild(row);var ts=$$(".tile",row);ts[0].classList.add("lit");
+   var fb=G.fretboard(c.el,{strings:[1],frets:10,onTap:function(s,f,m){if(i>=T.length)return;if(nm(m)===T[i]){ts[i].classList.remove("lit");ts[i].classList.add("good");fb.mark(1,f,"#7bd389",T[i],400);i++;c.say("");if(i<T.length)ts[i].classList.add("lit");else{c.say("<div class='v'>Ode to Joy</div><p>Frets 5 5 6 8 8 6 5 3 1 1 3 5 5 3 3. You read letters and found them on a string by counting half steps. That's real guitar reading.</p>","good");c.done();G.playNotes(T.map(function(x){return 59+FR[x]}),.36)}}
+    else{fb.mark(1,f,"#ff6b6b",nm(m),400);c.say("<p>That's "+nm(m)+". The next note is <b>"+T[i]+"</b>: count up from B (open) to find it.</p>","bad")}}})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 1.6 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>name the six open strings</li><li>explain that each fret is a half step, and fret 12 is the octave</li><li>find notes on a string by counting from its open note</li><li>find the same note in two places</li></ul><p style='margin-top:16px'><b>Coming up in Lesson 1.7, Sharps, Flats &amp; Enharmonics:</b> the names of the black keys, like the C♯ and F♯ you just met.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 6.4: The CAGED System</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 6 · Fretboard Mastery · Lesson 6.4</p>
+<h1>The CAGED System</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle;
+/* ---- Level 6 fretboard tools ---- strings: 0 = high E ... 5 = low E */
+var OP=G.OPEN,SN=["high E","B","G","D","A","low E"];
+function pc(m){return((m%12)+12)%12}
+var NM=["C","C♯","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
+function nm(m){return NM[pc(m)]}
+var KEYS=["C","G","D","A","E","F","B♭"],KPC={C:0,"C♯":1,D:2,"E♭":3,E:4,F:5,"F♯":6,G:7,"A♭":8,A:9,"B♭":10,B:11};
+var COL={R:"#c1121f",3:"#2f6fb0",b3:"#2f6fb0",5:"#2e8b57",b5:"#2e8b57","#5":"#2e8b57",7:"#7b4bb0",b7:"#7b4bb0",n:"#5b5248",hi:"#e5303a",ok:"#2f8f4e"};
+var DEG={0:"R",1:"♭2",2:"2",3:"♭3",4:"3",5:"4",6:"♭5",7:"5",8:"♭6",9:"6",10:"♭7",11:"7"};
+function degCol(d){return d==="R"?COL.R:/3/.test(d)?COL[3]:/5/.test(d)?COL[5]:/7/.test(d)?COL[7]:COL.n}
+function pluck(m,d,w){if(w)setTimeout(function(){G.pluck(G.hz(m),d||.9)},w*1000);else G.pluck(G.hz(m),d||.9)}
+/* Draw a fretboard with marks: list of {s,f,c,t} */
+function board(host,o){o=o||{};var fb=G.fretboard(host,{frets:o.frets||12,strings:o.strings,minW:o.minW,onTap:o.onTap});fb.show=function(list){fb.clear();(list||[]).forEach(function(p){fb.mark(p.s,p.f,p.c||COL.hi,p.t||"")})};fb.scrollTo=function(fr){var w=fb.el,N=o.frets||12;function go(){if(w&&w.scrollWidth>w.clientWidth)w.scrollTo({left:Math.max(0,w.scrollWidth*(fr/(N+1))-w.clientWidth/2),behavior:"smooth"})}go();requestAnimationFrame(go);setTimeout(go,400)};if(o.marks)fb.show(o.marks);return fb}
+/* All positions of a pitch class in a fret range */
+function where(p,lo,hi,strs){var out=[];(strs||[0,1,2,3,4,5]).forEach(function(s){for(var f=lo;f<=hi;f++)if(pc(OP[s]+f)===p)out.push({s:s,f:f})});return out}
+/* Walk up a scale (pitch classes, root first) placing n notes per string from a starting midi on low E */
+function walk(scale,startM,per){var all=[];for(var m=startM;m<startM+40;m++)if(scale.indexOf(pc(m))>=0)all.push(m);var out=[],k=0;[5,4,3,2,1,0].forEach(function(s){for(var i=0;i<per;i++){var m=all[k++];out.push({s:s,f:m-OP[s],m:m})}});return out}
+/* Pentatonic / 3nps position: key pc, scale intervals, position number (1-based) */
+function position(key,ints,pos,per){var scale=ints.map(function(i){return(key+i)%12}),r=(key-4+12)%12,root=40+r,all=[];for(var m=root;m<root+30;m++)if(scale.indexOf(pc(m))>=0)all.push(m);var st=all[pos-1];var pts=walk(scale,st,per);var mn=Math.min.apply(null,pts.map(function(p){return p.f}));if(mn>=12)pts=walk(scale,st-12,per);if(minF(pts)<0)pts=walk(scale,st+12,per);
+ return pts.map(function(p){var d=DEG[pc(p.m-key)];return{s:p.s,f:p.f,m:p.m,d:d,c:degCol(d),t:d}})}
+function playLine(pts,o){o=o||{};var gap=o.gap||.22;pts.forEach(function(p,i){pluck(p.m||OP[p.s]+p.f,.6,i*gap)});return pts.length*gap+.4}
+function strumPts(pts,o){o=o||{};var arr=pts.slice().sort(function(a,b){return b.s-a.s});arr.forEach(function(p,i){pluck(OP[p.s]+p.f,1.6,(o.when||0)+i*.03)});return 1.8}
+function minF(pts){return Math.min.apply(null,pts.map(function(p){return p.f}))}
+var FCSS='<style>.g-leg{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;font:700 12px/1 monospace}.g-leg span{display:inline-flex;align-items:center;gap:6px}.g-leg i{width:14px;height:14px;border-radius:50%;display:inline-block}.g-big{font:700 18px/1.6 var(--font-mono,monospace)}</style>';
+function legend(items){return'<div class="g-leg">'+items.map(function(x){return'<span><i style="background:'+x[1]+'"></i>'+x[0]+"</span>"}).join("")+"</div>"}
+/* Compare-style step: done when every button has been pressed */
+function compare(c,pairs,after,host){var did={},r=h("div",{class:"g-row"});(host||c.el).appendChild(r);pairs.forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){var dur=x[1]()||0;did[i]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length===pairs.length&&!c.isDone())setTimeout(function(){if(c.isDone())return;if(after)c.say(after,"good");c.done()},Math.min(3500,Math.max(300,dur*1000)))});r.appendChild(b)});return r}
+/* Tap task on a board: need n correct taps; check(s,f,m) returns true/false/"dup" */
+function tapTask(c,fb,o){var got=0,seen={};return function(s,f,m){var k=s+":"+f;if(seen[k])return;var ok=o.check(s,f,m);if(ok){seen[k]=1;got++;fb.mark(s,f,COL.ok,o.label?o.label(s,f,m):nm(m));if(o.onRight)o.onRight(got);if(got>=o.need&&!c.isDone()){c.say(o.doneText||"<div class='v'>Nice</div>","good");c.done()}}else{fb.mark(s,f,"#7a1a12","✕",500);c.say(o.miss||"<p>Not that one. Try again.</p>","bad")}}}
+
+var CS={C:[[4,3],[3,2],[2,0],[1,1],[0,0]],A:[[4,3],[3,5],[2,5],[1,5],[0,3]],G:[[5,8],[4,7],[3,5],[2,5],[1,5],[0,8]],E:[[5,8],[4,10],[3,10],[2,9],[1,8],[0,8]],D:[[3,10],[2,12],[1,13],[0,12]]};
+var ORDER=["C","A","G","E","D"],RS={C:4,A:4,G:5,E:5,D:3};
+/* shape for key (pc) */
+function cg(shape,key){var fr=CS[shape].map(function(x){return[x[0],x[1]+key]}),mx=Math.max.apply(null,fr.map(function(x){return x[1]}));if(mx>15)fr=fr.map(function(x){return[x[0],x[1]-12]});if(Math.min.apply(null,fr.map(function(x){return x[1]}))>=12)fr=fr.map(function(x){return[x[0],x[1]-12]});if(Math.min.apply(null,fr.map(function(x){return x[1]}))<0)fr=fr.map(function(x){return[x[0],x[1]+12]});
+ return fr.map(function(x){var m=OP[x[0]]+x[1],d=DEG[(pc(m)-key+12)%12];return{s:x[0],f:x[1],m:m,d:d,c:degCol(d),t:d}})}
+function strumS(pts,w){pts.slice().sort(function(a,b){return b.s-a.s}).forEach(function(p,i){pluck(p.m,1.6,(w||0)+i*.035)})}
+function upNeck(key){return ORDER.map(function(s){return{s:s,pts:cg(s,key)}}).sort(function(a,b){return minF(a.pts)-minF(b.pts)})}
+var KN=["C","D","E","F","G","A"];
+
+G.lesson({id:"6-4",v:1,
+ terms:{
+  caged:{t:"CAGED system",d:"A map of the neck built from the five open major chord shapes, C, A, G, E and D. Any major chord can be played in all five shapes, which link together up the neck in that order."},
+  movable:{t:"Movable shape",d:"A chord shape with no open strings (often using a barre), so it can slide to any fret and play a different chord."},
+  rootstring:{t:"Root string",d:"The string that holds a shape's lowest root: low E for the E and G shapes, A for the A and C shapes, D for the D shape."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Five shapes, one neck",
+  html:FCSS+"<p>Beginners learn open chords: C, A, G, E, D. The <b>CAGED system</b> reveals that those five shapes, moved up the neck, cover <b>every</b> major chord in <b>five places</b>, linked together like puzzle pieces. It's the map most guitarists use to find chords, scales and solos anywhere.</p><p><b>In this lesson you'll learn:</b></p><ul><li>the five CAGED shapes</li><li>how to move them up the neck</li><li>how they link in order: C → A → G → E → D</li><li>finding each shape's root</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"The five open shapes",terms:["caged"],need:true,needText:"Play all five to go on.",
+  html:FCSS+"<p>These are the five open major chords whose shapes spell <b>C-A-G-E-D</b>. Notice where the roots (red) fall in each.</p>"+legend([["Root",COL.R],["3rd",COL[3]],["5th",COL[5]]]),
+  task:"Play each open chord.",
+  build:function(c){var fb=board(c.el,{frets:5});var OPENK={C:0,A:9,G:7,E:4,D:2};compare(c,ORDER.map(function(s){return[s+" shape",function(){var p=cg(s,OPENK[s]);fb.show(p);strumS(p);return 1.6}]}),"<p>Five familiar chords. Now we'll slide every one of them to play the <i>same</i> chord.</p>")}},
+
+ {sec:"learn",kind:"explain",title:"One chord, five places",terms:["movable"],need:true,needText:"Play all five to go on.",
+  html:FCSS+"<p>Here is <b>C major</b> played with each shape, from the nut up. Each one is the open shape moved up, with your index finger (or a barre) replacing the nut. In order up the neck they go <b>C, A, G, E, D</b>, then repeat.</p>",
+  task:"Play C major in all five shapes, low to high.",
+  build:function(c){var fb=board(c.el,{frets:15}),up=upNeck(0);compare(c,up.map(function(x){return[x.s+" shape (fret "+minF(x.pts)+")",function(){fb.show(x.pts);fb.scrollTo(minF(x.pts)+2);strumS(x.pts);return 1.6}]}),"<p>Same chord, five voicings. The order never changes: C A G E D C A G…</p>")}},
+
+ {sec:"learn",kind:"try",title:"Which shape?",need:true,needText:"Get 5 right to go on.",
+  html:FCSS+"<p>Look at the outline and where the roots sit. Compare with the open chords.</p>",
+  task:"Name the CAGED shape. Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var k=pick([0,2,4,5,7,9]),s=pick(ORDER),p=cg(s,k);return{q:"This is "+NM[k]+" major. Which shape?",visual:function(el){var fb=board(el,{frets:15,marks:p});fb.scrollTo(minF(p)+2)},play:function(){strumS(p)},playLabel:"Strum",choices:ORDER,keep:true,answer:s,why:"The "+s+" shape, with its root on the "+SN[RS[s]]+" string.",hint:"Imagine sliding it back to the nut. Which open chord does it look like?"}}})}},
+
+ {sec:"learn",kind:"explain",title:"How the shapes link",need:true,needText:"Play it to go on.",
+  html:FCSS+"<p>Neighboring shapes <b>share their root notes</b>. The top of one shape is the bottom of the next, so the five shapes join into one continuous map. Below are all the roots and chord tones of C major across the neck.</p>",
+  task:"Hear the five shapes in a row.",
+  build:function(c){var fb=board(c.el,{frets:15}),all=[];upNeck(0).forEach(function(x){all=all.concat(x.pts)});fb.show(all);var b=h("button",{class:"cd-button is-on",type:"button"},"▶ C in all five shapes");c.el.appendChild(b);b.addEventListener("click",function(){upNeck(0).forEach(function(x,i){strumS(x.pts,i*1.1)});if(!c.isDone())setTimeout(function(){c.done()},1500)})}},
+
+ {sec:"learn",kind:"try",title:"What comes next?",need:true,needText:"Get 5 right to go on.",
+  html:FCSS+"<p>Moving <b>up</b> the neck the order is <b>C → A → G → E → D → C</b>. Moving down, reverse it.</p>",
+  task:"Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var i=pick([0,1,2,3,4]),up=Math.random()<.6,ans=ORDER[(i+(up?1:4))%5];return{q:"You're playing the <b>"+ORDER[i]+" shape</b>. Which shape is next "+(up?"<b>up</b>":"<b>down</b>")+" the neck?",choices:ORDER,keep:true,answer:ans,why:"C A G E D, around and around.",hint:"Spell CAGED"+(up?" forwards.":" backwards.")}}})}},
+
+ {sec:"learn",kind:"try",title:"Find the root",terms:["rootstring"],need:true,needText:"Get 4 right to go on.",
+  html:FCSS+"<p>To play a chord with a given shape, first find its root on that shape's <b>root string</b>: low E for <b>E</b> and <b>G</b>, A for <b>A</b> and <b>C</b>, D for <b>D</b>.</p>",
+  task:"Tap the root on the right string. Get 4 right.",
+  build:function(c){var host=h("div"),info=h("p",{class:"g-big"});c.el.appendChild(info);c.el.appendChild(host);var n=0;
+   function round(){host.innerHTML="";var k=KPC[pick(KN)],s=pick(ORDER),p=cg(s,k),rt=p.filter(function(x){return x.s===RS[s]&&x.d==="R"})[0];info.textContent=NM[k]+" major, "+s+" shape: tap its root on the "+SN[RS[s]]+" string · "+n+" of 4";
+    var fb=board(host,{frets:15,onTap:function(ts,tf,m){if(ts===rt.s&&tf===rt.f){fb.show(p);strumS(p);n++;if(n>=4&&!c.isDone()){c.say("<div class='v'>Roots located</div><p>Root first, then build the shape around it.</p>","good");c.done();info.textContent="Done: 4 of 4"}else{c.say("<p>Right: "+s+" shape at fret "+minF(p)+".</p>","good");setTimeout(round,1400)}}else c.say("<p>"+(ts!==rt.s?"Use the "+SN[RS[s]]+" string.":"That's "+nm(m)+". Find "+NM[k]+".")+"</p>","bad")}});fb.scrollTo(rt.f)}round()}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"CAGED stands for…",choices:["the five open chord shapes","five scales","five keys"],answer:"the five open chord shapes",why:"C, A, G, E and D shapes.",hint:"Open chords."},
+   {q:"After the E shape, the next shape up the neck is…",choices:["D","G","C"],answer:"D",why:"C A G E D.",hint:"Spell it."},
+   {q:"Which shapes have their root on the low E string?",choices:["E and G","A and C","D only"],answer:"E and G",why:"Look at the open G and E chords.",hint:"Open G and open E."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["caged","movable","rootstring"],
+  html:"<ul class='check'><li>The five open shapes <b>C A G E D</b> can all be moved.</li><li>Every major chord has <b>five</b> CAGED shapes up the neck.</li><li>They link in order <b>C → A → G → E → D</b>, sharing roots.</li><li>Find the root on the <b>root string</b> first, then the shape.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"CAGED explorer",
+  html:FCSS+"<p>Pick a key and a shape, or show all five at once.</p>",
+  task:"<ul class='g-todo'><li>Show all five shapes of G. Which one is the open G?</li><li>Play A major with the E shape and the C shape.</li></ul>",
+  build:function(c){var k=0,r1=h("div",{class:"g-row"}),r2=h("div",{class:"g-row"});c.el.appendChild(r1);c.el.appendChild(r2);var fb=board(c.el,{frets:15});
+   ["C","D","E","F","G","A","B♭"].forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},x);b.addEventListener("click",function(){k=KPC[x];all()});r1.appendChild(b)});
+   function all(){var a=[];upNeck(k).forEach(function(x){a=a.concat(x.pts)});fb.show(a)}
+   ORDER.concat(["All"]).forEach(function(s){var b=h("button",{class:"cd-button small",type:"button"},s==="All"?"All five":s+" shape");b.addEventListener("click",function(){if(s==="All"){all();return}var p=cg(s,k);fb.show(p);fb.scrollTo(minF(p)+2);strumS(p)});r2.appendChild(b)});all()}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function sq(){var k=pick([0,2,5,7,9]),s=pick(ORDER),p=cg(s,k);return{q:NM[k]+" major: which shape?",visual:function(el){var fb=board(el,{frets:15,marks:p});fb.scrollTo(minF(p)+2)},choices:ORDER,shuffle:false,answer:s,why:s+" shape."}}
+   G.test(c,{n:8,pass:6,gen:[sq,sq,sq,sq],bank:[
+    {q:"After the C shape, the next shape up is…",choices:["A","D","E"],answer:"A",why:"C → A."},
+    {q:"The A shape's root is on the…",choices:["A string","low E string","B string"],answer:"A string",why:"Like the open A chord."},
+    {q:"How many CAGED shapes does every major chord have?",choices:["5","3","12"],answer:"5",why:"C, A, G, E, D."},
+    {q:"Neighboring CAGED shapes share their…",choices:["root notes","string sets","frets"],answer:"root notes",why:"That's how they link."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: G major five ways",need:true,needText:"Finish both tasks to go on.",
+  html:FCSS+"<p>Songs in <b>G</b> are everywhere. Here's G major in all five shapes, from the open G up to the 15th fret.</p>",
+  task:"",
+  build:function(c){var steps=["Hear G five ways.","Name the barre chord shape at fret 3."];c.todo(steps,0);var fb=board(c.el,{frets:15}),up=upNeck(7),all=[];up.forEach(function(x){all=all.concat(x.pts)});fb.show(all);var a=h("div"),b=h("button",{class:"cd-button is-on",type:"button"},"▶ G in five shapes");c.el.appendChild(b);c.el.appendChild(a);var asked=false;
+   b.addEventListener("click",function(){up.forEach(function(x,i){setTimeout(function(){fb.show(x.pts);fb.scrollTo(minF(x.pts)+2)},i*1100);strumS(x.pts,i*1.1)});if(asked)return;asked=true;c.todo(steps,1);
+    G.question(a,{q:"The full G barre chord at the 3rd fret (root on the low E string) is which shape?",choices:["E shape","A shape","C shape"],answer:"E shape",why:"It's the open E chord moved up three frets, with a barre at fret 3."},function(){c.todo(steps,2);c.say("<div class='v'>CAGED in action</div><p>Open G is the G shape; the 3rd-fret barre is the E shape; the 10th-fret barre is the A shape. Pick whichever is closest.</p>","good");c.done()})})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 6.4 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>name the five CAGED shapes</li><li>play any major chord five ways</li><li>link the shapes in order up the neck</li><li>find each shape's root string</li></ul><p style='margin-top:14px'><b>Next, Lesson 6.5:</b> the five pentatonic positions.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

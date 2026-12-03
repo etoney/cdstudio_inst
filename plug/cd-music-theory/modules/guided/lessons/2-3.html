@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 2.3: The Major Scale</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 2 · Intervals, Scales &amp; Keys · Lesson 2.3</p>
+<h1>The Major Scale</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle;
+var PAT=[2,2,1,2,2,2,1],SOL=["Do","Re","Mi","Fa","Sol","La","Ti","Do"];
+var TONICS=[["C",0],["G",0],["D",0],["A",0],["E",0],["F",0],["B",-1],["E",-1]];
+function scale(l,a){return G.spell(l,a,4,G.MAJ)}
+function tname(l,a){return l+G.accName(a)}
+function pc(m){return((m%12)+12)%12}
+/* tap-the-scale task on a keyboard */
+function walk(c,host,start,onDone){var cur=start,k=0,path=[start];var info=h("p",{class:"g-cap"});var kb=G.keyboard(host,{lo:start-2,hi:start+14,labels:true,onKey:function(m){if(k>=7)return;if(m===cur+PAT[k]){cur=m;path.push(m);k++;kb.mark(m,"mk-good");show();if(k===7){G.playNotes(path,.33);onDone(path)}}else if(m!==cur){kb.mark(m,"mk-bad",400);c.say("<p>From "+G.NAMES[pc(cur)]+", a "+(PAT[k]===2?"whole step skips one key":"half step is the very next key")+".</p>","bad")}}});kb.mark(start,"mk-root");host.appendChild(info);
+ function show(){info.innerHTML="Next: <b>"+(k<7?(PAT[k]===2?"whole step":"half step"):"done!")+"</b> · "+path.map(function(m){return G.NAMES[pc(m)]}).join(" ")}show();return kb}
+
+G.lesson({id:"2-3",v:1,
+ terms:{
+  scale:{t:"Scale",d:"A set of notes in order, going up or down step by step, usually from one note to its octave."},
+  majorscale:{t:"Major scale",d:"The scale built from the step pattern whole, whole, half, whole, whole, whole, half. It's the sound of “Do Re Mi”."},
+  degree:{t:"Scale degree",d:"A note's position in the scale, numbered 1 to 7. Degree 1 is the starting note."},
+  tonic:{t:"Tonic",d:"Degree 1, the home note of a scale. Melodies usually feel finished when they land on it."},
+  solfege:{t:"Solfège",d:"Singing names for the scale degrees: Do, Re, Mi, Fa, Sol, La, Ti, Do."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"The most important scale",
+  html:"<p>At the end of Lesson 1.4 you built a scale from a pattern of steps, and you learned intervals in Lessons 2.1 and 2.2. Now we'll study that scale properly: the <b>major scale</b>. Most of Western music, from folk songs to pop hits, is built on it.</p><p><b>In this lesson you'll learn:</b></p><ul><li>what a scale is, and the major scale's step pattern</li><li>scale degrees and the Do-Re-Mi names</li><li>how to build a major scale on any note</li><li>why each letter appears exactly once</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"The major scale pattern",terms:["scale","majorscale"],need:true,
+  html:"<p>A <b>scale</b> is a set of notes in order, stepping up from one note to its octave. Every major scale uses the same pattern of steps:</p><p style='font:700 18px/1.6 var(--font-mono);letter-spacing:.08em'>W W H W W W H</p><p>(W = whole step, H = half step.) Starting on C, that pattern gives only white keys: <b>C D E F G A B C</b>. The half steps land on E–F and B–C, exactly where there's no black key.</p>",
+  task:"Press play and watch the steps light up.",
+  build:function(c){var kb=G.keyboard(c.el,{lo:60,hi:72,labels:true}),ms=[60,62,64,65,67,69,71,72],cap=h("p",{class:"g-count",style:"font:700 16px/1.6 var(--font-mono)"});c.el.appendChild(cap);
+   var b=h("button",{class:"cd-button is-on",type:"button",style:"margin-top:10px"},"▶ Play C major");b.addEventListener("click",function(){kb.clear();G.playNotes(ms,.45,function(k){if(k<0){c.say("<div class='v'>W W H W W W H</div><p>Two half steps, five whole steps. That's the major scale.</p>","good");c.done();return}kb.mark(ms[k],"mk-note");cap.textContent=ms.slice(0,k+1).map(function(m){return G.NAMES[pc(m)]}).join(" ")+(k>0?"  ·  "+(PAT[k-1]===2?"whole":"half"):"")})});c.el.appendChild(b)}},
+
+ {sec:"learn",kind:"explain",title:"Scale degrees and Do-Re-Mi",terms:["degree","tonic","solfege"],need:true,
+  html:"<p>Each note of a scale gets a number, its <b>scale degree</b>: 1 to 7, then 1 again at the octave. Degree 1 is the <b>tonic</b>, the home note. Music tends to feel finished when it lands there.</p><p>Singers use <b>solfège</b> names for the degrees: <b>Do Re Mi Fa Sol La Ti Do</b>. Yes, from the song in <i>The Sound of Music</i>.</p>",
+  task:"Tap every degree to hear it. Then tap 7 (Ti) followed by 8 (Do) and feel how much Ti wants to move home.",
+  build:function(c){var ms=[60,62,64,65,67,69,71,72],did={},last=-1;var g=h("div",{class:"tiles"});ms.forEach(function(m,i){var b=h("button",{class:"tile",type:"button",style:"flex-direction:column;min-width:60px;height:70px"},"<span style='font-size:26px;line-height:1'>"+(i+1)+"</span><span style='font:600 12px/1.2 var(--font-sans)'>"+SOL[i]+" · "+G.NAMES[pc(m)]+"</span>");b.addEventListener("click",function(){note(m,1);did[i]=1;if(last===6&&i===7)did.res=1;last=i;b.classList.add("lit");setTimeout(function(){b.classList.remove("lit")},300);if(Object.keys(did).length>=9&&!c.isDone()){c.say("<div class='v'>Ti → Do</div><p>Degree 7 is only a half step below home, so it pulls strongly up to the tonic. It's called the <b>leading tone</b>.</p>","good");c.done()}});g.appendChild(b)});c.el.appendChild(g)}},
+
+ {sec:"learn",kind:"try",title:"Build G major",need:true,needText:"Finish the scale to go on.",
+  html:"<p>The pattern works from <b>any</b> note. Start on G and follow W W H W W W H. Something new happens near the top: you'll need a black key.</p>",
+  task:"Starting on G (red), tap each next note of the scale. The hint below tells you whether the next move is a whole or a half step.",
+  build:function(c){walk(c,c.el,55,function(){c.say("<div class='v'>G A B C D E F♯ G</div><p>G major needs one black key: <b>F♯</b>. Without it, the 7th degree wouldn't be a half step below the tonic.</p>","good");c.done()})}},
+
+ {sec:"learn",kind:"try",title:"Build F major",need:true,needText:"Finish the scale to go on.",
+  html:"<p>Now start on F. This time the pattern needs a <b>flat</b>.</p>",
+  task:"Starting on F (red), tap each next note of the scale.",
+  build:function(c){walk(c,c.el,53,function(){c.say("<div class='v'>F G A B♭ C D E F</div><p>F major needs <b>B♭</b>. Next: why it's B♭ and not A♯, even though they're the same key.</p>","good");c.done()})}},
+
+ {sec:"learn",kind:"explain",title:"Every letter, once",need:true,needText:"Get 5 right to go on.",
+  html:"<p>A major scale always uses <b>each letter exactly once</b>: A, B, C, D, E, F and G, in order from the tonic. That's why F major has <b>B♭</b>, not A♯. F major already has an A, so the 4th note must be some kind of B.</p><p>This rule makes scales easy to write and read, and it's how you choose between enharmonic names (Lesson 1.7).</p>",
+  task:"Each question names a major scale. Pick the correct spelling of the note asked for. Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var t=pick(TONICS.slice(1)),sc=scale(t[0],t[1]),d=pick([2,3,4,5,6]),n=sc[d],wrongA=n.a===0?(G.isBlack(n.m+1)?1:-1):(n.a===1?0:0),alt=n.a!==0?n.l:n.l+(G.isBlack(n.m+1)?"♯":"♭"),enh=G.NAMES[pc(n.m)];var ch=[n.name,alt];if(n.a!==0){var other=n.a===1?G.NAMES[pc(n.m)]:null;var flatName={1:"D♭",3:"E♭",6:"G♭",8:"A♭",10:"B♭"}[pc(n.m)];var sharpName={1:"C♯",3:"D♯",6:"F♯",8:"G♯",10:"A♯"}[pc(n.m)];var e2=n.a===1?flatName:sharpName;if(e2&&ch.indexOf(e2)<0)ch.push(e2)}
+   return{q:"In <b>"+tname(t[0],t[1])+" major</b>, what is degree "+(d+1)+"?",choices:shuffle(ch.filter(function(x,i){return ch.indexOf(x)===i})),answer:n.name,why:tname(t[0],t[1])+" major: "+sc.slice(0,7).map(function(x){return x.name}).join(" ")+".",hint:"Write the letters from "+t[0]+" in order, then use W W H W W W H to decide each sharp or flat."}}})}},
+
+ {sec:"learn",kind:"try",title:"Major or not?",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Once you know how a major scale sounds, a wrong note sticks out. You'll hear a scale going up. Is it a true major scale, or is one note off?</p>",
+  task:"Listen and choose <b>Major scale</b> or <b>Wrong note</b>. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var t=55+Math.floor(Math.random()*7),ok=Math.random()<.5,ms=G.MAJ.map(function(s){return t+s});if(!ok){var i=pick([2,3,5,6]);ms[i]+=pick([-1,1])}return{q:"Is this a major scale?",play:function(){G.playNotes(ms,.3)},playLabel:"Play the scale",choices:["Major scale","Wrong note"],keep:true,answer:ok?"Major scale":"Wrong note",why:ok?"Every step matched W W H W W W H.":"One note was a half step off.",hint:"Sing Do Re Mi along with it. Does any note sound out of place?"}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"The major scale step pattern is…",choices:["W W H W W W H","W H W W H W W","W W W H W W H"],answer:"W W H W W W H",why:"Whole, whole, half, whole, whole, whole, half.",hint:"Think of C major on the white keys."},
+   {q:"What is degree 1 called?",choices:["The tonic","The octave","The leading tone"],answer:"The tonic",why:"The home note.",hint:"It's the home note."},
+   {q:"In F major, the 4th note is…",choices:["B♭","A♯","B"],answer:"B♭",why:"Each letter once: F G A B♭.",hint:"Each letter appears once."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["scale","majorscale","degree","tonic","solfege"],
+  html:"<ul class='check'><li>The major scale pattern is <b>W W H W W W H</b>.</li><li>Degrees 1–7; degree 1 is the <b>tonic</b>, degree 7 leads home.</li><li>Do Re Mi Fa Sol La Ti Do are the solfège names.</li><li>Build a major scale on any note with the pattern.</li><li>Each letter appears exactly once.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Scale builder",
+  html:"<p>Pick a tonic to see and hear its major scale.</p>",
+  task:"<ul class='g-todo'><li>Compare C major and G major. Which note changed?</li><li>Find a major scale that uses 3 flats.</li><li>Sing along with Do Re Mi on a few different tonics.</li></ul>",
+  build:function(c){var r=h("div",{class:"g-row"}),st=h("div"),out=h("p",{class:"g-qq"});c.el.appendChild(r);c.el.appendChild(out);c.el.appendChild(st);
+   TONICS.concat([["A",-1],["D",-1]]).forEach(function(t){var b=h("button",{class:"cd-button small",type:"button"},tname(t[0],t[1]));b.addEventListener("click",function(){var sc=scale(t[0],t[1]);out.textContent=tname(t[0],t[1])+" major: "+sc.map(function(x){return x.name}).join(" ");G.staff(st,{clef:"treble",step:36,notes:sc.map(function(x){return{l:x.l,o:x.o,a:x.a||undefined}})});G.playNotes(sc.map(function(x){return x.m}),.3)});r.appendChild(b)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function deg(){var t=pick(TONICS.slice(1)),sc=scale(t[0],t[1]),d=pick([3,5,6]),n=sc[d],wrong=n.a?n.l:n.l+(G.isBlack(n.m+1)?"♯":"♭");return{q:"In "+tname(t[0],t[1])+" major, degree "+(d+1)+" is…",choices:shuffle([n.name,wrong]),answer:n.name,why:sc.slice(0,7).map(function(x){return x.name}).join(" ")+"."}}
+   function ear(){var t=57,ok=Math.random()<.5,ms=G.MAJ.map(function(s){return t+s});if(!ok)ms[pick([2,6])]-=1;return{q:"Listen. Major scale or wrong note?",play:function(){G.playNotes(ms,.3)},playLabel:"Play",choices:["Major scale","Wrong note"],shuffle:false,answer:ok?"Major scale":"Wrong note",why:ok?"It was a true major scale.":"One note was lowered."}}
+   G.test(c,{n:8,pass:6,gen:[deg,deg,deg,ear,ear],bank:[
+    {q:"Where are the half steps in a major scale?",choices:["Between degrees 3–4 and 7–8","Between 1–2 and 5–6","Between 2–3 and 6–7"],answer:"Between degrees 3–4 and 7–8",why:"W W H W W W H."},
+    {q:"Which major scale uses only white keys?",choices:["C major","G major","F major"],answer:"C major",why:"C D E F G A B C."},
+    {q:"What is the solfège name for degree 5?",choices:["Sol","Fa","La"],answer:"Sol",why:"Do Re Mi Fa Sol."},
+    {q:"G major has one sharp. Which?",choices:["F♯","C♯","G♯"],answer:"F♯",why:"G A B C D E F♯ G."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: Joy to the World",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>The carol “Joy to the World” (tune arranged by Lowell Mason, 1839) hides a secret: its first line is simply the major scale, walking down from the top.</p>",
+  task:"",
+  build:function(c){var steps=["Listen to the first line and decide what it is.","Play it yourself: D major, down from high D."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);var JOY=[74,73,71,69,67,66,64,62],DUR=[1,.75,.25,1.5,.5,1,1,1.5];
+   function playJoy(){var c0=G.ac();if(!c0)return;var t=.2;JOY.forEach(function(m,i){G.note(m,DUR[i]*.5,t);t+=DUR[i]*.5})}
+   G.question(a,{q:"“Joy to the world, the Lord is come”: what is this line?",play:playJoy,playLabel:"Play the first line",choices:["The major scale going down","The major scale going up","Random notes"],answer:"The major scale going down",why:"D C♯ B A G F♯ E D: every note of D major, from the top down."},function(){c.todo(steps,1);setTimeout(s2,1300)});
+   function s2(){a.innerHTML='<p class="g-qq">Tap D major going <b>down</b>: D C♯ B A G F♯ E D, starting on the high D (red).</p>';var i=0,kb=G.keyboard(a,{lo:60,hi:76,labels:true,onKey:function(m){if(i>=8)return;if(m===JOY[i]){kb.mark(m,"mk-good");i++;if(i===8){c.say("<div class='v'>Joy to the World!</div><p>You just played a famous carol by knowing one scale.</p>","good");playJoy();c.todo(steps,2);c.done()}}else{kb.mark(m,"mk-bad",400);c.say("<p>The next note is "+["D","C♯","B","A","G","F♯","E","D"][i]+".</p>","bad")}}});kb.mark(74,"mk-root")}}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 2.3 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>explain the major scale pattern</li><li>name scale degrees and their solfège</li><li>build and spell a major scale on any note</li><li>hear a wrong note in a major scale</li></ul><p style='margin-top:14px'><b>Next, Lesson 2.4:</b> how scales become <b>keys</b>, and how key signatures save writing.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

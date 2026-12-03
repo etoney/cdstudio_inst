@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 2.5: The Circle of Fifths</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 2 · Intervals, Scales &amp; Keys · Lesson 2.5</p>
+<h1>The Circle of Fifths</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+var K=["C","G","D","A","E","B","F♯","D♭","A♭","E♭","B♭","F"],ALT={6:"G♭",7:"C♯",5:"C♭"};
+var SIG=[0,1,2,3,4,5,6,-5,-4,-3,-2,-1];
+var ROOT=[60,67,62,69,64,71,66,61,68,63,70,65];
+function cnt(n){return n===0?"none":Math.abs(n)+(n>0?"♯":"♭")}
+function cntL(n){return n===0?"no sharps or flats":Math.abs(n)+" "+(n>0?"sharp":"flat")+(Math.abs(n)>1?"s":"")}
+function chord(r,t,d){[0,4,7,12].forEach(function(x){note(r+x-12,d||1,t,.5)})}
+/* circle widget */
+function circle(host,o){o=o||{};var wrap=h("div",{class:"panel",style:"display:flex;justify-content:center;padding:10px"}),marks={};host.appendChild(wrap);
+ function draw(){var R=128,cx=170,cy=170,s='<svg viewBox="0 0 340 340" style="width:100%;max-width:360px;height:auto;display:block">';s+='<circle cx="170" cy="170" r="'+(R+26)+'" fill="none" stroke="#3a3a3a" stroke-width="1"/><circle cx="170" cy="170" r="'+(R-30)+'" fill="none" stroke="#3a3a3a" stroke-width="1"/>';
+  if(o.arrows)s+='<text x="170" y="150" text-anchor="middle" font-size="13" fill="#9a9384" font-family="sans-serif">clockwise: +1 ♯</text><text x="170" y="172" text-anchor="middle" font-size="22" fill="#9a9384">↻</text><text x="170" y="196" text-anchor="middle" font-size="13" fill="#9a9384" font-family="sans-serif">counter: +1 ♭</text>';
+  K.forEach(function(k,i){var a=(i/12)*Math.PI*2-Math.PI/2,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),m=marks[i],fill=m==="good"?"#2f8f4e":m==="bad"?"#b3262e":m==="on"?"#e5303a":m==="root"?"#d9a514":"#1d1d1d";
+   s+='<g data-i="'+i+'" style="cursor:pointer"><circle cx="'+x+'" cy="'+y+'" r="25" fill="'+fill+'" stroke="#E9E2D0" stroke-width="1.5"/><text x="'+x+'" y="'+(y+(o.sig?1:6))+'" text-anchor="middle" font-size="'+(k.length>1?15:17)+'" font-weight="700" fill="#E9E2D0" font-family="sans-serif">'+k+(ALT[i]&&o.enh&&i!==5?"":"")+'</text>'+(o.sig?'<text x="'+x+'" y="'+(y+15)+'" text-anchor="middle" font-size="10" fill="#E9E2D0" font-family="sans-serif">'+cnt(SIG[i])+'</text>':"")+'</g>';
+   if(o.enh&&ALT[i]){var x2=cx+(R+42)*Math.cos(a),y2=cy+(R+42)*Math.sin(a);s+='<text x="'+x2+'" y="'+(y2+4)+'" text-anchor="middle" font-size="12" fill="#9a9384" font-family="sans-serif">='+ALT[i]+'</text>'}});
+  s+="</svg>";wrap.innerHTML=s;Array.prototype.forEach.call(wrap.querySelectorAll("g[data-i]"),function(g){g.addEventListener("click",function(){if(o.onTap)o.onTap(+g.getAttribute("data-i"))})})}
+ draw();return{mark:function(i,c,ms){marks[i]=c;draw();if(ms)setTimeout(function(){delete marks[i];draw()},ms)},clear:function(){marks={};draw()}}}
+
+G.lesson({id:"2-5",v:1,
+ terms:{
+  circle:{t:"Circle of fifths",d:"A diagram of all 12 major keys arranged in a circle, each one a perfect 5th above the one before it, going clockwise."},
+  fifth:{t:"Perfect 5th",d:"The interval of 7 half steps (Lesson 2.2), like C up to G."},
+  neighbor:{t:"Neighboring keys",d:"Keys next to each other on the circle. They share six of their seven notes and differ by one sharp or flat."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"A map of every key",
+  html:"<p>There are 12 major keys. Remembering every key signature one by one is hard, but they follow a pattern. Lay the keys out in the right order and they form a circle: the <b>circle of fifths</b>.</p><p><b>In this lesson you'll learn:</b></p><ul><li>how the circle is built from perfect 5ths</li><li>how it shows every key signature at a glance</li><li>why neighboring keys sound related</li><li>how musicians use it to find chords</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Built from fifths",terms:["circle","fifth"],need:true,
+  html:"<p>Start at C at the top. Go up a <b>perfect 5th</b> (7 half steps) and you reach G. Up another 5th: D. Then A, E, B… After 12 steps of a 5th you arrive back at C. That's the circle.</p>",
+  task:"Start at C and tap each key clockwise, all the way round. Listen to each jump of a 5th.",
+  build:function(c){var nx=0,ci=circle(c.el,{onTap:function(i){if(i===nx%12){ci.mark(i,"good");note(ROOT[i],.8);note(ROOT[i]-12,.8,undefined,.4);nx++;if(nx===13){c.say("<div class='v'>Back to C</div><p>Twelve 5ths take you through every key and home again.</p>","good");c.done()}else if(nx===12){ci.clear();ci.mark(0,"on")}}else{ci.mark(i,"bad",400);c.say("<p>Go clockwise. Next is "+K[nx%12]+".</p>","bad")}}});ci.mark(0,"on")}},
+
+ {sec:"learn",kind:"explain",title:"Sharps clockwise, flats counter-clockwise",need:true,
+  html:"<p>Here's the magic. C has no sharps or flats. Each step <b>clockwise</b> adds one sharp: G has 1, D has 2, A has 3…</p><p>Each step <b>counter-clockwise</b> adds one flat: F has 1, B♭ has 2, E♭ has 3…</p><p>So the circle is a cheat sheet for every key signature.</p>",
+  task:"Tap at least 6 keys to see their key signature.",
+  build:function(c){var seen={},out=h("p",{class:"g-qq"},"Tap a key.");var ci=circle(c.el,{arrows:true,onTap:function(i){ci.clear();ci.mark(i,"on");out.innerHTML="<b>"+K[i]+" major</b>: "+cntL(SIG[i]);note(ROOT[i],.8);seen[i]=1;if(Object.keys(seen).length>=6&&!c.isDone())c.done()}});c.el.appendChild(out)}},
+
+ {sec:"learn",kind:"try",title:"Count around the circle",need:true,needText:"Get 6 right to go on.",
+  html:"<p>Use the circle to answer. Count steps from C: clockwise for sharps, counter-clockwise for flats.</p>",
+  task:"Answer each question using the circle. Get 6 right.",
+  build:function(c){var ci=circle(c.el,{arrows:true}),a=h("div");c.el.appendChild(a);G.drill(c,{need:6,autoplay:false,make:function(){var t=pick(["sig","next","prev"]),i=pick([1,2,3,4,5,9,10,11,8]);ci.clear();
+   if(t==="sig"){var ch=[cntL(SIG[i])];[SIG[i]+1,SIG[i]-1,-SIG[i]].forEach(function(x){var s=cntL(x);if(Math.abs(x)<=6&&ch.indexOf(s)<0)ch.push(s)});return{q:"How many sharps or flats in <b>"+K[i]+" major</b>?",choices:shuffle(ch),answer:cntL(SIG[i]),why:K[i]+" is "+Math.abs(SIG[i])+" step"+(Math.abs(SIG[i])>1?"s":"")+" "+(SIG[i]>0?"clockwise":"counter-clockwise")+" from C.",hint:"Find "+K[i]+" and count steps from C."}}
+   var j=t==="next"?(i+1)%12:(i+11)%12,ch2=[K[j]];[(i+11)%12,(i+1)%12,(i+2)%12,(i+6)%12].forEach(function(x){if(ch2.indexOf(K[x])<0&&ch2.length<4)ch2.push(K[x])});
+   return{q:t==="next"?"Which key is a perfect 5th <b>above</b> "+K[i]+" (one step clockwise)?":"Which key is one step <b>counter-clockwise</b> from "+K[i]+"?",choices:shuffle(ch2),answer:K[j],why:"Next to "+K[i]+(t==="next"?" going clockwise is ":" going counter-clockwise is ")+K[j]+".",hint:"Find "+K[i]+" on the circle."}}})}},
+
+ {sec:"learn",kind:"explain",title:"The bottom of the circle",need:true,
+  html:"<p>At the bottom, sharps and flats meet. <b>F♯ major</b> (6 sharps) and <b>G♭ major</b> (6 flats) use the same keys on the piano. They're enharmonic (Lesson 1.7): two names for the same sound.</p><p>The same goes for B / C♭ and C♯ / D♭. Musicians usually choose whichever name has fewer sharps or flats.</p>",
+  task:"Tap F♯ and then hear that G♭ is the same sound.",
+  build:function(c){var out=h("p",{class:"g-qq"});var ci=circle(c.el,{enh:true,onTap:function(i){if(i===6){ci.mark(6,"on");G.playNotes([66,68,70,71,73,75,77,78],.22);out.innerHTML="F♯ major (6♯) = G♭ major (6♭). Same keys, same sound.";c.done()}else{note(ROOT[i],.6)}}});c.el.appendChild(out)}},
+
+ {sec:"learn",kind:"explain",title:"Neighbors sound related",terms:["neighbor"],need:true,needText:"Get 3 right to go on.",
+  html:"<p>Keys next to each other on the circle share <b>six of their seven notes</b>. C major and G major are identical except F becomes F♯. That's why music moves easily between neighboring keys.</p>",
+  task:"You'll hear the C major scale, then a neighbor's scale. Which note changed? Get 3 right.",
+  build:function(c){var C=[60,62,64,65,67,69,71,72];G.drill(c,{need:3,make:function(){var up=Math.random()<.5,o=C.slice();if(up)o[3]=66;else o[6]=70;return{q:"C major, then "+(up?"G":"F")+" major. Which note changed?",play:function(){G.playNotes(C.concat(o),.25)},playLabel:"Play both scales",choices:up?["F became F♯","B became B♭","C became C♯"]:["B became B♭","F became F♯","E became E♭"],answer:up?"F became F♯":"B became B♭",why:up?"G major has one sharp: F♯.":"F major has one flat: B♭.",hint:"Neighbors differ by just one sharp or flat."}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"Going clockwise, each key is…",choices:["A perfect 5th higher","A half step higher","A major 3rd higher"],answer:"A perfect 5th higher",why:"That's why it's called the circle of fifths.",hint:"Look at the name."},
+   {q:"Each step counter-clockwise adds…",choices:["One flat","One sharp","Two flats"],answer:"One flat",why:"F, B♭, E♭…",hint:"Sharps go one way, flats the other."},
+   {q:"F♯ major and G♭ major are…",choices:["Enharmonic (the same sound)","Neighbors","Totally different"],answer:"Enharmonic (the same sound)",why:"Same keys on the piano.",hint:"Lesson 1.7."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["circle","fifth","neighbor"],
+  html:"<ul class='check'><li>The <b>circle of fifths</b> lists all 12 major keys, each a 5th apart.</li><li>Clockwise adds a sharp; counter-clockwise adds a flat.</li><li>At the bottom, F♯ = G♭ (enharmonic).</li><li>Neighbors share six of seven notes.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Circle explorer",
+  html:"<p>Tap any key to hear its scale and see its signature and neighbors.</p>",
+  task:"<ul class='g-todo'><li>Try to draw the circle from memory on paper, then check it here.</li><li>Find the two neighbors of A.</li></ul>",
+  build:function(c){var out=h("p",{class:"g-qq"},"Tap a key.");var ci=circle(c.el,{sig:true,onTap:function(i){ci.clear();ci.mark(i,"on");ci.mark((i+1)%12,"root");ci.mark((i+11)%12,"root");out.innerHTML="<b>"+K[i]+" major</b>: "+cntL(SIG[i])+" · neighbors "+K[(i+11)%12]+" and "+K[(i+1)%12];G.playNotes(G.MAJ.map(function(s){return ROOT[i]+s}),.22)}});c.el.appendChild(out)}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>. The circle isn't shown, so picture it in your head.</p>",
+  build:function(c){function sg(){var i=pick([1,2,3,4,8,9,10,11]),n=SIG[i];return{q:"How many sharps or flats in "+K[i]+" major?",choices:shuffle([cntL(n),cntL(n>0?n+1:n-1),cntL(-n)]),answer:cntL(n),why:K[i]+" major: "+cntL(n)+"."}}
+   function nx(){var i=pick([0,1,2,3,9,10,11]),j=(i+1)%12;return{q:"Which key is a perfect 5th above "+K[i]+"?",choices:shuffle([K[j],K[(i+11)%12],K[(i+2)%12]]),answer:K[j],why:"One step clockwise."}}
+   G.test(c,{n:8,pass:6,gen:[sg,sg,nx,nx],bank:[
+    {q:"Which key is at the top of the circle?",choices:["C major","G major","F major"],answer:"C major",why:"No sharps or flats."},
+    {q:"Keys next to each other on the circle share…",choices:["Six of seven notes","No notes","Three notes"],answer:"Six of seven notes",why:"They differ by one sharp or flat."},
+    {q:"Which key is enharmonic with F♯ major?",choices:["G♭ major","F major","G major"],answer:"G♭ major",why:"Same keys, different name."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: the three-chord trick",need:true,needText:"Find the neighbors for 3 keys to go on.",
+  html:"<p>Hundreds of songs, like “La Bamba” and “Twist and Shout”, use just three chords: one built on the tonic and one on each of its <b>two neighbors</b> on the circle. In C that's C, F and G. You'll learn about chords in Level 3; for now, find the neighbors.</p>",
+  task:"For each key, tap its two neighbors on the circle. You'll then hear the three chords together.",
+  build:function(c){var keys=[1,2,9],ki=0,got={},out=h("p",{class:"g-qq"});var ci=circle(c.el,{onTap:function(i){var t=keys[ki];if(ki>=keys.length)return;if(i===(t+1)%12||i===(t+11)%12){got[i]=1;ci.mark(i,"good");note(ROOT[i],.5);if(Object.keys(got).length===2){var ac=G.ac();if(ac){var t0=.4;[t,(t+11)%12,(t+1)%12,t].forEach(function(x,n){chord(ROOT[x],t0+n*.8,.75)})}ki++;got={};if(ki===keys.length){out.innerHTML="That's the three-chord trick: tonic, its left neighbor and its right neighbor.";c.done()}else setTimeout(start,3400)}}else if(i!==t){ci.mark(i,"bad",400);c.say("<p>The neighbors are right next to "+K[t]+".</p>","bad")}}});c.el.appendChild(out);
+   function start(){ci.clear();ci.mark(keys[ki],"on");out.innerHTML="Key "+(ki+1)+" of 3: tap the two neighbors of <b>"+K[keys[ki]]+"</b>."}start()}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 2.5 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>draw the circle of fifths</li><li>read any key signature from it</li><li>name enharmonic keys at the bottom</li><li>find a key's neighbors and its three main chords</li></ul><p style='margin-top:14px'><b>Next, Lesson 2.6:</b> <b>minor scales</b>, the darker side of music.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

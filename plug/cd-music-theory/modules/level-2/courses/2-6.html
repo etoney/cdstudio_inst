@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.6 — Pentatonic &amp; Blues Scales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cd-music-theory/courses/cd-course.css">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/circle-of-fifths/" target="_top">← Lesson 2.5</a> · Castle Danger Music Company · Level 2 Intervals, Scales & Keys · Lesson 2.6 of 34</div>
+  <h1>Pentatonic<br>&amp; Blues Scales</h1>
+  <p class="lead">Five notes instead of seven, and every one of them sounds good over the chords. The pentatonic is the scale behind most rock, blues, country and pop solos. Add one "blue" note and you have the blues scale.</p>
+  <nav class="parts" id="parts" aria-label="Lesson parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Lesson progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+    <div class="lesson" data-l="0"><div class="card stack">
+      <div><div class="caption">Lesson 1 of 5</div><h3>Major pentatonic</h3><p>Take the major scale and drop degrees <b>4</b> and <b>7</b>, the two notes a half step from their neighbors. What's left, <b>1 2 3 5 6</b>, has no clashing half steps. C major pentatonic is C D E G A.</p></div>
+<div class="panel"><div id="kb0"></div></div>
+<div class="row"><button class="cd-button" id="l0Maj">▶ Major scale</button><button class="cd-button is-on" id="l0Pen">▶ Major pentatonic</button></div>
+<div class="readout"><span class="big" id="l0Big">C D E G A</span><span class="sub" id="l0Sub">1 2 3 5 6</span></div>
+    </div></div>
+    <div class="lesson" data-l="1"><div class="card stack">
+      <div><div class="caption">Lesson 2 of 5</div><h3>Minor pentatonic</h3><p>From the natural minor scale, drop degrees <b>2</b> and <b>6</b>. That leaves <b>1 ♭3 4 5 ♭7</b>. A minor pentatonic is A C D E G: the same five notes as C major pentatonic, starting on A. They're relatives, just like the keys.</p></div>
+<div class="panel"><div id="kb1"></div></div>
+<div class="row"><button class="cd-button" id="l1Min">▶ Natural minor</button><button class="cd-button is-on" id="l1Pen">▶ Minor pentatonic</button></div>
+<div class="readout"><span class="big" id="l1Big">A C D E G</span><span class="sub" id="l1Sub">1 ♭3 4 5 ♭7</span></div>
+    </div></div>
+    <div class="lesson" data-l="2"><div class="card stack">
+      <div><div class="caption">Lesson 3 of 5</div><h3>Box 1 on the guitar</h3><p>On guitar the minor pentatonic falls into a famous shape: <b>two notes per string</b> inside four frets. Put your first finger on the root on the low E string. For A, that's fret 5. Red dots are the roots.</p></div>
+<div class="panel fb" id="fb2"></div>
+<div class="row"><button class="cd-button is-on" id="l2Up">▶ Up &amp; down</button></div>
+<div class="readout"><span class="big" id="l2Big">A minor pent</span><span class="sub" id="l2Sub">tap any dot to hear it</span></div>
+    </div></div>
+    <div class="lesson" data-l="3"><div class="card stack">
+      <div><div class="caption">Lesson 4 of 5</div><h3>The blue note</h3><p>Add one note between 4 and 5, the <b>♭5</b>, and you get the <b>blues scale</b>: 1 ♭3 4 ♭5 5 ♭7. In A that's A C D E♭ E G. The ♭5 is a passing note: slide through it, don't sit on it.</p></div>
+<div class="panel fb" id="fb3"></div>
+<div class="row"><button class="cd-button" id="l3Pen">▶ Minor pentatonic</button><button class="cd-button is-on" id="l3Blu">▶ Blues scale</button></div>
+<div class="readout"><span class="big" id="l3Big">A blues</span><span class="sub" id="l3Sub">dots marked ♭5 are the blue notes</span></div>
+    </div></div>
+    <div class="lesson" data-l="4"><div class="card stack">
+      <div><div class="caption">Lesson 5 of 5</div><h3>The 12-bar blues</h3><p>The blues scale lives over the most famous progression of all: <b>12 bars</b> using only I, IV and V. In A those are A, D and E. Hear it loop and follow along.</p></div>
+<div class="bars" id="bars4"></div>
+<div class="row"><button class="cd-button is-on" id="l4Go">▶ Play 12-bar in A</button><button class="cd-button small" id="l4Stop">■ Stop</button></div>
+<div class="readout"><span class="big" id="l4Big">I I I I · IV IV I I · V IV I I</span></div>
+    </div></div>
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">Pick a key and a scale, start the band, and jam. The dots show where the scale lives; tap them to play.</p>
+    <div class="stack">
+<div class="row"><select class="cd-select" id="pKey"></select><select class="cd-select" id="pScale"><option value="mp">Minor pentatonic</option><option value="bl">Blues scale</option><option value="Mp">Major pentatonic</option></select></div>
+<div class="panel fb" id="fbP"></div>
+<div class="bars" id="barsP"></div>
+<div class="row"><button class="cd-button is-on" id="pGo">▶ Start the band</button><button class="cd-button small" id="pStop">■ Stop</button></div>
+<div class="readout"><span class="big" id="pBig">A minor pent</span><span class="sub" id="pSub"></span></div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div><h3>12 questions · pass at 80%</h3><p>Spell pentatonic and blues scales, find the blue note, follow the 12-bar, and name scales by ear.</p><p class="muted" style="margin:0">Miss one and a similar question comes back later.</p></div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3><div id="tArea"></div><div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end"><div class="scorebig" id="tPct">0%</div><div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div></div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Talk back to the band, then take a solo.</p>
+    <div class="stack">
+<div class="card stack"><div><h3>1 · Call &amp; response</h3><p class="muted">The band plays in A. Listen to each short lick, then play it back on the fretboard. Match 4 licks.</p></div>
+<div class="row"><button class="cd-button is-on" id="cGo">▶ New lick</button><button class="cd-button small" id="cRe">▶ Again</button><span class="status" id="cStat"></span></div>
+<div class="panel fb" id="fbC"></div><div class="msg" id="cMsg"><span class="v">Press new lick</span></div></div>
+<div class="card stack"><div><h3>2 · Take a chorus</h3><p class="muted">Start the band and solo through all 12 bars with the A blues scale. Play at least 24 notes, with 90% or more inside the scale.</p></div>
+<div class="bars" id="barsS"></div>
+<div class="row"><button class="cd-button is-on" id="sGo">▶ Start chorus</button><button class="cd-button small" id="sStop">■ Stop</button><span class="status" id="sStat"></span></div>
+<div class="panel fb" id="fbS"></div><div class="msg" id="sMsg"><span class="v">Press start</span></div></div>
+<div class="status" id="aStat"></div>
+    </div>
+  </section>
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card"><h3>You can now</h3><ul class="check"><li>Build a major pentatonic by dropping 4 and 7</li><li>Build a minor pentatonic by dropping 2 and 6</li><li>Play pentatonic box 1 from any root on the low E string</li><li>Add the ♭5 to turn it into the blues scale</li><li>Follow a 12-bar blues and solo over it</li></ul><p class="status" id="nextStatus" style="margin:14px 0 0"></p></div>
+      <div class="card stack">
+<div><div class="caption">Coming up · Lesson 2.7</div><h3>Scale technique</h3><p class="muted">You know the scales. Now make them fast and clean: one finger per fret, steady picking, a tempo ladder, and sequences that turn scales into music.</p></div>
+<div class="row"><button class="cd-button is-on" id="nGo">▶ Hear a sequence</button></div><p class="status" id="nMsg" style="margin:0"></p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <a class="cd-button big is-on" href="/music-theory/scale-technique/" target="_top">Start Lesson 2.7 →</a>
+      <a class="cd-button" href="/music-theory/" target="_top">All lessons</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 2.6</div>
+</div>
+<script>window.CD_COURSE={"key": "cd-theory-course-2-6", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "play": false, "test": false, "best": 0, "apply": false, "next": false, "x": {}}};</script>
+<script src="../../cd-music-theory/courses/cd-course.js"></script>
+<script src="cd-level.js?v=1.0.0"></script>
+<script>
+cdLessons(['Major pentatonic','Minor pentatonic','Box 1','The blue note','12-bar blues']);
+document.head.insertAdjacentHTML('beforeend',`<style>
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bars div{border:2px solid var(--rust);padding:10px 4px;text-align:center;font:400 22px/1 var(--font-head);background:var(--bg);transition:background .1s}
+.bars div small{display:block;font:400 11px/1.4 var(--font-body);color:var(--muted);letter-spacing:1px}
+.bars div.on{background:var(--rust);color:#000}.bars div.on small{color:#000}
+</style>`);
+const PROG=[0,0,0,0,5,5,0,0,7,5,0,0],RN=['I','I','I','I','IV','IV','I','I','V','IV','I','I'];
+const flatten=n=>n.endsWith('♯')?n.slice(0,-1):n+'♭';
+function scaleNames(root,type){if(type==='Mp'){const s=spell(root,MAJ);return[0,1,2,4,5].map(i=>s[i].name)}
+  const s=spell(root,NMIN),p=[0,2,3,4,6].map(i=>s[i].name);if(type==='bl')p.splice(3,0,flatten(s[4].name));return p}
+const SC={mp:[0,3,5,7,10],bl:[0,3,5,6,7,10],Mp:[0,2,4,7,9]},DEG={mp:['1','♭3','4','5','♭7'],bl:['1','♭3','4','♭5','5','♭7'],Mp:['1','2','3','5','6']};
+const SCNAME={mp:'minor pent',bl:'blues',Mp:'major pent'};
+const rootFret=pcR=>{let r=(pcR-4+12)%12;if(r<3)r+=12;return r};
+/* scale dots in a 4-fret window: minor shapes start at root fret, major one fret lower */
+function boxNotes(root,type){const pcR=parseName(root).pc,r=rootFret(pcR),lo=type==='Mp'?r-1:r,hi=lo+3,set=SC[type],out=[];
+  for(let s=5;s>=0;s--)for(let f=lo;f<=hi;f++){const m=OPEN[s]+f,iv=((m-pcR)%12+12)%12;if(set.includes(iv))out.push({s,f,m,iv,deg:DEG[type][set.indexOf(iv)]})}
+  return out.sort((a,b)=>a.m-b.m)}
+const dots=(list,lab)=>list.map(n=>({s:n.s,f:n.f,root:n.iv===0,label:lab?lab(n):n.deg}));
+function bars(id){const el=$('#'+id);el.innerHTML=PROG.map((d,i)=>`<div>${RN[i]}<small>bar ${i+1}</small></div>`).join('');
+  return{hi(i){[...el.children].forEach((c,j)=>c.classList.toggle('on',j===i))},label(root){const n=spell(root,MAJ);[...el.children].forEach((c,j)=>c.innerHTML=`${({0:n[0],5:n[3],7:n[4]})[PROG[j]].name}<small>${RN[j]}</small>`)}}}
+let stopBand=null;function band(root,bpm,onBar){if(stopBand)stopBand();const pcR=parseName(root).pc;stopBand=bluesBacking(52+((pcR-4+12)%12),bpm,onBar);return stopBand}
+function quiet(){if(stopBand){stopBand();stopBand=null}}
+window.addEventListener('hashchange',quiet);document.addEventListener('click',e=>{if(e.target.closest('.pill'))quiet()});
+const fbTone=m=>tone(m,.55,0,.32);
+/* phone: fretboards scroll sideways, so bring the box into view */
+function fbFocus(h){const svg=h.querySelector('svg');if(!svg||!h.dataset.fret)return;const w=svg.getBoundingClientRect().width;if(w<=h.clientWidth+2)return;h.scrollLeft=Math.max(0,fretX(+h.dataset.fret,+h.dataset.n)/960*w-44)}
+const fbIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)fbFocus(e.target)}));
+function focusAt(id,fret,N){const h=$('#'+id);h.dataset.fret=fret;h.dataset.n=N;fbIO.observe(h);fbFocus(h)}
+
+/* L1/L2 keyboard */
+function kbLesson(id,root,base,type,bigId,subId,fullBtn,penBtn,full){const kb=makeKeyboard($('#'+id),{start:base,end:base+12,labels:'letters',minKeyW:34,height:150});
+  const all=spell(root,full,base===57?3:4),pen=type==='Mp'?[0,1,2,4,5,7]:[0,2,3,4,6,7];
+  const markPen=()=>{kb.clear();all.forEach((n,i)=>kb.mark(n.m,pen.includes(i)?(i%7===0?'root':'note'):null))};markPen();
+  $('#'+fullBtn).addEventListener('click',()=>{kb.clear();all.forEach((n,i)=>kb.mark(n.m,i%7===0?'root':'note'));$('#'+bigId).textContent=all.slice(0,7).map(n=>n.name).join(' ');$('#'+subId).textContent='all seven notes';playSeq(all.map(n=>({m:n.m,beats:1})),.3,i=>{if(i>=0)kb.flash&&kb.flash(all[i].m)})});
+  $('#'+penBtn).addEventListener('click',()=>{markPen();const ns=all.filter((n,i)=>pen.includes(i));$('#'+bigId).textContent=scaleNames(root,type).join(' ');$('#'+subId).textContent=DEG[type].join(' ');playSeq(ns.map(n=>({m:n.m,beats:1})),.3,i=>{if(i>=0)kb.flash&&kb.flash(ns[i].m)})});
+}
+kbLesson('kb0','C',60,'Mp','l0Big','l0Sub','l0Maj','l0Pen',MAJ);
+kbLesson('kb1','A',57,'mp','l1Big','l1Sub','l1Min','l1Pen',NMIN);
+/* L3 box */
+(function(){const box=boxNotes('A','mp');let fb;fb=makeFretboard($('#fb2'),{frets:12,onTap(s,f,m){const n=box.find(x=>x.s===s&&x.f===f);fbTone(m);if(n){$('#l2Big').textContent=sharpName(m);$('#l2Sub').textContent=`degree ${n.deg} · string ${6-s}, fret ${f}`}}});
+  const draw=hi=>fb.render(box.map(n=>({s:n.s,f:n.f,root:n.iv===0,label:n.deg,dim:hi!=null&&n!==hi})));draw();focusAt('fb2',5,12);
+  $('#l2Up').addEventListener('click',()=>{const seq=[...box,...box.slice(0,-1).reverse()];playSeq(seq.map(n=>({m:n.m,beats:1})),.26,i=>draw(i>=0?seq[i]:null))});
+})();
+/* L4 blue note */
+(function(){const pen=boxNotes('A','mp'),blu=boxNotes('A','bl');let cur=blu;const fb=makeFretboard($('#fb3'),{frets:12,onTap(s,f,m){fbTone(m)}});
+  const draw=(list,hi)=>fb.render(list.map(n=>({s:n.s,f:n.f,root:n.iv===0,label:n.deg,dim:hi!=null&&n!==hi})));draw(blu);focusAt('fb3',4,12);
+  const run=(list,big,sub)=>{draw(list);$('#l3Big').textContent=big;$('#l3Sub').textContent=sub;const seq=[...list,...list.slice(0,-1).reverse()];playSeq(seq.map(n=>({m:n.m,beats:n.iv===6?.6:1})),.26,i=>draw(list,i>=0?seq[i]:null))};
+  $('#l3Pen').addEventListener('click',()=>run(pen,'A minor pent','A C D E G'));
+  $('#l3Blu').addEventListener('click',()=>run(blu,'A blues','A C D E♭ E G · the ♭5 slides by'));
+})();
+/* L5 12-bar */
+(function(){const b=bars('bars4');b.label('A');
+  $('#l4Go').addEventListener('click',()=>band('A',96,(i,d)=>{b.hi(i);$('#l4Big').textContent=`Bar ${i+1} · ${RN[i]} · ${['A','','','','','D','','E'][d]}`}));
+  $('#l4Stop').addEventListener('click',()=>{quiet();b.hi(-1)});
+})();
+
+/* PLAY */
+(function(){const KS=['A','E','G','C','D'];$('#pKey').innerHTML=KS.map(k=>`<option>${k}</option>`).join('');let root='A',type='mp',box=[],running=false;const b=bars('barsP');
+  const fb=makeFretboard($('#fbP'),{frets:15,onTap(s,f,m){fbTone(m);const x=X(),iv=((m-parseName(root).pc)%12+12)%12;if(running&&SC[type].includes(iv)){x.jam=(x.jam||0)+1;check()}
+    const n=box.find(q=>q.s===s&&q.f===f);$('#pSub').textContent=n?`${sharpName(m)} · ${n.deg}`:`${sharpName(m)} · outside the box`}});
+  function set(){root=$('#pKey').value;type=$('#pScale').value;box=boxNotes(root,type);fb.render(dots(box));focusAt('fbP',box[0].f,15);b.label(root);$('#pBig').textContent=`${root} ${SCNAME[type]}`;$('#pSub').textContent=scaleNames(root,type).join(' ');
+    const x=X();x.pk=x.pk||{};x.pk[root+type]=1;check();if(running)start()}
+  function start(){running=true;band(root,92,i=>b.hi(i))}
+  $('#pKey').addEventListener('change',set);$('#pScale').addEventListener('change',set);
+  $('#pGo').addEventListener('click',start);$('#pStop').addEventListener('click',()=>{running=false;quiet();b.hi(-1)});
+  function check(){const n=Object.keys(X().pk||{}).length,j=X().jam||0;playStatus([['jam 40 notes with the band',j>=40,`${Math.min(j,40)}/40`],['try 3 key/scale combos',n>=3,`${Math.min(n,3)}/3`]])}
+  set();
+})();
+
+/* TEST */
+const TK=['A','E','D','G','C'],TMAJ=['C','G','D','A','F'];
+cdTest({timed:true,
+  types:{spell:'Spell it',drop:'Which degrees',blue:'Blue note',bar:'12-bar',ear:'By ear'},
+  queue:['spell','spell','spell','drop','blue','blue','bar','bar','bar','ear','ear','ear'],
+  gen(type){
+    if(type==='spell'){const maj=Math.random()<.4,root=pick(maj?TMAJ:TK),t=maj?'Mp':'mp',a=scaleNames(root,t).join(' ');
+      const wrong=[scaleNames(root,maj?'mp':'Mp').join(' '),spell(root,maj?MAJ:NMIN).slice(0,5).map(n=>n.name).join(' '),scaleNames(pick((maj?TMAJ:TK).filter(x=>x!==root)),t).join(' ')];
+      const opts=[...new Set([a,...wrong])];while(opts.length<4)opts.push(scaleNames(pick(TK.filter(x=>!opts.join().includes(x+' '))),'bl').join(' '));
+      return{prompt:`Which notes make up ${root} ${maj?'major':'minor'} pentatonic?`,choices:shuffle(opts.slice(0,4)),answer:a,explain:maj?`${root} major scale minus 4 and 7: ${a}.`:`${root} natural minor minus 2 and 6: ${a}.`}}
+    if(type==='drop'){const maj=Math.random()<.5,a=maj?'4 and 7':'2 and 6';
+      return{prompt:`To get the ${maj?'major pentatonic from the major':'minor pentatonic from the natural minor'} scale, which degrees do you drop?`,choices:shuffle(['4 and 7','2 and 6','3 and 7','1 and 5']),answer:a,explain:maj?'Major pentatonic is 1 2 3 5 6.':'Minor pentatonic is 1 ♭3 4 5 ♭7.'}}
+    if(type==='blue'){const root=pick(TK),s=spell(root,NMIN),a=flatten(s[4].name);const opts=[...new Set([a,s[4].name,s[3].name,flatten(s[2].name==='C'?'C':s[3].name),flatten(s[6].name)])].slice(0,4);
+      return{prompt:`What is the blue note (♭5) in ${root} blues?`,choices:shuffle(opts),answer:a,explain:`${root} blues: ${scaleNames(root,'bl').join(' ')}. The ♭5 sits between ${s[3].name} and ${s[4].name}.`}}
+    if(type==='bar'){const root=pick(['A','E','G','C']),n=spell(root,MAJ),i=pick([1,4,5,8,9,11]),ch={0:n[0].name,5:n[3].name,7:n[4].name},a=ch[PROG[i]];
+      return{prompt:`In a 12-bar blues in ${root}, what chord is bar ${i+1}?`,choices:[n[0].name,n[3].name,n[4].name,n[1].name],answer:a,explain:`I I I I · IV IV I I · V IV I I. Bar ${i+1} is ${RN[i]} = ${a}.`}}
+    const kinds={'Major scale':[0,2,4,5,7,9,11,12],'Major pentatonic':[0,2,4,7,9,12],'Minor pentatonic':[0,3,5,7,10,12],'Blues scale':[0,3,5,6,7,10,12]};const a=pick(Object.keys(kinds)),r=rand(55,62);
+    const go=()=>playSeq(kinds[a].map(x=>({m:r+x,beats:1})),.3);
+    return{prompt:'Listen. Which scale is this?',choices:Object.keys(kinds),answer:a,setup:A=>{const bt=document.createElement('button');bt.className='cd-button small';bt.textContent='▶ Play again';bt.onclick=go;A.appendChild(bt);go()},
+      explain:{'Major scale':'Seven notes, with half steps at 3–4 and 7–8.','Major pentatonic':'Five notes, bright, no half steps.','Minor pentatonic':'Five notes, dark: 1 ♭3 4 5 ♭7.','Blues scale':'Six notes: the extra ♭5 gives the bluesy squeeze.'}[a]};
+  }});
+
+/* APPLY */
+function checkApply(){applyStatus('#aStat',[['call & response 4/4',(X().cr||0)>=4,`${Math.min(X().cr||0,4)}/4`],['take a chorus',!!X().solo]])}
+(function(){const box=boxNotes('A','bl');let lick=null,pos=0,done=true;
+  const fb=makeFretboard($('#fbC'),{frets:12,onTap(s,f,m){fbTone(m);if(!lick||done)return;
+    if(m===lick[pos].m){pos++;$('#cMsg').innerHTML=`<span class="v">${'● '.repeat(pos)}${'○ '.repeat(lick.length-pos)}</span>`;if(pos>=lick.length){done=true;X().cr=(X().cr||0)+1;checkApply();$('#cMsg').className='msg good';$('#cMsg').innerHTML=`<span class="v">Matched!</span> ${lick.map(n=>sharpName(n.m)).join(' ')}`;$('#cStat').textContent=`${X().cr} matched`}}
+    else{$('#cMsg').className='msg bad';$('#cMsg').innerHTML=`<span class="v">Not quite</span> note ${pos+1} was something else. Start the lick over.`;pos=0}}});
+  fb.render(dots(box));focusAt('fbC',5,12);
+  const play=()=>{if(lick)playSeq(lick.map((n,i)=>({m:n.m,beats:i===lick.length-1?2:1})),.3)};
+  $('#cGo').addEventListener('click',()=>{const pen=box.filter(n=>n.iv!==6);const len=rand(3,4);let i=rand(2,pen.length-4);lick=[];
+    for(let k=0;k<len;k++){lick.push(pen[i]);i=Math.max(0,Math.min(pen.length-1,i+pick([-2,-1,1,1,2])))}
+    pos=0;done=false;$('#cMsg').className='msg';$('#cMsg').innerHTML=`<span class="v">${'○ '.repeat(lick.length)}</span> play it back`;play()});
+  $('#cRe').addEventListener('click',play);$('#cStat').textContent=`${X().cr||0} matched`;
+})();
+(function(){const box=boxNotes('A','bl'),b=bars('barsS');b.label('A');let on=false,inS=0,tot=0,last=-1;
+  const fb=makeFretboard($('#fbS'),{frets:12,onTap(s,f,m){fbTone(m);if(!on)return;tot++;const iv=((m-9)%12+12)%12;if(SC.bl.includes(iv))inS++;stat()}});fb.render(dots(box));focusAt('fbS',4,12);
+  const stat=()=>$('#sStat').textContent=`${tot} notes · ${tot?Math.round(inS/tot*100):0}% in scale`;
+  function finish(){on=false;quiet();b.hi(-1);const ok=tot>=24&&inS/tot>=.9;if(ok){X().solo=true;checkApply()}
+    $('#sMsg').className='msg '+(ok?'good':'bad');$('#sMsg').innerHTML=ok?`<span class="v">Great chorus!</span> ${tot} notes, ${Math.round(inS/tot*100)}% in the scale.`:`<span class="v">${tot} notes, ${tot?Math.round(inS/tot*100):0}% in</span> Need 24+ notes at 90%. Go again.`}
+  $('#sGo').addEventListener('click',()=>{on=true;inS=0;tot=0;last=-1;stat();$('#sMsg').className='msg';$('#sMsg').innerHTML='<span class="v">Solo!</span> through all 12 bars';
+    band('A',92,i=>{if(!on)return;if(i<last){finish();return}last=i;b.hi(i)})});
+  $('#sStop').addEventListener('click',()=>{if(on)finish()});checkApply();
+})();
+
+/* NEXT */
+function renderNextStatus(){cdNextStatus('Lesson 2.6')}
+$('#nGo').addEventListener('click',()=>{const sc=[0,2,4,5,7,9,11,12,14,16].map(x=>60+x);const seq=[];for(let i=0;i<6;i++)seq.push(sc[i],sc[i+1],sc[i+2]);playSeq(seq.map(m=>({m,beats:1})),.18);$('#nMsg').textContent='C major in groups of three: C D E · D E F · E F G …'});
+cdReset();goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>

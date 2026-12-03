@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 2.9: Scales on the Guitar &amp; Practice</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 2 · Intervals, Scales &amp; Keys · Lesson 2.9</p>
+<h1>Scales on the Guitar &amp; Practice</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+var SN=["high E","B","G","D","A","low E"];
+function pc(m){return((m%12)+12)%12}
+function nm(m){return G.NAMES[pc(m)]}
+function mOf(s,f){return G.OPEN[s]+f}
+/* tap a fret sequence in order */
+function seqTask(c,host,o){var i=0,cnt=h("p",{class:"g-count"},"0 / "+o.seq.length);var fb=G.fretboard(host,{strings:[0,1,2,3,4,5],frets:o.frets||5,onTap:function(s,f,m){if(i>=o.seq.length)return;var w=o.seq[i];if(s===w[0]&&f===w[1]){fb.mark(s,f,"#2f8f4e",o.label?o.label(i,m):nm(m),o.fade?600:0);G.pluck(G.hz(m),.6);i++;cnt.textContent=i+" / "+o.seq.length;if(o.step)o.step(i);if(i===o.seq.length)o.done()}else c.say("<p>Next: "+SN[w[0]]+" string, "+(w[1]?"fret "+w[1]:"open")+".</p>","bad")}});
+ if(o.show)o.seq.forEach(function(w,k){fb.mark(w[0],w[1],o.rootAt&&o.rootAt(mOf(w[0],w[1]))?"#e5303a":"#3a3a3a",o.label?o.label(k,mOf(w[0],w[1])):nm(mOf(w[0],w[1])))});host.appendChild(cnt);
+ if(o.scrollTo){var sc=function(){var w=fb.el;if(w&&w.scrollWidth>w.clientWidth)w.scrollTo({left:w.scrollWidth*o.scrollTo-w.clientWidth/2,behavior:"smooth"})};sc();requestAnimationFrame(sc);setTimeout(sc,400)}return fb}
+var OPENC=[[4,3],[3,0],[3,2],[3,3],[2,0],[2,2],[1,0],[1,1]];
+var GSHAPE=[[5,3],[5,5],[4,2],[4,3],[4,5],[3,2],[3,4],[3,5]];
+function metroBox(c,host,o){o=o||{};var bpm=o.bpm||60,mt=null,seen={},r=h("div",{class:"g-row"}),rd=h("div",{class:"readout",style:"margin:8px 0"},"<span class='big'>"+bpm+"</span><span class='sub'>beats per minute</span>"),dot=h("div",{class:"tile",style:"width:40px;height:40px;min-width:0"});
+ function start(){if(mt)mt.stop();mt=G.metro({bpm:bpm,beats:4,onBeat:function(b){dot.classList.add("lit");setTimeout(function(){dot.classList.remove("lit")},120)}});seen[bpm]=1;if(o.onTempo)o.onTempo(Object.keys(seen).length,bpm)}
+ (o.tempos||[60,70,80,90,100]).forEach(function(t){var b=h("button",{class:"cd-button small",type:"button"},t+" bpm");b.addEventListener("click",function(){bpm=t;rd.querySelector(".big").textContent=t;start()});r.appendChild(b)});
+ var st=h("button",{class:"cd-button",type:"button"},"■ Stop");st.addEventListener("click",function(){if(mt)mt.stop();mt=null});r.appendChild(st);host.appendChild(r);var row=h("div",{class:"g-row",style:"align-items:center"});row.appendChild(rd);row.appendChild(dot);host.appendChild(row);c.onLeave(function(){if(mt)mt.stop()})}
+
+G.lesson({id:"2-9",v:1,
+ terms:{
+  ofpf:{t:"One finger per fret",d:"A left-hand habit: each finger looks after one fret. Finger 1 (index) on the lowest fret of the area, finger 4 (pinky) three frets higher."},
+  position:{t:"Position",d:"Where your hand sits on the neck, named by the fret your first finger covers. “5th position” means finger 1 is at fret 5."},
+  open:{t:"Open position",d:"Playing near the nut, using open strings plus frets 1 to 3 or 4."},
+  movable:{t:"Movable shape",d:"A fingering pattern with no open strings. Slide it to another fret and it plays the same scale in a new key."},
+  sequence:{t:"Sequence",d:"A short pattern repeated from each note of the scale, like groups of three: C D E, D E F, E F G…"}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"From theory to your fingers",
+  html:"<p>You know how scales are built. Now let's get them under your fingers on the guitar, and learn how to practice them so they stick.</p><p><b>In this lesson you'll learn:</b></p><ul><li>one finger per fret, and what a “position” is</li><li>the C major scale in open position</li><li>a movable major scale shape</li><li>how to practice with a metronome</li><li>scale sequences</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"One finger per fret",terms:["ofpf","position"],need:true,needText:"Play the pattern to go on.",
+  html:"<p>Most scale shapes cover four frets. Give each fret its own finger: <b>index (1), middle (2), ring (3), pinky (4)</b>. Your hand stays still while your fingers do the work.</p><p>The fret under your index finger names your <b>position</b>. Index at fret 5 = 5th position.</p>",
+  task:"In 5th position, play frets 5, 6, 7, 8 on the low E string with fingers 1, 2, 3, 4. Then do the same on the A string.",
+  build:function(c){seqTask(c,c.el,{frets:9,seq:[[5,5],[5,6],[5,7],[5,8],[4,5],[4,6],[4,7],[4,8]],show:true,label:function(i){return String(i%4+1)},scrollTo:.72,done:function(){c.say("<div class='v'>1 2 3 4</div><p>This finger exercise is a great warm-up. Try it on all six strings every day.</p>","good");c.done()}})}},
+
+ {sec:"learn",kind:"try",title:"C major in open position",terms:["open"],need:true,needText:"Play the scale to go on.",
+  html:"<p>The first scale most guitarists learn is C major in <b>open position</b>: open strings plus frets 1 to 3.</p><ul><li><b>A string:</b> fret 3 (C)</li><li><b>D string:</b> open (D), 2 (E), 3 (F)</li><li><b>G string:</b> open (G), 2 (A)</li><li><b>B string:</b> open (B), 1 (C)</li></ul>",
+  task:"Tap the C major scale in order, from C on the A string up to C on the B string. The notes are shown; the red ones are C.",
+  build:function(c){seqTask(c,c.el,{frets:5,seq:OPENC,show:true,rootAt:function(m){return pc(m)===0},done:function(){c.say("<div class='v'>C D E F G A B C</div><p>Use finger 2 for fret 2, finger 3 for fret 3, and finger 1 for fret 1.</p>","good");c.done()}})}},
+
+ {sec:"learn",kind:"try",title:"A movable shape",terms:["movable"],need:true,needText:"Finish both tasks to go on.",
+  html:"<p>Open shapes only work in one key. A <b>movable shape</b> uses no open strings, so you can slide it anywhere.</p><p>This one-octave major scale starts on the low E string. Starting at fret 3 gives <b>G major</b>.</p>",
+  task:"",
+  build:function(c){var steps=["Tap the G major shape in order.","Answer: where would you start to play A major?"];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   seqTask(c,a,{frets:9,seq:GSHAPE,show:true,rootAt:function(m){return pc(m)===7},scrollTo:.45,done:function(){c.todo(steps,1);var q=h("div");c.el.appendChild(q);G.question(q,{q:"A is 2 frets above G. Where do you start the same shape for <b>A major</b>?",choices:["Low E string, fret 5","Low E string, fret 4","A string, fret 3"],answer:"Low E string, fret 5",why:"Slide everything up 2 frets: G at fret 3 becomes A at fret 5.",hint:"Move the whole shape up two frets."},function(){c.todo(steps,2);c.done()})}})}},
+
+ {sec:"learn",kind:"explain",title:"Practice with a metronome",need:true,needText:"Try 3 different tempos to go on.",
+  html:"<p>The fastest way to learn a scale is to play it <b>slowly and evenly</b>. A metronome (Lesson 1.9) keeps you honest.</p><ol><li>Pick a tempo where you can play the scale with no mistakes.</li><li>Play it up and down twice, one note per click.</li><li>If it was clean, go up 5 to 10 bpm. If not, go down.</li></ol><p>This is called a <b>tempo ladder</b>.</p>",
+  task:"Start the metronome at 3 different tempos. If you have a guitar, play the C major scale along with each one.",
+  build:function(c){metroBox(c,c.el,{onTempo:function(n){if(n>=3&&!c.isDone()){c.say("<p>Climb slowly. Clean at 80 is better than messy at 120.</p>","good");c.done()}}})}},
+
+ {sec:"learn",kind:"explain",title:"Scale sequences",terms:["sequence"],need:true,needText:"Get 4 right to go on.",
+  html:"<p>Running a scale straight up and down gets boring, and real melodies don't move that way. A <b>sequence</b> repeats a small pattern from each note. In groups of three:</p><p style='font:700 16px/1.6 var(--font-mono)'>C D E · D E F · E F G · F G A…</p><p>Sequences build finger control and sound like real music.</p>",
+  task:"Listen to each sequence and choose the group that comes next. Get 4 right.",
+  build:function(c){var L="CDEFGAB";G.drill(c,{need:4,make:function(){var g=pick([3,4]),st=pick([0,1,2]),k=pick([2,3]);function grp(i){var o=[];for(var j=0;j<g;j++)o.push(L[(st+i+j)%7]);return o.join(" ")}var shown=[];for(var i=0;i<k;i++)shown.push(grp(i));var ans=grp(k),wrong=[grp(k+1),grp(k-1).split(" ").reverse().join(" ")];var ms=[];for(i=0;i<k;i++)for(var j=0;j<g;j++){var d=st+i+j;ms.push(60+[0,2,4,5,7,9,11][d%7]+12*Math.floor(d/7))}
+   return{q:"Groups of "+g+": <b>"+shown.join(" · ")+" · ?</b>",play:function(){G.playNotes(ms,.22)},playLabel:"Play",choices:shuffle([ans].concat(wrong.filter(function(w){return w!==ans}))),answer:ans,why:"Each group starts one note higher: "+ans+".",hint:"Look at the first note of each group."}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"In 7th position, your index finger is at…",choices:["Fret 7","Fret 1","The 7th string"],answer:"Fret 7",why:"Position = index finger's fret.",hint:"Position is named by finger 1."},
+   {q:"Why use a movable shape?",choices:["It works in any key","It's easier to sing","It uses only open strings"],answer:"It works in any key",why:"No open strings, so you can slide it.",hint:"Think about sliding it."},
+   {q:"If you make mistakes at 100 bpm, you should…",choices:["Slow down","Speed up","Stop using the metronome"],answer:"Slow down",why:"Accuracy first, speed later.",hint:"Clean first."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["ofpf","position","open","movable","sequence"],
+  html:"<ul class='check'><li><b>One finger per fret</b>; position = index finger's fret.</li><li><b>C major in open position</b>: A3 · D0 2 3 · G0 2 · B0 1.</li><li><b>Movable shapes</b> work in any key: just slide them.</li><li>Use a <b>tempo ladder</b> with a metronome.</li><li><b>Sequences</b> make scale practice musical.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Daily scale routine",
+  html:"<p>A 10-minute routine for every practice session. Use the metronome below.</p>",
+  task:"<ul class='g-todo'><li>2 min: 1-2-3-4 finger warm-up on every string.</li><li>3 min: C major, open position, up and down.</li><li>3 min: G major movable shape, then slide it to A and B♭.</li><li>2 min: A minor pentatonic box 1 (Lesson 2.8) in groups of three.</li></ul>",
+  build:function(c){metroBox(c,c.el,{tempos:[50,60,70,80,90,100,110,120]})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function oc(){var k=pick([0,1,2,3,4,5,6,7]),w=OPENC[k],m=mOf(w[0],w[1]),alt=[[w[0],w[1]+1],[w[0],Math.max(0,w[1]-1)],[w[0]===4?3:w[0]+1,w[1]]];var ch=[nm(m)];alt.forEach(function(p){var n=nm(mOf(p[0],p[1]));if(ch.indexOf(n)<0)ch.push(n)});return{q:"In open position, what note is the "+SN[w[0]]+" string, "+(w[1]?"fret "+w[1]:"open")+"?",choices:shuffle(ch),answer:nm(m),why:SN[w[0]]+" "+(w[1]?"fret "+w[1]:"open")+" = "+nm(m)+"."}}
+   function mv(){var r=pick([["A",5],["B",7],["C",8],["F",1]]),w=r[1]===1?3:r[1]-2;return{q:"The movable major shape starts on the low E string. Which fret for <b>"+r[0]+" major</b>?",choices:shuffle(["Fret "+r[1],"Fret "+(r[1]+1),"Fret "+(r[1]+2)]),answer:"Fret "+r[1],why:r[0]+" is at fret "+r[1]+" on the low E string."}}
+   G.test(c,{n:8,pass:6,gen:[oc,oc,oc,mv,mv],bank:[
+    {q:"What comes next? C D E · D E F · E F G · ?",choices:["F G A","G A B","E F G"],answer:"F G A",why:"Each group starts one note higher."},
+    {q:"“One finger per fret” means…",choices:["Each finger covers its own fret","Use only one finger","Play one fret per string"],answer:"Each finger covers its own fret",why:"Fingers 1–4 on four frets."},
+    {q:"Open position uses…",choices:["Open strings and the first few frets","Only frets 5 to 8","Only the high strings"],answer:"Open strings and the first few frets",why:"Near the nut."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: Ode to Joy on guitar",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>“Ode to Joy” (Beethoven, 1824) uses only five notes of C major: C D E F G. You already know where they are in open position.</p>",
+  task:"",
+  build:function(c){var steps=["Find the first note, E.","Play the first line of the melody."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   var POS={E:[3,2],F:[3,3],G:[2,0],D:[3,0],C:[4,3]},MEL="E E F G G F E D C C D E E D D".split(" ");
+   G.question(a,{q:"In open position, where is the first note, <b>E</b>?",choices:["D string, fret 2","A string, fret 2","G string, fret 2"],answer:"D string, fret 2",why:"D open, fret 2 is E."},function(){c.todo(steps,1);setTimeout(s2,1100)});
+   function s2(){a.innerHTML='<p class="g-qq">Play: <b>'+MEL.join(" ")+'</b>. Tap each note in order; the hint below tells you where the next one is.</p>';seqTask(c,a,{frets:5,seq:MEL.map(function(n){return POS[n]}),fade:true,done:function(){c.say("<div class='v'>Ode to Joy!</div><p>Scales aren't just exercises. Every melody is made from one.</p>","good");c.todo(steps,2);c.done()}});}}},
+
+ {sec:"apply",kind:"finish",title:"Level 2 complete",
+  html:"<p><b>Well done, you've finished Level 2.</b> You can now:</p><ul class='check'><li>name and hear intervals</li><li>build major, minor, pentatonic and blues scales</li><li>read key signatures and use the circle of fifths</li><li>find relative and parallel keys</li><li>play and practice scales on the guitar</li></ul><p style='margin-top:14px'><b>Coming next, Level 3:</b> chords and harmony, stacking these scales into chords.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

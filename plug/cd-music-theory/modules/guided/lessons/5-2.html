@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 5.2: Dots, Ties &amp; Sixteenths</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 5 · Rhythm, Melody &amp; Form · Lesson 5.2</p>
+<h1>Dots, Ties &amp; Sixteenths</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle;
+/* ---- Level 5 rhythm tools ----
+ items: {d:beats, r:rest, tie:tie to next, trip:"s"|"m"|"e" (triplet start/middle/end), acc:accent, m:midi, bar:true, lab:"count label"} */
+var RCOL={cur:"#e5303a",dim:"#6d665b",good:"#7bd389"};
+function rbase(d){var b=[4,2,1,.5,.25],i;for(i=0;i<b.length;i++){if(Math.abs(d-b[i])<1e-6)return{b:b[i],dot:false};if(Math.abs(d-b[i]*1.5)<1e-6)return{b:b[i],dot:true}}if(Math.abs(d-1/3)<1e-3)return{b:.5,dot:false};return{b:1,dot:false}}
+function rglyph(x,y,it,col){var s="",B=rbase(it.d),d=B.b,r=it.r;col=col||"#E9E2D0";
+ if(r){if(d===4)s+='<rect x="'+(x-9)+'" y="'+(y-10)+'" width="18" height="7" fill="'+col+'"/>';else if(d===2)s+='<rect x="'+(x-9)+'" y="'+(y-7)+'" width="18" height="7" fill="'+col+'"/>';
+  else if(d===1)s+='<path d="M'+(x-3)+" "+(y-22)+' l8 10 l-7 7 l7 10 c-6-3-11 1-6 7 c-9-4-7-14 1-12 l-8-11 l7-7z" fill="'+col+'"/>';
+  else{s+='<circle cx="'+(x-3)+'" cy="'+(y-6)+'" r="3.5" fill="'+col+'"/><path d="M'+(x-3)+" "+(y-3)+' q6 0 8-6 l-6 18" stroke="'+col+'" stroke-width="2.2" fill="none"/>';if(d===.25)s+='<circle cx="'+(x-6)+'" cy="'+(y+3)+'" r="3.5" fill="'+col+'"/><path d="M'+(x-6)+" "+(y+6)+' q6 0 9-5" stroke="'+col+'" stroke-width="2.2" fill="none"/>'}
+  if(B.dot)s+='<circle cx="'+(x+12)+'" cy="'+(y-4)+'" r="2.6" fill="'+col+'"/>';return s}
+ var filled=d<=1;s+='<ellipse cx="'+x+'" cy="'+y+'" rx="8.5" ry="6.2" transform="rotate(-22 '+x+" "+y+')" fill="'+(filled?col:"none")+'" stroke="'+col+'" stroke-width="'+(filled?0:2.6)+'"/>';
+ if(d<4)s+='<line x1="'+(x+7.6)+'" y1="'+(y-2)+'" x2="'+(x+7.6)+'" y2="'+(y-40)+'" stroke="'+col+'" stroke-width="2"/>';
+ if(d<=.5)s+='<path d="M'+(x+7.6)+" "+(y-40)+' q4 10 12 16 q4 6 0 14 q2-9-12-17" fill="'+col+'"/>';
+ if(d===.25)s+='<path d="M'+(x+7.6)+" "+(y-30)+' q4 10 12 16 q4 6 0 14 q2-9-12-17" fill="'+col+'"/>';
+ if(B.dot)s+='<circle cx="'+(x+14)+'" cy="'+(y-3)+'" r="2.8" fill="'+col+'"/>';
+ if(it.acc)s+='<path d="M'+(x-8)+" "+(y+14)+' l14 4 l-14 4" stroke="'+col+'" stroke-width="2" fill="none"/>';
+ return s}
+function rhythm(items,o){o=o||{};var sp=o.sp||26,x=o.ts?60:22,y=50,W,parts=[],xs=[],tripS=null,hasLab=items.some(function(it){return it.lab});
+ items.forEach(function(it,i){if(it.bar){parts.push('<line x1="'+(x+4)+'" x2="'+(x+4)+'" y1="'+(y-18)+'" y2="'+(y+18)+'" stroke="#E9E2D0" stroke-width="2"/>');x+=20;xs.push(null);return}
+  var nx=x+8;xs.push(nx);parts.push(rglyph(nx,y,it,RCOL[it.cls]));
+  if(it.lab)parts.push('<text x="'+nx+'" y="'+(y+40)+'" font-size="13" text-anchor="middle" fill="'+(RCOL[it.cls]||"#a39c8e")+'" font-family="monospace">'+it.lab+"</text>");
+  if(it.trip==="s")tripS=nx;if(it.trip==="e"&&tripS!=null){parts.push('<path d="M'+(tripS-2)+" "+(y-48)+" v-6 h"+(nx-tripS+14)+' v6" stroke="#E9E2D0" stroke-width="1.5" fill="none"/><text x="'+((tripS+nx)/2+6)+'" y="'+(y-58)+'" font-size="13" text-anchor="middle" fill="#E9E2D0" font-family="Anton,Impact,sans-serif">3</text>');tripS=null}
+  x+=Math.max(it.trip?28:34,it.d*sp*1.6)+(rbase(it.d).dot?10:0)});
+ items.forEach(function(it,i){if(it.tie&&xs[i]!=null){var j=i+1;while(j<items.length&&xs[j]==null)j++;if(j<items.length){var a=xs[i],b=xs[j];parts.push('<path d="M'+(a+2)+" "+(y+9)+" Q"+((a+b)/2)+" "+(y+24)+" "+(b-2)+" "+(y+9)+'" stroke="#E9E2D0" stroke-width="2" fill="none"/>')}}});
+ W=Math.max(o.w||0,x+12);var H=hasLab?116:100,s='<svg viewBox="0 '+(-24)+" "+W+" "+H+'" style="width:100%;max-width:'+W+'px;height:auto;display:block" role="img" aria-label="rhythm"><line x1="8" x2="'+(W-6)+'" y1="'+y+'" y2="'+y+'" stroke="#a39c8e" stroke-width="1.4"/>';
+ if(o.ts)s+='<text x="26" y="'+(y-3)+'" font-size="26" text-anchor="middle" fill="#E9E2D0" font-family="Anton,Impact,sans-serif">'+o.ts[0]+'</text><text x="26" y="'+(y+24)+'" font-size="26" text-anchor="middle" fill="#E9E2D0" font-family="Anton,Impact,sans-serif">'+o.ts[1]+"</text>";
+ if(o.end)s+='<line x1="'+(W-12)+'" x2="'+(W-12)+'" y1="'+(y-18)+'" y2="'+(y+18)+'" stroke="#E9E2D0" stroke-width="2"/><line x1="'+(W-6)+'" x2="'+(W-6)+'" y1="'+(y-18)+'" y2="'+(y+18)+'" stroke="#E9E2D0" stroke-width="5"/>';
+ return s+parts.join("")+"</svg>"}
+/* Onsets in beats for each non-bar item. Swing (0.5 = straight, .667 = triplet swing) moves off-beat eighths. */
+function onsets(items,sw){var t=0,out=[];items.forEach(function(it){if(it.bar)return;out.push({it:it,t:t});t+=it.d});
+ function map(b){if(!sw||sw===.5)return b;var f=Math.floor(b+1e-6),fr=b-f;if(Math.abs(fr-.5)<1e-6)return f+sw;return b}
+ out.forEach(function(o){o.st=map(o.t)});for(var i=0;i<out.length;i++){var nx=i+1<out.length?out[i+1].st:map(out[i].t+out[i].it.d);out[i].len=nx-out[i].st}out.total=t;return out}
+/* Play a rhythm. o: bpm, swing, pitch, click (true), bar (beats per bar for accents), pulse (click spacing in beats), onNote(i) */
+function playR(items,o){o=o||{};var c=G.ac();if(!c)return 0;var bt=60/(o.bpm||90),t0=.25,ons=onsets(items,o.swing),k=0;
+ ons.forEach(function(n,i){var it=n.it;if(it.r)return;var prev=i>0?ons[i-1].it:null;if(prev&&prev.tie&&!prev.r)return;var len=n.len,j=i;while(ons[j]&&ons[j].it.tie&&ons[j+1]){j++;len+=ons[j].len}
+  G.note(it.m||o.pitch||67,Math.max(.12,len*bt*.9),t0+n.st*bt,it.acc?.3:.17);if(o.onNote)setTimeout(function(){o.onNote(items.indexOf(it))},(t0+n.st*bt)*1000)});
+ if(o.click!==false){var pulse=o.pulse||1,bar=o.bar||4,tot=Math.ceil(ons.total/pulse-1e-6);for(var i=0;i<tot;i++)G.click(t0+i*pulse*bt,(i*pulse)%bar<1e-6)}
+ return t0+ons.total*bt}
+function N(d,x){var o={d:d};if(x)for(var k in x)o[k]=x[k];return o}
+function R(d){return{d:d,r:true}}
+var BAR={bar:true};
+/* chords: names like "C","Am","G7" */
+var RT={C:48,"C♯":49,"D♭":49,D:50,"E♭":51,E:52,F:53,"F♯":54,G:55,"A♭":56,A:57,"B♭":58,B:59};
+var QL={"":[0,4,7],m:[0,3,7],"7":[0,4,7,10],m7:[0,3,7,10],maj7:[0,4,7,11],dim:[0,3,6]};
+function chordM(n){var m=n.match(/^([A-G][♯♭]?)(.*)$/),r=RT[m[1]];return{bass:r-12,up:QL[m[2]].map(function(s){var x=r+12+s;while(x<55)x+=12;while(x>67)x-=12;return x})}}
+function strum(n,when,dur,vol){var v=chordM(n);G.note(v.bass,dur,when,(vol||.2)+.06);v.up.forEach(function(m,i){G.note(m,dur,when+i*.012,vol||.14)})}
+/* Play melody [[midi|null, beats],...] optionally over chords [[name,beats],...] */
+function playMel(mel,o){o=o||{};var bt=60/(o.bpm||100),t=.25+(o.pick||0)*bt;var t0=t;mel.forEach(function(x,i){if(x[0]!=null)G.note(x[0],Math.max(.12,x[1]*bt*.92),t,.2);if(o.onNote)(function(i,t){setTimeout(function(){o.onNote(i)},t*1000)})(i,t);t+=x[1]*bt});
+ if(o.chords){var tc=t0;o.chords.forEach(function(ch){if(ch[0])strum(ch[0],tc,ch[1]*bt*.95,.12);tc+=ch[1]*bt})}
+ if(o.click){var b=o.bar||4;for(var i=0;i<Math.round((t-t0)/bt);i++)G.click(t0+i*bt,i%b===0)}return t}
+var RCSS='<style>.g-rh{background:#0d0c0b;border:1px solid rgba(233,226,208,.16);padding:8px 12px;overflow-x:auto;margin:10px 0}.g-opt{display:block;width:100%;text-align:left;cursor:pointer;background:#0d0c0b;border:2px solid rgba(233,226,208,.16);padding:6px 10px;color:inherit}.g-opt.right{border-color:#7bd389}.g-opt.wrong{border-color:#E8452C}.g-lights{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.g-light{min-width:40px;height:40px;padding:0 6px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(233,226,208,.3);font:400 18px/1 Anton,Impact,sans-serif;color:#a39c8e}.g-light.sub{min-width:30px;height:30px;font-size:13px;opacity:.85}.g-light.on{background:#E9E2D0;color:#000}.g-light.one{background:#c1121f;color:#E9E2D0;border-color:#c1121f}.g-grid{display:grid;gap:6px;margin:12px 0}.g-cell{height:44px;border:1px solid rgba(233,226,208,.3);background:#0d0c0b;color:#a39c8e;font:700 13px/1 monospace;cursor:pointer;touch-action:manipulation}.g-cell.on{background:#c1121f;color:#E9E2D0;border-color:#c1121f}.g-cell.now{outline:2px solid #E9E2D0}.g-cell.off{border-style:dashed}.g-big{font:700 18px/1.6 var(--font-mono,monospace)}.g-form{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;min-height:48px}.g-blk{padding:10px 12px;border:1px solid rgba(233,226,208,.3);font:400 15px/1 Anton,Impact,sans-serif;letter-spacing:.04em}.g-blk.now{background:#E9E2D0;color:#000}.g-blk b{color:#c1121f;margin-right:6px}</style>';
+/* lights */
+function lights(host,labels,subs){var r=h("div",{class:"g-lights"});labels.forEach(function(l,i){r.appendChild(h("span",{class:"g-light"+(subs&&subs[i]?" sub":"")},String(l)))});host.appendChild(r);return{set:function(k){[].forEach.call(r.children,function(x,j){x.classList.toggle("on",j===k);x.classList.toggle("one",j===k&&k===0)})},el:r}}
+/* choice question with rhythm pictures as options */
+function rq(host,o,onDone){var box=h("div",{class:"g-q"});host.appendChild(box);box.appendChild(h("p",{class:"g-qq"},o.q));if(o.play){var pb=h("button",{class:"cd-button is-on",type:"button",style:"margin-bottom:10px"},"▶ "+(o.playLabel||"Play"));pb.addEventListener("click",o.play);box.appendChild(pb)}
+ var msg=h("div",{class:"msg g-msg"});msg.hidden=true;var grid=h("div",{style:"display:grid;gap:10px"});box.appendChild(grid);box.appendChild(msg);var done=false,tries=0;
+ o.options.forEach(function(op,i){var b=h("button",{class:"g-opt",type:"button"},rhythm(op,{ts:o.ts,w:300}));b.addEventListener("click",function(){if(done)return;tries++;var ok=i===o.answer;b.classList.add(ok?"right":"wrong");msg.hidden=false;msg.className="msg g-msg "+(ok?"good":"bad");
+  if(ok||o.once){done=true;if(!ok)grid.children[o.answer].classList.add("right");msg.innerHTML="<div class='v'>"+(ok?"Right":"Not quite")+"</div><p>"+o.why+"</p>";onDone&&onDone(ok&&tries===1)}else msg.innerHTML="<div class='v'>Not quite</div><p>"+(o.hint||"Try another one.")+"</p>"});grid.appendChild(b)});return box}
+/* a two-button compare step: done when both played */
+function compare(c,pairs,after){var did={},r=h("div",{class:"g-row"});c.el.appendChild(r);pairs.forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){var dur=x[1]()||0;did[i]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length===pairs.length&&!c.isDone())setTimeout(function(){if(c.isDone())return;if(after)c.say(after,"good");c.done()},Math.min(4000,Math.max(300,dur*1000)))});r.appendChild(b)});return r}
+
+function box(items,o){return'<div class="g-rh">'+rhythm(items,o||{ts:[4,4],w:300})+"</div>"}
+function playBox(host,items,label,bpm,after){var b=h("button",{class:"cd-button",type:"button"},"▶ "+label);b.addEventListener("click",function(){var d=playR(items,{bpm:bpm||80});after&&after(d)});host.appendChild(b);return b}
+var DN={3:"dotted half",1.5:"dotted quarter",.75:"dotted eighth"};
+var PAL=[[".25","16th",N(.25)],[".5","8th",N(.5)],[".75","dotted 8th",N(.75)],["1","quarter",N(1)],["1.5","dotted quarter",N(1.5)],["2","half",N(2)],["3","dotted half",N(3)],["r1","quarter rest",R(1)],["r.5","8th rest",R(.5)]];
+var JB=[[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4]];
+
+G.lesson({id:"5-2",v:1,
+ terms:{
+  sixteenth:{t:"Sixteenth note",d:"A quarter of a beat (in 4/4). Four fit in one beat; count them “1 e & a”. It has two flags."},
+  tie:{t:"Tie",d:"A curved line joining two notes of the same pitch. You play the first and hold it through the second: their lengths add together."},
+  dot:{t:"Dot",d:"A dot after a note adds half of that note's value. A dotted half = 2 + 1 = 3 beats; a dotted quarter = 1 + ½ = 1½ beats."},
+  dottedq:{t:"Dotted quarter + eighth",d:"One of the most common rhythms in music: a long note of 1½ beats followed by a short ½-beat note, adding up to 2 beats."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Longer and shorter",
+  html:RCSS+"<p>In Lesson 1.10 you used whole, half, quarter and eighth notes. Real music needs more lengths than that: notes that last <b>1½ beats</b>, notes that ring <b>across a bar line</b>, and notes <b>faster</b> than eighths.</p><p><b>In this lesson you'll learn:</b></p><ul><li><b>sixteenth notes</b> and how to count them</li><li><b>ties</b>, which join notes together</li><li><b>dots</b>, which make a note half again as long</li><li>the famous <b>dotted quarter + eighth</b> rhythm</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Sixteenth notes",terms:["sixteenth"],need:true,needText:"Play both to go on.",
+  html:RCSS+"<p>Split an eighth note in half and you get a <b>sixteenth note</b> (two flags). Four sixteenths fit in one beat. Count them:</p><p class='g-big'>1 e & a 2 e & a 3 e & a 4 e & a</p><p>(Say “one-ee-and-uh”.)</p>",
+  task:"Compare a beat of eighths with a beat of sixteenths.",
+  build:function(c){var e=[],s=[];for(var i=0;i<8;i++)e.push(N(.5,{lab:i%2?"&":String(i/2+1)}));for(i=0;i<16;i++)s.push(N(.25,{lab:["1","e","&","a"][i%4].replace("1",String(Math.floor(i/4)+1))}));
+   c.el.insertAdjacentHTML("beforeend",box(e,{ts:[4,4],w:320})+box(s,{ts:[4,4],w:320,sp:22}));compare(c,[["Eighths",function(){return playR(e,{bpm:72})}],["Sixteenths",function(){return playR(s,{bpm:72})}]],"<p>Sixteenths are twice as fast as eighths: four notes per click.</p>")}},
+
+ {sec:"learn",kind:"explain",title:"Ties",terms:["tie"],need:true,needText:"Play both to go on.",
+  html:RCSS+"<p>A <b>tie</b> is a curved line joining two notes of the <b>same pitch</b>. Play the first one and <b>hold</b> it through the second; don't play the second note again.</p><p>Ties let a note ring <b>across a bar line</b>, or make lengths no single note can show.</p>",
+  task:"Hear four quarters, then the same notes with a tie in the middle.",
+  build:function(c){var a=[N(1),N(1),N(1),N(1),BAR,N(4)],b=[N(1),N(1),N(1),N(1,{tie:true}),BAR,N(4)];c.el.insertAdjacentHTML("beforeend",box(a)+box(b));
+   compare(c,[["No tie",function(){return playR(a,{bpm:90})}],["With a tie",function(){return playR(b,{bpm:90})}]],"<p>With the tie, beat 4 holds straight into the next bar: 1 + 4 = 5 beats in one sound.</p>")}},
+
+ {sec:"learn",kind:"explain",title:"Dotted notes",terms:["dot","dottedq"],need:true,needText:"Play all three to go on.",
+  html:RCSS+"<p>A <b>dot</b> after a note adds <b>half of its value</b>:</p><ul><li>dotted half = 2 + 1 = <b>3 beats</b> (fills a measure of 3/4)</li><li>dotted quarter = 1 + ½ = <b>1½ beats</b></li><li>dotted eighth = ½ + ¼ = <b>¾ beat</b></li></ul><p>A dot is a shortcut for a tie: a dotted quarter sounds exactly like a quarter tied to an eighth.</p>",
+  task:"Play each dotted rhythm.",
+  build:function(c){var X=[["Dotted half + quarter",[N(3),N(1)]],["Dotted quarter + eighth",[N(1.5),N(.5),N(1.5),N(.5)]],["Dotted eighth + sixteenth",[N(.75),N(.25),N(.75),N(.25),N(.75),N(.25),N(.75),N(.25)]]];
+   X.forEach(function(x){c.el.insertAdjacentHTML("beforeend",'<p style="margin:10px 0 0"><b>'+x[0]+"</b></p>"+box(x[1]))});
+   compare(c,X.map(function(x){return[x[0],function(){return playR(x[1],{bpm:84})}]}),"<p>Dotted quarter + eighth (long-short) and dotted eighth + sixteenth (a bouncy gallop) are everywhere in music.</p>")}},
+
+ {sec:"learn",kind:"try",title:"How long is it?",need:true,needText:"Get 5 right to go on.",
+  html:RCSS+"<p>Work out each length in beats (quarter note = 1 beat). Dot = add half. Tie = add both.</p>",
+  task:"Get 5 right.",
+  build:function(c){var Q=[[[N(3)],"3"],[[N(1.5)],"1½"],[[N(.75)],"¾"],[[N(2,{tie:true}),N(1)],"3"],[[N(1,{tie:true}),N(.5)],"1½"],[[N(2,{tie:true}),N(2)],"4"],[[N(.25)],"¼"],[[N(4,{tie:true}),N(1)],"5"]];
+   G.drill(c,{need:5,autoplay:false,make:function(){var x=pick(Q);return{q:"How many beats does this sound last?",visual:function(el){el.innerHTML=box(x[0],{w:200})},play:function(){playR(x[0].concat([]),{bpm:80})},playLabel:"Hear it",choices:["¼","¾","1½","3","4","5"],keep:true,answer:x[1],why:"That's "+x[1]+" beat"+(x[1]==="1½"||x[1]==="¾"||x[1]==="¼"?"":"s")+".",hint:"A dot adds half; a tie adds the notes together."}}})}},
+
+ {sec:"learn",kind:"try",title:"Which rhythm did you hear?",need:true,needText:"Get 4 right to go on.",
+  html:RCSS+"<p>Listen for <b>long-short</b> (dotted) versus <b>even</b> notes, and for fast sixteenths.</p>",
+  task:"Play it, then pick the matching measure. Get 4 right.",
+  build:function(c){var POOL=[[1,1,1,1],[1.5,.5,1.5,.5],[1.5,.5,1,1],[.5,.5,.5,.5,1,1],[.25,.25,.25,.25,1,2],[3,1],[2,1.5,.5],[.75,.25,.75,.25,2]];var host=h("div"),sc=0;c.el.appendChild(host);
+   function round(){host.innerHTML="";var ids=shuffle(POOL.map(function(_,i){return i})).slice(0,3),ans=pick([0,1,2]),opts=ids.map(function(i){return POOL[i].map(function(d){return N(d)})});
+    rq(host,{q:"Which rhythm did you hear? ("+sc+" of 4)",ts:[4,4],play:function(){playR(opts[ans],{bpm:80})},playLabel:"Play the rhythm",options:opts,answer:ans,why:"That's the one.",hint:"Listen for long-short pairs and fast clusters."},function(first){sc++;if(sc>=4&&!c.isDone()){c.say("<div class='v'>Nice ears</div><p>Press <b>Next</b>.</p>","good");c.done()}else setTimeout(round,1300)})}round()}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"How many sixteenth notes fit in one quarter-note beat?",choices:["4","2","8"],answer:"4",why:"1 e & a.",hint:"Count 1 e & a."},
+   {q:"A dotted quarter note lasts…",choices:["1½ beats","2 beats","¾ beat"],answer:"1½ beats",why:"1 + ½.",hint:"Add half."},
+   {q:"A tie joins two notes. You…",choices:["play once and hold","play both","skip both"],answer:"play once and hold",why:"Their lengths add up.",hint:"Hold through."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["sixteenth","tie","dot","dottedq"],
+  html:"<ul class='check'><li><b>Sixteenths</b>: four per beat, counted “1 e & a”.</li><li><b>Ties</b> join same-pitch notes: play once, hold for both.</li><li>A <b>dot</b> adds half: dotted half = 3, dotted quarter = 1½, dotted eighth = ¾.</li><li><b>Dotted quarter + eighth</b> is the classic long-short rhythm.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Rhythm builder",
+  html:RCSS+"<p>Build up to two measures of 4/4 from the palette, then play them.</p>",
+  task:"<ul class='g-todo'><li>Build a measure of dotted quarter + eighth, twice.</li><li>Fill a measure with sixteenths. How many did it take?</li><li>Try a dotted eighth + sixteenth gallop.</li></ul>",
+  build:function(c){var items=[],view=h("div",{class:"g-rh"}),info=h("p",{class:"g-cap"}),pal=h("div",{class:"g-row"}),ctl=h("div",{class:"g-row"});c.el.appendChild(pal);c.el.appendChild(view);c.el.appendChild(info);c.el.appendChild(ctl);
+   function beats(){return items.reduce(function(a,b){return a+(b.d||0)},0)}
+   function draw(){var out=[],t=0;items.forEach(function(it){out.push(it);t+=it.d;if(Math.abs(t%4)<1e-6&&t<8-1e-6)out.push(BAR)});view.innerHTML=rhythm(out,{ts:[4,4],w:320});var b=beats();info.textContent="Total: "+(+b.toFixed(2))+" of 8 beats"}
+   PAL.forEach(function(p){var bt=h("button",{class:"cd-button small",type:"button"},p[1]);bt.addEventListener("click",function(){var b=beats(),m=4-(b%4);if(b+p[2].d>8+1e-6||p[2].d>m+1e-6){info.textContent="That won't fit in this measure.";return}items.push(Object.assign({},p[2]));draw()});pal.appendChild(bt)});
+   [["▶ Play",function(){if(items.length)playR(items,{bpm:80})}],["Undo",function(){items.pop();draw()}],["Clear",function(){items=[];draw()}]].forEach(function(x,i){var b=h("button",{class:"cd-button"+(i?"":" is-on"),type:"button"},x[0]);b.addEventListener("click",x[1]);ctl.appendChild(b)});draw()}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function len(){var x=pick([[3,"3"],[1.5,"1½"],[.75,"¾"]]);return{q:"How many beats does a "+DN[x[0]]+" note last?",choices:["3","1½","¾","2"],shuffle:false,answer:x[1],why:"Add half the value."}}
+   function ear(){var P=[[[1,1,1,1],"Four even quarters"],[[1.5,.5,1.5,.5],"Long-short, long-short"],[[.25,.25,.25,.25,.25,.25,.25,.25,2],"Fast sixteenths, then a long note"]],x=pick(P);return{q:"What did you hear?",play:function(){playR(x[0].map(function(d){return N(d)}),{bpm:80})},playLabel:"Play",choices:P.map(function(p){return p[1]}),shuffle:false,answer:x[1],why:"Listen for long-short pairs."}}
+   G.test(c,{n:8,pass:6,gen:[len,ear,ear],bank:[
+    {q:"Sixteenth notes are counted…",choices:["1 e & a","1 & 2 &","1 trip let"],answer:"1 e & a",why:"Four per beat."},
+    {q:"A half note tied to a quarter note lasts…",choices:["3 beats","2 beats","4 beats"],answer:"3 beats",why:"2 + 1."},
+    {q:"Which fills a measure of 3/4 with one note?",choices:["dotted half","half","whole"],answer:"dotted half",why:"3 beats."},
+    {q:"Dotted quarter + eighth adds up to…",choices:["2 beats","1½ beats","3 beats"],answer:"2 beats",why:"1½ + ½."},
+    {q:"Why use a tie instead of a dot?",choices:["to hold a note across a bar line","to play louder","to repeat the note"],answer:"to hold a note across a bar line",why:"Dots can't cross bar lines."},
+    {q:"How many sixteenths equal a dotted eighth?",choices:["3","2","4"],answer:"3",why:"¾ beat = 3 × ¼."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: Jingle Bells",need:true,needText:"Finish both tasks to go on.",
+  html:RCSS+"<p>The chorus of <b>Jingle Bells</b> (1857): “Jin-gle bells, jin-gle bells, jin-gle all the way.”</p>",
+  task:"",
+  build:function(c){var steps=["Hear the chorus.","Find the dotted rhythm."];c.todo(steps,0);var items=[N(1),N(1),N(2),BAR,N(1),N(1),N(2),BAR,N(1),N(1),N(1.5),N(.5),BAR,N(4)];c.el.insertAdjacentHTML("beforeend",box(items,{ts:[4,4],w:420}));
+   var a=h("div"),b=h("button",{class:"cd-button is-on",type:"button"},"▶ Jingle Bells");c.el.appendChild(b);c.el.appendChild(a);var asked=false;
+   b.addEventListener("click",function(){playMel(JB,{bpm:150,click:true});if(asked)return;asked=true;c.todo(steps,1);
+    G.question(a,{q:"Which words get the dotted quarter + eighth?",choices:["“all the”","“jin-gle”","“bells”"],answer:"“all the”",why:"“all” is held 1½ beats, then “the” is a quick eighth: long-short."},function(){c.todo(steps,2);c.say("<div class='v'>Long-short</div><p>That little hitch on “all the” is the dotted rhythm at work.</p>","good");c.done()})})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 5.2 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>count sixteenth notes</li><li>read ties and dotted notes</li><li>work out any note's length</li><li>hear long-short dotted rhythms</li></ul><p style='margin-top:14px'><b>Next, Lesson 5.3:</b> syncopation.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

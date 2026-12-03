@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 2.2: Interval Quality</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 2 · Intervals, Scales &amp; Keys · Lesson 2.2</p>
+<h1>Interval Quality</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle,IVN=G.IVN;
+var REF={1:["Für Elise",[76,75]],2:["Frère Jacques",[60,62]],3:["Greensleeves",[57,60]],4:["When the Saints Go Marching In",[60,64]],5:["Here Comes the Bride",[55,60]],7:["Twinkle Twinkle",[60,67]],9:["My Bonnie Lies Over the Ocean",[55,64]]};
+function nm(m){return G.NAMES[((m%12)+12)%12]}
+function ivOpts(s){var c=[IVN[s]];[s-1,s+1,s+2,s-2].forEach(function(j){if(j>=1&&j<=12&&c.length<4&&c.indexOf(IVN[j])<0)c.push(IVN[j])});return shuffle(c)}
+
+G.lesson({id:"2-2",v:1,
+ terms:{
+  quality:{t:"Interval quality",d:"The word in front of an interval number (major, minor, perfect…). It tells you the exact size in half steps.",e:"A major 3rd is 4 half steps; a minor 3rd is 3."},
+  major:{t:"Major interval",d:"The larger version of a 2nd, 3rd, 6th or 7th. Major intervals tend to sound bright."},
+  minor:{t:"Minor interval",d:"One half step smaller than major. Minor intervals tend to sound darker or sadder."},
+  perfect:{t:"Perfect interval",d:"The name for unisons, 4ths, 5ths and octaves. They sound especially stable and pure, and they don't come in major or minor."},
+  tritone:{t:"Tritone",d:"An interval of 6 half steps (three whole steps), exactly half an octave. It sounds tense and unstable.",e:"Also called an augmented 4th or diminished 5th."},
+  inversion:{t:"Inversion",d:"Flipping an interval by moving the bottom note up an octave. The numbers always add up to 9, and major becomes minor (and minor becomes major)."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Two 3rds that sound different",
+  html:"<p>In Lesson 2.1 you named intervals by counting letters. But C to E and C to E♭ are <b>both</b> 3rds (C D E), yet they sound different. To tell them apart, musicians add a word in front of the number: its <b>quality</b>.</p><p><b>In this lesson you'll learn:</b></p><ul><li><b>major</b>, <b>minor</b> and <b>perfect</b> intervals</li><li>how to work them out by counting half steps</li><li>the <b>tritone</b></li><li>how to recognise intervals by ear using songs you know</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Major and minor",terms:["quality","major","minor"],need:true,
+  html:"<p>Count the half steps (Lesson 1.4) and you'll see the difference. C to E is <b>4</b> half steps; C to E♭ is <b>3</b>. The bigger one is a <b>major 3rd</b>; the smaller is a <b>minor 3rd</b>.</p><p>Major and minor are used for <b>2nds, 3rds, 6ths and 7ths</b>. Minor is always one half step smaller than major. Listen: major intervals tend to sound brighter, minor ones darker.</p>",
+  task:"Play the major and minor version of each pair. Listen for bright versus dark.",
+  build:function(c){var did={},kb;var r=h("div",{class:"g-row"});[["Major 3rd (C–E)",60,64],["Minor 3rd (C–E♭)",60,63],["Major 6th (C–A)",60,69],["Minor 6th (C–A♭)",60,68]].forEach(function(x,i){var b=h("button",{class:"cd-button small",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){kb.clear();kb.mark(x[1],"mk-root");kb.mark(x[2],"mk-note");note(x[1],1.2);note(x[2],1.2);did[i]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length===4){c.say("<div class='v'>Bright and dark</div><p>One half step changes the whole colour.</p>","good");c.done()}});r.appendChild(b)});c.el.appendChild(r);kb=G.keyboard(c.el,{lo:60,hi:72,labels:true})}},
+
+ {sec:"learn",kind:"explain",title:"Perfect intervals and the tritone",terms:["perfect","tritone"],need:true,
+  html:"<p><b>Unisons, 4ths, 5ths and octaves</b> work differently. They don't come in major or minor; they're called <b>perfect</b>, because they sound so stable and pure. A <b>perfect 4th</b> is 5 half steps; a <b>perfect 5th</b> is 7.</p><p>Right between them, at 6 half steps, is the <b>tritone</b>. It splits the octave exactly in half and sounds tense, like it wants to move somewhere. It's been called “the devil in music”.</p>",
+  task:"Play the perfect 4th, the tritone, and the perfect 5th. Notice how the middle one sounds unsettled.",
+  build:function(c){var did={};var r=h("div",{class:"g-row"});[["Perfect 4th (C–F)",5],["Tritone (C–F♯)",6],["Perfect 5th (C–G)",7]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){note(60,1.3);note(60+x[1],1.3);did[i]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length===3){c.say("<div class='v'>Stable, tense, stable</div><p>The tritone's tension is useful: it drives music forward, as you'll see in Level 3.</p>","good");c.done()}});r.appendChild(b)});c.el.appendChild(r)}},
+
+ {sec:"learn",kind:"listen",title:"The interval chart",need:true,needText:"Play at least 8 to go on.",
+  html:"<p>Here's every interval within an octave, by number of half steps. You don't need to memorise it today; you'll get plenty of practice. Notice the pattern: the size in half steps goes up by one each time.</p>",
+  task:"Play at least 8 intervals from the chart. Each one starts on C.",
+  build:function(c){var did={};var g=h("div",{style:"display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px"});for(var s=0;s<=12;s++)(function(s){var b=h("button",{class:"cd-button small",type:"button",style:"text-align:left"},"<b style='font-size:15px'>"+s+"</b> · "+IVN[s]);b.addEventListener("click",function(){note(60,1);note(60+s,1,.6);did[s]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length>=8&&!c.isDone()){c.say("<div class='v'>Nice exploring</div><p>Half steps 0 to 12, unison to octave.</p>","good");c.done()}});g.appendChild(b)})(s);c.el.appendChild(g)}},
+
+ {sec:"learn",kind:"try",title:"Name it by counting half steps",need:true,needText:"Get 6 right to go on.",
+  html:"<p>To name any interval: count the half steps from the lower key to the higher key, black keys included. Then use the chart: 3 = minor 3rd, 4 = major 3rd, 5 = perfect 4th, 7 = perfect 5th, and so on.</p>",
+  task:"Count the half steps between the red and blue keys, then choose the interval name. Get 6 right.",
+  build:function(c){G.drill(c,{need:6,autoplay:false,make:function(){var a=pick([48,50,52,53,55,57,59,60]),s=pick([2,3,4,5,7,8,9,10,11]),b=a+s;
+   return{q:"Name the interval from the red key up to the blue key.",visual:function(el){var kb=G.keyboard(el,{lo:48,hi:72});kb.mark(a,"mk-root");kb.mark(b,"mk-note")},play:function(){note(a,.8);note(b,.8,.8)},playLabel:"Hear it",choices:ivOpts(s),answer:IVN[s],why:nm(a)+" up to "+nm(b)+" is "+s+" half steps: a "+IVN[s].toLowerCase()+".",hint:"Count every key you pass, black and white, from red to blue. Don't count the red key itself."}}})}},
+
+ {sec:"learn",kind:"try",title:"Hear intervals with songs",need:true,needText:"Get 5 right to go on.",
+  html:"<p>Musicians remember how intervals sound by linking each one to the start of a familiar song. Tap a song to hear its opening interval; then use them to identify the mystery intervals.</p>",
+  task:"Learn the references, then name each mystery interval. Get 5 right.",
+  build:function(c){var set=[3,4,5,7,9];var r=h("div",{style:"display:grid;gap:6px;margin-bottom:14px"});set.forEach(function(s){var x=REF[s],b=h("button",{class:"cd-button small",type:"button",style:"text-align:left"},"▶ "+IVN[s]+" · "+x[0]);b.addEventListener("click",function(){note(x[1][0],.8);note(x[1][1],.9,.6)});r.appendChild(b)});c.el.appendChild(r);
+   G.drill(c,{need:5,make:function(){var s=pick(set),a=55+Math.floor(Math.random()*7);return{q:"Which interval is this?",play:function(){note(a,.8);note(a+s,.9,.7)},playLabel:"Play the mystery interval",choices:set.map(function(x){return IVN[x]}),keep:true,answer:IVN[s],why:"That's the "+IVN[s].toLowerCase()+", like “"+REF[s][0]+"”.",hint:"Sing the start of each reference song to yourself. Which one matches?"}}})}},
+
+ {sec:"learn",kind:"explain",title:"Go deeper: flipping intervals",terms:["inversion"],need:true,needText:"Get 3 right to go on.",
+  html:"<p>Take C up to E (a major 3rd) and move the C up an octave. Now it's E up to C: a <b>minor 6th</b>. That's an <b>inversion</b>, and it follows two neat rules:</p><ul><li>The numbers add up to <b>9</b>: 3rd ↔ 6th, 2nd ↔ 7th, 4th ↔ 5th.</li><li><b>Major ↔ minor</b> swap; <b>perfect</b> stays perfect.</li></ul><p>Advanced players use this to find big intervals fast: a major 7th is just a minor 2nd flipped.</p>",
+  task:"Use the rules to find each inversion. Get 3 right.",
+  build:function(c){var P=[["Major 3rd","Minor 6th"],["Minor 3rd","Major 6th"],["Major 2nd","Minor 7th"],["Minor 2nd","Major 7th"],["Perfect 4th","Perfect 5th"],["Perfect 5th","Perfect 4th"],["Major 6th","Minor 3rd"]];
+   G.drill(c,{need:3,autoplay:false,make:function(){var p=pick(P),pool=shuffle(P.map(function(x){return x[1]}).filter(function(x){return x!==p[1]})).slice(0,2);return{q:"Flip a <b>"+p[0].toLowerCase()+"</b>. What do you get?",choices:shuffle([p[1]].concat(pool)),answer:p[1],why:"Numbers add to 9 and "+(p[0].indexOf("Perfect")===0?"perfect stays perfect":"major/minor swap")+": "+p[1].toLowerCase()+".",hint:"9 minus the number gives the new number. Then swap major and minor."}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"How many half steps in a major 3rd?",choices:["4","3","5"],answer:"4",why:"C to E: 4 half steps.",hint:"Minor 3rd is 3; major is one more."},
+   {q:"Which intervals are called perfect?",choices:["Unison, 4th, 5th, octave","2nd, 3rd, 6th, 7th","Only the octave"],answer:"Unison, 4th, 5th, octave",why:"Those four are perfect.",hint:"Think of the stable, pure-sounding ones."},
+   {q:"A tritone is…",choices:["6 half steps","7 half steps","3 half steps"],answer:"6 half steps",why:"Three whole steps: half an octave.",hint:"Tri-tone = three tones (whole steps)."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["quality","major","minor","perfect","tritone","inversion"],
+  html:"<ul class='check'><li>Quality + number names an interval exactly: major 3rd, perfect 5th…</li><li>Minor is one half step smaller than major (2nds, 3rds, 6ths, 7ths).</li><li>Unisons, 4ths, 5ths and octaves are perfect.</li><li>The tritone is 6 half steps and sounds tense.</li><li>Song references help you hear intervals.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Interval namer",
+  html:"<p>Tap two keys to hear them and see the exact interval name.</p>",
+  task:"<ul class='g-todo'><li>Build a major 3rd and a minor 3rd on the same note.</li><li>Find tritones. How many are there between white keys only?</li><li>Find a perfect 5th starting on B. (Careful!)</li></ul>",
+  build:function(c){var first=null,rd=h("div",{class:"readout"},'<span class="big">—</span><span class="sub">tap two keys</span>');var kb=G.keyboard(c.el,{lo:48,hi:72,labels:true,onKey:function(m){if(first==null){first=m;kb.clear();kb.mark(m,"mk-root");$(".big",rd).textContent="—";$(".sub",rd).textContent="now a second key"}else{var a=Math.min(first,m),b=Math.max(first,m),s=b-a;kb.mark(m,"mk-note");$(".big",rd).textContent=s<=12?IVN[s]:s+" half steps";$(".sub",rd).textContent=nm(a)+" to "+nm(b)+" · "+s+" half steps";note(a,1);note(b,1);first=null}}});c.el.appendChild(rd)}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions, some by ear. You need <b>6 right</b>.</p>",
+  build:function(c){function look(){var a=pick([48,50,53,55,57,60]),s=pick([2,3,4,5,7,9]);return{q:"Name the interval from red up to blue.",visual:function(el){var kb=G.keyboard(el,{lo:48,hi:72});kb.mark(a,"mk-root");kb.mark(a+s,"mk-note")},choices:ivOpts(s),answer:IVN[s],why:s+" half steps = "+IVN[s].toLowerCase()+"."}}
+   function ear(){var s=pick([3,4,5,7,9]);return{q:"Listen. Which interval?",play:function(){note(57,.8);note(57+s,.9,.7)},playLabel:"Play",choices:[3,4,5,7,9].map(function(x){return IVN[x]}),shuffle:false,answer:IVN[s],why:"That was a "+IVN[s].toLowerCase()+"."}}
+   G.test(c,{n:8,pass:6,gen:[look,look,ear,ear],bank:[
+    {q:"A minor interval is…",choices:["one half step smaller than major","one half step bigger than major","the same as perfect"],answer:"one half step smaller than major",why:"Minor = major minus a half step."},
+    {q:"How many half steps in a perfect 5th?",choices:["7","5","6"],answer:"7",why:"C to G: 7."},
+    {q:"Which interval is half an octave?",choices:["Tritone","Perfect 4th","Major 3rd"],answer:"Tritone",why:"6 of 12 half steps."},
+    {q:"Flip a major 6th. You get a…",choices:["minor 3rd","major 3rd","minor 6th"],answer:"minor 3rd",why:"6 + 3 = 9, major becomes minor."},
+    {q:"Which of these can't be major or minor?",choices:["5th","3rd","6th"],answer:"5th",why:"5ths are perfect."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: name the song interval",need:true,needText:"Name all three to go on.",
+  html:"<p>Each of these famous openings starts with a single interval. Listen and name it exactly.</p>",
+  build:function(c){var Q=[[4,"“When the Saints Go Marching In” (“Oh, when…”)"],[5,"“Amazing Grace” (“A-maz…”)"],[9,"“My Bonnie Lies Over the Ocean” (“My Bon…”)"]],done=0;
+   Q.forEach(function(q,i){var host=h("div",{style:i?"margin-top:22px":""});c.el.appendChild(host);var x=REF[q[0]]||[0,[55,60]];G.question(host,{q:q[1],play:function(){note(x[1][0],.8);note(x[1][1],.9,.6)},playLabel:"Play the opening",choices:shuffle([IVN[q[0]],IVN[q[0]===9?7:q[0]+1],IVN[q[0]===4?3:q[0]-1]]),answer:IVN[q[0]],why:"It opens with a "+IVN[q[0]].toLowerCase()+"."},function(){if(++done===3)c.done()})})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 2.2 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>name any interval exactly: major, minor, perfect or tritone</li><li>work out interval names by counting half steps</li><li>recognise common intervals by ear using songs</li><li>invert intervals</li></ul>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

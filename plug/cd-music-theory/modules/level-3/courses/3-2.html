@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 3.2 — Inversions &amp; Voice Leading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cd-music-theory/courses/cd-course.css">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/triads/" target="_top">← Lesson 3.1</a> · Castle Danger Music Company · Level 3 Chords & Harmony · Lesson 3.2 of 34</div>
+  <h1>Inversions &amp;<br>Voice Leading</h1>
+  <p class="lead">The same three notes can be stacked three ways. Choosing the right stacking is what makes chords flow into each other the way they do on records, in hymns and in jazz comping.</p>
+  <nav class="parts" id="parts" aria-label="Course parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Course progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+    <div class="lesson" data-l="0"><div class="card stack">
+      <div><div class="caption">Lesson 1 of 5</div><h3>Three ways to stack</h3><p>Keep the notes, change which one is on the bottom. <b>Root position</b> has the root in the bass (C E G). <b>1st inversion</b> puts the 3rd in the bass (E G C). <b>2nd inversion</b> puts the 5th in the bass (G C E). It's still C major; only the colour changes.</p></div>
+<div class="panel staffbox" id="st0"></div>
+<div class="panel"><div id="kb0"></div></div>
+<div class="row" id="l0Btns"></div>
+<div class="readout"><span class="big" id="l0Big">Root position</span><span class="sub" id="l0Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="1"><div class="card stack">
+      <div><div class="caption">Lesson 2 of 5</div><h3>Slash chords and figures</h3><p>Lead sheets write inversions as <b>slash chords</b>: C/E means "C, with E in the bass". Classical figured bass names them by the intervals above the bass: root position is <b>5/3</b>, 1st inversion <b>6</b> (or 6/3), 2nd inversion <b>6/4</b>.</p><p class="muted">Tap a card to hear it.</p></div>
+<div class="pcards" id="l1Cards"></div>
+<div class="readout"><span class="big" id="l1Big">—</span><span class="sub" id="l1Sub"></span></div>
+<div class="deeper"><span class="k">Go deeper</span>A 2nd-inversion triad sounds unstable because of the <b>4th above the bass</b>. In classical music it shows up in set patterns: the <b>cadential 6/4</b> (I6/4 before V), the passing 6/4 and the pedal 6/4.</div>
+    </div></div>
+    <div class="lesson" data-l="2"><div class="card stack">
+      <div><div class="caption">Lesson 3 of 5</div><h3>Triads up the neck</h3><p>On guitar the top three strings (G, B, E) hold every triad three ways, so one chord can be played in three spots up the neck. The shapes repeat every 12 frets. This is how session players add parts that don't clash with the rhythm guitar.</p></div>
+<div class="row"><label class="cd-field">Chord<select class="cd-select" id="l2Ch"></select></label><label class="cd-field">Strings<select class="cd-select" id="l2Set"><option value="0">G · B · E</option><option value="1">D · G · B</option></select></label><button class="cd-button is-on" id="l2Go">▶ Up the neck</button></div>
+<div class="panel fb" id="fb2"></div>
+<div class="readout"><span class="big" id="l2Big">—</span><span class="sub" id="l2Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="3"><div class="card stack">
+      <div><div class="caption">Lesson 4 of 5</div><h3>Smooth moves</h3><p><b>Voice leading</b> is how each note of one chord travels to the next. Play C – F – G – C all in root position and every note jumps. Pick inversions instead and the voices barely move: <b>keep common tones</b>, and move the rest by the <b>smallest step</b>.</p></div>
+<div class="panel staffbox" id="st3"></div>
+<div class="row"><button class="cd-button" id="l3Jump">▶ All root position</button><button class="cd-button is-on" id="l3Smooth">▶ Smooth</button></div>
+<div class="readout"><span class="big" id="l3Big">—</span><span class="sub" id="l3Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="4"><div class="card stack">
+      <div><div class="caption">Lesson 5 of 5</div><h3>Voices with rules</h3><p>When four voices sing chords (soprano, alto, tenor, bass), the classic rules are: move by step where you can, let some voices move in <b>contrary motion</b>, and avoid <b>parallel 5ths and octaves</b>, which make two voices merge into one. Listen to the difference.</p></div>
+<div class="panel staffbox" id="st4"></div>
+<div class="row"><button class="cd-button" id="l4Bad">▶ Parallel 5ths</button><button class="cd-button is-on" id="l4Good">▶ Contrary motion</button></div>
+<div class="readout"><span class="big" id="l4Big">—</span><span class="sub" id="l4Sub"></span></div>
+<div class="deeper"><span class="k">Go deeper</span>Rock and metal power chords are nothing <b>but</b> parallel 5ths, on purpose. The rule is a style rule, not a law of nature: know it so you can choose.</div>
+    </div></div>
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">Voice-leading lab: choose four chords, then compare root position with smooth voice leading on the staff. The counter shows how far the voices travel.</p>
+    <div class="stack">
+<div class="row" id="pSel"></div>
+<div class="row"><button class="cd-button" id="pRoot">Root position</button><button class="cd-button is-on" id="pSmooth">Smooth</button><button class="cd-button play is-on" id="pGo">▶ Play</button></div>
+<div class="panel staffbox scroll" id="stP"></div>
+<div class="stats" id="pStats"></div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div><h3>12 questions · pass at 80%</h3><p>Name inversions, read slash chords and figures, and spot the smoothest voice leading.</p><p class="muted" style="margin:0">Miss one and a similar question comes back later.</p></div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3><div id="tArea"></div><div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end"><div class="scorebig" id="tPct">0%</div><div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div></div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Solve voice-leading puzzles by ear and eye, then name voicings fast.</p>
+    <div class="stack">
+<div class="card stack"><div><h3>1 · Nearest voicing</h3><p class="muted">The red keys are the current chord. Tap the next chord's three notes with the least total movement. Solve 4.</p></div>
+<div class="readout"><span class="big" id="vBig">—</span><span class="sub" id="vSub"></span></div>
+<div class="panel"><div id="kbV"></div></div>
+<div class="row"><button class="cd-button play is-on" id="vGo">New puzzle</button><button class="cd-button small" id="vClr">Clear</button><button class="cd-button small" id="vHint">Hint</button><span class="status" id="vStat"></span></div>
+<div class="msg" id="vMsg"><span class="v">Press new puzzle</span></div></div>
+<div class="card stack"><div><h3>2 · Slash-chord reading</h3><p class="muted">Name the voicing on the staff, slash and all. Ten in a row; get 8.</p></div>
+<div class="panel staffbox" id="stR"></div>
+<div class="row"><button class="cd-button play is-on" id="rGo">Start</button><span class="status" id="rStat"></span></div>
+<div class="choices" id="rCh" style="margin:0"></div>
+<div class="msg" id="rMsg"><span class="v">Press start</span></div></div>
+<div class="status" id="aStat"></div>
+    </div>
+  </section>
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card"><h3>You can now</h3><ul class="check"><li>Build root position, 1st and 2nd inversion of any triad</li><li>Read and write slash chords and figured-bass inversions</li><li>Play any triad three ways on the top strings of the guitar</li><li>Connect chords with common tones and small steps</li><li>Spot parallel 5ths and choose contrary motion</li></ul><p class="status" id="nextStatus" style="margin:14px 0 0"></p></div>
+      <div class="card stack">
+<div><div class="caption">Coming up · Lesson 3.3</div><h3>Seventh chords</h3><p class="muted">Add one more 3rd and a triad becomes a seventh chord: the sound of jazz, soul and the blues, with a built-in pull to resolve.</p></div>
+<div class="row"><button class="cd-button is-on" id="nGo">▶ G7 → C</button></div><p class="status" id="nMsg" style="margin:0"></p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <a class="cd-button big is-on" href="/music-theory/seventh-chords/" target="_top">Start Lesson 3.3 →</a>
+      <a class="cd-button" href="/music-theory/" target="_top">All courses</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 3.2</div>
+</div>
+<script>window.CD_COURSE={"key": "cd-theory-course-3-2", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "play": false, "test": false, "best": 0, "apply": false, "next": false, "x": {}}};</script>
+<script src="../../cd-music-theory/courses/cd-course.js"></script>
+<script src="cd-level.js?v=2.0.0"></script>
+<script>
+cdLessons(['Three stacks','Slash chords','Up the neck','Smooth moves','Voice rules']);
+const INV=['Root position','1st inversion','2nd inversion'],FIG=['5/3','6','6/4'];
+const triad=(r,q)=>spellChord(r,q,octFor(r));
+/* voicing of a triad in inversion k, bass at or above 'low' */
+function invVoicing(ns,k,low){const pcs=ns.map(n=>((n.m%12)+12)%12);const order=[pcs[k],pcs[(k+1)%3],pcs[(k+2)%3]];return closeVoicing(order,low==null?55:low)}
+const slash=(r,q,k,ns)=>k?`${cname(r,q)}/${ns[k].name}`:cname(r,q);
+/* labels under a staff: we render label-only notes as invisible by drawing them off-canvas */
+function labelStaff(host,chords,hi,w){const W=Math.max(w||360,150+chords.length*86);const st=makeStaff(host,{clef:'treble',width:W,labels:true,minScale:.8});
+  let out=[];chords.forEach((c,i)=>{const x=110+i*86;const ns=chordStaffNotes(c.notes,x,{cls:hi===i?'cur':''});ns[0].label=c.label;out=out.concat(ns)});st.render(out);return st}
+
+/* L1 three stacks */
+(function(){const ns=triad('C','maj');const kb=makeKeyboard($('#kb0'),{start:48,end:84,labels:'letters',minKeyW:24,centerOn:66});
+  const vs=[0,1,2].map(k=>toNotes(invVoicing(ns,k,60),ns));
+  $('#l0Btns').innerHTML=INV.map((n,i)=>`<button class="cd-button${i?'':' is-on'}" data-k="${i}">▶ ${n}</button>`).join('');
+  function set(k,play){$$('#l0Btns .cd-button').forEach((b,i)=>b.classList.toggle('is-on',i===k));labelStaff($('#st0'),vs.map((v,i)=>({notes:v,label:INV[i].split(' ')[0]})),k);
+    kb.clear();vs[k].forEach((n,j)=>kb.mark(n.m,j?'note':'root'));$('#l0Big').textContent=INV[k];$('#l0Sub').textContent=`${vs[k].map(n=>n.name).join(' ')} · bass ${['root','3rd','5th'][k]}`;if(play)strum(vs[k].map(n=>n.m),1.6)}
+  $$('#l0Btns .cd-button').forEach(b=>b.addEventListener('click',()=>set(+b.dataset.k,true)));set(0);
+})();
+/* L2 slash cards */
+(function(){const list=[['C','maj',0],['C','maj',1],['C','maj',2],['G','maj',1],['A','min',1],['F','maj',2]];
+  const data=list.map(([r,q,k])=>{const ns=triad(r,q);return{r,q,k,ns,v:toNotes(invVoicing(ns,k,52),ns)}});
+  const cards=paperCards($('#l1Cards'),data.map(d=>({rn:slash(d.r,d.q,d.k,d.ns),sy:INV[d.k],sub:'figure '+FIG[d.k]})),(i)=>{const d=data[i];cards.mark(i,'on');bassChord(d.v.map(n=>n.m),1.6);
+    $('#l1Big').textContent=slash(d.r,d.q,d.k,d.ns);$('#l1Sub').textContent=`${cname(d.r,d.q)} with ${d.ns[d.k].name} in the bass · ${d.v.map(n=>n.name).join(' ')}`});
+})();
+/* L3 guitar */
+(function(){const SETS=[[2,1,0],[3,2,1]];const CH=[['C','maj'],['G','maj'],['D','maj'],['A','min'],['E','min'],['F','maj'],['D','min']];
+  $('#l2Ch').innerHTML=CH.map((c,i)=>`<option value="${i}">${cname(c[0],c[1])}</option>`).join('');
+  const fb=makeFretboard($('#fb2'),{frets:15,onTap(s,f,m){tone(m,.6)}});let shapes=[];
+  function find(){const [r,q]=CH[+$('#l2Ch').value],ns=triad(r,q),pcs=ns.map(n=>((n.m%12)+12)%12),set=SETS[+$('#l2Set').value];
+    shapes=[];for(let k=0;k<3;k++){const order=[pcs[k],pcs[(k+1)%3],pcs[(k+2)%3]];let sh=shapeOn(order,set,0,12);if(sh)shapes.push({k,sh})}
+    shapes.sort((a,b)=>Math.min.apply(null,a.sh.map(x=>x.f))-Math.min.apply(null,b.sh.map(x=>x.f)));return{r,q,ns,pcs}}
+  function draw(hi){const c=find();const all=[];shapes.forEach((s,i)=>s.sh.forEach(p=>all.push({s:p.s,f:p.f,root:((p.m%12)+12)%12===c.pcs[0],label:['R','3','5'][c.pcs.indexOf(((p.m%12)+12)%12)],dim:hi!=null&&hi!==i})));fb.render(all);return c}
+  function go(){const c=draw();$('#l2Big').textContent=cname(c.r,c.q);$('#l2Sub').textContent=shapes.map(s=>`${INV[s.k].split(' ')[0]} at fret ${Math.min.apply(null,s.sh.map(x=>x.f))}`).join(' · ');
+    playVoicings(shapes.map(s=>s.sh.map(p=>p.m)),1.1,i=>{draw(i>=0?i:null)},{bass:false})}
+  $('#l2Go').addEventListener('click',go);$('#l2Ch').addEventListener('change',()=>{const c=draw();$('#l2Big').textContent=cname(c.r,c.q)});$('#l2Set').addEventListener('change',()=>draw());
+  const c=draw();$('#l2Big').textContent=cname(c.r,c.q);
+  /* centre the shapes on phones */
+  const h=$('#fb2');new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const svg=h.querySelector('svg');const w=svg.getBoundingClientRect().width;if(w>h.clientWidth+2)h.scrollTo({left:Math.max(0,w*.15),behavior:'smooth'})}})).observe(h);
+})();
+/* L4 smooth */
+(function(){const prog=[['C','maj'],['F','maj'],['G','maj'],['C','maj']].map(([r,q])=>({r,q,ns:triad(r,q)}));
+  const root=prog.map(c=>closeVoicing(pcsOf(c.ns),55));const smooth=[closeVoicing(pcsOf(prog[0].ns),60)];for(let i=1;i<4;i++)smooth.push(leadTo(smooth[i-1],pcsOf(prog[i].ns)));
+  const tot=v=>v.slice(1).reduce((s,x,i)=>s+moveOf(v[i],x),0);
+  function show(v,hi,label){labelStaff($('#st3'),v.map((ms,i)=>({notes:toNotes(ms,prog[i].ns),label:cname(prog[i].r,prog[i].q)})),hi);$('#l3Big').textContent=`${tot(v)} half steps`;$('#l3Sub').textContent=label}
+  $('#l3Jump').addEventListener('click',()=>{$('#l3Jump').classList.add('is-on');$('#l3Smooth').classList.remove('is-on');playVoicings(root,1,i=>show(root,i>=0?i:null,'total movement, all voices jump'))});
+  $('#l3Smooth').addEventListener('click',()=>{$('#l3Smooth').classList.add('is-on');$('#l3Jump').classList.remove('is-on');playVoicings(smooth,1,i=>show(smooth,i>=0?i:null,'total movement: common tones held, steps elsewhere'))});
+  show(smooth,null,'total movement: common tones held, steps elsewhere');
+})();
+/* L5 voice rules: two outer voices */
+(function(){const bad=[[60,67],[62,69],[64,71],[65,72]],good=[[60,76],[62,74],[64,72],[65,69]];
+  const nmx=ms=>ms.map(m=>{const L=nm(m,false);const lo=Math.floor(m/12)-1;return{m,dn:lo*7+LET7.indexOf(L[0]),acc:''}});
+  function show(v,hi,t){const st=makeStaff($('#st4'),{clef:'treble',width:420,minScale:.8});let out=[];v.forEach((p,i)=>{const x=110+i*80;out=out.concat(nmx(p).map(n=>Object.assign(n,{x,cls:hi===i?'cur':''})))});st.render(out);$('#l4Big').textContent=t[0];$('#l4Sub').textContent=t[1]}
+  const B=['Parallel 5ths','both voices move the same way, a 5th apart: they fuse into one'],G=['Contrary motion','bass goes up while the top comes down: two independent lines'];
+  $('#l4Bad').addEventListener('click',()=>{$('#l4Bad').classList.add('is-on');$('#l4Good').classList.remove('is-on');playVoicings(bad,.8,i=>show(bad,i>=0?i:null,B),{bass:false})});
+  $('#l4Good').addEventListener('click',()=>{$('#l4Good').classList.add('is-on');$('#l4Bad').classList.remove('is-on');playVoicings(good,.8,i=>show(good,i>=0?i:null,G),{bass:false})});
+  show(good,null,G);
+})();
+
+/* PLAY */
+const POOL=[['C','maj'],['D','min'],['E','min'],['F','maj'],['G','maj'],['A','min'],['B','dim'],['E','maj'],['D','maj'],['B♭','maj']];
+(function(){let mode='smooth';const def=[0,5,3,4];
+  $('#pSel').innerHTML=def.map((d,i)=>`<label class="cd-field">Chord ${i+1}<select class="cd-select" data-i="${i}">${POOL.map((c,j)=>`<option value="${j}"${j===d?' selected':''}>${cname(c[0],c[1])}</option>`).join('')}</select></label>`).join('');
+  function voic(){const prog=$$('#pSel select').map(s=>{const c=POOL[+s.value];return{r:c[0],q:c[1],ns:triad(c[0],c[1])}});let v;
+    if(mode==='root')v=prog.map(c=>closeVoicing(pcsOf(c.ns),55));else{v=[closeVoicing(pcsOf(prog[0].ns),60)];for(let i=1;i<prog.length;i++)v.push(leadTo(v[i-1],pcsOf(prog[i].ns)))}return{prog,v}}
+  function draw(hi){const{prog,v}=voic();labelStaff($('#stP'),v.map((ms,i)=>({notes:toNotes(ms,prog[i].ns),label:cname(prog[i].r,prog[i].q)})),hi,420);
+    const tot=v.slice(1).reduce((s,x,i)=>s+moveOf(v[i],x),0);const common=v.slice(1).reduce((s,x,i)=>s+x.filter(m=>v[i].includes(m)).length,0);
+    stats($('#pStats'),[['Half steps moved',tot],['Notes held',common],['Mode',mode==='root'?'Root':'Smooth']]);return{prog,v,tot}}
+  $$('#pSel select').forEach(s=>s.addEventListener('change',()=>draw()));
+  $('#pRoot').addEventListener('click',()=>{mode='root';$('#pRoot').classList.add('is-on');$('#pSmooth').classList.remove('is-on');draw()});
+  $('#pSmooth').addEventListener('click',()=>{mode='smooth';$('#pSmooth').classList.add('is-on');$('#pRoot').classList.remove('is-on');draw()});
+  $('#pGo').addEventListener('click',()=>{const r=draw();playVoicings(r.v,1,i=>draw(i>=0?i:null));const x=X();x.pp=x.pp||{};x.pp[$$('#pSel select').map(s=>s.value).join('-')]=1;if(mode==='smooth')x.ps=1;if(mode==='root')x.pr=1;check()});
+  function check(){const n=Object.keys(X().pp||{}).length;playStatus([['play 3 different progressions',n>=3,`${Math.min(n,3)}/3`],['compare root position and smooth',!!(X().ps&&X().pr)]])}
+  draw();check();
+})();
+
+/* TEST */
+function randTri(){const c=pick(POOL.slice(0,8)),ns=triad(c[0],c[1]),k=rand(0,2);return{r:c[0],q:c[1],ns,k,v:toNotes(invVoicing(ns,k,57),ns)}}
+cdTest({timed:true,
+  types:{inv:'Inversion',slash:'Slash chord',fig:'Figures',bass:'Bass note',lead:'Voice leading'},
+  queue:['inv','inv','inv','slash','slash','slash','fig','fig','bass','bass','lead','lead'],
+  gen(type){const t=randTri();
+    const staff=A=>{const p=document.createElement('div');p.className='panel staffbox';A.appendChild(p);const st=makeStaff(p,{clef:'treble',width:260,single:true});st.render(chordStaffNotes(t.v,150))};
+    if(type==='inv')return{prompt:`This is ${cname(t.r,t.q)}. Which position?`,choices:INV,answer:INV[t.k],setup:staff,explain:`Lowest note ${t.v[0].name} is the ${['root','3rd','5th'][t.k]}: ${INV[t.k].toLowerCase()}.`};
+    if(type==='slash'){const a=slash(t.r,t.q,t.k,t.ns);const opts=[0,1,2].map(k=>slash(t.r,t.q,k,t.ns));return{prompt:'Name this voicing as a chord symbol.',choices:opts,answer:a,setup:staff,explain:`${cname(t.r,t.q)} with ${t.v[0].name} in the bass: ${a}.`}}
+    if(type==='fig'){const k=rand(0,2);return{prompt:`In figured bass, ${INV[k].toLowerCase()} is written as…`,choices:FIG,answer:FIG[k],explain:`Root position 5/3, 1st inversion 6, 2nd inversion 6/4: the intervals above the bass.`}}
+    if(type==='bass'){const k=rand(1,2),a=t.ns[k].name;return{prompt:`What is the lowest note of ${slash(t.r,t.q,k,t.ns)}?`,choices:shuffle(t.ns.map(n=>n.name)),answer:a,explain:`The note after the slash is the bass: ${a}.`}}
+    const from=closeVoicing(pcsOf(triad('C','maj')),60),c=pick([['F','maj'],['G','maj'],['A','min'],['E','min']]),to=leadTo(from,pcsOf(triad(c[0],c[1])));const alt=closeVoicing(pcsOf(triad(c[0],c[1])),c[0]==='G'?55:52);
+    const sp=triad(c[0],c[1]),fmt=v=>toNotes(v,sp).map(n=>n.name).join(' '),a=fmt(to),b=fmt(alt===to?closeVoicing(pcsOf(sp),67):alt);
+    return{prompt:`From C E G (middle C up), which voicing of ${cname(c[0],c[1])} moves the voices least?`,choices:shuffle([a,b]).filter((x,i,arr)=>arr.indexOf(x)===i),answer:a,explain:`${a} keeps common tones and moves the others by step: ${moveOf(from,to)} half steps in total.`};
+  }});
+
+/* APPLY */
+function checkApply(){applyStatus('#aStat',[['solve 4 voice-leading puzzles',(X().vl||0)>=4,`${Math.min(X().vl||0,4)}/4`],['slash reading 8/10',!!X().rd,X().rdBest!=null?`best ${X().rdBest}/10`:'']])}
+(function(){let from=null,target=null,best=0,sel=[],solved=false;
+  const kb=makeKeyboard($('#kbV'),{start:48,end:84,labels:'letters',minKeyW:24,centerOn:64,onPress:m=>{if(!target||solved)return;if(sel.includes(m))sel=sel.filter(x=>x!==m);else if(sel.length<3)sel.push(m);draw();if(sel.length===3)check()}});
+  function draw(){kb.clear();from.forEach(m=>kb.mark(m,'root'));sel.forEach(m=>kb.mark(m,from.includes(m)?'good':'note'))}
+  function check(){const pcs=new Set(sel.map(m=>((m%12)+12)%12));const okNotes=target.pcs.every(p=>pcs.has(p));const mv=moveOf(from,sel);
+    if(!okNotes){$('#vMsg').className='msg bad';$('#vMsg').innerHTML=`<span class="v">Wrong notes</span> ${target.sym} is ${target.ns.map(n=>n.name).join(' ')}. Clear and try again.`;return}
+    if(mv>best){$('#vMsg').className='msg bad';$('#vMsg').innerHTML=`<span class="v">${mv} half steps</span> Right notes, but there's a voicing that moves only ${best}. Keep the common tones.`;strum(sel,1.2);return}
+    solved=true;X().vl=(X().vl||0)+1;checkApply();$('#vStat').textContent=`${X().vl} solved`;$('#vMsg').className='msg good';$('#vMsg').innerHTML=`<span class="v">Smoothest: ${mv} half steps</span>`;playVoicings([from,sel.slice().sort((a,b)=>a-b)],.9,null)}
+  $('#vGo').addEventListener('click',()=>{const a=pick(POOL.slice(0,7));let b;do b=pick(POOL.slice(0,7));while(b===a);const v=rand(0,2);
+    from=invVoicing(triad(a[0],a[1]),v,57);const ns=triad(b[0],b[1]);target={sym:cname(b[0],b[1]),ns,pcs:pcsOf(ns)};best=moveOf(from,leadTo(from,target.pcs));sel=[];solved=false;draw();
+    $('#vBig').textContent=`${cname(a[0],a[1])} → ${target.sym}`;$('#vSub').textContent=`best possible: ${best} half steps`;$('#vMsg').className='msg';$('#vMsg').innerHTML='<span class="v">Tap three keys</span>';playVoicings([from],.9,null)});
+  $('#vClr').addEventListener('click',()=>{if(!from)return;sel=[];draw()});
+  $('#vHint').addEventListener('click',()=>{if(!target)return;const keep=from.filter(m=>target.pcs.includes(((m%12)+12)%12));$('#vMsg').className='msg';$('#vMsg').innerHTML=`<span class="v">Hint</span> ${keep.length?`Keep ${keep.map(m=>nm(m,false)).join(' and ')} where ${keep.length>1?'they are':'it is'}.`:'No common tones: move each note to the nearest chord tone.'}`});
+  $('#vStat').textContent=`${X().vl||0} solved`;
+})();
+(function(){let q=0,score=0,t=null,wait=false;const st=makeStaff($('#stR'),{clef:'treble',width:260,single:true});
+  function next(){if(q>=10){X().rdBest=Math.max(X().rdBest||0,score);if(score>=8)X().rd=true;checkApply();$('#rMsg').className='msg '+(score>=8?'good':'bad');$('#rMsg').innerHTML=`<span class="v">${score}/10</span> ${score>=8?'Passed.':'8 to pass.'}`;$('#rCh').innerHTML='';return}
+    t=randTri();wait=true;st.render(chordStaffNotes(t.v,150));$('#rStat').textContent=`${q+1} of 10 · score ${score}`;const a=slash(t.r,t.q,t.k,t.ns);
+    const opts=shuffle([a,...shuffle([0,1,2].filter(k=>k!==t.k).map(k=>slash(t.r,t.q,k,t.ns)).concat([slash(pick(POOL)[0],t.q,t.k,triad(pick(POOL)[0],t.q))])).slice(0,2)]);
+    $('#rCh').innerHTML=[...new Set(opts)].map(x=>`<button class="cd-button">${x}</button>`).join('');
+    $$('#rCh .cd-button').forEach(b=>b.addEventListener('click',()=>{if(!wait)return;wait=false;const ok=b.textContent===a;if(ok)score++;b.classList.add(ok?'right':'wrong');$('#rMsg').className='msg '+(ok?'good':'bad');$('#rMsg').innerHTML=`<span class="v">${a}</span> ${INV[t.k]}`;q++;setTimeout(next,800)}))}
+  $('#rGo').addEventListener('click',()=>{q=0;score=0;next()});checkApply();
+})();
+
+/* NEXT */
+function renderNextStatus(){cdNextStatus('Lesson 3.2')}
+$('#nGo').addEventListener('click',()=>{playVoicings([[55,59,62,65],[55,60,64,72]],1.3,i=>{if(i>=0)$('#nMsg').textContent=['G7: G B D F, with a tritone (B–F) inside','resolves to C: B up to C, F down to E'][i]})});
+cdReset();goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>

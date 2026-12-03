@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 3.3: Inversions &amp; Voice Leading</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 3 · Chords &amp; Harmony · Lesson 3.3</p>
+<h1>Inversions &amp; Voice Leading</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function pc(m){return((m%12)+12)%12}
+function nm(m){return G.NAMES[pc(m)]}
+function chord(ms,dur,when){ms.forEach(function(m,i){note(m,dur||1.4,(when||0)+i*.03,.2)})}
+function seq(list,gap){list.forEach(function(ms,i){chord(ms,gap*.95,i*gap)})}
+var INV=["Root position","1st inversion","2nd inversion"];
+/* white-key triads in C */
+var TRI={C:["C","E","G"],Dm:["D","F","A"],Em:["E","G","B"],F:["F","A","C"],G:["G","B","D"],Am:["A","C","E"]};
+var MID={C:60,D:62,E:64,F:65,G:67,A:69,B:71};
+function inv(name,k){var t=TRI[name];return t.slice(k).concat(t.slice(0,k))}
+
+G.lesson({id:"3-3",v:1,
+ terms:{
+  rootpos:{t:"Root position",d:"A chord with its root as the lowest note. C E G is C major in root position."},
+  inversion:{t:"Inversion",d:"A chord with a note other than the root in the bass. 1st inversion has the 3rd lowest (E G C); 2nd inversion has the 5th lowest (G C E)."},
+  bass:{t:"Bass note",d:"The lowest note of a chord. It decides the inversion."},
+  slash:{t:"Slash chord",d:"A chord symbol with a bass note after a slash: C/E means a C chord with E in the bass."},
+  voicelead:{t:"Voice leading",d:"Moving from chord to chord so each note (voice) moves as little as possible, usually by step or by staying put."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Same chord, different order",
+  html:"<p>A C major chord is always C, E and G, but those notes don't have to be stacked with C on the bottom. Rearranging them changes the sound and makes chords connect more smoothly.</p><p><b>In this lesson you'll learn:</b></p><ul><li>root position and inversions</li><li>how to name inversions from the bass note</li><li>slash chords like C/E</li><li>voice leading: moving between chords smoothly</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Root position and inversions",terms:["rootpos","inversion","bass"],need:true,
+  html:"<p>Which note is lowest, the <b>bass note</b>, decides the chord's position:</p><ul><li><b>Root position</b>: root in the bass. C E G</li><li><b>1st inversion</b>: 3rd in the bass. E G C</li><li><b>2nd inversion</b>: 5th in the bass. G C E</li></ul><p>To invert a chord, move the bottom note up an octave. It's still a C major chord; it just sounds a little different.</p>",
+  task:"Tap each position to see it on the staff and hear it.",
+  build:function(c){var st=h("div"),kh=h("div"),r=h("div",{class:"g-row"}),did={};c.el.appendChild(r);c.el.appendChild(st);c.el.appendChild(kh);var kb=G.keyboard(kh,{lo:60,hi:79,labels:true,wide:true});
+   var V=[[["C",4],["E",4],["G",4]],[["E",4],["G",4],["C",5]],[["G",4],["C",5],["E",5]]];
+   INV.forEach(function(t,i){var b=h("button",{class:"cd-button small",type:"button"},t);b.addEventListener("click",function(){var v=V[i],ms=v.map(function(x){return G.midiOf(x[0],x[1],0)});G.staff(st,{clef:"treble",step:44,notes:v.map(function(x){return{l:x[0],o:x[1],x:150}})});kb.clear();ms.forEach(function(m,k){kb.mark(m,k===0?"mk-root":"mk-note")});chord(ms);did[i]=1;if(Object.keys(did).length===3&&!c.isDone()){c.say("<p>Same three letters every time. Only the bass note (red) changed.</p>","good");c.done()}});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Name the position",need:true,needText:"Get 5 right to go on.",
+  html:"<p>Look at the <b>lowest note</b>:</p><ul><li>It's the root → root position</li><li>It's the 3rd → 1st inversion</li><li>It's the 5th → 2nd inversion</li></ul>",
+  task:"Each question lists a chord's notes from low to high. Name the position. Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var n=pick(Object.keys(TRI)),k=Math.floor(Math.random()*3),notes=inv(n,k);return{q:"<b>"+n+"</b> voiced "+notes.join(" ")+" (low to high). Which position?",choices:INV,shuffle:false,answer:INV[k],why:notes[0]+" is the "+["root","3rd","5th"][k]+" of "+n+".",hint:n+" is spelled "+TRI[n].join(" ")+". Which of those is at the bottom?"}}})}},
+
+ {sec:"learn",kind:"explain",title:"Slash chords",terms:["slash"],need:true,needText:"Get 4 right to go on.",
+  html:"<p>Guitar and pop charts show inversions with <b>slash chords</b>: the chord, a slash, then the bass note.</p><ul><li><b>C/E</b>: C chord, E in the bass (1st inversion)</li><li><b>C/G</b>: C chord, G in the bass (2nd inversion)</li></ul><p>Read it as “C over E”.</p>",
+  task:"Name each chord as a slash chord. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,autoplay:false,make:function(){var n=pick(Object.keys(TRI)),k=1+Math.floor(Math.random()*2),notes=inv(n,k),ans=n+"/"+notes[0],w=[n+"/"+TRI[n][0],notes[0]+"/"+n.charAt(0),n+"/"+inv(n,3-k)[0]];return{q:"An <b>"+n+"</b> chord with <b>"+notes[0]+"</b> in the bass is written…",choices:shuffle([ans].concat(w.filter(function(x){return x!==ans}))),answer:ans,why:"Chord first, then slash, then the bass note.",hint:"Chord / bass."}}})}},
+
+ {sec:"learn",kind:"explain",title:"Voice leading",terms:["voicelead"],need:true,
+  html:"<p>Play C, F and G all in root position and every note jumps. Use inversions and the notes barely move: some stay put, others step to the nearest note. That's <b>voice leading</b>.</p><p>Pianists, guitarists and choirs all do this. It's why good accompaniment sounds smooth instead of jumpy.</p>",
+  task:"Play the jumpy version, then the smooth version.",
+  build:function(c){var did={},r=h("div",{class:"g-row"});c.el.appendChild(r);var kh=h("div");c.el.appendChild(kh);var kb=G.keyboard(kh,{lo:59,hi:79,labels:true,wide:true});
+   var J=[[60,64,67],[65,69,72],[67,71,74],[60,64,67]],S=[[60,64,67],[60,65,69],[59,62,67],[60,64,67]];
+   [["Jumpy (all root position)",J],["Smooth (C, F/C, G/B, C)",S]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){seq(x[1],.9);x[1].forEach(function(ms,k){setTimeout(function(){kb.clear();ms.forEach(function(m){kb.mark(m,"mk-note")})},k*900)});did[i]=1;if(did[0]&&did[1]&&!c.isDone())setTimeout(function(){c.say("<p>Watch the keyboard in the smooth version: the hand hardly moves.</p>","good");c.done()},3600)});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Find the nearest notes",need:true,needText:"Finish to go on.",
+  html:"<p>Start from C major (C E G) and move to F major (F A C) as smoothly as possible:</p><ul><li>C is in both chords, so it <b>stays</b>.</li><li>E steps up to <b>F</b>.</li><li>G steps up to <b>A</b>.</li></ul>",
+  task:"C major is shown in grey. Tap the three F-chord notes closest to it.",
+  build:function(c){var want={60:1,65:1,69:1},got={};var kb=G.keyboard(c.el,{lo:55,hi:79,labels:true,wide:true,onKey:function(m){if(want[m]){got[m]=1;kb.mark(m,"mk-good");if(Object.keys(got).length===3){seq([[60,64,67],[60,65,69]],1);c.say("<div class='v'>C F A</div><p>F/C: one note stays, two step up. Smooth.</p>","good");c.done()}}else if(pc(m)===5||pc(m)===9||pc(m)===0){kb.mark(m,"mk-bad",400);c.say("<p>Right note name, but too far away. Stay close to C E G.</p>","bad")}else{kb.mark(m,"mk-bad",400);c.say("<p>F major is F, A and C.</p>","bad")}}});[60,64,67].forEach(function(m){kb.mark(m,"mk-note")})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"E G C is C major in…",choices:["1st inversion","Root position","2nd inversion"],answer:"1st inversion",why:"The 3rd (E) is in the bass.",hint:"What's the bass note?"},
+   {q:"What does G/B mean?",choices:["G chord with B in the bass","G and B played together","B chord with G in the bass"],answer:"G chord with B in the bass",why:"Chord / bass.",hint:"Read it “G over B”."},
+   {q:"Good voice leading means notes…",choices:["Move as little as possible","Always jump an octave","Stay in root position"],answer:"Move as little as possible",why:"Step or stay put.",hint:"Smooth, not jumpy."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["rootpos","inversion","bass","slash","voicelead"],
+  html:"<ul class='check'><li>The <b>bass note</b> sets the position.</li><li>Root position, <b>1st inversion</b> (3rd in bass), <b>2nd inversion</b> (5th in bass).</li><li><b>Slash chords</b>: C/E = C with E in the bass.</li><li><b>Voice leading</b>: keep common notes, step to the nearest ones.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Inversion explorer",
+  html:"<p>Pick a chord and a position.</p>",
+  task:"<ul class='g-todo'><li>Play C → Am → F → G using inversions so your hand hardly moves.</li><li>Find which position of G sits closest to C major.</li></ul>",
+  build:function(c){var n="C",k=0,r1=h("div",{class:"g-row"}),r2=h("div",{class:"g-row",style:"margin-top:8px"}),out=h("p",{class:"g-qq"}),kh=h("div");c.el.appendChild(r1);c.el.appendChild(r2);c.el.appendChild(out);c.el.appendChild(kh);var kb=G.keyboard(kh,{lo:60,hi:83,labels:true,wide:true});
+   function go(){var t=inv(n,k),ms=[],last=59;t.forEach(function(l){var m=MID[l];while(m<=last)m+=12;while(m-12>last)m-=12;ms.push(m);last=m});kb.clear();ms.forEach(function(m,i){kb.mark(m,i===0?"mk-root":"mk-note")});out.innerHTML="<b>"+n+(k?"/"+t[0]:"")+"</b>: "+t.join(" ")+" ("+INV[k].toLowerCase()+")";chord(ms)}
+   Object.keys(TRI).forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},x);b.addEventListener("click",function(){n=x;go()});r1.appendChild(b)});
+   INV.forEach(function(x,i){var b=h("button",{class:"cd-button small",type:"button"},x);b.addEventListener("click",function(){k=i;go()});r2.appendChild(b)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function ps(){var n=pick(Object.keys(TRI)),k=Math.floor(Math.random()*3),t=inv(n,k);return{q:n+" voiced "+t.join(" ")+" is in…",choices:INV,shuffle:false,answer:INV[k],why:t[0]+" is in the bass."}}
+   function sl(){var n=pick(Object.keys(TRI)),k=1+Math.floor(Math.random()*2),b=inv(n,k)[0];return{q:"What is the bass note of "+n+"/"+b+"?",choices:shuffle([b,TRI[n][0],inv(n,3-k)[0]]),answer:b,why:"The note after the slash is the bass."}}
+   G.test(c,{n:8,pass:6,gen:[ps,ps,ps,sl,sl],bank:[
+    {q:"To invert a chord, you…",choices:["Move the bottom note up an octave","Add a new note","Lower the 3rd"],answer:"Move the bottom note up an octave",why:"Same notes, new order."},
+    {q:"Moving from C (C E G) to F smoothly, which note can stay?",choices:["C","E","G"],answer:"C",why:"C is in both chords."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: Pachelbel's Canon",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>Pachelbel's Canon (about 1680) and many songs it inspired use slash chords so the bass walks smoothly <b>down by step</b>. In C: <b>C · G/B · Am · Em/G · F · C/E · F · G</b>.</p>",
+  task:"",
+  build:function(c){var steps=["Find the bass note of G/B.","Listen to the walking bass."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   G.question(a,{q:"In G/B, which note is in the bass?",choices:["B","G","D"],answer:"B",why:"The note after the slash."},function(){c.todo(steps,1);setTimeout(s2,1000)});
+   function s2(){a.innerHTML='<p class="g-qq">Play the progression and listen to the lowest note.</p>';var lab=h("div",{class:"readout"},"<span class='big'>–</span><span class='sub'>chord</span>");a.appendChild(lab);var b=h("button",{class:"cd-button is-on",type:"button"},"▶ Play");a.appendChild(b);var q=h("div");a.appendChild(q);
+    var P=[["C",48,[64,67,72]],["G/B",47,[62,67,71]],["Am",45,[64,69,72]],["Em/G",43,[64,67,71]],["F",41,[65,69,72]],["C/E",40,[64,67,72]],["F",41,[65,69,72]],["G",43,[62,67,71]]];
+    b.addEventListener("click",function(){P.forEach(function(p,i){note(p[1],.85,i*.9,.32);chord(p[2],.85,i*.9);setTimeout(function(){lab.querySelector(".big").textContent=p[0]},i*900)});if(!q.dataset.s){q.dataset.s=1;setTimeout(function(){G.question(q,{q:"How did the bass move for the first six chords?",choices:["Down by step","Up by leaps","It stayed on C"],answer:"Down by step",why:"C B A G F E: a walking bassline, made possible by slash chords."},function(){c.todo(steps,2);c.done()})},7300)}})}}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 3.3 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>build root position and inversions</li><li>name a chord's position from its bass note</li><li>read and write slash chords</li><li>connect chords with smooth voice leading</li></ul><p style='margin-top:14px'><b>Next, Lesson 3.4:</b> playing these chords on the <b>guitar</b>.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

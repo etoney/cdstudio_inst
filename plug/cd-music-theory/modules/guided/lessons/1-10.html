@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 1.10: Note Values &amp; Measures</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 1 · Foundations · Lesson 1.10</p>
+<h1>Note Values &amp; Measures</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle;
+var NAME={4:"Whole note",2:"Half note",1:"Quarter note",.5:"Eighth note"},RNAME={4:"Whole rest",2:"Half rest",1:"Quarter rest",.5:"Eighth rest"};
+/* Draw a rhythm on a one-line staff. items: [{d:4|2|1|.5, r:true for rest, bar:true for a bar line}] */
+function glyph(x,y,d,r,col){var s="";col=col||"#E9E2D0";
+ if(r){if(d===4)return'<rect x="'+(x-9)+'" y="'+(y-10)+'" width="18" height="7" fill="'+col+'"/>';if(d===2)return'<rect x="'+(x-9)+'" y="'+(y-7)+'" width="18" height="7" fill="'+col+'"/>';
+  if(d===1)return'<path d="M'+(x-3)+" "+(y-22)+" l8 10 l-7 7 l7 10 c-6-3-11 1-6 7 c-9-4-7-14 1-12 l-8-11 l7-7z\" fill=\""+col+'"/>';
+  return'<circle cx="'+(x-3)+'" cy="'+(y-6)+'" r="3.5" fill="'+col+'"/><path d="M'+(x-3)+" "+(y-3)+" q6 0 8-6 l-6 18\" stroke=\""+col+'" stroke-width="2.2" fill="none"/>'}
+ var filled=d<=1;s+='<ellipse cx="'+x+'" cy="'+y+'" rx="8.5" ry="6.2" transform="rotate(-22 '+x+" "+y+')" fill="'+(filled?col:"none")+'" stroke="'+col+'" stroke-width="'+(filled?0:2.6)+'"/>';
+ if(d<4)s+='<line x1="'+(x+7.6)+'" y1="'+(y-2)+'" x2="'+(x+7.6)+'" y2="'+(y-40)+'" stroke="'+col+'" stroke-width="2"/>';
+ if(d===.5)s+='<path d="M'+(x+7.6)+" "+(y-40)+" q4 10 12 16 q4 6 0 14 q2-9-12-17\" fill=\""+col+'"/>';return s}
+function rhythm(items,o){o=o||{};var sp=o.sp||26,x=o.ts?60:22,y=46,W=0,parts=[];
+ items.forEach(function(it){if(it.bar){parts.push('<line x1="'+(x+4)+'" x2="'+(x+4)+'" y1="'+(y-18)+'" y2="'+(y+18)+'" stroke="#E9E2D0" stroke-width="2"/>');x+=20;return}parts.push(glyph(x+8,y,it.d,it.r,it.cls==="cur"?"#e5303a":it.cls==="dim"?"#6d665b":null));x+=Math.max(30,it.d*sp*1.6)});
+ W=Math.max(o.w||0,x+12);var s='<svg viewBox="0 0 '+W+' 80" style="width:100%;max-width:'+W+'px;height:auto;display:block" role="img" aria-label="rhythm"><line x1="8" x2="'+(W-6)+'" y1="'+y+'" y2="'+y+'" stroke="#a39c8e" stroke-width="1.4"/>';
+ if(o.ts)s+='<text x="26" y="'+(y-3)+'" font-size="26" text-anchor="middle" fill="#E9E2D0" font-family="Anton,Impact,sans-serif">'+o.ts[0]+'</text><text x="26" y="'+(y+24)+'" font-size="26" text-anchor="middle" fill="#E9E2D0" font-family="Anton,Impact,sans-serif">'+o.ts[1]+"</text>";
+ if(o.end)s+='<line x1="'+(W-12)+'" x2="'+(W-12)+'" y1="'+(y-18)+'" y2="'+(y+18)+'" stroke="#E9E2D0" stroke-width="2"/><line x1="'+(W-6)+'" x2="'+(W-6)+'" y1="'+(y-18)+'" y2="'+(y+18)+'" stroke="#E9E2D0" stroke-width="5"/>';
+ return s+parts.join("")+"</svg>"}
+/* Play a rhythm with a click track. Returns total beats. */
+function playR(items,bpm,o){o=o||{};var c=G.ac();if(!c)return;var bt=60/(bpm||90),t=.25,tot=0;items.forEach(function(it){if(it.bar)return;if(!it.r)G.note(o.pitch||(it.m||67),Math.max(.15,it.d*bt*.92),t);t+=it.d*bt;tot+=it.d});
+ if(o.click!==false)for(var i=0;i<Math.ceil(tot);i++)G.click(.25+i*bt,i%4===0);return tot}
+function q(d,r){return{d:d,r:!!r}}
+var CSS='<style>.g-rh{background:#0d0c0b;border:1px solid rgba(233,226,208,.16);padding:8px 12px;overflow-x:auto}.g-vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.g-val{border:1px solid rgba(233,226,208,.16);background:rgba(11,10,9,.55);padding:12px}.g-val .label{display:block;margin-bottom:4px}.g-opt{display:block;width:100%;text-align:left;cursor:pointer;background:#0d0c0b;border:2px solid rgba(233,226,208,.16);padding:6px 10px;color:inherit}.g-opt.right{border-color:#7bd389}.g-opt.wrong{border-color:#E8452C}.g-count{font:700 18px/1.6 monospace;letter-spacing:.1em}.g-count span{padding:2px 6px}.g-count span.on{background:#c1121f;color:#E9E2D0}</style>';
+/* A choice question whose options are rhythm pictures. */
+function rq(host,o,onDone){var box=h("div",{class:"g-q"});host.appendChild(box);box.appendChild(h("p",{class:"g-qq"},o.q));if(o.play){var pb=h("button",{class:"cd-button is-on",type:"button",style:"margin-bottom:10px"},"▶ "+(o.playLabel||"Play"));pb.addEventListener("click",o.play);box.appendChild(pb)}
+ var msg=h("div",{class:"msg g-msg"});msg.hidden=true;var grid=h("div",{style:"display:grid;gap:10px"});box.appendChild(grid);box.appendChild(msg);var done=false,tries=0;
+ o.options.forEach(function(op,i){var b=h("button",{class:"g-opt",type:"button"},rhythm(op,{ts:o.ts,w:300}));b.addEventListener("click",function(){if(done)return;tries++;var ok=i===o.answer;b.classList.add(ok?"right":"wrong");msg.hidden=false;msg.className="msg g-msg "+(ok?"good":"bad");
+  if(ok||o.once){done=true;if(!ok)grid.children[o.answer].classList.add("right");msg.innerHTML="<div class='v'>"+(ok?"Right":"Not quite")+"</div><p>"+o.why+"</p>";onDone&&onDone(ok&&tries===1)}else msg.innerHTML="<div class='v'>Not quite</div><p>"+(o.hint||"Try another one.")+"</p>"});grid.appendChild(b)});return box}
+
+G.lesson({id:"1-10",v:1,
+ terms:{
+  value:{t:"Note value",d:"How long a note lasts, counted in beats. The shape of the note tells you."},
+  whole:{t:"Whole note",d:"An open oval with no stem. Lasts 4 beats."},
+  halfn:{t:"Half note",d:"An open oval with a stem. Lasts 2 beats."},
+  quarter:{t:"Quarter note",d:"A filled oval with a stem. Lasts 1 beat."},
+  eighth:{t:"Eighth note",d:"A filled oval with a stem and a flag. Lasts half a beat; two make one beat.",e:"Counted “1 &”."},
+  rest:{t:"Rest",d:"A symbol for silence. Each note value has a matching rest of the same length."},
+  measure:{t:"Measure (bar)",d:"A group of beats between two bar lines. In most music each measure has the same number of beats."},
+  barline:{t:"Bar line",d:"The vertical line that separates one measure from the next."},
+  timesig:{t:"Time signature",d:"The two numbers at the start. Top: how many beats in each measure. Bottom: which note gets one beat (4 = the quarter note).",e:"4/4 means four quarter-note beats per measure."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"How long is a note?",
+  html:CSS+"<p>In Lesson 1.9 you learned about the beat. Now we'll use the beat to measure how long each note lasts, and see how rhythm is written down. This is the last lesson of Level 1.</p><p><b>In this lesson you'll learn:</b></p><ul><li>whole, half, quarter and eighth notes</li><li>rests, the symbols for silence</li><li>measures, bar lines and the 4/4 time signature</li><li>how to read and build simple rhythms</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Whole, half and quarter notes",terms:["value","whole","halfn","quarter"],need:true,
+  html:CSS+"<p>A note's <b>shape</b> tells you how long to hold it, counted in beats:</p><ul><li><b>Whole note</b>: open oval, no stem: <b>4 beats</b></li><li><b>Half note</b>: open oval with a stem: <b>2 beats</b></li><li><b>Quarter note</b>: filled oval with a stem: <b>1 beat</b></li></ul><p>Each one is half as long as the one before, like cutting a pizza into halves, then quarters.</p>",
+  task:"Play each note against the clicks. Count the clicks while each note rings.",
+  build:function(c){var did={},g=h("div",{class:"g-vals"});c.el.appendChild(g);[[4,"1 2 3 4"],[2,"1 2 · 3 4"],[1,"1 · 2 · 3 · 4"]].forEach(function(x){var d=x[0],items=[];for(var i=0;i<4/d;i++)items.push(q(d));
+   var card=h("div",{class:"g-val"},'<span class="label">'+NAME[d]+" = "+d+" beat"+(d>1?"s":"")+"</span>"+rhythm(items,{w:200})+'<button class="cd-button small" type="button">▶ Play</button>');$("button",card).addEventListener("click",function(){playR(items,80);did[d]=1;if(Object.keys(did).length===3){c.say("<div class='v'>4, 2 and 1</div><p>One whole = two halves = four quarters. They all fill the same four beats.</p>","good");c.done()}});g.appendChild(card)})}},
+
+ {sec:"learn",kind:"explain",title:"Eighth notes: “1 & 2 &”",terms:["eighth"],need:true,
+  html:CSS+"<p>An <b>eighth note</b> has a filled oval, a stem and a little <b>flag</b>. It lasts <b>half a beat</b>, so two eighth notes fit in one beat.</p><p>To count them, add “and” (written <b>&amp;</b>) between the beats: “<b>1</b> & <b>2</b> & <b>3</b> & <b>4</b> &”. The numbers land on the clicks; the “ands” fall exactly halfway between.</p>",
+  task:"Play the eighth notes and watch the count. Say it out loud with the highlight.",
+  build:function(c){var items=[];for(var i=0;i<8;i++)items.push(q(.5));c.el.innerHTML='<div class="g-rh">'+rhythm(items,{ts:[4,4],end:true})+'</div><p class="g-count"></p><button class="cd-button is-on" type="button">▶ Play eighth notes</button>';var cnt=$(".g-count",c.el),labels=["1","&","2","&","3","&","4","&"];
+   cnt.innerHTML=labels.map(function(l){return"<span>"+l+"</span>"}).join("");
+   $("button",c.el).addEventListener("click",function(){playR(items,76);var bt=60/76/2;labels.forEach(function(_,k){setTimeout(function(){$$("span",cnt).forEach(function(s,j){s.classList.toggle("on",j===k)})},250+k*bt*1000)});setTimeout(function(){$$("span",cnt).forEach(function(s){s.classList.remove("on")});c.say("<div class='v'>1 & 2 & 3 & 4 &</div><p>Eight eighth notes fill four beats.</p>","good");c.done()},250+8*bt*1000)})}},
+
+ {sec:"learn",kind:"explain",title:"Rests: written silence",terms:["rest"],need:true,
+  html:CSS+"<p>Silence is part of rhythm too. A <b>rest</b> means “don't play” for a set number of beats. Every note value has a matching rest:</p><ul><li><b>Whole rest</b> (4 beats): a block hanging <i>down</i> from a line</li><li><b>Half rest</b> (2 beats): a block sitting <i>on</i> a line, like a hat</li><li><b>Quarter rest</b> (1 beat): a squiggle</li><li><b>Eighth rest</b> (½ beat): a little 7-shape</li></ul><p>The beat keeps going during a rest. Keep counting!</p>",
+  task:"Play each example. The note plays, then stays silent for the rest, while the clicks keep counting.",
+  build:function(c){var did={},g=h("div",{class:"g-vals"});c.el.appendChild(g);[[[q(2),q(2,1)],"Half note + half rest"],[[q(1),q(1,1),q(1),q(1,1)],"Quarters + quarter rests"],[[q(1),q(.5),q(.5,1),q(1),q(1,1)],"With an eighth rest"],[[q(4,1)],"Whole rest: 4 beats of silence"]].forEach(function(x,i){var card=h("div",{class:"g-val"},'<span class="label">'+x[1]+"</span>"+rhythm(x[0],{w:200})+'<button class="cd-button small" type="button">▶ Play</button>');$("button",card).addEventListener("click",function(){playR(x[0],80);did[i]=1;if(Object.keys(did).length===4){c.say("<div class='v'>Silence counts</div><p>Rests last exactly as long as their matching notes.</p>","good");c.done()}});g.appendChild(card)})}},
+
+ {sec:"learn",kind:"explain",title:"Measures and the time signature",terms:["measure","barline","timesig"],need:true,
+  html:CSS+"<p>Remember counting “1 2 3 4, 1 2 3 4” in Lesson 1.9? In written music each group is a <b>measure</b> (also called a <b>bar</b>), separated by <b>bar lines</b>.</p><p>The <b>time signature</b> at the start tells you how to count. In <b>4/4</b>, the top 4 means <b>4 beats per measure</b> and the bottom 4 means the <b>quarter note gets one beat</b>. In 3/4 (a waltz) there are 3 beats per measure. 4/4 is so common it's called “common time”.</p>",
+  task:"Play these two measures of 4/4. Each measure adds up to exactly 4 beats: count them.",
+  build:function(c){var items=[q(1),q(1),q(2),{bar:true},q(.5),q(.5),q(1),q(1),q(1,1)];c.el.innerHTML='<div class="g-rh">'+rhythm(items,{ts:[4,4],end:true})+'</div><p class="g-cap">Measure 1: 1 + 1 + 2 = 4 beats · Measure 2: ½ + ½ + 1 + 1 + 1 (rest) = 4 beats</p><button class="cd-button is-on" type="button">▶ Play</button>';
+   $("button",c.el).addEventListener("click",function(){playR(items,84);setTimeout(function(){c.say("<div class='v'>Two full measures</div><p>Every measure in 4/4 holds exactly 4 beats, whatever mix of notes and rests fills it.</p>","good");c.done()},800)})}},
+
+ {sec:"learn",kind:"try",title:"How many beats?",need:true,needText:"Get 5 right to go on.",
+  html:CSS+"<p>Add up the beats. Whole = 4, half = 2, quarter = 1, eighth = ½. Rests count the same as notes.</p>",
+  task:"Add up the beats shown and pick the total. Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var n=pick([2,3,3,4]),items=[],tot=0;for(var i=0;i<n;i++){var d=pick([2,1,1,.5,.5]),r=Math.random()<.2;items.push(q(d,r));tot+=d}if(tot%1)items.push(q(.5)),tot+=.5;
+   var opts=[tot,tot+1,Math.max(1,tot-1)].filter(function(x,i,a){return a.indexOf(x)===i}).map(String);
+   return{q:"How many beats in total?",visual:function(el){el.innerHTML='<div class="g-rh">'+rhythm(items,{w:260})+"</div>"},play:function(){playR(items,84)},playLabel:"Hear it",choices:opts,answer:String(tot),why:items.map(function(it){return(it.r?RNAME:NAME)[it.d].split(" ")[0].toLowerCase()+" "+(it.d===.5?"½":it.d)}).join(" + ")+" = "+tot+".",hint:"Write down each value: whole 4, half 2, quarter 1, eighth ½. Then add."}}})}},
+
+ {sec:"learn",kind:"try",title:"Complete the measure",need:true,needText:"Get 4 right to go on.",
+  html:CSS+"<p>A 4/4 measure must add up to exactly 4 beats. Each measure below is missing something at the end. Pick the note that fills it exactly.</p>",
+  task:"Work out how many beats are missing, then choose the note that fills the measure. Get 4 right.",
+  build:function(c){var need=4,score=c.isDone()?4:0;var host=h("div");c.el.appendChild(host);var st=h("div",{class:"g-stats"},'<div class="g-stat"><b class="sc">'+score+'</b><small>right of 4</small></div>');c.el.appendChild(st);
+   function round(){host.innerHTML="";var miss=pick([1,2,.5,1,2]),have=4-miss,items=[],t=0;while(t<have){var d=pick([2,1,1,.5].filter(function(x){return t+x<=have}));items.push(q(d));t+=d}
+    var opts=shuffle([4,2,1,.5].filter(function(x){return x!==miss}).slice(0,2).concat([miss]));
+    rq(host,{q:"This measure has "+have+" beat"+(have===1?"":"s")+" so far. Which note fills it?",ts:[4,4],options:opts.map(function(d){return items.concat([{d:d,r:false,cls:"cur"},{bar:true}])}),answer:opts.indexOf(miss),why:have+" + "+(miss===.5?"½":miss)+" = 4. The "+NAME[miss].toLowerCase()+" fills it.",hint:"4 minus the beats already there = how many are missing."},function(){score++;$(".sc",st).textContent=Math.min(score,need);if(score>=need){c.say("<div class='v'>Measures complete</div><p>You can check any 4/4 measure by adding up to 4.</p>","good");c.done()}else setTimeout(round,1500)})}round()}},
+
+ {sec:"learn",kind:"try",title:"Hear the rhythm",need:true,needText:"Get 4 right to go on.",
+  html:CSS+"<p>Now listen. You'll hear one measure played over the clicks. Pick the rhythm that matches what you hear. Long notes ring across several clicks; eighth notes come two per click.</p>",
+  task:"Play the rhythm, then pick the matching measure. Get 4 right.",
+  build:function(c){var need=4,score=c.isDone()?4:0,host=h("div");c.el.appendChild(host);var st=h("div",{class:"g-stats"},'<div class="g-stat"><b class="sc">'+score+'</b><small>right of 4</small></div>');c.el.appendChild(st);
+   var POOL=[[2,2],[1,1,2],[2,1,1],[1,1,1,1],[.5,.5,1,2],[1,.5,.5,1,1],[4],[1,2,1],[.5,.5,.5,.5,2]];
+   function round(){host.innerHTML="";var ids=shuffle(POOL.map(function(_,i){return i})).slice(0,3),ans=pick([0,1,2]),opts=ids.map(function(i){return POOL[i].map(function(d){return q(d)})});
+    rq(host,{q:"Which rhythm did you hear?",ts:[4,4],play:function(){playR(opts[ans],80)},playLabel:"Play the rhythm",options:opts,answer:ans,why:"That's the one.",hint:"Count the clicks under each note: does a note ring through several clicks (long), or do two notes fit in one click (eighths)?"},function(){score++;$(".sc",st).textContent=Math.min(score,need);if(score>=need){c.say("<div class='v'>Great ears</div><p>Reading rhythm and hearing it are two sides of the same skill.</p>","good");c.done()}else setTimeout(round,1500)})}round()}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"How many beats does a <b>half note</b> last?",choices:["2","1","4"],answer:"2",why:"Half of a whole note's 4 beats.",hint:"Half of 4."},
+   {q:"How many eighth notes fit in one beat?",choices:["2","4","1"],answer:"2",why:"Each lasts half a beat: “1 &”.",hint:"Counted “1 &”."},
+   {q:"In 4/4, the top number means…",choices:["4 beats per measure","4 measures per song","4 notes per beat"],answer:"4 beats per measure",why:"Top: beats per measure. Bottom: which note gets the beat.",hint:"It's about each measure."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["value","whole","halfn","quarter","eighth","rest","measure","barline","timesig"],
+  html:"<ul class='check'><li>Whole = 4 beats, half = 2, quarter = 1, eighth = ½.</li><li>Rests are silences with the same lengths.</li><li>Measures are separated by bar lines; in 4/4 each holds 4 beats.</li><li>The time signature's top number is beats per measure; bottom 4 means the quarter note gets the beat.</li><li>Eighth notes are counted “1 & 2 & 3 & 4 &”.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Rhythm builder",
+  html:CSS+"<p>Build your own 4/4 measures and hear them. The builder stops you from overfilling a measure.</p>",
+  task:"<ul class='g-todo'><li>Build a measure with one half note and two quarter notes.</li><li>Build a measure using only eighth notes. How many did it take?</li><li>Make a two-measure rhythm with at least one rest.</li></ul>",
+  build:function(c){var items=[],beats=0;var view=h("div",{class:"g-rh"}),info=h("p",{class:"g-cap"});c.el.appendChild(view);c.el.appendChild(info);
+   function draw(){view.innerHTML=rhythm(items.length?items:[],{ts:[4,4],w:320});info.textContent="This measure: "+(beats%4)+" of 4 beats · total "+beats+" beats"}
+   var r=h("div",{class:"g-row",style:"margin-top:10px"});[[4,0],[2,0],[1,0],[.5,0],[1,1],[2,1]].forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},(x[1]?"Rest ":"")+(x[0]===.5?"½":x[0]));b.addEventListener("click",function(){var room=4-(beats%4);if(x[0]>room||beats>=16){c.say("<p>That won't fit: only "+room+" beat"+(room===1?"":"s")+" left in this measure.</p>","bad");return}c.say("");items.push(q(x[0],!!x[1]));beats+=x[0];if(beats%4===0)items.push({bar:true});draw()});r.appendChild(b)});
+   var pl=h("button",{class:"cd-button is-on",type:"button"},"▶ Play");pl.addEventListener("click",function(){playR(items,84)});var cl=h("button",{class:"cd-button",type:"button"},"Clear");cl.addEventListener("click",function(){items=[];beats=0;draw()});r.appendChild(pl);r.appendChild(cl);c.el.appendChild(r);draw()}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:CSS+"<p>Eight questions on note values and measures. You need <b>6 right</b>.</p>",
+  build:function(c){function sum(){var items=[q(pick([2,1])),q(pick([1,.5])),q(pick([1,2]))];if((items[1].d)%1)items.splice(2,0,q(.5));var tot=items.reduce(function(a,b){return a+b.d},0);return{q:"How many beats in total?",visual:function(el){el.innerHTML='<div class="g-rh">'+rhythm(items,{w:240})+"</div>"},choices:shuffle([String(tot),String(tot+1),String(tot-1)]),answer:String(tot),why:"They add up to "+tot+"."}}
+   function ear(){var P=[[2,2],[1,1,2],[4],[1,1,1,1]],ids=shuffle([0,1,2,3]).slice(0,3),ans=pick([0,1,2]),opts=ids.map(function(i){return P[i].map(function(d){return q(d)})});return{custom:function(host,done){rq(host,{q:"Which rhythm do you hear?",ts:[4,4],play:function(){playR(opts[ans],80)},playLabel:"Play",options:opts,answer:ans,once:true,why:"That was the rhythm."},function(ok){done(ok)})}}}
+   G.test(c,{n:8,pass:6,gen:[sum,sum,ear],bank:[
+    {q:"Which note lasts 4 beats?",choices:["Whole note","Half note","Quarter note"],answer:"Whole note",why:"Open oval, no stem: 4 beats."},
+    {q:"A filled oval with a stem is a…",choices:["quarter note","half note","whole note"],answer:"quarter note",why:"1 beat."},
+    {q:"What does a rest mean?",choices:["Silence for a set number of beats","Slow down","Play softly"],answer:"Silence for a set number of beats",why:"Rests are timed silences."},
+    {q:"How many quarter notes fill a 4/4 measure?",choices:["4","2","8"],answer:"4",why:"4 beats × 1 beat each."},
+    {q:"What separates one measure from the next?",choices:["A bar line","A rest","A clef"],answer:"A bar line",why:"The vertical bar line."},
+    {q:"Two eighth notes equal…",choices:["one quarter note","one half note","one whole note"],answer:"one quarter note",why:"½ + ½ = 1 beat."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: read and write a rhythm",need:true,needText:"Finish both tasks to go on.",
+  html:CSS+"<p>Let's put rhythm to work on two songs you already know.</p>",
+  task:"",
+  build:function(c){var steps=["Pick the rhythm of “Twinkle, twinkle, little star”.","Build the rhythm of “Hot cross buns” in the builder."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   function s1(){var T=[60,60,67,67,69,69,67],opts=[[1,1,1,1,{bar:true},1,1,2],[2,2,{bar:true},1,1,2],[1,1,1,1,{bar:true},2,1,1]].map(function(r){return r.map(function(d){return d.bar?d:q(d)})});
+    rq(a,{q:"Sing or play “Twin-kle twin-kle lit-tle star”. Which rhythm matches? (Every syllable is one note.)",ts:[4,4],play:function(){var c0=G.ac();if(!c0)return;var bt=60/90,t=.25,ds=[1,1,1,1,1,1,2];ds.forEach(function(d,i){G.note(T[i],d*bt,t);t+=d*bt});for(var i=0;i<8;i++)G.click(.25+i*bt,i%4===0)},playLabel:"Play Twinkle",options:opts,answer:0,why:"Six quarter notes and a half note: “star” is held for 2 beats.",hint:"Count the syllables (7 notes) and listen for which one is held longer."},function(){c.todo(steps,1);setTimeout(s2,1500)})}
+   function s2(){c.say("");var items=[],beats=0,target=[1,1,2];a.innerHTML='<p class="g-qq">“<b>Hot</b> (1 beat) <b>cross</b> (1 beat) <b>buns</b> (held 2 beats)”. Build that measure, then press Check.</p><div class="g-rh v"></div>';
+    function draw(){$(".v",a).innerHTML=rhythm(items,{ts:[4,4],w:300,end:beats===4})}draw();
+    var r=h("div",{class:"g-row",style:"margin-top:10px"});[[4,"Whole (4)"],[2,"Half (2)"],[1,"Quarter (1)"],[.5,"Eighth (½)"]].forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},x[1]);b.addEventListener("click",function(){if(beats+x[0]>4){c.say("<p>That won't fit in the measure.</p>","bad");return}items.push(q(x[0]));beats+=x[0];draw()});r.appendChild(b)});
+    var cl=h("button",{class:"cd-button small",type:"button"},"Clear");cl.addEventListener("click",function(){items=[];beats=0;draw();c.say("")});var ck=h("button",{class:"cd-button is-on",type:"button"},"Check");
+    ck.addEventListener("click",function(){var ds=items.map(function(i){return i.d});if(ds.join()===target.join()){c.say("<div class='v'>Hot cross buns!</div><p>Quarter, quarter, half: 1 + 1 + 2 = 4 beats. You just wrote a rhythm.</p>","good");var bt=60/90;[[64,1],[62,1],[60,2]].reduce(function(t,x){G.note(x[0],x[1]*bt,t);return t+x[1]*bt},.25);c.todo(steps,2);c.done()}else c.say("<p>Not quite. “Hot” and “cross” are one beat each (quarter notes); “buns” is held for two beats (a half note).</p>","bad")});
+    r.appendChild(cl);r.appendChild(ck);a.appendChild(r)}
+   s1()}},
+
+ {sec:"apply",kind:"finish",title:"Level 1 complete!",
+  html:"<p>That's the end of <b>Level 1: Foundations</b>. Here's everything you can now do:</p><ul class='check'><li>hear and describe <b>pitch</b>, and how a melody moves</li><li>name every note with the <b>musical alphabet</b>, including sharps and flats</li><li>find any note on the <b>piano</b> and the <b>guitar</b></li><li>measure <b>half steps</b>, <b>whole steps</b> and <b>octaves</b></li><li>read notes on the <b>treble and bass staff</b></li><li>feel the <b>beat</b>, understand <b>tempo</b> and <b>meter</b></li><li>read and write rhythms with <b>note values</b> in <b>4/4</b></li></ul><p style='margin-top:16px'>That's the complete toolkit for reading simple music. <b>Level 2</b> builds on it with intervals, scales and keys.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

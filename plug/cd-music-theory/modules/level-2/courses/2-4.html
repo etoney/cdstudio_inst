@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.4 — Keys &amp; Key Signatures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cd-music-theory/courses/cd-course.css">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/minor-scales/" target="_top">← Lesson 2.3</a> · Castle Danger Music Company · Level 2 Intervals, Scales & Keys · Lesson 2.4 of 34</div>
+  <h1>Keys &amp; Key<br>Signatures</h1>
+  <p class="lead">A key is a song's home: its tonic and the scale it draws from. The key signature at the start of every line tells you which notes are sharp or flat all the way through. Learn to read any signature in seconds.</p>
+  <nav class="parts" id="parts" aria-label="Lesson parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Lesson progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+    <div class="lesson" data-l="0"><div class="card stack">
+      <div><div class="caption">Lesson 1 of 5</div><h3>What a key is</h3><p>A song "in G major" uses the notes of the G major scale and feels at rest on G. Its <b>tonic</b> chord and note sound like home. Most songs end there.</p><p class="muted">Hear a phrase wander and come home, then stop one note short.</p></div>
+<div class="row"><button class="cd-button is-on" id="l0Home">▶ Ends on the tonic</button><button class="cd-button" id="l0Away">▶ Stops short</button></div>
+<div class="readout"><span class="big" id="l0Big">—</span><span class="sub" id="l0Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="1"><div class="card stack">
+      <div><div class="caption">Lesson 2 of 5</div><h3>Sharp key signatures</h3><p>Sharps always appear in the same order: <b>F C G D A E B</b> ("Father Charles Goes Down And Ends Battle"). To name the major key, take the <b>last sharp and go up a half step</b>: one sharp (F♯) → G major; three (F♯ C♯ G♯) → A major.</p></div>
+<div class="row" id="l1Btns"></div>
+<div class="panel staffbox" id="st1"></div>
+<div class="readout"><span class="big" id="l1Big">—</span><span class="sub" id="l1Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="2"><div class="card stack">
+      <div><div class="caption">Lesson 3 of 5</div><h3>Flat key signatures</h3><p>Flats run the opposite way: <b>B E A D G C F</b>. The major key is the <b>second-to-last flat</b>: B♭ E♭ A♭ → E♭ major. Memorize one exception: <b>one flat (B♭) is F major</b>.</p></div>
+<div class="row" id="l2Btns"></div>
+<div class="panel staffbox" id="st2"></div>
+<div class="readout"><span class="big" id="l2Big">—</span><span class="sub" id="l2Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="3"><div class="card stack">
+      <div><div class="caption">Lesson 4 of 5</div><h3>Minor keys share them</h3><p>A minor key uses the same signature as its <b>relative major</b>. One sharp is G major <b>or</b> E minor. No sharps or flats is C major or A minor. To tell which, look at the music: where does it settle? A raised 7th (like D♯ in E minor) is a strong minor clue.</p></div>
+<div class="row" id="l3Btns"></div>
+<div class="panel staffbox" id="st3"></div>
+<div class="readout"><span class="big" id="l3Big">—</span><span class="sub" id="l3Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="4"><div class="card stack">
+      <div><div class="caption">Lesson 5 of 5</div><h3>Finding a song's key</h3><p>Three clues, in order: <b>1.</b> read the key signature (two choices: a major and its relative minor); <b>2.</b> check the <b>last note</b> or chord; <b>3.</b> listen for home. The tune below has two sharps and ends on D, so it's D major.</p></div>
+<div class="panel staffbox scroll" id="st4"></div>
+<div class="row"><button class="cd-button" id="l4Go">▶ Hear it</button></div>
+<div class="readout"><span class="big" id="l4Big">—</span><span class="sub" id="l4Sub"></span></div>
+    </div></div>
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">Key signature explorer: pick any of the 15 major keys to see its signature in treble and bass clef, its relative minor, and hear its scale.</p>
+    <div class="stack">
+<div class="row" id="pKeys"></div>
+<div class="panel staffbox" id="stPt"></div>
+<div class="panel staffbox" id="stPb"></div>
+<div class="row"><button class="cd-button is-on" id="pPlay">▶ Play the scale</button></div>
+<div class="readout"><span class="big" id="pBig">—</span><span class="sub" id="pSub"></span></div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div><h3>12 questions · pass at 80% · speed counts</h3><p>Name keys from their signatures, count sharps and flats, know the order, and find the relative minor.</p><p class="muted" style="margin:0">Miss one and a similar question comes back later.</p></div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3><div id="tArea"></div><div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end"><div class="scorebig" id="tPct">0%</div><div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div></div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Read signatures like a pro.</p>
+    <div class="stack">
+<div class="card stack"><div><h3>1 · Signature speed round</h3><p class="muted">Ten signatures. Name the major key. Get 8 right to pass, and watch your time.</p></div>
+<div class="row"><button class="cd-button is-on" id="sGo">Start</button><span class="status" id="sStat"></span></div>
+<div class="panel staffbox" id="stS"></div><div class="choices" id="sChoices" style="margin:0"></div><div class="msg" id="sMsg"><span class="v">Press start</span></div></div>
+<div class="card stack"><div><h3>2 · Key detective</h3><p class="muted">Each tune is written with its signature. Read it, check the last note, listen, and name the key. Solve 3.</p></div>
+<div class="panel staffbox scroll" id="stD"></div>
+<div class="row"><button class="cd-button is-on" id="dGo">▶ New tune</button><button class="cd-button small" id="dRe">▶ Again</button><span class="status" id="dStat"></span></div>
+<div class="choices" id="dChoices" style="margin:0"></div><div class="msg" id="dMsg"><span class="v">Press new tune</span></div></div>
+<div class="status" id="aStat"></div>
+    </div>
+  </section>
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card"><h3>You can now</h3><ul class="check"><li>Explain what a key and its tonic are</li><li>Name any sharp key from its last sharp</li><li>Name any flat key from its second-to-last flat</li><li>Match each signature to its relative minor</li><li>Find a song's key from signature, last note and ear</li></ul><p class="status" id="nextStatus" style="margin:14px 0 0"></p></div>
+      <div class="card stack">
+<div><div class="caption">Coming up · Lesson 2.5</div><h3>The circle of fifths</h3><p class="muted">Line up the keys by how many sharps and flats they have and they form a circle. Each step clockwise is up a 5th and adds a sharp.</p></div>
+<div class="row"><button class="cd-button is-on" id="nGo">▶ C → G → D → A → E</button></div><p class="status" id="nMsg" style="margin:0"></p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <a class="cd-button big is-on" href="/music-theory/circle-of-fifths/" target="_top">Start Lesson 2.5 →</a>
+      <a class="cd-button" href="/music-theory/" target="_top">All lessons</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 2.4</div>
+</div>
+<script>window.CD_COURSE={"key": "cd-theory-course-2-4", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "play": false, "test": false, "best": 0, "apply": false, "next": false, "x": {}}};</script>
+<script src="../../cd-music-theory/courses/cd-course.js"></script>
+<script src="cd-level.js?v=1.0.0"></script>
+<script>
+cdLessons(['What a key is','Sharp keys','Flat keys','Minor keys','Find the key']);
+const sigLetters=k=>(k.t==='♯'?SHARP_ORDER:FLAT_ORDER).slice(0,k.n).map(x=>x+k.t);
+/* notes for a key-staff: hide accidentals that the signature already covers */
+const inKey=(k,notes)=>notes.map(n=>{const covered=n.acc&&sigLetters(k).includes(n.name);return Object.assign({},n,{acc:covered?'':n.acc})});
+const keyStaff=(h,clef,w)=>makeKeyStaff(h,{clef:clef||'treble',width:w||420,step:40,labels:true,minScale:.75});
+const SHARPK=KEYS.filter(k=>k.t!=='♭'),FLATK=KEYS.filter(k=>k.t!=='♯');
+const nm2=(L,acc,oct)=>{const r=parseName(L+acc);const m=12*(oct+1)+r.pc+(L==='C'&&r.a<0?12:0)+(L==='B'&&r.a>0?-12:0);return{m,dn:oct*7+LET7.indexOf(L),acc,name:L+acc}};
+const TUNES=[
+  {t:'"Ode to Joy" (Beethoven)',k:'D',ans:'D major',notes:'F♯4 F♯4 G4 A4 A4 G4 F♯4 E4 D4 D4 E4 F♯4 E4 D4 D4'},
+  {t:'"Twinkle Twinkle Little Star"',k:'F',ans:'F major',notes:'F4 F4 C5 C5 D5 D5 C5 B♭4 B♭4 A4 A4 G4 G4 F4'},
+  {t:'"Mary Had a Little Lamb"',k:'G',ans:'G major',notes:'B4 A4 G4 A4 B4 B4 B4 A4 A4 A4 B4 D5 D5 B4 A4 G4 A4 B4 B4 B4 B4 A4 A4 B4 A4 G4'},
+  {t:'Exercise tune',k:'G',ans:'E minor',notes:'E4 G4 A4 B4 C5 B4 A4 G4 F♯4 D♯4 E4'},
+  {t:'Exercise tune',k:'C',ans:'A minor',notes:'A4 C5 E5 D5 C5 B4 G♯4 A4'},
+  {t:'Exercise tune',k:'B♭',ans:'B♭ major',notes:'B♭4 D5 F5 E♭5 D5 C5 A4 B♭4'}];
+const parseTune=s=>s.split(' ').map(x=>{const oct=+x.slice(-1),L=x[0],acc=x.slice(1,-1);return nm2(L,acc,oct)});
+
+/* L1 */
+(function(){const P=[67,69,71,72,74,72,71,69,67,66,64,62,64,66];
+  $('#l0Home').addEventListener('click',()=>{playSeq([...P,67].map(m=>({m,beats:1})),.3);$('#l0Big').textContent='Home';$('#l0Sub').textContent='G major, ending on G: finished'});
+  $('#l0Away').addEventListener('click',()=>{playSeq(P.map(m=>({m,beats:1})),.3);$('#l0Big').textContent='Not yet…';$('#l0Sub').textContent='ends on F♯, one step from home: it wants to resolve to G'});
+})();
+/* L2/L3 */
+function sigLesson(btns,stId,big,sub,list,rule){const st=keyStaff($('#'+stId));
+  $('#'+btns).innerHTML=list.map((k,i)=>`<button class="cd-button small" data-i="${i}">${k.n} ${k.t||'♮'}</button>`).join('');
+  $$('#'+btns+' .cd-button').forEach(b=>b.addEventListener('click',()=>{const k=list[+b.dataset.i];$$('#'+btns+' .cd-button').forEach(x=>x.classList.toggle('is-on',x===b));
+    st.setKey(k);st.render([]);const sc=spell(k.k,MAJ);playSeq(sc.map(n=>({m:n.m,beats:1})),.3);$('#'+big).textContent=k.k+' major';$('#'+sub).textContent=k.n?`${sigText(k)} · ${rule(k)}`:'no sharps or flats: C major'}));
+  st.setKey(null);st.render([]);}
+sigLesson('l1Btns','st1','l1Big','l1Sub',SHARPK,k=>`last sharp ${SHARP_ORDER[k.n-1]}♯, up a half step → ${k.k}`);
+sigLesson('l2Btns','st2','l2Big','l2Sub',FLATK,k=>k.n===1?'one flat: just remember F major':`second-to-last flat is ${FLAT_ORDER[k.n-2]}♭ → ${k.k} major`);
+/* L4 minor */
+(function(){const st=keyStaff($('#st3'));const L=KEYS.filter(k=>k.n<=4);
+  $('#l3Btns').innerHTML=L.map((k,i)=>`<button class="cd-button small" data-i="${i}">${k.n} ${k.t||'♮'}</button>`).join('');
+  $$('#l3Btns .cd-button').forEach(b=>b.addEventListener('click',()=>{const k=L[+b.dataset.i];$$('#l3Btns .cd-button').forEach(x=>x.classList.toggle('is-on',x===b));st.setKey(k);
+    const ms=spell(k.min,NMIN,parseName(k.min).pc>=5?3:4);st.render(inKey(k,ms).map(n=>sNote(n,{label:n.name})));playSeq(ms.map(n=>({m:n.m,beats:1})),.3);
+    $('#l3Big').textContent=`${k.k} major or ${k.min} minor`;$('#l3Sub').textContent=`${sigText(k)} · the relative minor starts on degree 6`}));
+  st.setKey(null);st.render([]);
+})();
+/* L5 */
+(function(){const t=TUNES[0],k=keyOf('D'),notes=parseTune(t.notes);const st=makeKeyStaff($('#st4'),{clef:'treble',grow:true,width:500,step:32,labels:true,minScale:.9});st.setKey(k);
+  const draw=hi=>st.render(inKey(k,notes).map((n,i)=>sNote(n,{cls:hi===i?'cur':i===notes.length-1?'note':''})));draw();
+  $('#l4Go').addEventListener('click',()=>playSeq(notes.map((n,i)=>({m:n.m,beats:i===notes.length-1?2:1})),.36,i=>{draw(i>=0?i:null);if(i<0){$('#l4Big').textContent='D major';$('#l4Sub').textContent='two sharps (F♯ C♯) → D major or B minor · ends on D → D major'}}));
+})();
+
+/* PLAY */
+(function(){const t=keyStaff($('#stPt'),'treble',360),b=keyStaff($('#stPb'),'bass',360);let cur=KEYS[0];
+  $('#pKeys').innerHTML=KEYS.map((k,i)=>`<button class="cd-button small" data-i="${i}">${k.k}</button>`).join('');
+  function set(k){cur=k;$$('#pKeys .cd-button').forEach(x=>x.classList.toggle('is-on',+x.dataset.i===KEYS.indexOf(k)));t.setKey(k);b.setKey(k);t.render([]);b.render([]);
+    $('#pBig').textContent=`${k.k} major · ${k.min} minor`;$('#pSub').textContent=sigText(k);X().pk=X().pk||{};X().pk[k.k]=1;check()}
+  $$('#pKeys .cd-button').forEach(x=>x.addEventListener('click',()=>set(KEYS[+x.dataset.i])));
+  $('#pPlay').addEventListener('click',()=>{const sc=spell(cur.k,MAJ);playSeq(sc.map(n=>({m:n.m,beats:1})),.35)});
+  function check(){const n=Object.keys(X().pk||{}).length;playStatus([['explore 8 keys',n>=8,`${Math.min(n,8)}/8`],['see a 7-sharp or 7-flat key',!!(X().pk&&(X().pk['C♯']||X().pk['C♭']))]])}
+  set(KEYS[0]);
+})();
+
+/* TEST */
+cdTest({timed:true,
+  types:{name:'Name the key',count:'How many',order:'The order',minor:'Relative minor'},
+  queue:['name','name','name','name','count','count','count','order','order','minor','minor','minor'],
+  gen(type){
+    const k=pick(KEYS.filter(x=>x.n>0));
+    if(type==='name'){let st;const opts=shuffle([k.k,...shuffle(KEYS.filter(x=>x!==k&&x.t===k.t).map(x=>x.k)).slice(0,3)]);
+      return{prompt:'Which major key has this signature?',choices:opts.map(x=>x+' major'),answer:k.k+' major',setup:A=>{const p=document.createElement('div');p.className='panel staffbox';A.appendChild(p);st=keyStaff(p,pick(['treble','bass']),320);st.setKey(k);st.render([])},
+        explain:k.t==='♯'?`Last sharp ${SHARP_ORDER[k.n-1]}♯ + half step = ${k.k}.`:k.n===1?'One flat is F major.':`Second-to-last flat ${FLAT_ORDER[k.n-2]}♭ = ${k.k} major.`}}
+    if(type==='count'){const a=`${k.n} ${k.t==='♯'?'sharp':'flat'}${k.n>1?'s':''}`;const opts=new Set([a]);while(opts.size<4){const n=rand(1,7),t=Math.random()<.5?'♯':'♭';opts.add(`${n} ${t==='♯'?'sharp':'flat'}${n>1?'s':''}`)}
+      return{prompt:`How many sharps or flats does ${k.k} major have?`,choices:shuffle([...opts]),answer:a,explain:`${k.k} major: ${sigText(k)}.`}}
+    if(type==='order'){const sh=Math.random()<.5,ord=sh?SHARP_ORDER:FLAT_ORDER,i=rand(1,5),a=ord[i+1]+(sh?'♯':'♭');const opts=shuffle([a,...shuffle(LET7.filter(x=>x!==ord[i+1])).slice(0,3).map(x=>x+(sh?'♯':'♭'))]);
+      return{prompt:`${ord.slice(0,i+1).map(x=>x+(sh?'♯':'♭')).join(' ')} … what comes next?`,choices:opts,answer:a,explain:sh?'Sharps: F C G D A E B.':'Flats: B E A D G C F.'}}
+    let st;const opts=shuffle([k.min,...shuffle(KEYS.filter(x=>x!==k).map(x=>x.min)).slice(0,3)]);
+    return{prompt:'Which minor key shares this signature?',choices:opts.map(x=>x+' minor'),answer:k.min+' minor',setup:A=>{const p=document.createElement('div');p.className='panel staffbox';A.appendChild(p);st=keyStaff(p,'treble',320);st.setKey(k);st.render([])},
+      explain:`This is ${k.k} major's signature; its relative minor (degree 6) is ${k.min} minor.`};
+  }});
+
+/* APPLY */
+function checkApply(){applyStatus('#aStat',[['speed round 8/10',!!X().sp,X().spBest!=null?`best ${X().spBest}/10`:''],['solve 3 tunes',(X().det||0)>=3,`${Math.min(X().det||0,3)}/3`]])}
+(function(){let q=0,score=0,t0=0,cur=null,wait=false;const st=keyStaff($('#stS'),'treble',340);st.setKey(null);st.render([]);
+  function next(){if(q>=10){const s=((performance.now()-t0)/1000).toFixed(1);X().spBest=Math.max(X().spBest||0,score);if(score>=8)X().sp=true;checkApply();$('#sMsg').className='msg '+(score>=8?'good':'bad');$('#sMsg').innerHTML=`<span class="v">${score}/10 in ${s} s</span> ${score>=8?'Passed.':'8 to pass.'}`;$('#sChoices').innerHTML='';return}
+    cur=pick(KEYS.filter(k=>k!==cur));wait=true;st.setKey(cur);st.render([]);$('#sStat').textContent=`${q+1} of 10 · score ${score}`;
+    const opts=shuffle([cur.k,...shuffle(KEYS.filter(x=>x!==cur).map(x=>x.k)).slice(0,3)]);$('#sChoices').innerHTML=opts.map(x=>`<button class="cd-button small">${x}</button>`).join('');
+    $$('#sChoices .cd-button').forEach(b=>b.addEventListener('click',()=>{if(!wait)return;wait=false;const ok=b.textContent===cur.k;if(ok)score++;b.classList.add(ok?'right':'wrong');$('#sMsg').className='msg '+(ok?'good':'bad');$('#sMsg').innerHTML=`<span class="v">${cur.k} major</span>`;q++;setTimeout(next,700)}))}
+  $('#sGo').addEventListener('click',()=>{q=0;score=0;t0=performance.now();next()});
+})();
+(function(){let cur=null,done=false;const st=makeKeyStaff($('#stD'),{clef:'treble',grow:true,width:500,step:30,labels:true,minScale:.9});st.setKey(null);st.render([]);
+  const play=()=>{if(!cur)return;const ns=parseTune(cur.notes);playSeq(ns.map((n,i)=>({m:n.m,beats:i===ns.length-1?2:1})),.34)};
+  $('#dGo').addEventListener('click',()=>{cur=pick(TUNES.slice(1).filter(t=>t!==cur));done=false;const k=keyOf(cur.k),ns=parseTune(cur.notes);st.setKey(k);st.render(inKey(k,ns).map(n=>sNote(n,{cls:'plain'})));play();
+    const both=[cur.k+' major',k.min+' minor'];const opts=shuffle([...both,...shuffle(KEYS.filter(x=>x!==k).map(x=>x.k+' major')).slice(0,2)]);$('#dMsg').className='msg';$('#dMsg').innerHTML='<span class="v">Which key?</span>';
+    $('#dChoices').innerHTML=opts.map(x=>`<button class="cd-button small">${x}</button>`).join('');
+    $$('#dChoices .cd-button').forEach(b=>b.addEventListener('click',()=>{if(done)return;done=true;const ok=b.textContent===cur.ans;b.classList.add(ok?'right':'wrong');if(ok){X().det=(X().det||0)+1;checkApply()}
+      $('#dMsg').className='msg '+(ok?'good':'bad');$('#dMsg').innerHTML=`<span class="v">${cur.ans}</span><br>${cur.t}: ${sigText(k)}, ends on ${ns[ns.length-1].name}.`;$('#dStat').textContent=`${X().det||0} solved`}))});
+  $('#dRe').addEventListener('click',play);$('#dStat').textContent=`${X().det||0} solved`;checkApply();
+})();
+
+/* NEXT */
+function renderNextStatus(){cdNextStatus('Lesson 2.4')}
+$('#nGo').addEventListener('click',()=>{const k=['C','G','D','A','E'];playSeq([60,67,62,69,64].map(m=>({m,beats:1.5})),.45,i=>{if(i>=0)$('#nMsg').textContent=`${k[i]} major · ${i} sharp${i===1?'':'s'}`})});
+cdReset();goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>

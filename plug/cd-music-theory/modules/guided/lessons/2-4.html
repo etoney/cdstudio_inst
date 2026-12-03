@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 2.4: Major Keys &amp; Key Signatures</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 2 · Intervals, Scales &amp; Keys · Lesson 2.4</p>
+<h1>Major Keys &amp; Key Signatures</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+var SH="FCGDAEB",FL="BEADGCF";
+function pk(k){return{l:k[0],a:k.length>1?(k[1]==="♯"?1:-1):0}}
+function sc(k){var p=pk(k);return G.spell(p.l,p.a,4,G.MAJ)}
+function accs(n){return n>0?SH.slice(0,n).split("").map(function(x){return x+"♯"}):FL.slice(0,-n).split("").map(function(x){return x+"♭"})}
+function cnt(n){return n===0?"no sharps or flats":Math.abs(n)+" "+(n>0?"sharp":"flat")+(Math.abs(n)>1?"s":"")}
+var SKEYS=["G","D","A","E","B"],FKEYS=["F","B♭","E♭","A♭","D♭"],ALL=["C"].concat(SKEYS,FKEYS);
+function ksStaff(host,n,notes){return G.staff(host,{clef:"treble",ks:n,step:34,notes:notes||[]})}
+
+G.lesson({id:"2-4",v:1,
+ terms:{
+  key:{t:"Key",d:"The home base of a piece of music: its tonic plus the scale its notes come from. A song “in G major” uses the G major scale and feels at rest on G."},
+  keysig:{t:"Key signature",d:"The sharps or flats written at the start of every staff line. They apply to every note with that letter, in every octave, for the whole piece."},
+  sharporder:{t:"Order of sharps",d:"Sharps always appear in the order F C G D A E B."},
+  flatorder:{t:"Order of flats",d:"Flats always appear in the order B E A D G C F, the order of sharps backwards."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"From scale to key",
+  html:"<p>In Lesson 2.3 you built major scales. When a whole song uses the notes of one scale, we say the song is <b>in that key</b>.</p><p><b>In this lesson you'll learn:</b></p><ul><li>what a key is, and why the tonic feels like home</li><li>how key signatures save writing sharps and flats</li><li>the order of sharps and flats</li><li>two quick tricks to name a key from its signature</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Home base",terms:["key"],need:true,needText:"Get 4 right to go on.",
+  html:"<p>A <b>key</b> is a home base. A song in C major uses the notes of the C major scale, and its tonic, C, feels like the place to rest. Most melodies end on the tonic. When they don't, they sound unfinished, like a question.</p>",
+  task:"Listen to each short melody. Does it <b>sound finished</b> (ends on home) or <b>unfinished</b>? Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var t=60+pick([0,2,5,7]),fin=Math.random()<.5,body=[4,2,0,2,4,4,4],ends=fin?[2,2,0]:[2,4,7];var MAJ=G.MAJ,ms=body.concat(ends).map(function(d){var i=[0,2,4,5,7,9,11,12].indexOf(d);return t+d});return{q:"Finished or unfinished?",play:function(){G.playNotes(ms,.3)},playLabel:"Play melody",choices:["Sounds finished","Sounds unfinished"],shuffle:false,keep:true,answer:fin?"Sounds finished":"Sounds unfinished",why:fin?"It landed on the tonic, home.":"It stopped away from the tonic.",hint:"Hum the tonic after it ends. Was the melody already there?"}}})}},
+
+ {sec:"learn",kind:"explain",title:"The key signature",terms:["keysig"],need:true,
+  html:"<p>A piece in D major would need a ♯ in front of every F and every C. That's a lot of writing. Instead, composers put those sharps once at the start of each line. This is the <b>key signature</b>.</p><p>A sharp on the F line means <b>every F is F♯</b>, in every octave, until the key changes.</p>",
+  task:"Tap each key to see its key signature and hear its scale. Try at least 4.",
+  build:function(c){var r=h("div",{class:"g-row"}),st=h("div"),out=h("p",{class:"g-qq"}),seen={};c.el.appendChild(r);c.el.appendChild(out);c.el.appendChild(st);
+   ["C","G","D","A","F","B♭","E♭"].forEach(function(k){var b=h("button",{class:"cd-button small",type:"button"},k+" major");b.addEventListener("click",function(){var n=G.MAJKEYS[k],s=sc(k);out.innerHTML="<b>"+k+" major</b>: "+cnt(n)+(n?" ("+accs(n).join(" ")+")":"");ksStaff(st,n,s.map(function(x){return{l:x.l,o:x.o}}));G.playNotes(s.map(function(x){return x.m}),.28);seen[k]=1;if(Object.keys(seen).length>=4&&!c.isDone()){c.say("<p>Notice the notes on the staff have no sharps or flats beside them. The key signature already covers them.</p>","good");c.done()}});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"explain",title:"Sharps come in order",terms:["sharporder"],need:true,
+  html:"<p>Sharps are always added in the same order: <b>F C G D A E B</b>. A memory sentence: <i>Father Charles Goes Down And Ends Battle</i>.</p><p>So a key with 1 sharp has F♯. A key with 2 has F♯ and C♯. A key with 3 has F♯, C♯ and G♯, and so on.</p><p><b>Trick:</b> look at the <b>last sharp</b> and go up a half step. That's the key. Last sharp C♯ → up a half step → <b>D major</b>.</p>",
+  task:"Tap through 0 to 5 sharps and watch the order build up.",
+  build:function(c){var r=h("div",{class:"g-row"}),st=h("div"),out=h("p",{class:"g-qq"}),seen={};c.el.appendChild(r);c.el.appendChild(out);c.el.appendChild(st);
+   ["C","G","D","A","E","B"].forEach(function(k,n){var b=h("button",{class:"cd-button small",type:"button"},n+" ♯");b.addEventListener("click",function(){ksStaff(st,n);out.innerHTML=n?accs(n).join(" ")+" · last sharp <b>"+accs(n)[n-1]+"</b> → up a half step → <b>"+k+" major</b>":"No sharps: <b>C major</b>";note(sc(k)[0].m,.8);seen[n]=1;if(Object.keys(seen).length>=6&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"explain",title:"Flats come in order",terms:["flatorder"],need:true,
+  html:"<p>Flats use the same order <b>backwards</b>: <b>B E A D G C F</b>. Memory sentence: <i>Battle Ends And Down Goes Charles' Father</i>.</p><p><b>Trick:</b> the <b>second-to-last flat</b> is the key's name. Flats B♭ E♭ A♭ → second-to-last is E♭ → <b>E♭ major</b>.</p><p>One to memorize: <b>1 flat is F major</b> (there's no second-to-last flat).</p>",
+  task:"Tap through 1 to 5 flats.",
+  build:function(c){var r=h("div",{class:"g-row"}),st=h("div"),out=h("p",{class:"g-qq"}),seen={};c.el.appendChild(r);c.el.appendChild(out);c.el.appendChild(st);
+   FKEYS.forEach(function(k,i){var n=i+1;var b=h("button",{class:"cd-button small",type:"button"},n+" ♭");b.addEventListener("click",function(){ksStaff(st,-n);var a=accs(-n);out.innerHTML=a.join(" ")+" → "+(n===1?"1 flat is always <b>F major</b>":"second-to-last flat <b>"+a[n-2]+"</b> → <b>"+k+" major</b>");note(sc(k)[0].m,.8);seen[n]=1;if(Object.keys(seen).length>=5&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Name the key",need:true,needText:"Get 6 right to go on.",
+  html:"<p>Now use the tricks. Each question shows a key signature.</p><ul><li><b>Sharps:</b> last sharp, up a half step.</li><li><b>Flats:</b> second-to-last flat (1 flat = F).</li><li><b>Nothing:</b> C major.</li></ul>",
+  task:"Name the major key for each key signature. Get 6 right.",
+  build:function(c){G.drill(c,{need:6,autoplay:false,make:function(){var k=pick(ALL),n=G.MAJKEYS[k],ch=[k];while(ch.length<4){var x=pick(ALL);if(ch.indexOf(x)<0)ch.push(x)}var a=accs(n);return{q:"Which major key has this signature?",visual:function(el){ksStaff(el,n)},choices:shuffle(ch),answer:k,why:n===0?"No sharps or flats: C major.":n>0?"Last sharp "+a[n-1]+", up a half step: "+k+".":(n===-1?"1 flat is F major.":"Second-to-last flat: "+a[a.length-2]+"."),hint:n>0?"Find the last sharp (furthest right).":n<0?"Find the second-to-last flat.":"Are there any sharps or flats?"}}})}},
+
+ {sec:"learn",kind:"try",title:"How many sharps or flats?",need:true,needText:"Get 5 right to go on.",
+  html:"<p>Going the other way: given a key, how many sharps or flats does it have? You can build the scale (Lesson 2.3), or use the order of sharps and flats.</p>",
+  task:"Pick the key signature for each key. Get 5 right.",
+  build:function(c){var OPTS=[0,1,2,3,4,5,-1,-2,-3,-4,-5];G.drill(c,{need:5,autoplay:false,make:function(){var k=pick(ALL),n=G.MAJKEYS[k],ch=[n];while(ch.length<4){var x=pick(OPTS);if(ch.indexOf(x)<0&&Math.abs(x-n)<=3)ch.push(x)}return{q:"How many sharps or flats in <b>"+k+" major</b>?",choices:shuffle(ch.map(cnt)),answer:cnt(n),why:k+" major: "+(n?accs(n).join(" "):"no sharps or flats")+".",hint:k.indexOf("♭")>=0||k==="F"?"Flat keys (and F) use flats.":"Count up the order of sharps until you reach the note a half step below "+k+"."}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"A sharp on the F line in the key signature means…",choices:["Every F is F♯","Only the first F is F♯","Only Fs on that line are F♯"],answer:"Every F is F♯",why:"In every octave, for the whole piece.",hint:"It applies everywhere."},
+   {q:"The order of sharps is…",choices:["F C G D A E B","B E A D G C F","C D E F G A B"],answer:"F C G D A E B",why:"Father Charles Goes Down And Ends Battle.",hint:"Father Charles…"},
+   {q:"One flat in the key signature means…",choices:["F major","B♭ major","D major"],answer:"F major",why:"The one to memorize.",hint:"The special case."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["key","keysig","sharporder","flatorder"],
+  html:"<ul class='check'><li>A <b>key</b> is a home base: a tonic and its scale.</li><li>The <b>key signature</b> lists the sharps or flats for the whole piece.</li><li>Sharps: <b>F C G D A E B</b>. Last sharp + half step = key.</li><li>Flats: <b>B E A D G C F</b>. Second-to-last flat = key. 1 flat = F.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Key signature flashcards",
+  html:"<p>Keep drilling until reading key signatures feels automatic.</p>",
+  task:"<ul class='g-todo'><li>Get 10 in a row without a hint.</li><li>Say each answer out loud before you tap it.</li></ul>",
+  build:function(c){var a=h("div");c.el.appendChild(a);var streak=0,sp=h("p",{class:"g-count"},"Streak: 0");c.el.appendChild(sp);function nx(){a.innerHTML="";var k=pick(ALL),n=G.MAJKEYS[k],ch=[k];while(ch.length<4){var x=pick(ALL);if(ch.indexOf(x)<0)ch.push(x)}var v=h("div");a.appendChild(v);ksStaff(v,n);G.question(a,{q:"Which major key?",choices:shuffle(ch),answer:k,why:k+" major: "+cnt(n)+"."},function(ok){streak=ok?streak+1:0;sp.textContent="Streak: "+streak;setTimeout(nx,900)})}nx()}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function nm(){var k=pick(ALL),n=G.MAJKEYS[k],ch=[k];while(ch.length<3){var x=pick(ALL);if(ch.indexOf(x)<0)ch.push(x)}return{custom:function(host,done){var v=h("div");host.appendChild(v);ksStaff(v,n);G.question(host,{q:"Which major key has this signature?",choices:shuffle(ch),answer:k,once:true,why:k+" major."},done)}}}
+   function hm(){var k=pick(ALL.slice(1)),n=G.MAJKEYS[k];return{q:"How many sharps or flats in "+k+" major?",choices:shuffle([cnt(n),cnt(n>0?n-1:n+1),cnt(-n)]),answer:cnt(n),why:k+" major: "+accs(n).join(" ")+"."}}
+   G.test(c,{n:8,pass:6,gen:[nm,nm,nm,hm,hm],bank:[
+    {q:"The order of flats is…",choices:["B E A D G C F","F C G D A E B","B A G F E D C"],answer:"B E A D G C F",why:"The order of sharps backwards."},
+    {q:"In a key with 2 sharps, which notes are sharp?",choices:["F and C","F and G","C and G"],answer:"F and C",why:"The first two of F C G D A E B."},
+    {q:"Most melodies end on…",choices:["The tonic","The 7th degree","Any note"],answer:"The tonic",why:"Home base."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: read in a key",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>Here's “Ode to Joy” (Beethoven, 1824) written in <b>D major</b>. Look closely: there are no sharps next to the notes, but the key signature makes every F and C sharp.</p>",
+  task:"",
+  build:function(c){var steps=["Name the key from its signature.","Play the melody on the keyboard, remembering the sharps."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   var MEL=[["F",4],["F",4],["G",4],["A",4],["A",4],["G",4],["F",4],["E",4],["D",4],["D",4],["E",4],["F",4],["F",4],["E",4],["E",4]];var MS=MEL.map(function(x){var acc=(x[0]==="F"||x[0]==="C")?1:0;return G.midiOf(x[0],x[1],acc)});
+   var v=h("div");a.appendChild(v);G.staff(v,{clef:"treble",ks:2,step:28,notes:MEL.map(function(x){return{l:x[0],o:x[1]}})});
+   var q=h("div");a.appendChild(q);
+   G.question(q,{q:"What key is this in?",play:function(){G.playNotes(MS,.32)},playLabel:"Play it",choices:["D major","G major","C major"],answer:"D major",why:"Two sharps (F♯, C♯). Last sharp C♯ + half step = D."},function(){c.todo(steps,1);setTimeout(s2,1200)});
+   function s2(){q.innerHTML='<p class="g-qq">Play the melody. Every F is <b>F♯</b> (the black key just right of F).</p>';var i=0,cap=h("p",{class:"g-count"});var kb=G.keyboard(q,{lo:60,hi:72,labels:true,onKey:function(m){if(i>=MS.length)return;if(m===MS[i]){kb.mark(m,"mk-good",300);i++;cap.textContent=i+" / "+MS.length;if(i===MS.length){c.say("<div class='v'>Read in D major!</div><p>The key signature saved writing a sharp in front of all five F♯s.</p>","good");c.todo(steps,2);c.done()}}else{kb.mark(m,"mk-bad",400);c.say("<p>Next note: "+["F♯","F♯","G","A","A","G","F♯","E","D","D","E","F♯","F♯","E","E"][i]+".</p>","bad")}}});q.appendChild(cap)}}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 2.4 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>explain what a key is</li><li>read a key signature and name its major key</li><li>recall the order of sharps and flats</li><li>play a melody in a key with sharps</li></ul><p style='margin-top:14px'><b>Next, Lesson 2.5:</b> the <b>circle of fifths</b>, a map of every key.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

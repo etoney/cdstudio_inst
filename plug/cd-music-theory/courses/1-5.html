@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.5 — Rhythm Basics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cd-course.css?v=1.1.0">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/sharps-flats-enharmonics/" target="_top">← Lesson 1.4</a> · Castle Danger Music Company · Level 1 Foundations · Lesson 1.5 of 34</div>
+  <h1>Rhythm<br>Basics</h1>
+  <p class="lead">Notes are only half of music. The other half is time: when a note starts and how long it lasts. Learn the beat, the note and rest values, measures in 4/4, and how to count "1 &amp; 2 &amp;".</p>
+
+  <nav class="parts" id="parts" aria-label="Lesson parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Lesson progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+
+    <div class="lesson" data-l="0">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 1 of 5</div>
+          <h3>The beat &amp; tempo</h3>
+          <p>The <b>beat</b> is the steady pulse you tap your foot to. <b>Tempo</b> is how fast the beats come, counted in <b>beats per minute (BPM)</b>. 60 BPM is one beat a second.</p>
+          <p class="muted">Start the beat, change the tempo, and tap along. The first click of every four is louder.</p>
+        </div>
+        <div class="readout"><span class="big" id="bpmBig">80 BPM</span><span class="sub" id="bpmWord">medium</span></div>
+        <input type="range" id="bpmS" min="50" max="160" value="80" aria-label="Tempo in BPM">
+        <div class="row"><button class="cd-button is-on" id="l0Go">▶ Start the beat</button><button class="cd-button big" id="l0Tap">TAP</button></div>
+        <p class="status" id="l0Msg" style="margin:0">Tap on each click</p>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="1">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 2 of 5</div>
+          <h3>Note values</h3>
+          <p>A note's shape tells you how long it lasts. In most music the <b>quarter note</b> gets one beat.</p>
+          <ul class="check">
+            <li><b>Whole note</b>: hollow, no stem · 4 beats</li>
+            <li><b>Half note</b>: hollow, with stem · 2 beats</li>
+            <li><b>Quarter note</b>: filled, with stem · 1 beat</li>
+            <li><b>Eighth note</b>: filled, stem and flag · ½ beat. Two in a row are joined by a beam.</li>
+          </ul>
+        </div>
+        <div class="row" id="l1Btns"></div>
+        <div class="panel staffbox" id="r1"></div>
+        <div class="readout"><span class="big" id="l1Big">Pick a value</span><span class="sub" id="l1Sub">the clicks keep the beat</span></div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="2">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 3 of 5</div>
+          <h3>Rests</h3>
+          <p>A <b>rest</b> is a measured silence. Every note value has a matching rest that lasts just as long. Silence counts: keep the beat going in your head.</p>
+          <p class="muted">The whole rest hangs below the line; the half rest sits on top of it. Try the patterns.</p>
+        </div>
+        <div class="row" id="l2Btns"></div>
+        <div class="panel staffbox" id="r2"></div>
+        <div class="readout"><span class="big" id="l2Big">Pick a pattern</span><span class="sub" id="l2Sub"></span></div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="3">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 4 of 5</div>
+          <h3>Measures &amp; 4/4 time</h3>
+          <p>Bar lines split music into <b>measures</b>. The <b>time signature</b> 4/4 means: <b>4</b> beats in every measure, and the <b>quarter note</b> gets one beat. It's the most common time signature there is.</p>
+          <p class="muted">Fill one measure with exactly four beats. The builder won't let you overflow.</p>
+        </div>
+        <div class="row" id="l3Btns"></div>
+        <div class="panel staffbox" id="r3"></div>
+        <div class="readout"><span class="big" id="l3Big">0 of 4 beats</span><span class="sub" id="l3Sub"></span></div>
+        <div class="row"><button class="cd-button" id="l3Play">▶ Play</button><button class="cd-button small" id="l3Undo">Undo</button><button class="cd-button small" id="l3Clear">Clear</button></div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="4">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 5 of 5</div>
+          <h3>Counting "1 &amp; 2 &amp;"</h3>
+          <p>To count eighth notes, split each beat in two: say the beat number on the beat and "<b>and</b>" (written <b>&amp;</b>) halfway between. Counting out loud is how every musician reads rhythm.</p>
+          <p class="muted">Play a pattern and count along with the highlights.</p>
+        </div>
+        <div class="row" id="l4Btns"></div>
+        <div class="panel staffbox" id="r4"></div>
+        <div class="readout"><span class="big" id="l4Big">Pick a pattern</span><span class="sub" id="l4Sub"></span></div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">Rhythm builder. Write two measures of 4/4, then hear them against the beat.</p>
+    <div class="stack">
+      <div class="row" id="pBtns"></div>
+      <div class="panel staffbox scroll" id="rP"></div>
+      <div class="row">
+        <button class="cd-button is-on" id="pPlay">▶ Play</button>
+        <button class="cd-button small" id="pUndo">Undo</button>
+        <button class="cd-button small" id="pClear">Clear</button>
+        <label class="cd-field" style="flex-direction:row;align-items:center">Tempo
+          <select class="cd-select" id="pBpm" style="min-width:110px"><option>60</option><option selected>80</option><option>100</option><option>120</option></select>
+        </label>
+      </div>
+      <div class="readout"><span class="big" id="pBig">0 of 8 beats</span><span class="sub" id="pSub">two measures</span></div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div>
+        <h3>12 questions · pass at 80%</h3>
+        <p>Name note and rest values, count their beats, finish a measure, find where a note starts, and pick the rhythm you hear.</p>
+        <p class="muted" style="margin:0">Turn your sound on for the listening questions.</p>
+      </div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3>
+      <div id="tArea"></div>
+      <div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end">
+        <div class="scorebig" id="tPct">0%</div>
+        <div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div>
+      </div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Tap-along. Read the rhythm, listen to four count-in clicks, then tap every note (not the rests) on the big button, or press the space bar. Hit 70% on all three to finish.</p>
+    <div class="stack">
+      <div class="row" id="aBtns"></div>
+      <div class="card stack">
+        <div><h3 id="aTitle"></h3><p class="muted" id="aDesc" style="margin:0"></p></div>
+        <div class="panel staffbox scroll" id="rA"></div>
+        <div class="row"><button class="cd-button" id="aHear">▶ Hear it</button><button class="cd-button is-on" id="aGo">● Start tap-along</button></div>
+        <button class="cd-button big" id="aTap" style="width:100%;font-size:40px;padding:26px">TAP</button>
+        <div class="msg" id="aMsg"><span class="v">Ready</span></div>
+      </div>
+      <div class="status" id="aStat"></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>You can now</h3>
+        <ul class="check">
+          <li>Feel the beat and set a tempo in BPM</li>
+          <li>Read whole, half, quarter and eighth notes</li>
+          <li>Read the matching rests and keep counting through them</li>
+          <li>Fill a measure of 4/4 exactly</li>
+          <li>Count eighths: 1 &amp; 2 &amp; 3 &amp; 4 &amp;</li>
+        </ul>
+        <p class="status" id="nextStatus" style="margin:14px 0 0"></p>
+      </div>
+      <div class="card stack">
+        <div>
+          <div class="caption">Level 1 complete · Next up: Level 2</div>
+          <h3>Lesson 2.1 · Intervals</h3>
+          <p class="muted">That's the foundations done. Level 2 starts by measuring the distance between two notes. Every interval has its own sound; hear a few.</p>
+        </div>
+        <div class="row" id="nInts"></div>
+        <p class="status" id="nMsg" style="margin:0">Tap an interval</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <button class="cd-button big" disabled>Lesson 2.1 · coming soon</button>
+      <a class="cd-button" href="/music-theory/" target="_top">All Music Theory lessons</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 1.5</div>
+</div>
+
+<script>window.CD_COURSE={"key": "cd-theory-course-1-5", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "built": false, "playedBack": false, "play": false, "test": false, "best": 0, "apply": false, "taps": [0, 0, 0], "next": false}};</script>
+<script src="cd-course.js?v=1.1.0"></script>
+<script>
+/* ---------- rhythm notation ---------- */
+const V={4:'Whole',2:'Half',1:'Quarter',.5:'Eighth'};
+const BEATWORD={4:'4',2:'2',1:'1',.5:'½'};
+const R=s=>s.split(' ').filter(Boolean).map(t=>({w:{d:4},h:{d:2},q:{d:1},e:{d:.5},W:{d:4,r:1},H:{d:2,r:1},Q:{d:1,r:1},E:{d:.5,r:1}}[t]));
+const starts=items=>{let b=0;return items.map(it=>{const s=b;b+=it.d;return s})};
+const total=items=>items.reduce((a,b)=>a+b.d,0);
+const countLabel=b=>Number.isInteger(b)?String(b%4+1):(Math.floor(b)%4+1)+' &';
+function rhythmSVG(items,o){
+  o=o||{};const bars=o.bars||Math.max(1,Math.ceil(total(items)/4)),U=o.unit||58,X0=o.sig===false?18:62,GAP=12,LY=72,H=o.counts===false?118:150;
+  const bx=b=>X0+b*U+Math.floor(Math.min(b,bars*4-.01)/4)*GAP+18;
+  const W=X0+bars*4*U+bars*GAP+16;
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="min-width:${Math.round(W*(o.minScale||.62))}px" role="img" aria-label="Rhythm">`;
+  s+=`<line x1="8" x2="${W-6}" y1="${LY}" y2="${LY}" stroke="var(--bone)" stroke-width="1.6"/>`;
+  if(o.sig!==false)s+=`<text x="30" y="${LY-6}" font-size="30" text-anchor="middle" fill="var(--bone)" font-family="var(--font-head)">4</text><text x="30" y="${LY+28}" font-size="30" text-anchor="middle" fill="var(--bone)" font-family="var(--font-head)">4</text>`;
+  for(let k=0;k<bars;k++){const x=X0+(k+1)*4*U+k*GAP+GAP*.5+4;s+=`<line x1="${x}" x2="${x}" y1="${LY-26}" y2="${LY+26}" stroke="var(--bone)" stroke-width="${k===bars-1?4:1.6}"/>`;if(k===bars-1)s+=`<line x1="${x-6}" x2="${x-6}" y1="${LY-26}" y2="${LY+26}" stroke="var(--bone)" stroke-width="1.6"/>`}
+  if(o.counts!==false){for(let hb=0;hb<bars*8;hb++){const b=hb/2,x=bx(b);s+=`<text x="${x}" y="${H-10}" font-size="${hb%2?13:16}" text-anchor="middle" fill="${o.hlCount===hb?'var(--accent)':'var(--muted)'}" font-family="var(--font-body)" font-weight="700">${hb%2?'&':(b%4)+1}</text>`}}
+  const st=starts(items);
+  const col=i=>{const c=(o.cls||[])[i];return c==='good'?'var(--good)':c==='bad'?'var(--bad)':o.cur===i||c==='cur'?'var(--accent)':c==='dim'?'var(--muted)':'var(--bone)'};
+  const beamed=new Set();
+  items.forEach((it,i)=>{const n=items[i+1];if(it.d===.5&&!it.r&&n&&n.d===.5&&!n.r&&Number.isInteger(st[i])&&!beamed.has(i)){beamed.add(i);beamed.add(i+1);
+    const x1=bx(st[i])+8,x2=bx(st[i+1])+8;s+=`<rect x="${x1-1}" y="30" width="${x2-x1+2}" height="6" fill="${col(i)}"/>`}});
+  items.forEach((it,i)=>{const x=bx(st[i]),c=col(i);
+    if(it.r){
+      if(it.d===4)s+=`<rect x="${x-11}" y="${LY}" width="22" height="8" fill="${c}"/>`;
+      else if(it.d===2)s+=`<rect x="${x-11}" y="${LY-8}" width="22" height="8" fill="${c}"/>`;
+      else if(it.d===1)s+=`<path d="M${x-3} ${LY-30}l9 11-8 9 9 11c-9-4-14 3-6 11" fill="none" stroke="${c}" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+      else s+=`<circle cx="${x-3}" cy="${LY-16}" r="4.5" fill="${c}"/><path d="M${x-3} ${LY-15}c5 5 10 3 12-3l-9 30" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`;
+      return}
+    const hollow=it.d>=2;
+    s+=`<ellipse cx="${x}" cy="${LY}" rx="${it.d===4?11:9.5}" ry="${it.d===4?7.5:7}" transform="rotate(-20 ${x} ${LY})" fill="${hollow?'none':c}" stroke="${c}" stroke-width="${hollow?2.6:0}"/>`;
+    if(it.d<4)s+=`<line x1="${x+8.4}" x2="${x+8.4}" y1="${LY-3}" y2="30" stroke="${c}" stroke-width="2.4"/>`;
+    if(it.d===.5&&!beamed.has(i))s+=`<path d="M${x+8.4} 30q4 12 14 15q5 5 1 17" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
+  });
+  return s+'</svg>';
+}
+/* schedule a rhythm: count-in beats of clicks, then items; returns {end, onsets[] (audio time)} */
+function playRhythm(items,bpm,o){
+  o=o||{};const c=ac();if(!c)return null;const my=++playToken,spb=60/bpm,ci=o.countIn||0;
+  const t0=c.currentTime+.15,len=total(items),beats=Math.ceil(len)+ci;
+  if(o.clicks!==false)for(let k=0;k<beats;k++)click(t0+k*spb-c.currentTime,(k-ci)%4===0||k<ci&&k===0);
+  const st=starts(items),onsets=[];
+  items.forEach((it,i)=>{const t=t0+(ci+st[i])*spb;if(!it.r){onsets.push({i,t});if(o.sound!==false)tone(o.pitch||72,Math.max(.12,it.d*spb*.9),t-c.currentTime,.28)}
+    setTimeout(()=>{if(my===playToken&&o.onStep)o.onStep(i)},(t-c.currentTime)*1000)});
+  for(let hb=0;hb<len*2;hb++)setTimeout(()=>{if(my===playToken&&o.onCount)o.onCount(hb)},(t0+(ci+hb/2)*spb-c.currentTime)*1000);
+  for(let k=0;k<ci;k++)setTimeout(()=>{if(my===playToken&&o.onCountIn)o.onCountIn(k)},(t0+k*spb-c.currentTime)*1000);
+  const end=t0+(ci+len)*spb;setTimeout(()=>{if(my===playToken&&o.onEnd)o.onEnd()},(end-c.currentTime)*1000+60);
+  return{t0,end,onsets,spb,token:my};
+}
+function demo(host,items,big,sub,bpm){
+  const draw=(cur,hc)=>{host.innerHTML=rhythmSVG(items,{cur,hlCount:hc})};draw();
+  playRhythm(items,bpm||80,{onStep:i=>{draw(i);if(big)$(big).textContent=items[i].r?V[items[i].d]+' rest':V[items[i].d]+' note';if(sub)$(sub).textContent=countLabel(starts(items)[i])},onCount:hb=>{},onEnd:()=>draw()});
+}
+
+/* =============== LEARN =============== */
+cdLessons(['Beat','Note values','Rests','Measures','Counting']);
+
+/* L1 beat */
+(function(){
+  let timer=null,beats=[],hits=0,taps=0,n=0;const sl=$('#bpmS');
+  const word=b=>b<70?'slow':b<100?'medium':b<130?'quick':'fast';
+  function start(){ac();stop();beats=[];n=0;const spb=60000/+sl.value;const tick=()=>{click(0,n%4===0);beats.push(performance.now());if(beats.length>8)beats.shift();n++};tick();timer=setInterval(tick,spb);$('#l0Go').textContent='■ Stop';$('#l0Go').classList.remove('is-on')}
+  function stop(){if(timer)clearInterval(timer);timer=null;$('#l0Go').textContent='▶ Start the beat';$('#l0Go').classList.add('is-on')}
+  $('#l0Go').addEventListener('click',()=>timer?stop():start());
+  sl.addEventListener('input',()=>{$('#bpmBig').textContent=sl.value+' BPM';$('#bpmWord').textContent=word(+sl.value)+' · '+(60/ +sl.value).toFixed(2)+' s per beat';if(timer)start()});
+  $('#l0Tap').addEventListener('pointerdown',e=>{e.preventDefault();if(!timer){$('#l0Msg').textContent='Start the beat first';return}
+    const t=performance.now(),spb=60000/+sl.value;let near=beats[0];beats.forEach(b=>{if(Math.abs(b-t)<Math.abs(near-t))near=b});if(Math.abs(t-(near+spb))<Math.abs(t-near))near+=spb;
+    const off=t-near;taps++;if(Math.abs(off)<70)hits++;
+    $('#l0Msg').textContent=`${Math.abs(off)<70?'On the beat!':off<0?'A little early':'A little late'} (${off>0?'+':''}${Math.round(off)} ms) · ${hits}/${taps} on time`});
+  document.addEventListener('cd-lesson',stop);window.addEventListener('hashchange',stop);
+})();
+
+/* L2 values */
+(function(){
+  const P={'Whole':'w','Half':'h h','Quarter':'q q q q','Eighth':'e e e e e e e e'};
+  $('#l1Btns').innerHTML=Object.keys(P).map(k=>`<button class="cd-button small" data-k="${k}">${k}</button>`).join('');
+  const host=$('#r1');host.innerHTML=rhythmSVG([],{bars:1});
+  $$('#l1Btns .cd-button').forEach(b=>b.addEventListener('click',()=>{$$('#l1Btns .cd-button').forEach(x=>x.classList.toggle('is-on',x===b));const items=R(P[b.dataset.k]);
+    $('#l1Big').textContent=b.dataset.k+' notes';$('#l1Sub').textContent=`${BEATWORD[items[0].d]} beat${items[0].d===1||items[0].d===.5?'':'s'} each · ${items.length} fill one measure`;
+    const draw=(cur,hc)=>host.innerHTML=rhythmSVG(items,{bars:1,cur,hlCount:hc});draw();
+    playRhythm(items,80,{onStep:i=>draw(i),onEnd:()=>draw()})}));
+})();
+
+/* L3 rests */
+(function(){
+  const P=[['Quarter rest','q q Q q'],['Half rest','q q H'],['Whole rest','w W'],['Eighth rest','q e E q q'],['Mixed','h Q e E']];
+  $('#l2Btns').innerHTML=P.map((p,i)=>`<button class="cd-button small" data-i="${i}">${p[0]}</button>`).join('');
+  const host=$('#r2');host.innerHTML=rhythmSVG([],{bars:1});
+  $$('#l2Btns .cd-button').forEach(b=>b.addEventListener('click',()=>{$$('#l2Btns .cd-button').forEach(x=>x.classList.toggle('is-on',x===b));const p=P[+b.dataset.i],items=R(p[1]);const bars=Math.ceil(total(items)/4);
+    const draw=(cur)=>host.innerHTML=rhythmSVG(items,{bars,cur});draw();
+    playRhythm(items,80,{onStep:i=>{draw(i);$('#l2Big').textContent=items[i].r?V[items[i].d]+' rest':V[items[i].d]+' note';$('#l2Sub').textContent=items[i].r?'silence — keep counting':'sound'},onEnd:()=>draw()})}));
+})();
+
+/* L4 measure builder */
+(function(){
+  let items=[];const host=$('#r3');
+  const VALS=[['w','Whole'],['h','Half'],['q','Quarter'],['e','Eighth'],['H','Half rest'],['Q','Quarter rest'],['E','Eighth rest']];
+  $('#l3Btns').innerHTML=VALS.map(v=>`<button class="cd-button small" data-t="${v[0]}">${v[1]}</button>`).join('');
+  function draw(cur){host.innerHTML=rhythmSVG(items,{bars:1,cur});const t=total(items);$('#l3Big').textContent=`${t} of 4 beats`;$('#l3Sub').textContent=t===4?'full measure — play it':`${4-t} beat${4-t===1?'':'s'} left`}
+  $$('#l3Btns .cd-button').forEach(b=>b.addEventListener('click',()=>{const it=R(b.dataset.t)[0];if(total(items)+it.d>4){$('#l3Sub').textContent=`that's ${BEATWORD[it.d]} beats — only ${4-total(items)} left`;return}items.push(it);draw();if(!it.r)tone(72,.25)}));
+  $('#l3Undo').addEventListener('click',()=>{items.pop();draw()});$('#l3Clear').addEventListener('click',()=>{items=[];draw()});
+  $('#l3Play').addEventListener('click',()=>{if(!items.length)return;playRhythm(items,80,{onStep:i=>draw(i),onEnd:()=>draw()})});
+  draw();
+})();
+
+/* L5 counting */
+(function(){
+  const P=[['q q e e q','1 2 3 & 4'],['e e e e q q','1 & 2 & 3 4'],['q e e e e q','1 2 & 3 & 4'],['e e q e e q','1 & 2 3 & 4'],['q E e q q','1 (&) & 2…']];
+  $('#l4Btns').innerHTML=P.map((p,i)=>`<button class="cd-button small" data-i="${i}">Pattern ${i+1}</button>`).join('');
+  const host=$('#r4');host.innerHTML=rhythmSVG([],{bars:1});
+  $$('#l4Btns .cd-button').forEach(b=>b.addEventListener('click',()=>{$$('#l4Btns .cd-button').forEach(x=>x.classList.toggle('is-on',x===b));const items=R(P[+b.dataset.i][0]);let cur=null;
+    const draw=hc=>host.innerHTML=rhythmSVG(items,{bars:1,cur,hlCount:hc});draw();
+    playRhythm(items,70,{onStep:i=>{cur=i},onCount:hb=>{draw(hb);$('#l4Big').textContent=hb%2?'&':String(hb/2+1);$('#l4Sub').textContent='count: 1 & 2 & 3 & 4 &'},onEnd:()=>{cur=null;draw()}})}));
+})();
+
+/* =============== PLAY =============== */
+(function(){
+  let items=[];const host=$('#rP');
+  const VALS=[['w','Whole'],['h','Half'],['q','Quarter'],['e','Eighth'],['W','Whole rest'],['H','Half rest'],['Q','Quarter rest'],['E','Eighth rest']];
+  $('#pBtns').innerHTML=VALS.map(v=>`<button class="cd-button small" data-t="${v[0]}">${v[1]}</button>`).join('');
+  function draw(cur,hc){host.innerHTML=rhythmSVG(items,{bars:2,cur,hlCount:hc,minScale:.7});const t=total(items);$('#pBig').textContent=`${t} of 8 beats`;
+    $('#pSub').textContent=t===8?'both measures full':t===4?'measure 1 full':`${(t<4?4:8)-t} beat${(t<4?4:8)-t===1?'':'s'} left in measure ${t<4?1:2}`}
+  $$('#pBtns .cd-button').forEach(b=>b.addEventListener('click',()=>{const it=R(b.dataset.t)[0];const t=total(items),barEnd=t<4?4:8;
+    if(t+it.d>barEnd){$('#pSub').textContent=`won't fit: only ${barEnd-t} beat${barEnd-t===1?'':'s'} left in this measure`;return}
+    items.push(it);if(!it.r)tone(72,.2);draw();if(total(items)===8){S.built=true;check()}}));
+  $('#pUndo').addEventListener('click',()=>{items.pop();draw()});$('#pClear').addEventListener('click',()=>{items=[];draw()});
+  $('#pPlay').addEventListener('click',()=>{if(!items.length)return;let cur=null;
+    playRhythm(items,+$('#pBpm').value,{countIn:4,onStep:i=>{cur=i},onCount:hb=>draw(cur,hb),onEnd:()=>{draw();if(total(items)===8){S.playedBack=true;check()}}})});
+  function check(){if(!S.play&&S.built&&S.playedBack)S.play=true;
+    $('#playStatus').innerHTML=S.play?'<span class="ok">✓ Play complete</span> · keep writing, or head to the test':
+      `To complete: fill both measures <span class="${S.built?'ok':''}">(${S.built?'done':'not yet'})</span> · play them back <span class="${S.playedBack?'ok':''}">(${S.playedBack?'done':'not yet'})</span>`;save()}
+  draw();check();
+})();
+
+/* =============== TEST =============== */
+cdTest({
+  types:{value:'Name the value',beats:'How many beats',complete:'Finish the measure',where:'Where does it start',listen:'Listen'},
+  queue:['value','value','value','beats','beats','complete','complete','where','where','listen','listen','listen'],
+  gen(type){
+    const one=(it,A)=>{const d=document.createElement('div');d.className='panel staffbox';A.appendChild(d);d.innerHTML=rhythmSVG([it],{bars:1,counts:false,sig:false,unit:30,minScale:.5})};
+    const NAMES8=['Whole note','Half note','Quarter note','Eighth note','Whole rest','Half rest','Quarter rest','Eighth rest'];
+    if(type==='value'){const it=pick(R('w h q e W H Q E'));const a=V[it.d]+(it.r?' rest':' note');
+      return{prompt:'What is this?',choices:shuffle([a,...shuffle(NAMES8.filter(x=>x!==a)).slice(0,3)]),answer:a,setup:A=>one(it,A),
+        explain:it.r?`${a}: ${it.d===4?'hangs below the line':it.d===2?'sits on top of the line':it.d===1?'the zigzag':'a dot with a slanted stroke'}. ${BEATWORD[it.d]} beat${it.d<=1?'':'s'} of silence.`:`${a}: ${it.d>=2?'hollow head':'filled head'}${it.d<4?', with a stem':', no stem'}${it.d===.5?' and a flag':''}.`}}
+    if(type==='beats'){const it=pick(R('w h q e W H Q E'));const a=BEATWORD[it.d];
+      return{prompt:'How many beats does this last in 4/4?',choices:['4','2','1','½'],answer:a,setup:A=>one(it,A),explain:`${V[it.d]} ${it.r?'rest':'note'} = ${a} beat${it.d<=1?'':'s'}. Whole 4, half 2, quarter 1, eighth ½.`}}
+    if(type==='complete'){const opt=pick([['h q','q'],['q q q','q'],['q h','q'],['h','h'],['q q','h'],['q q q e','e'],['h e q','e'],['e e h','q'],['q e e q','q']]);const items=R(opt[0]),miss=R(opt[1])[0];const a=V[miss.d]+' note';
+      return{prompt:'Which one note finishes this measure?',choices:['Whole note','Half note','Quarter note','Eighth note'],answer:a,
+        setup:A=>{const d=document.createElement('div');d.className='panel staffbox';A.appendChild(d);d.innerHTML=rhythmSVG(items,{bars:1})},
+        explain:`The measure has ${total(items)} beats. 4/4 needs 4, so ${BEATWORD[miss.d]} more: a ${a.toLowerCase()}.`}}
+    if(type==='where'){const items=R(pick(['q e e q q','e e q h','q q e e q','h e e q','q e e e e q','e e e e h']));const cands=items.map((it,i)=>i).filter(i=>!items[i].r);const k=pick(cands.slice(1));
+      const st=starts(items),a=countLabel(st[k]);const all=['1','1 &','2','2 &','3','3 &','4','4 &'];
+      return{prompt:'On which count does the red note start?',choices:shuffle([a,...shuffle(all.filter(x=>x!==a)).slice(0,3)]),answer:a,
+        setup:A=>{const d=document.createElement('div');d.className='panel staffbox';A.appendChild(d);d.innerHTML=rhythmSVG(items,{bars:1,cur:k,counts:false})},
+        explain:`Count it: ${items.map((it,i)=>(i===k?'['+countLabel(st[i])+']':countLabel(st[i]))).join(' · ')}.`}}
+    const POOL=['q q q q','h q q','q q h','e e q q q','q e e q q','h h','q Q q q','e e e e q q','q q e e e e','w'];
+    const opts=shuffle(POOL).slice(0,3);const k=rand(0,2);const items=R(opts[k]);const a='ABC'[k];
+    return{prompt:'Which rhythm do you hear?',choices:['A','B','C'],answer:a,
+      setup:A=>{opts.forEach((p,i)=>{const d=document.createElement('div');d.className='panel staffbox';d.style.marginBottom='10px';d.innerHTML=`<div class="caption">${'ABC'[i]}</div>`+rhythmSVG(R(p),{bars:1,counts:false});A.appendChild(d)});
+        const r=document.createElement('div');r.className='row';r.innerHTML='<button class="cd-button small">▶ Play again</button>';r.firstChild.addEventListener('click',()=>playRhythm(items,80,{}));A.appendChild(r);setTimeout(()=>playRhythm(items,80,{}),300)},
+      explain:`It was ${a}: ${items.map(it=>V[it.d].toLowerCase()+(it.r?' rest':'')).join(', ')}.`};
+  }});
+
+/* =============== APPLY =============== */
+(function(){
+  const RH=[
+    {t:'Level 1 · Twinkle',d:'The rhythm of "Twinkle Twinkle Little Star": six quarters and a half note, twice.',r:'q q q q q q h q q q q q q h',bpm:80},
+    {t:'Level 2 · Ode to Joy',d:'Beethoven\'s tune, steady quarters with a held note at the end of each line.',r:'q q q q q q q q q q q q h h',bpm:84},
+    {t:'Level 3 · Eighths and rests',d:'Eighth notes and rests mixed in. Count "1 & 2 &" out loud and skip the rests.',r:'e e q Q q q e e h e E e e q Q h H',bpm:72}];
+  let lv=0,run=null,taps=[];
+  if(!Array.isArray(S.taps))S.taps=[0,0,0];
+  $('#aBtns').innerHTML=RH.map((x,i)=>`<button class="cd-button small" data-i="${i}">${x.t.split(' · ')[0]}</button>`).join('');
+  function sel(i){lv=i;run=null;$$('#aBtns .cd-button').forEach(b=>b.classList.toggle('is-on',+b.dataset.i===i));$('#aTitle').textContent=RH[i].t;$('#aDesc').textContent=RH[i].d+` (${RH[i].bpm} BPM)`;draw();
+    $('#aMsg').className='msg';$('#aMsg').innerHTML=`<span class="v">Ready</span>${S.taps[i]?'<br>Best so far: '+S.taps[i]+'%':''}`}
+  function draw(cls,cur,hc){const items=R(RH[lv].r);$('#rA').innerHTML=rhythmSVG(items,{bars:Math.ceil(total(items)/4),cls,cur,hlCount:hc,minScale:.75})}
+  function status(){$('#aStat').innerHTML=RH.map((x,i)=>`${x.t.split(' · ')[0]}: ${S.taps[i]>=70?'<span class="ok">'+S.taps[i]+'% ✓</span>':S.taps[i]?S.taps[i]+'%':'—'}`).join(' · ')+(S.apply?' · <span class="ok">Apply complete</span>':'')}
+  $$('#aBtns .cd-button').forEach(b=>b.addEventListener('click',()=>sel(+b.dataset.i)));
+  $('#aHear').addEventListener('click',()=>{const items=R(RH[lv].r);let cur=null;run=null;playRhythm(items,RH[lv].bpm,{onStep:i=>cur=i,onCount:hb=>draw(null,cur,hb),onEnd:()=>draw()})});
+  $('#aGo').addEventListener('click',()=>{const items=R(RH[lv].r);taps=[];
+    $('#aMsg').className='msg';$('#aMsg').innerHTML='<span class="v">Count-in…</span>';
+    run=playRhythm(items,RH[lv].bpm,{countIn:4,sound:false,onCountIn:k=>{$('#aMsg').innerHTML=`<span class="v">${k+1}…</span>`},onCount:hb=>{if(hb===0)$('#aMsg').innerHTML='<span class="v">Tap!</span>';draw(null,null,hb)},onEnd:grade})});
+  function tap(){if(!run)return;const c=ac();taps.push(c.currentTime);const b=$('#aTap');b.classList.add('is-on');setTimeout(()=>b.classList.remove('is-on'),90);tone(72,.12,0,.2)}
+  $('#aTap').addEventListener('pointerdown',e=>{e.preventDefault();tap()});
+  document.addEventListener('keydown',e=>{if(current==='apply'&&e.code==='Space'&&run){e.preventDefault();if(!e.repeat)tap()}});
+  function grade(){if(!run)return;const items=R(RH[lv].r),used=new Set(),cls=items.map(it=>it.r?'dim':'bad');let hits=0;
+    run.onsets.forEach(o=>{let best=-1,bd=1;taps.forEach((t,j)=>{const d=Math.abs(t-o.t);if(!used.has(j)&&d<bd){bd=d;best=j}});if(best>=0&&bd<=.15){used.add(best);hits++;cls[o.i]='good'}});
+    const extra=taps.length-used.size,pct=Math.max(0,Math.round((hits-.5*extra)/run.onsets.length*100));
+    S.taps[lv]=Math.max(S.taps[lv]||0,pct);if(!S.apply&&S.taps.every(x=>x>=70))S.apply=true;save();
+    draw(cls);$('#aMsg').className='msg '+(pct>=70?'good':'bad');
+    $('#aMsg').innerHTML=`<span class="v">${pct}% ${pct>=70?'— nice':'— try again'}</span><br>${hits} of ${run.onsets.length} notes on time${extra?`, ${extra} extra tap${extra>1?'s':''}`:''}. Green notes were on time; red ones were missed or off.`;
+    run=null;status()}
+  sel(0);status();
+})();
+
+/* =============== NEXT =============== */
+function renderNextStatus(){cdNextStatus('Lesson 1.5 — and all of Level 1')}
+(function(){
+  const INT=[['Minor 2nd',1,'tense, like the Jaws theme'],['Major 3rd',4,'bright and happy'],['Perfect 4th',5,'open, like "Here Comes the Bride"'],['Perfect 5th',7,'strong and hollow, the power chord'],['Octave',12,'the same note, higher']];
+  $('#nInts').innerHTML=INT.map((x,i)=>`<button class="cd-button small" data-i="${i}">${x[0]}</button>`).join('');
+  $$('#nInts .cd-button').forEach(b=>b.addEventListener('click',()=>{const x=INT[+b.dataset.i];tone(60,.8,0);tone(60+x[1],.8,.6);tone(60,1.2,1.3);tone(60+x[1],1.2,1.3);
+    $('#nMsg').textContent=`${x[0]}: ${x[1]} half step${x[1]>1?'s':''} · ${x[2]}`}));
+  cdReset();
+})();
+
+/* boot */
+goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>

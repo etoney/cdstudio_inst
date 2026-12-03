@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 2.1: Intervals</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 2 · Intervals, Scales &amp; Keys · Lesson 2.1</p>
+<h1>Intervals</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle,LET=G.LET;
+var ORD=["","Unison","2nd","3rd","4th","5th","6th","7th","Octave"];
+function N(l,o){return{l:l,o:o,m:G.midiOf(l,o,0)}}
+function num(a,b){return G.dnOf(b.l,b.o)-G.dnOf(a.l,a.o)+1}
+function whiteFrom(l,o,k){var i=LET.indexOf(l)+k;return N(LET[i%7],o+Math.floor(i/7))}
+function opts(ans){var i=ORD.indexOf(ans),c=[ans];[i-1,i+1,i+2,i-2].forEach(function(j){if(j>=2&&j<=8&&c.length<3&&c.indexOf(ORD[j])<0)c.push(ORD[j])});return shuffle(c)}
+function staffPair(el,a,b,harm){G.staff(el,{clef:"treble",w:300,step:harm?0:60,notes:harm?[{l:a.l,o:a.o,x:170},{l:b.l,o:b.o,x:170}]:[a,b]})}
+
+G.lesson({id:"2-1",v:1,
+ terms:{
+  interval:{t:"Interval",d:"The distance between two notes.",e:"C up to E is an interval called a 3rd."},
+  number:{t:"Interval number",d:"The size of an interval, found by counting letter names from the lower note to the higher one. Count both notes.",e:"C D E = 3 letters, so C to E is a 3rd."},
+  melodic:{t:"Melodic interval",d:"Two notes played one after the other, like in a tune."},
+  harmonic:{t:"Harmonic interval",d:"Two notes played at the same time, like in a chord."},
+  unison:{t:"Unison and octave",d:"A unison is the same note twice (a “1st”). An octave is the same letter 8 letters higher (an “8th”)."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Welcome to Level 2",
+  html:"<p>In Level 1 you learned to name notes, find them, and measure half and whole steps. Level 2 is about how notes relate to each other: <b>intervals</b>, <b>scales</b> and <b>keys</b>. These are the building blocks of every melody and chord.</p><p><b>In this lesson you'll learn:</b></p><ul><li>what an <b>interval</b> is</li><li>how to give it a number by counting letters</li><li>how to read interval sizes on the staff at a glance</li><li>how intervals sound, from small steps to big leaps</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Intervals have numbers",terms:["interval","number"],need:true,
+  html:"<p>An <b>interval</b> is the distance between two notes. Musicians name intervals with numbers, found by counting <b>letter names</b>. Count the bottom note as 1, just like you did in Lesson 1.2.</p><p>C up to E: <b>C</b>(1) D(2) <b>E</b>(3), so it's a <b>3rd</b>. C up to G: C D E F G is 5 letters, so it's a <b>5th</b>.</p>",
+  task:"Play each interval from C. Watch the staff and listen to how the distance grows.",
+  build:function(c){var st=h("div");c.el.appendChild(st);var C4=N("C",4),did={};staffPair(st,C4,whiteFrom("C",4,2));var r=h("div",{class:"g-row",style:"margin-top:12px"});
+   [1,2,3,4,5,6,7].forEach(function(k){var t=whiteFrom("C",4,k),lab=ORD[k+1];var b=h("button",{class:"cd-button small",type:"button"},"C–"+t.l+" · "+lab);b.addEventListener("click",function(){staffPair(st,C4,t);note(C4.m,.7);note(t.m,.8,.75);did[k]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length===7){c.say("<div class='v'>2nd up to octave</div><p>Each interval is one letter bigger than the last.</p>","good");c.done()}});r.appendChild(b)});c.el.appendChild(r)}},
+
+ {sec:"learn",kind:"explain",title:"One after another, or together",terms:["melodic","harmonic","unison"],need:true,
+  html:"<p>You can play the two notes of an interval <b>one after the other</b> (a <b>melodic</b> interval, like in a tune) or <b>at the same time</b> (a <b>harmonic</b> interval, like in a chord). It's the same distance either way.</p><p>Two special names: the same note twice is a <b>unison</b>, and the same letter 8 letters up is an <b>octave</b> (you met octaves in Lesson 1.5).</p>",
+  task:"Play the 5th both ways, then the 3rd both ways.",
+  build:function(c){var st=h("div");c.el.appendChild(st);var did={},C4=N("C",4);var r=h("div",{class:"g-row",style:"margin-top:12px"});
+   [["5th · melodic","G",0],["5th · harmonic","G",1],["3rd · melodic","E",0],["3rd · harmonic","E",1]].forEach(function(x,i){var b=h("button",{class:"cd-button small",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){var t=N(x[1],4);staffPair(st,C4,t,x[2]);note(C4.m,1);note(t.m,1,x[2]?0:.8);did[i]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length===4){c.say("<div class='v'>Same distance, two ways</div><p>Notice harmonic intervals are stacked on the staff, melodic ones side by side.</p>","good");c.done()}});r.appendChild(b)});c.el.appendChild(r);staffPair(st,C4,N("G",4),1)}},
+
+ {sec:"learn",kind:"try",title:"Count the letters",need:true,needText:"Get 5 right to go on.",
+  html:"<p>Practice counting. Remember: count the <b>bottom note as 1</b>, and every letter in between counts, even when you go past G back to A.</p>",
+  task:"Count up from the first note to the second and pick the interval number. Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var l=pick(LET),k=pick([1,2,3,4,5,6]),a=N(l,4),b=whiteFrom(l,4,k),ans=ORD[k+1],path=[];for(var i=0;i<=k;i++)path.push(whiteFrom(l,4,i).l);
+   return{q:"<b>"+a.l+"</b> up to <b>"+b.l+"</b> is a…",play:function(){note(a.m,.7);note(b.m,.8,.75)},playLabel:"Hear it",choices:opts(ans),answer:ans,why:path.map(function(x,i){return x+"("+(i+1)+")"}).join(" ")+" = "+ans+".",hint:"Write out the letters from "+a.l+" to "+b.l+" and count them all, including both ends."}}})}},
+
+ {sec:"learn",kind:"explain",title:"Reading intervals on the staff",need:true,needText:"Get 5 right to go on.",
+  html:"<p>The staff makes intervals quick to spot, no counting letters needed:</p><ul><li><b>Line to the next line</b> (or space to next space) = a <b>3rd</b>.</li><li><b>Line to the next space</b> = a <b>2nd</b>.</li><li>Line to line or space to space = always an <b>odd</b> number (3rd, 5th, 7th).</li><li>Line to space = always an <b>even</b> number (2nd, 4th, 6th, octave).</li></ul>",
+  task:"Name the interval number shown on the staff. Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var start=pick([N("D",4),N("E",4),N("F",4),N("G",4),N("A",4),N("C",4)]),k=pick([1,2,3,4,5,6,7]),b=whiteFrom(start.l,4,k),ans=ORD[k+1],sameType=k%2===0;
+   return{q:"What interval is this?",visual:function(el){staffPair(el,start,b)},play:function(){note(start.m,.7);note(b.m,.8,.75)},playLabel:"Hear it",choices:opts(ans),answer:ans,why:(sameType?"Both on lines or both in spaces, so it's odd: ":"One on a line, one in a space, so it's even: ")+ans+".",hint:"Is it line-to-line (odd) or line-to-space (even)? Then count the lines and spaces between them, counting both notes."}}})}},
+
+ {sec:"learn",kind:"try",title:"Small steps and big leaps",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Intervals sound different depending on their size. A <b>2nd</b> is a step, like walking. A <b>3rd</b> is a small skip. A <b>5th</b> is a big, open leap. An <b>octave</b> is the biggest, and the two notes blend.</p><p>Use the example buttons as a reference whenever you like.</p>",
+  task:"Listen to the interval and choose <b>2nd</b>, <b>3rd</b>, <b>5th</b> or <b>Octave</b>. Get 4 right.",
+  build:function(c){var r=h("div",{class:"g-row",style:"margin-bottom:12px"});[["2nd",2],["3rd",4],["5th",7],["Octave",12]].forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){note(60,.7);note(60+x[1],.8,.75)});r.appendChild(b)});c.el.appendChild(r);
+   G.drill(c,{need:4,make:function(){var x=pick([["2nd",2],["3rd",4],["5th",7],["Octave",12]]),a=55+Math.floor(Math.random()*8);return{q:"Which interval?",play:function(){note(a,.7);note(a+x[1],.8,.75)},playLabel:"Play the interval",choices:["2nd","3rd","5th","Octave"],keep:true,answer:x[0],why:"That was a "+x[0]+".",hint:"Compare with the example buttons: is it a step, a skip, a leap, or the same note higher?"}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"D up to A is a…",choices:["5th","4th","6th"],answer:"5th",why:"D E F G A: 5 letters.",hint:"Count D as 1."},
+   {q:"Two notes played at the same time form a…",choices:["harmonic interval","melodic interval"],answer:"harmonic interval",why:"Harmonic = together; melodic = one after another.",hint:"Harmony is notes together."},
+   {q:"On the staff, a note on a line and a note in the next space up make a…",choices:["2nd","3rd","4th"],answer:"2nd",why:"Line to the very next space is one letter up.",hint:"It's the smallest step on the staff."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["interval","number","melodic","harmonic","unison"],
+  html:"<ul class='check'><li>An <b>interval</b> is the distance between two notes.</li><li>Its number comes from counting letters, both ends included.</li><li>Melodic = one after another; harmonic = together.</li><li>On the staff: line-line or space-space = odd; line-space = even.</li><li>2nds step, 3rds skip, 5ths leap, octaves blend.</li></ul><p style='margin-top:14px'>Next lesson: why two 3rds can sound different (major and minor intervals).</p>"},
+
+ {sec:"practice",kind:"practice",title:"Interval explorer",
+  html:"<p>Tap any two keys to hear and name the interval between them.</p>",
+  task:"<ul class='g-todo'><li>Find a 5th starting on every white key.</li><li>Play some 2nds and 7ths together. Which sound tense?</li><li>Play some 3rds and 6ths together. Which sound sweet?</li></ul>",
+  build:function(c){var first=null,rd=h("div",{class:"readout"},'<span class="big">—</span><span class="sub">tap two keys</span>');var SH=["C","C","D","D","E","F","F","G","G","A","A","B"];
+   var kb=G.keyboard(c.el,{lo:48,hi:72,labels:true,onKey:function(m){if(first==null){first=m;kb.clear();kb.mark(m,"mk-root");$(".big",rd).textContent="—";$(".sub",rd).textContent="now tap a second key"}else{var a=Math.min(first,m),b=Math.max(first,m);kb.mark(m,"mk-note");var n=num({l:SH[a%12],o:Math.floor(a/12)-1},{l:SH[b%12],o:Math.floor(b/12)-1});$(".big",rd).textContent=n>=1&&n<=8?ORD[n]:n+"th";$(".sub",rd).textContent=G.NAMES[a%12]+" to "+G.NAMES[b%12];note(a,.9);note(b,.9);first=null}}});c.el.appendChild(rd)}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function cnt(){var l=pick(LET),k=pick([1,2,3,4,5,6]),b=whiteFrom(l,4,k);return{q:"<b>"+l+"</b> up to <b>"+b.l+"</b> is a…",choices:opts(ORD[k+1]),answer:ORD[k+1],why:"Counting letters gives "+ORD[k+1]+"."}}
+   function stf(){var a=pick([N("E",4),N("F",4),N("G",4)]),k=pick([1,2,3,4,5]),b=whiteFrom(a.l,4,k);return{q:"What interval is shown?",visual:function(el){staffPair(el,a,b)},choices:opts(ORD[k+1]),answer:ORD[k+1],why:"It's a "+ORD[k+1]+"."}}
+   function ear(){var x=pick([["2nd",2],["3rd",4],["5th",7],["Octave",12]]);return{q:"Listen. Which interval?",play:function(){note(60,.7);note(60+x[1],.8,.75)},playLabel:"Play",choices:["2nd","3rd","5th","Octave"],shuffle:false,answer:x[0],why:"That was a "+x[0]+"."}}
+   G.test(c,{n:8,pass:6,gen:[cnt,cnt,stf,stf,ear,ear],bank:[
+    {q:"An interval is…",choices:["the distance between two notes","a type of scale","a rest"],answer:"the distance between two notes",why:"Intervals measure distance."},
+    {q:"When counting an interval you…",choices:["count both the bottom and top notes","count only the notes in between"],answer:"count both the bottom and top notes",why:"C to E: C, D, E = 3rd."},
+    {q:"Line to line on the staff is always…",choices:["an odd interval (3rd, 5th, 7th)","an even interval (2nd, 4th, 6th)"],answer:"an odd interval (3rd, 5th, 7th)",why:"Line to line skips a space each time."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: intervals in tunes",need:true,needText:"Finish both questions to go on.",
+  html:"<p>Melodies are just strings of intervals. Let's measure two famous ones.</p>",
+  build:function(c){var a=h("div"),b=h("div",{style:"margin-top:22px"});c.el.appendChild(a);c.el.appendChild(b);var done=0;function chk(){if(++done===2)c.done()}
+   G.question(a,{q:"“Twinkle, twinkle, little star” jumps from C (“twin-kle”) up to G (“twin-kle”). What interval is that leap?",play:function(){G.playNotes([60,60,67,67],.4)},playLabel:"Play the opening",choices:["5th","3rd","Octave"],answer:"5th",why:"C D E F G: a 5th. That big open leap is what makes the tune so recognisable."},chk);
+   G.question(b,{q:"Beethoven's “Ode to Joy” (E E F G G F E D) moves mostly by…",play:function(){G.playNotes([64,64,65,67,67,65,64,62],.38)},playLabel:"Play Ode to Joy",choices:["2nds (steps)","5ths (leaps)","octaves"],answer:"2nds (steps)",why:"E to F, F to G, G to F… nearly every move is a step to the next letter. That's why it's so easy to sing."},chk)}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 2.1 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>explain what an interval is</li><li>name interval numbers by counting letters</li><li>read interval sizes on the staff</li><li>hear the difference between steps, skips and leaps</li></ul>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

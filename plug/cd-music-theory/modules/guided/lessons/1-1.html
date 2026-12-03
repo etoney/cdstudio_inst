@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 1.1: Sound &amp; Pitch</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 1 · Foundations · Lesson 1.1</p>
+<h1>Sound &amp; Pitch</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,tone=G.tone;
+
+/* Draw a melody's shape (contour) as a small SVG. */
+function contour(ms,o){o=o||{};var W=o.w||240,H=o.h||90,lo=Math.min.apply(null,ms),hi=Math.max.apply(null,ms),r=Math.max(1,hi-lo),n=ms.length;
+ var pts=ms.map(function(m,i){return[18+i*(W-36)/Math.max(1,n-1),H-14-(m-lo)/r*(H-28)]});
+ var line=pts.map(function(p,i){return(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)}).join(" ");
+ return'<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="'+(o.label||"melody shape")+'"><path d="'+line+'" fill="none" stroke="'+(o.stroke||"#c1121f")+'" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>'+pts.map(function(p,i){return'<circle class="cdot" data-i="'+i+'" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="7" fill="'+(o.dot||"#E9E2D0")+'" stroke="#000" stroke-width="2"/>'}).join("")+"</svg>"}
+
+/* A sine wave drawn for a frequency (more waves = higher pitch). */
+function waveSVG(f){var W=600,H=120,cyc=Math.max(1.2,Math.min(30,f/36)),d="";for(var x=0;x<=W;x+=2){var y=H/2-Math.sin(x/W*cyc*2*Math.PI)*(H/2-12);d+=(x?"L":"M")+x+" "+y.toFixed(1)}
+ return'<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" style="width:100%;height:120px;display:block"><line x1="0" y1="'+H/2+'" x2="'+W+'" y2="'+H/2+'" stroke="rgba(233,226,208,.18)" stroke-dasharray="4 6"/><path d="'+d+'" fill="none" stroke="#e5303a" stroke-width="3"/></svg>'}
+function fromSlider(v){return Math.round(55*Math.pow(2,v/100))}  /* 0..500 -> 55..1760 Hz */
+function toSlider(f){return Math.round(100*Math.log2(f/55))}
+
+var TWINKLE1=[60,60,67,67,69,69,67],WORDS1=["Twin","kle","twin","kle","lit","tle","star"],TWINKLE2=[65,65,64,64,62,62,60];
+
+G.lesson({id:"1-1",v:1,
+ terms:{
+  sound:{t:"Sound",d:"What your ears pick up when something vibrates and sends ripples through the air.",e:"A guitar string, a drum skin and your voice all make sound this way."},
+  vibration:{t:"Vibration",d:"A fast back-and-forth shaking movement.",e:"Pluck a rubber band and you can see it vibrate."},
+  pitch:{t:"Pitch",d:"How high or low a sound is.",e:"A bird's chirp has a high pitch. A tuba has a low pitch."},
+  volume:{t:"Volume",d:"How loud or quiet a sound is. Volume and pitch are two different things.",e:"A whistle can be high and quiet, or high and loud."},
+  frequency:{t:"Frequency",d:"How many times something vibrates in one second. More vibrations per second means a higher pitch."},
+  hertz:{t:"Hertz (Hz)",d:"The unit for frequency: vibrations per second.",e:"440 Hz means 440 vibrations every second."},
+  note:{t:"Note",d:"One musical sound with a steady pitch.",e:"Pressing one piano key plays one note."},
+  melody:{t:"Melody",d:"A string of notes played one after another. It's the part of a song you hum or sing along to."},
+  keyboard:{t:"Keyboard",d:"The row of white and black keys on a piano. Each key plays one note. Low notes are on the left, high notes on the right."}
+ },
+ steps:[
+ /* ---------------- LEARN ---------------- */
+ {sec:"learn",kind:"intro",title:"Welcome to music theory",need:true,needText:"Do the sound check to go on.",
+  html:"<p><b>Music theory</b> is simply the names and rules for how music works: why some notes sound good together, how songs are put together, and how to write music down. You don't need to read music or play an instrument to start. Every word is explained the first time it shows up.</p>"+
+   "<p><b>In this lesson you'll learn:</b></p><ul><li>what sound actually is</li><li>what <b>pitch</b> means, and how to hear high and low</li><li>how a <b>melody</b> moves up and down</li><li>how the piano keyboard is laid out from low to high</li></ul>"+
+   "<p><b>How lessons work:</b> each screen teaches one idea. Read it, try the little activity under <b>What to do</b>, then press <b>Next</b>. The <b>Glossary</b> button at the top lists every new word you've met so far.</p>",
+  task:"Turn your sound on, then press <b>Test sound</b>. Did you hear a note?",
+  build:function(c){var r=h("div",{class:"g-row"});var t=h("button",{class:"cd-button",type:"button"},"▶ Test sound"),y=h("button",{class:"cd-button",type:"button"},"Yes, I heard it"),n=h("button",{class:"cd-button",type:"button"},"No sound");
+   r.appendChild(t);r.appendChild(y);r.appendChild(n);c.el.appendChild(r);
+   t.addEventListener("click",function(){G.playNotes([60,64,67,72],.25)});
+   y.addEventListener("click",function(){c.say("<div class='v'>Good to go</div><p>You'll hear lots of examples, so keep your sound on.</p>","good");c.done()});
+   n.addEventListener("click",function(){c.say("<div class='v'>Let's fix that</div><p>Turn your volume up. On an iPhone, flip the silent switch on the side so it's not orange. Then press <b>Test sound</b> again. Headphones work well too.</p>","bad")})}},
+
+ {sec:"learn",kind:"explain",title:"Sound is vibration",terms:["vibration","sound"],need:true,
+  html:"<p>Every sound you hear starts with something <b>vibrating</b>: shaking back and forth very fast. When a guitar string vibrates, it pushes the air around it, and those tiny pushes travel through the air like ripples on a pond. When the ripples reach your ears, you hear <b>sound</b>.</p><p>No vibration, no sound. When the string stops moving, the sound stops too.</p>",
+  task:"Press <b>Pluck the string</b> and watch it shake. Notice how the sound fades as the string slows down and stops.",
+  build:function(c){var W=600;c.el.innerHTML='<div class="panel"><svg viewBox="0 0 600 120" style="width:100%;height:120px;display:block"><circle cx="20" cy="60" r="8" fill="#8a8170"/><circle cx="580" cy="60" r="8" fill="#8a8170"/><path class="str" d="M20 60 Q300 60 580 60" stroke="#E9E2D0" stroke-width="4" fill="none"/></svg></div><div class="g-row" style="margin-top:12px"><button class="cd-button is-on pl" type="button">Pluck the string</button></div>';
+   var path=$(".str",c.el),raf=0;
+   $(".pl",c.el).addEventListener("click",function(){G.pluck(110,2.4);cancelAnimationFrame(raf);var t0=performance.now();(function f(){var t=(performance.now()-t0)/1000,a=Math.max(0,46*Math.exp(-t*1.8))*Math.sin(t*2*Math.PI*9);path.setAttribute("d","M20 60 Q300 "+(60+a*2).toFixed(1)+" 580 60");if(t<2.6)raf=requestAnimationFrame(f);else path.setAttribute("d","M20 60 Q300 60 580 60")})();
+    setTimeout(function(){c.say("<div class='v'>That's vibration</div><p>The string moved back and forth many times every second. That movement is what you heard.</p>","good");c.done()},900)});
+   c.onLeave(function(){cancelAnimationFrame(raf)})}},
+
+ {sec:"learn",kind:"explain",title:"Pitch: high and low",terms:["pitch","volume"],need:true,
+  html:"<p>Sounds can be <b>high</b>, like a bird chirping or a whistle, or <b>low</b>, like a tuba or a big drum. How high or low a sound is is called its <b>pitch</b>.</p><p>Careful: in music, “high” and “low” are about pitch, <i>not</i> loudness. How loud a sound is is its <b>volume</b>. A low note can be loud and a high note can be quiet.</p>",
+  task:"Play all four sounds below. Listen for which ones are high and which are low, and notice that loud and quiet don't change that.",
+  build:function(c){var items=[["Low",45,.45,"low · loud"],["High",81,.45,"high · loud"],["Low",45,.08,"low · quiet"],["High",81,.08,"high · quiet"]],heard={};
+   var r=h("div",{class:"g-row"});items.forEach(function(it,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+it[3]);b.addEventListener("click",function(){tone(G.hz(it[1]),1.1,0,it[2]);heard[i]=1;b.setAttribute("aria-pressed","true");if(Object.keys(heard).length===4){c.say("<div class='v'>Got it</div><p>The two “high” sounds had the same pitch even though one was quiet. Pitch and volume are separate.</p>","good");c.done()}});r.appendChild(b)});c.el.appendChild(r)}},
+
+ {sec:"learn",kind:"try",title:"Which one is higher?",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Time to train your ears. You'll hear two notes, one after the other. Decide whether the <b>first</b> or the <b>second</b> note was higher in pitch.</p><p>It starts easy and gets harder. If you're not sure, press <b>Hear it again</b> as many times as you like.</p>",
+  task:"Press <b>Play the two notes</b>, then choose <b>First</b> or <b>Second</b>. Get 4 right.",
+  build:function(c){var score=0,round=0,a,b,answered=false;
+   var gaps=[12,9,7,5,4,3,2];
+   c.el.innerHTML='<div class="g-row"><button class="cd-button is-on pp" type="button">▶ Play the two notes</button></div><div class="choices"><button class="cd-button f1" type="button">First was higher</button><button class="cd-button f2" type="button">Second was higher</button></div><div class="g-stats"><div class="g-stat"><b class="sc">0</b><small>right of 4</small></div></div>';
+   function newRound(){var g=gaps[Math.min(round,gaps.length-1)];round++;a=55+Math.floor(Math.random()*12);b=Math.random()<.5?a+g:a-g;answered=false;$(".pp",c.el).textContent="▶ Play the two notes";$$(".choices .cd-button",c.el).forEach(function(x){x.classList.remove("right","wrong");x.disabled=false})}
+   function play(){note(a,.8,0);note(b,.8,.9);$(".pp",c.el).textContent="▶ Hear it again"}
+   function ans(first){if(answered)return;var ok=first?a>b:b>a,btn=$(first?".f1":".f2",c.el);btn.classList.add(ok?"right":"wrong");
+    if(ok){answered=true;score++;$(".sc",c.el).textContent=score;$$(".choices .cd-button",c.el).forEach(function(x){x.disabled=true});
+     if(score>=4){c.say("<div class='v'>Great ears</div><p>4 right. The last ones were very close together, so that's real listening. Press <b>Next</b>.</p>","good");c.done();return}
+     c.say("<div class='v'>Right</div><p>The "+(a>b?"first":"second")+" note was higher. Here comes a closer pair…</p>","good");setTimeout(function(){newRound();play()},1400)}
+    else c.say("<div class='v'>Not quite</div><p>Listen again: press <b>Hear it again</b> and pay attention to which note sounds “up”. Then try the other answer.</p>","bad")}
+   $(".pp",c.el).addEventListener("click",play);$(".f1",c.el).addEventListener("click",function(){ans(true)});$(".f2",c.el).addEventListener("click",function(){ans(false)});
+   if(c.isDone())score=4,$(".sc",c.el).textContent=4;newRound()}},
+
+ {sec:"learn",kind:"explain",title:"Faster vibration = higher pitch",terms:["frequency","hertz"],need:true,
+  html:"<p>So what makes a pitch high or low? <b>Speed.</b> The faster something vibrates, the higher the pitch. A slow vibration makes a low pitch.</p><p>We measure that speed by counting vibrations per second. That count is the <b>frequency</b>, and it's measured in <b>hertz</b> (Hz). The lowest string on a guitar vibrates about 82 times a second (82 Hz). A whistle can go past 2,000 Hz.</p><p>The red line below is a picture of the vibration. More waves squeezed together means faster vibration and a higher pitch.</p>",
+  task:"Press <b>Hold to hear</b>, then drag the slider. Move it right to raise the pitch and watch the waves crowd together. Then set it to <b>440 Hz</b>, the note musicians use to tune their instruments.",
+  build:function(c){var f=220,reached=false,ht=null,on=false;
+   c.el.innerHTML='<div class="panel wv"></div><div class="readout" style="margin-top:12px"><span class="big hz">220 Hz</span><span class="sub d">a fairly low pitch</span></div><input class="sl" type="range" min="0" max="500" value="'+toSlider(220)+'" aria-label="Frequency"><div class="g-row" style="margin-top:12px"><button class="cd-button is-on hold" type="button">Hold to hear</button><button class="cd-button tog" type="button" aria-pressed="false">Keep playing</button></div><p class="g-cap">On a phone: tap Keep playing, then slide.</p>';
+   var wv=$(".wv",c.el),sl=$(".sl",c.el);
+   function desc(f){return f<110?"a very low pitch":f<260?"a fairly low pitch":f<520?"a middle pitch":f<1000?"a fairly high pitch":"a very high pitch"}
+   function upd(){f=fromSlider(+sl.value);wv.innerHTML=waveSVG(f);$(".hz",c.el).textContent=f+" Hz";$(".d",c.el).textContent=f>=432&&f<=448?"A440, the tuning note":desc(f);if(ht)ht.set(f);
+    if(!reached&&f>=432&&f<=448){reached=true;c.say("<div class='v'>You found it</div><p>440 Hz is the note called <b>A</b>. Bands tune to it so everyone's instruments match. Notice how many waves there are compared with 110 Hz.</p>","good");c.done()}}
+   function start(){if(!ht)ht=G.holdTone();if(ht)ht.start(f)}
+   function stop(){if(ht&&!on)ht.stop()}
+   var hb=$(".hold",c.el);hb.addEventListener("pointerdown",function(e){e.preventDefault();start()});["pointerup","pointerleave","pointercancel"].forEach(function(ev){hb.addEventListener(ev,stop)});
+   $(".tog",c.el).addEventListener("click",function(){on=!on;this.setAttribute("aria-pressed",String(on));this.textContent=on?"Stop":"Keep playing";if(on)start();else if(ht)ht.stop()});
+   sl.addEventListener("input",upd);upd();
+   c.onLeave(function(){if(ht){ht.stop();ht.kill()}})}},
+
+ {sec:"learn",kind:"listen",title:"Notes and melodies",terms:["note","melody"],need:true,
+  html:"<p>A <b>note</b> is one musical sound with a steady pitch. Play notes one after another and you get a <b>melody</b>: the tune of a song, the part you'd hum or whistle.</p><p>A melody can go <b>up</b> (each note higher than the last), go <b>down</b>, stay on the <b>same</b> note, or mix all three. The drawings below show each melody's shape: higher dots are higher notes.</p>",
+  task:"Play each melody and follow the dots as they light up. Listen for whether it goes up, down or stays the same.",
+  build:function(c){var mels=[["Goes up",[60,62,64,65,67]],["Goes down",[72,71,69,67,65]],["Stays the same",[64,64,64,64,64]],["Up, then down",[60,64,67,64,60]]],heard={};
+   var g=h("div",{class:"g-terms"});c.el.appendChild(g);
+   mels.forEach(function(m,i){var card=h("div",{class:"panel"});card.innerHTML='<div class="label">'+m[0]+'</div>'+contour(m[1],{w:220,h:80,label:m[0]})+'<button class="cd-button small" type="button">▶ Play</button>';
+    $("button",card).addEventListener("click",function(){var dots=$$(".cdot",card);G.playNotes(m[1],.4,function(k){dots.forEach(function(d,j){d.setAttribute("fill",j===k?"#e5303a":"#E9E2D0")})});heard[i]=1;if(Object.keys(heard).length===4){c.say("<div class='v'>Nice</div><p>You've heard all four shapes. Next you'll name them by ear.</p>","good");c.done()}});g.appendChild(card)})}},
+
+ {sec:"learn",kind:"try",title:"Up, down or the same?",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Now you'll hear a short melody without seeing its shape. Decide which way it moves.</p>",
+  task:"Press <b>Play the melody</b>, then choose <b>Up</b>, <b>Down</b> or <b>Same</b>. Get 4 right.",
+  build:function(c){var score=0,cur=null,answered=false,last="";
+   c.el.innerHTML='<div class="g-row"><button class="cd-button is-on pp" type="button">▶ Play the melody</button></div><div class="choices"><button class="cd-button" data-a="up" type="button">Up ↗</button><button class="cd-button" data-a="down" type="button">Down ↘</button><button class="cd-button" data-a="same" type="button">Same →</button></div><div class="shape"></div><div class="g-stats"><div class="g-stat"><b class="sc">0</b><small>right of 4</small></div></div>';
+   function mk(){var kinds=["up","down","same"].filter(function(k){return k!==last}),k=G.pick(kinds);last=k;var n=3+Math.floor(Math.random()*3),s=55+Math.floor(Math.random()*10),steps=[2,2,1,2,2,2,1],m=[s],acc=s;
+    for(var i=1;i<n;i++){acc+=k==="up"?steps[i%7]:k==="down"?-steps[i%7]:0;m.push(acc)}return{k:k,m:m}}
+   function newRound(){cur=mk();answered=false;$(".shape",c.el).innerHTML="";$(".pp",c.el).textContent="▶ Play the melody";$$(".choices .cd-button",c.el).forEach(function(x){x.classList.remove("right","wrong");x.disabled=false})}
+   function play(){G.playNotes(cur.m,.38);$(".pp",c.el).textContent="▶ Hear it again"}
+   $(".pp",c.el).addEventListener("click",play);
+   $$(".choices .cd-button",c.el).forEach(function(b){b.addEventListener("click",function(){if(answered)return;var ok=b.dataset.a===cur.k;b.classList.add(ok?"right":"wrong");
+    if(ok){answered=true;score++;$(".sc",c.el).textContent=score;$$(".choices .cd-button",c.el).forEach(function(x){x.disabled=true});$(".shape",c.el).innerHTML='<div class="panel" style="display:inline-block">'+contour(cur.m,{w:220,h:70})+"</div>";
+     if(score>=4){c.say("<div class='v'>You can hear melody direction</div><p>That's one of the most useful listening skills in music. Press <b>Next</b>.</p>","good");c.done();return}
+     c.say("<div class='v'>Right</div><p>Here's the shape you heard. Next one coming…</p>","good");setTimeout(function(){newRound();play()},1700)}
+    else c.say("<div class='v'>Not quite</div><p>Play it again and ask yourself: does the last note sound higher, lower, or the same as the first?</p>","bad")})});
+   if(c.isDone()){score=4;$(".sc",c.el).textContent=4}newRound()}},
+
+ {sec:"learn",kind:"explain",title:"The piano: low on the left, high on the right",terms:["keyboard"],need:true,needText:"Finish the three tasks to go on.",
+  html:"<p>A piano <b>keyboard</b> lays pitches out in a line, like a ruler. Each key plays one note. The keys on the <b>left</b> are the <b>lowest</b> notes, and each key to the right is a little higher. The far right has the highest notes.</p><p>It's the same on every piano and keyboard, which makes it a great map for learning theory. Don't worry about the names of the keys yet: that's the next lesson.</p>",
+  task:"",
+  build:function(c){var stage=0,ups=[];var steps=["Tap a key near the far <b>left</b> to hear a low note.","Tap a key near the far <b>right</b> to hear a high note.","Play a melody that goes <b>up</b>: tap 3 keys in a row, each one to the right of the last."];
+   c.todo(steps,0);
+   var kb=G.keyboard(c.el,{lo:48,hi:76,onKey:function(m){
+    if(stage===0){if(m<=53){kb.mark(m,"mk-good",500);stage=1;c.todo(steps,1);c.say("<div class='v'>Low</div><p>That's down at the bottom of the range.</p>","good")}else{kb.mark(m,"mk-bad",400);c.say("<p>Try a key further to the <b>left</b>.</p>","bad")}}
+    else if(stage===1){if(m>=71){kb.mark(m,"mk-good",500);stage=2;c.todo(steps,2);c.say("<div class='v'>High</div><p>Hear how much higher that is? Same keyboard, other end.</p>","good")}else{kb.mark(m,"mk-bad",400);c.say("<p>Try a key further to the <b>right</b>.</p>","bad")}}
+    else if(stage===2){if(!ups.length||m>ups[ups.length-1]){ups.push(m);kb.mark(m,"mk-note",700)}else{ups=[m];kb.mark(m,"mk-bad",400);c.say("<p>That key was not to the right of the last one, so the melody went down. Start again from that key.</p>","bad")}
+     if(ups.length>=3){stage=3;c.todo(steps,3);c.say("<div class='v'>You played a rising melody</div><p>Moving right on the keyboard always means going up in pitch.</p>","good");c.done();G.playNotes(ups,.35)}}
+   }});
+   if(c.isDone()){stage=3;c.todo(steps,3)}}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions on what you just learned. If you pick a wrong answer you'll get a hint, so just try again.</p>",
+  build:function(c){var n=0,qs=[
+   {q:"What does <b>pitch</b> describe?",choices:["How high or low a sound is","How loud a sound is","How long a sound lasts"],answer:"How high or low a sound is",why:"Pitch is high or low. Loudness is volume, which is a separate thing.",hint:"Think bird chirp versus tuba."},
+   {q:"A guitar string starts vibrating <b>faster</b>. What happens to its pitch?",choices:["It goes higher","It goes lower","It stays the same"],answer:"It goes higher",why:"Faster vibration means a higher frequency, and a higher frequency sounds higher.",hint:"Remember the slider: more waves squeezed together."},
+   {q:"On a piano, where are the <b>lowest</b> notes?",choices:["On the left","In the middle","On the right"],answer:"On the left",why:"Low on the left, high on the right, on every piano.",hint:"Think back to the keyboard tasks."}];
+   qs.forEach(function(q){G.question(c.el,q,function(){n++;if(n===qs.length){c.say("<div class='v'>All three right</div><p>On to the recap.</p>","good");c.done()}})})}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["sound","vibration","pitch","volume","frequency","hertz","note","melody","keyboard"],
+  html:"<ul class='check'><li>Sound is made by something vibrating.</li><li><b>Pitch</b> is how high or low a sound is. It's different from <b>volume</b> (loudness).</li><li>Faster vibration (a higher <b>frequency</b>, counted in <b>hertz</b>) gives a higher pitch.</li><li>A <b>melody</b> is notes in a row; it can go up, down or stay the same.</li><li>On a piano, low notes are on the left and high notes on the right.</li></ul><p style='margin-top:16px'>These words are all saved in the <b>Glossary</b> at the top. Next: an optional practice space, then a short test.</p>"},
+
+ /* ---------------- PRACTICE ---------------- */
+ {sec:"practice",kind:"practice",title:"Free play",
+  html:"<p>This is a sandbox: nothing is graded and you can skip it. Use it to get comfortable hearing pitch before the test.</p>",
+  task:"<ul class='g-todo'><li>Play the lowest key and the highest key, one after the other.</li><li>Find a key that's close to the pitch of your speaking voice. Hum along with it.</li><li>Make up a short melody that goes up, then comes back down.</li><li>Play the same key softly and firmly. (It's still the same pitch.)</li></ul>",
+  build:function(c){G.keyboard(c.el,{lo:36,hi:84,wide:true});c.el.appendChild(h("p",{class:"g-cap"},"On a phone, swipe the keyboard sideways to reach more keys."))}},
+
+ /* ---------------- TEST ---------------- */
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions, some by ear, so keep your sound on. You need <b>6 right</b> to pass. After each answer you'll see why it's right or wrong. You can retake it as many times as you like.</p>",
+  build:function(c){var Q,i,right;
+   function ear(){var a=55+Math.floor(Math.random()*12),g=G.pick([3,4,5,7]),b=Math.random()<.5?a+g:a-g;return{q:"Listen. Which note is higher?",playLabel:"Play the two notes",play:function(){note(a,.8);note(b,.8,.9)},choices:["The first","The second"],shuffle:false,answer:a>b?"The first":"The second",why:"The "+(a>b?"first":"second")+" note was higher."}}
+   function dir(){var k=G.pick(["Up","Down"]),s=60,m=k==="Up"?[s,s+2,s+4,s+5]:[s+7,s+5,s+4,s+2];return{q:"Listen. Which way does this melody move?",playLabel:"Play the melody",play:function(){G.playNotes(m,.38)},choices:["Up","Down","Stays the same"],shuffle:false,answer:k,why:"It moved "+k.toLowerCase()+": each note was "+(k==="Up"?"higher":"lower")+" than the one before."}}
+   var bank=[
+    {q:"Which word means how <b>high or low</b> a sound is?",choices:["Pitch","Volume","Melody"],answer:"Pitch",why:"Pitch is high or low. Volume is loud or quiet. A melody is notes in a row."},
+    {q:"A sound is very quiet. Does that make its pitch low?",choices:["No, quiet is about volume, not pitch","Yes, quiet sounds are always low"],answer:"No, quiet is about volume, not pitch",why:"Volume and pitch are separate. A quiet sound can be high or low."},
+    {q:"What does <b>hertz (Hz)</b> measure?",choices:["Vibrations per second","How loud a sound is","How many notes are in a song"],answer:"Vibrations per second",why:"Hertz counts vibrations per second, which is the frequency."},
+    {q:"Which has the <b>higher</b> pitch?",choices:["880 Hz","220 Hz"],answer:"880 Hz",why:"More vibrations per second means a higher pitch."},
+    {q:"What is a <b>melody</b>?",choices:["Notes played one after another, like a tune","How loud a song is","The speed of a vibration"],answer:"Notes played one after another, like a tune",why:"A melody is the tune: notes in a row."},
+    {q:"You play piano keys from right to left. Does the melody go up or down?",choices:["Down","Up"],answer:"Down",why:"Right is high and left is low, so moving left goes down."},
+    {q:"What makes sound?",choices:["Something vibrating","Light","Only electricity"],answer:"Something vibrating",why:"All sound starts with something vibrating."}];
+   function start(){Q=G.shuffle(bank).slice(0,5).concat([ear(),ear(),dir()]);Q=G.shuffle(Q);i=0;right=0;show()}
+   function show(){c.el.innerHTML='<div class="g-meta"><span>Question '+(i+1)+" of "+Q.length+"</span><span>"+right+" right so far</span></div>";var host=h("div",{class:"g-qh"});c.el.appendChild(host);
+    var first=true,q=Q[i],box=G.question(host,{q:q.q,choices:q.choices,answer:q.answer,why:q.why,once:true,play:q.play,playLabel:q.playLabel,shuffle:q.shuffle},function(firstTry){if(firstTry)right++;var nb=h("button",{class:"cd-button is-on",type:"button"},i<Q.length-1?"Next question →":"See my score");nb.style.marginTop="14px";nb.addEventListener("click",function(){i++;if(i<Q.length)show();else finish()});host.appendChild(nb)});
+    }
+   function finish(){var pass=right>=6;c.el.innerHTML='<div class="g-done"><div class="scorebig">'+right+"/8</div><div><h3>"+(pass?"Passed":"Not yet")+"</h3><p>"+(pass?"Nice work. Only first-try answers count, so that's a real score.":"You need 6. Have another look at the Learn steps if you like, then retake it. The questions change each time.")+'</p></div></div><div class="g-row"><button class="cd-button rt" type="button">Retake the test</button></div>';
+    $(".rt",c.el).addEventListener("click",start);if(pass){c.done();c.say("","")}}
+   start()}},
+
+ /* ---------------- APPLY ---------------- */
+ {sec:"apply",kind:"apply",title:"Real music: Twinkle Twinkle Little Star",need:true,needText:"Finish all three tasks to go on.",
+  html:"<p>Everything in this lesson shows up in real songs. “Twinkle Twinkle Little Star” is an old folk tune almost everyone knows, which makes it perfect for practice.</p>",
+  task:"",
+  build:function(c){var steps=["Listen to the first line and pick the shape that matches.","Find the <b>highest</b> word in the first line.","Listen to the second line: does it go up or down?"];var stage=0;c.todo(steps,0);
+   var a=h("div");c.el.appendChild(a);
+   function s1(){a.innerHTML='<p class="g-qq">1 · Which drawing matches the shape of the first line?</p><div class="g-row"><button class="cd-button is-on pl" type="button">▶ Play the first line</button></div><div class="g-terms opts"></div>';
+    $(".pl",a).addEventListener("click",function(){G.playNotes(TWINKLE1,.42)});
+    var opts=G.shuffle([["right",TWINKLE1],["w1",[60,62,64,65,67,69,71]],["w2",[69,69,64,64,62,62,60]]]);
+    opts.forEach(function(o){var p=h("button",{class:"panel",type:"button",style:"cursor:pointer;color:inherit;text-align:left"},contour(o[1],{w:220,h:80}));p.addEventListener("click",function(){if(o[0]==="right"){p.style.borderColor="var(--good)";c.say("<div class='v'>Yes</div><p>Two notes the same, a big jump up, a little step higher, then a step back down.</p>","good");stage=1;c.todo(steps,1);setTimeout(s2,1400)}else{p.style.borderColor="var(--hl)";c.say("<div class='v'>Not quite</div><p>Play the line again. Does it start by climbing step by step, or by repeating a note and then jumping?</p>","bad")}});$(".opts",a).appendChild(p)})}
+   function s2(){c.say("");var sel=-1;a.innerHTML='<p class="g-qq">2 · Tap each word to hear its note. Which word is sung on the <b>highest</b> note? Select it, then press <b>Check</b>.</p><div class="tiles ws"></div><div class="g-row" style="margin-top:14px"><button class="cd-button" type="button" data-p>▶ Play the line</button><button class="cd-button is-on ck" type="button">Check</button></div>';
+    WORDS1.forEach(function(w,i){var t=h("button",{class:"tile",type:"button",style:"font-size:22px"},w);t.addEventListener("click",function(){note(TWINKLE1[i],.8);sel=i;$$(".tile",a).forEach(function(x){x.classList.remove("lit")});t.classList.add("lit")});$(".ws",a).appendChild(t)});
+    $("[data-p]",a).addEventListener("click",function(){var ts=$$(".tile",a);G.playNotes(TWINKLE1,.42,function(k){ts.forEach(function(x,j){x.classList.toggle("lit",j===k)})})});
+    $(".ck",a).addEventListener("click",function(){if(sel<0){c.say("<p>Tap a word first to select it.</p>","bad");return}if(sel===4||sel===5){$$(".tile",a)[4].classList.add("good");$$(".tile",a)[5].classList.add("good");c.say("<div class='v'>Right: “lit-tle”</div><p>Both syllables of “little” are on the highest note. Then “star” steps back down.</p>","good");stage=2;c.todo(steps,2);setTimeout(s3,1700)}else c.say("<div class='v'>Not that one</div><p>Compare it with the words around it. Which one sounds the most “up”?</p>","bad")})}
+   function s3(){c.say("");a.innerHTML="";G.question(a,{q:"3 · The second line is “How I wonder what you are”. Does it go up or down?",play:function(){G.playNotes(TWINKLE2,.42)},playLabel:"Play the second line",choices:["Down","Up","Stays the same"],shuffle:false,answer:"Down",why:"It walks down, one step at a time, back to the note the song started on."},function(){stage=3;c.todo(steps,3);c.done()})}
+   if(c.isDone()){c.todo(steps,3);s1()}else s1()}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 1.1 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>explain that sound is vibration</li><li>tell high from low pitch by ear, and tell pitch apart from volume</li><li>say what frequency and hertz mean</li><li>hear whether a melody goes up, down or stays the same</li><li>find low and high notes on a piano</li></ul><p style='margin-top:16px'><b>Coming up in Lesson 1.2, The Musical Alphabet:</b> the seven letter names every note uses, and where they live on the keyboard.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

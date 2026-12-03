@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.2 — Reading the Staff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cd-course.css?v=1.1.0">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/pitch-notes-octaves/" target="_top">← Lesson 1.1</a> · Castle Danger Music Company · Level 1 Foundations · Lesson 1.2 of 34</div>
+  <h1>Reading<br>the Staff</h1>
+  <p class="lead">You know the seven letters and how octaves work. Now learn to read them on paper: the five-line staff, treble and bass clef, and the little ledger lines that reach above and below.</p>
+
+  <nav class="parts" id="parts" aria-label="Lesson parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Lesson progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <!-- ============ LEARN ============ -->
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+
+    <div class="lesson" data-l="0">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 1 of 5</div>
+          <h3>Five lines, four spaces</h3>
+          <p>Music is written on a <b>staff</b>: five lines with four spaces between them. Notes sit either <b>on a line</b> (the line runs through the middle of the note) or <b>in a space</b>.</p>
+          <p class="muted">The higher a note sits, the higher it sounds. Every move from a line to the next space up is one letter up the alphabet. Tap anywhere on the staff.</p>
+        </div>
+        <div class="panel staffbox" id="s0"></div>
+        <div class="readout"><span class="big" id="s0Big">Tap the staff</span><span class="sub" id="s0Sub">lines and spaces count from the bottom</span></div>
+        <div class="row"><button class="cd-button" id="s0Run">▶ Climb bottom to top</button></div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="1">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 2 of 5</div>
+          <h3>Treble clef</h3>
+          <p>A <b>clef</b> tells you which note is which. The <b>treble clef</b> is also called the G clef: its curl wraps around the second line, and that line is <b>G</b> (the G above middle C). Melodies, guitar, and the piano's right hand live here.</p>
+          <p class="muted">Lines, bottom to top: <b>E G B D F</b> — "Every Good Boy Does Fine." Spaces spell <b>F A C E</b>.</p>
+        </div>
+        <div class="panel staffbox" id="s1"></div>
+        <div class="readout"><span class="big" id="s1Big">Tap the staff</span><span class="sub" id="s1Sub">treble clef</span></div>
+        <div class="row">
+          <button class="cd-button" id="s1Lines">▶ Lines: E G B D F</button>
+          <button class="cd-button" id="s1Spaces">▶ Spaces: F A C E</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="2">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 3 of 5</div>
+          <h3>Bass clef</h3>
+          <p>The <b>bass clef</b> is the F clef: its two dots sit either side of the fourth line, and that line is <b>F</b> (the F below middle C). Bass, cello and the piano's left hand live here.</p>
+          <p class="muted">Lines, bottom to top: <b>G B D F A</b> — "Good Boys Do Fine Always." Spaces: <b>A C E G</b> — "All Cows Eat Grass."</p>
+        </div>
+        <div class="panel staffbox" id="s2"></div>
+        <div class="readout"><span class="big" id="s2Big">Tap the staff</span><span class="sub" id="s2Sub">bass clef</span></div>
+        <div class="row">
+          <button class="cd-button" id="s2Lines">▶ Lines: G B D F A</button>
+          <button class="cd-button" id="s2Spaces">▶ Spaces: A C E G</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="3">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 4 of 5</div>
+          <h3>Ledger lines &amp; middle C</h3>
+          <p>When a note is too high or low for the staff, we add short <b>ledger lines</b> just for that note. Stack the treble and bass staffs and you get the <b>grand staff</b>. <b>Middle C (C4)</b> sits on one ledger line right between them.</p>
+          <p class="muted">Tap a key and watch where it lands, or tap the staff and watch the key light up.</p>
+        </div>
+        <div class="panel staffbox" id="s3"></div>
+        <div class="panel"><div id="kb3"></div></div>
+        <div class="readout"><span class="big" id="s3Big">Tap a key</span><span class="sub" id="s3Sub">grand staff · C3 to G5</span></div>
+        <div class="row">
+          <button class="cd-button" id="s3Mid">▶ Middle C</button>
+          <button class="cd-button" id="s3Walk">▶ Walk the grand staff</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="4">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 5 of 5</div>
+          <h3>Landmark notes</h3>
+          <p>Good readers don't count from the bottom every time. They memorize a few <b>landmarks</b>, then step: line to the next space is one letter up, space to the next line is one more.</p>
+          <p class="muted">Pick a landmark, then step up or down from it.</p>
+        </div>
+        <div class="row" id="lmBtns"></div>
+        <div class="panel staffbox" id="s4"></div>
+        <div class="readout"><span class="big" id="s4Big">Pick a landmark</span><span class="sub" id="s4Sub"></span></div>
+        <div class="row">
+          <button class="cd-button small" data-lm="-1">↓ Step down</button>
+          <button class="cd-button small" data-lm="1">↑ Step up</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">Your notebook. Tap the grand staff to write a note, or play the keyboard and it writes for you. Then hear what you wrote.</p>
+    <div class="stack">
+      <div class="panel staffbox scroll" id="sP"></div>
+      <div class="panel"><div id="kbP"></div></div>
+      <div class="row">
+        <button class="cd-button is-on" id="pPlay">▶ Play it</button>
+        <button class="cd-button small" id="pUndo">Undo</button>
+        <button class="cd-button small" id="pClear">Clear</button>
+        <button class="cd-button small" id="pNames" aria-pressed="false">Show letters</button>
+        <button class="cd-button small" id="pScale">Write a C scale</button>
+      </div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+
+  <!-- ============ TEST ============ -->
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div>
+        <h3>12 notes · pass at 80% · speed counts</h3>
+        <p>Name treble notes, bass notes and ledger notes, call line or space, and find staff notes on the keyboard. Every answer is timed, so you can watch your reading speed improve.</p>
+        <p class="muted" style="margin:0">Miss one and a similar question comes back later.</p>
+      </div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3>
+      <div id="tArea"></div>
+      <div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end">
+        <div class="scorebig" id="tPct">0%</div>
+        <div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div>
+      </div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+
+  <!-- ============ APPLY ============ -->
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Read real music. "Ode to Joy" is Beethoven's melody from 1824: read it off the staff and play it, one note at a time.</p>
+    <div class="stack">
+      <div class="card stack">
+        <div>
+          <h3>1 · Read it in treble clef</h3>
+          <p class="muted">The red note is the one to play. Find it on the keyboard. Stuck? Hear it, or peek at the letters.</p>
+        </div>
+        <div class="panel staffbox scroll" id="rT"></div>
+        <div class="panel"><div id="kbrT"></div></div>
+        <div class="row"><button class="cd-button small" id="rTHear">▶ Hear it</button><button class="cd-button small" id="rTPeek" aria-pressed="false">Peek at letters</button><button class="cd-button small" id="rTReset">Start over</button><span class="status" id="rTStat"></span></div>
+      </div>
+      <div class="card stack">
+        <div>
+          <h3>2 · Same tune, bass clef</h3>
+          <p class="muted">One octave lower, so it moves to the bass staff. Same letters, new positions. That's the whole point of a clef.</p>
+        </div>
+        <div class="panel staffbox scroll" id="rB"></div>
+        <div class="panel"><div id="kbrB"></div></div>
+        <div class="row"><button class="cd-button small" id="rBHear">▶ Hear it</button><button class="cd-button small" id="rBPeek" aria-pressed="false">Peek at letters</button><button class="cd-button small" id="rBReset">Start over</button><span class="status" id="rBStat"></span></div>
+      </div>
+      <div class="card stack">
+        <div>
+          <h3>3 · Spell the word</h3>
+          <p class="muted">Musicians love words made only from A to G. Read the notes left to right. What do they spell?</p>
+        </div>
+        <div class="panel staffbox" id="wS"></div>
+        <div class="choices" id="wChoices" style="margin:0"></div>
+        <div class="msg" id="wMsg"><span class="v">Read the notes</span></div>
+        <div class="row"><button class="cd-button small" id="wHear">▶ Hear the notes</button><button class="cd-button is-on" id="wNext" hidden>Next word →</button><span class="status" id="wStat"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEXT ============ -->
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>You can now</h3>
+        <ul class="check">
+          <li>Tell lines from spaces and read up the staff letter by letter</li>
+          <li>Name every treble note: E G B D F and F A C E</li>
+          <li>Name every bass note: G B D F A and A C E G</li>
+          <li>Read ledger lines and find middle C on the grand staff</li>
+          <li>Read a real melody and play it on a keyboard</li>
+        </ul>
+        <p class="status" id="nextStatus" style="margin:14px 0 0"></p>
+      </div>
+      <div class="card stack">
+        <div>
+          <div class="caption">Coming up · Lesson 1.3</div>
+          <h3>The keyboard &amp; fretboard map</h3>
+          <p class="muted">You can read a note. Next, find it on any instrument. Tap a key and see every place that exact note lives on a guitar.</p>
+        </div>
+        <div class="panel"><div id="kbN"></div></div>
+        <div class="panel fb" id="fbN"></div>
+        <p class="status" id="nMsg" style="margin:0">Tap a key</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <a class="cd-button big is-on" href="/music-theory/keyboard-fretboard-map/" target="_top">Start Lesson 1.3 →</a>
+      <a class="cd-button" href="/music-theory/pitch-notes-octaves/" target="_top">← Back to Lesson 1.1</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 1.2</div>
+</div>
+
+<script>window.CD_COURSE={"key": "cd-theory-course-1-2", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "written": 0, "played": false, "play": false, "test": false, "best": 0, "bestAvg": 0, "apply": false, "odeT": false, "odeB": false, "words": 0, "next": false}};</script>
+<script src="cd-course.js?v=1.1.0"></script>
+<script>
+/* =============== LEARN =============== */
+const LESSON_NAMES=['Staff','Treble','Bass','Ledger','Landmarks'];
+function renderPills(){
+  $('#pills').innerHTML=LESSON_NAMES.map((n,i)=>`<button class="pill${i===S.lesson?' on':''}${S.lessons[i]?' done':''}" data-i="${i}">${i+1} · ${n}</button>`).join('');
+  $$('#pills .pill').forEach(p=>p.addEventListener('click',()=>goLesson(+p.dataset.i)));
+}
+function goLesson(i){
+  S.lesson=Math.max(0,Math.min(4,i));playToken++;
+  $$('.lesson').forEach(l=>l.classList.toggle('on',+l.dataset.l===S.lesson));
+  $('#lPrev').disabled=S.lesson===0;
+  $('#lNext').textContent=S.lesson===4?'Got it — finish Learn →':'Got it — next lesson →';
+  renderPills();save();requestAnimationFrame(()=>CENTERS.forEach(f=>f()));
+}
+$('#lPrev').addEventListener('click',()=>goLesson(S.lesson-1));
+$('#lNext').addEventListener('click',()=>{
+  S.lessons[S.lesson]=true;
+  if(S.lesson===4){save();renderPills();location.hash='play'}else goLesson(S.lesson+1);
+  window.scrollTo({top:$('#v-learn').offsetTop-10,behavior:'smooth'});
+});
+
+/* L1: blank staff */
+(function(){
+  const st=makeStaff($('#s0'),{clef:'none',single:true,onClick:(m)=>show(m)});
+  function show(m){tone(m);const y=yOf('treble',m);st.render([{m,cls:'cur'}]);
+    $('#s0Big').textContent=Number.isInteger(y)&&y>=0&&y<=4?'Line '+(5-y):y>0&&y<4?'Space '+Math.round(4.5-y):y<0?'Above':'Below';
+    $('#s0Sub').textContent=where('none',m)+' · higher on the page = higher sound'}
+  $('#s0Run').addEventListener('click',()=>{const seq=[];for(let dn=30;dn<=38;dn++)seq.push({m:midiOf(dn),beats:1});
+    playSeq(seq,.4,(i,s)=>{if(i<0)return;show.call(null,s.m)})});
+})();
+
+/* L2/L3: clefs */
+function clefLesson(id,clef,lineNotes,spaceNotes){
+  const st=makeStaff($('#'+id),{clef,single:true,onClick:m=>{tone(m);st.render([{m,cls:'cur',label:nm(m,false)}],{hl:null});
+    $('#'+id+'Big').textContent=nm(m);$('#'+id+'Sub').textContent=where(clef,m)}});
+  const run=(list,hl)=>{const seq=list.map(m=>({m,beats:1}));
+    playSeq(seq,.55,(i,s)=>{if(i<0)return;st.render(list.slice(0,i+1).map((m,j)=>({m,cls:j===i?'cur':'note',label:nm(m,false),x:150+j*44})),{hl});$('#'+id+'Big').textContent=list.slice(0,i+1).map(m=>nm(m,false)).join(' ');$('#'+id+'Sub').textContent=where(clef,s.m)})};
+  $('#'+id+'Lines').addEventListener('click',()=>run(lineNotes,'lines'));
+  $('#'+id+'Spaces').addEventListener('click',()=>run(spaceNotes,'spaces'));
+}
+clefLesson('s1','treble',[64,67,71,74,77],[65,69,72,76]);
+clefLesson('s2','bass',[43,47,50,53,57],[45,48,52,55]);
+
+/* L4: grand staff + keyboard */
+(function(){
+  let kb;
+  const st=makeStaff($('#s3'),{clef:'grand',single:true,width:380,onClick:m=>{if(m<48||m>79){tone(m)}else kb.press(m)}});
+  function show(m){st.render([{m,cls:'cur',label:nm(m)}]);kb.clear();kb.mark(m,'root');
+    $('#s3Big').textContent=nm(m);$('#s3Sub').textContent=where('grand',m)}
+  kb=makeKeyboard($('#kb3'),{start:48,end:79,labels:'letters',minKeyW:30,centerOn:60,onPress:m=>{show(m);kb.center(m)}});
+  $('#s3Mid').addEventListener('click',()=>{kb.press(60);kb.center(60)});
+  $('#s3Walk').addEventListener('click',()=>{const seq=[];for(let dn=dnOf(48);dn<=dnOf(79);dn++)seq.push({m:midiOf(dn),beats:1});
+    playSeq(seq,.28,(i,s)=>{if(i<0)return;show(s.m);kb.flash(s.m);kb.center(s.m)})});
+})();
+
+/* L5: landmarks */
+(function(){
+  const LM=[{m:48,t:'Bass C',d:'2nd space of the bass staff'},{m:53,t:'Bass F',d:'the F-clef line, between the two dots'},{m:60,t:'Middle C',d:'the ledger line between the staffs'},{m:67,t:'Treble G',d:'the G-clef line, inside the curl'},{m:72,t:'Treble C',d:'3rd space of the treble staff'}];
+  let cur=null,base=null;
+  const st=makeStaff($('#s4'),{clef:'grand',single:true,width:380});
+  $('#lmBtns').innerHTML=LM.map((l,i)=>`<button class="cd-button small" data-i="${i}">${l.t}</button>`).join('');
+  function draw(){const list=LM.map(l=>({m:l.m,cls:'dim',x:110+LM.indexOf(l)*0}));
+    st.render([...(base!=null&&base!==cur?[{m:base,cls:'note',x:200}]:[]),{m:cur,cls:'cur',label:nm(cur),x:base!=null&&base!==cur?270:240}]);}
+  $$('#lmBtns .cd-button').forEach(b=>b.addEventListener('click',()=>{const l=LM[+b.dataset.i];base=cur=l.m;tone(cur);draw();
+    $$('#lmBtns .cd-button').forEach(x=>x.classList.toggle('is-on',x===b));
+    $('#s4Big').textContent=nm(cur);$('#s4Sub').textContent=l.d}));
+  $$('[data-lm]').forEach(b=>b.addEventListener('click',()=>{if(cur==null)return;const n=midiOf(dnOf(cur)+(+b.dataset.lm));if(n<36||n>91)return;cur=n;tone(cur);draw();
+    const steps=dnOf(cur)-dnOf(base);$('#s4Big').textContent=nm(cur);
+    $('#s4Sub').textContent=steps===0?'back on the landmark':`${Math.abs(steps)} letter${Math.abs(steps)>1?'s':''} ${steps>0?'up':'down'} from ${nm(base)} · now ${isLine('grand',cur)?'on a line':'in a space'}`}));
+})();
+
+/* =============== PLAY =============== */
+(function(){
+  let written=[],names=false,kb;
+  const st=makeStaff($('#sP'),{clef:'grand',grow:true,width:600,step:42,S:16,labels:true,minScale:.85,onClick:m=>add(m)});
+  function draw(){st.render(written.map(m=>({m,label:names?nm(m):''})))}
+  function add(m){if(written.length>=24)written.shift();written.push(m);tone(m);if(m>=48&&m<=79){kb.flash(m)}S.written=(S.written||0)+1;draw();check();
+    const sc=$('#sP');sc.scrollLeft=sc.scrollWidth}
+  kb=makeKeyboard($('#kbP'),{start:48,end:79,labels:'letters',minKeyW:30,centerOn:62,onPress:m=>{written.push(m);if(written.length>24)written.shift();S.written=(S.written||0)+1;draw();check();const sc=$('#sP');sc.scrollLeft=sc.scrollWidth}});
+  $('#pPlay').addEventListener('click',()=>{if(!written.length)return;const list=written.slice();
+    playSeq(list.map(m=>({m,beats:1})),.4,(i,s)=>{st.render(list.map((m,j)=>({m,cls:j===i?'cur':'',label:names?nm(m):''})));if(i>=0)kb.flash(s.m)});
+    if(list.length>=8){S.played=true;check()}});
+  $('#pUndo').addEventListener('click',()=>{written.pop();draw()});
+  $('#pClear').addEventListener('click',()=>{written=[];draw()});
+  $('#pNames').addEventListener('click',e=>{names=!names;e.currentTarget.setAttribute('aria-pressed',names);draw()});
+  $('#pScale').addEventListener('click',()=>{written=[60,62,64,65,67,69,71,72];draw();playSeq(written.map(m=>({m,beats:1})),.38,(i)=>st.render(written.map((m,j)=>({m,cls:j===i?'cur':'',label:names?nm(m):''}))))});
+  function check(){
+    const a=Math.min(S.written||0,8);
+    if(!S.play&&a>=8&&S.played)S.play=true;
+    $('#playStatus').innerHTML=S.play?'<span class="ok">✓ Play complete</span> · keep writing, or head to the test':
+      `To complete: write 8 notes <span class="${a>=8?'ok':''}">(${a}/8)</span> · play back a line of 8+ notes <span class="${S.played?'ok':''}">(${S.played?'done':'not yet'})</span>`;
+    save();
+  }
+  draw();check();
+})();
+
+/* =============== TEST =============== */
+(function(){
+  const TYPES={treble:'Treble notes',bass:'Bass notes',ledger:'Ledger lines',linespace:'Line or space',find:'Staff to keyboard'};
+  let queue=[],qi=0,score=0,streak=0,extras=0,stats={},q=null,answered=false,area=null,t0=0,times=[];
+  const whites=(a,b)=>{const r=[];for(let m=a;m<=b;m++)if(!isBlack(m))r.push(m);return r};
+  function start(){
+    queue=shuffle(['treble','treble','treble','bass','bass','bass','ledger','ledger','linespace','linespace','find','find']);
+    qi=0;score=0;streak=0;extras=0;times=[];stats={};Object.keys(TYPES).forEach(t=>stats[t]={r:0,n:0});
+    $('#tStart').hidden=true;$('#tEnd').hidden=true;$('#tQ').hidden=false;ac();next();
+  }
+  function letterChoices(ans){return shuffle([ans,...shuffle(LET7.filter(x=>x!==ans)).slice(0,3)])}
+  function gen(type){
+    if(type==='treble'||type==='bass'){const m=pick(type==='treble'?whites(62,79):whites(41,60));const a=nm(m,false);
+      return{type,clef:type,m,prompt:'Name this note.',choices:letterChoices(a),answer:a,explain:`${nm(m)} — ${where(type,m)}. ${type==='treble'?'Lines E G B D F, spaces F A C E.':'Lines G B D F A, spaces A C E G.'}`}}
+    if(type==='ledger'){const o=pick([{clef:'treble',m:60},{clef:'treble',m:81},{clef:'treble',m:84},{clef:'treble',m:57},{clef:'bass',m:60},{clef:'bass',m:40},{clef:'bass',m:62}]);
+      const a=nm(o.m);const opts=shuffle([a,...shuffle(['C4','A5','C6','A3','E2','D4','B3','G5','F2'].filter(x=>x!==a)).slice(0,3)]);
+      return{type,clef:o.clef,m:o.m,prompt:'Name this ledger-line note, octave included.',choices:opts,answer:a,explain:`${a} — ${where(o.clef,o.m)} in ${o.clef} clef. Step from the nearest line: each line or space is one letter.`}}
+    if(type==='linespace'){const clef=pick(['treble','bass']);const m=pick(clef==='treble'?whites(64,77):whites(43,57));const ans=isLine(clef,m)?'Line':'Space';
+      return{type,clef,m,prompt:'Is this note on a line or in a space?',choices:['Line','Space'],answer:ans,explain:ans==='Line'?'The line runs right through the middle of the note.':'The note sits between two lines and touches both.'}}
+    const m=pick(whites(48,79));return{type,clef:'grand',m,prompt:'Play this note on the keyboard. Octave counts.',choices:[],answer:nm(m),find:true,explain:`It's ${nm(m)}, ${where('grand',m)}. Use the labeled C's as landmarks.`};
+  }
+  function next(){
+    if(qi>=queue.length)return finish();
+    q=gen(queue[qi]);answered=false;
+    $('#tCount').textContent=`Question ${qi+1} of ${queue.length} · ${TYPES[q.type]}`;
+    $('#tScore').textContent=`Score ${score} · Streak ${streak}`;
+    $('#tPrompt').textContent=q.prompt;$('#tFb').hidden=true;$('#tNext').hidden=true;
+    const A=$('#tArea');A.innerHTML='<div class="panel staffbox" id="tStaff"></div>';
+    const st=makeStaff($('#tStaff'),{clef:q.clef,single:true,width:q.clef==='grand'?380:320});st.render([{m:q.m,cls:'plain'}]);q.st=st;
+    area=null;
+    if(q.find){const d=document.createElement('div');d.className='panel';d.style.marginTop='12px';A.appendChild(d);
+      area=makeKeyboard(d,{start:48,end:79,labels:'conly',minKeyW:28,height:140,centerOn:64,onPress:m=>answerFind(m)})}
+    $('#tChoices').innerHTML=q.choices.map(c=>`<button class="cd-button">${c}</button>`).join('');
+    $$('#tChoices .cd-button').forEach(b=>b.addEventListener('click',()=>answer(b.textContent,b)));
+    t0=performance.now();
+  }
+  function grade(ok){
+    answered=true;const dt=(performance.now()-t0)/1000;times.push(dt);stats[q.type].n++;
+    if(ok){score++;streak++;stats[q.type].r++}else{streak=0;if(extras<3){queue.push(q.type);extras++}}
+    q.st.render([{m:q.m,cls:ok?'good':'bad',label:nm(q.m)}]);tone(q.m);
+    const fb=$('#tFb');fb.hidden=false;fb.className='msg '+(ok?'good':'bad');
+    fb.innerHTML=`<span class="v">${ok?pick(['Nailed it.','Right on.','Correct.','Yes!']):pick(['Not quite.','Close.','Almost.'])}</span> <span class="caption">${dt.toFixed(1)} s</span><br>${q.explain}${!ok&&extras<=3&&queue[queue.length-1]===q.type&&queue.length>qi+1?'<br><span class="caption">A similar question will come back.</span>':''}`;
+    $('#tScore').textContent=`Score ${score} · Streak ${streak}`;
+    $('#tNext').hidden=false;$('#tNext').textContent=qi+1>=queue.length?'See results →':'Next question →';$('#tNext').focus({preventScroll:true});
+  }
+  function answer(c,btn){if(answered)return;$$('#tChoices .cd-button').forEach(b=>{if(b.textContent===q.answer)b.classList.add('right');else if(b===btn)b.classList.add('wrong')});grade(c===q.answer)}
+  function answerFind(m){if(answered)return;const ok=m===q.m;area.mark(q.m,'good');if(!ok)area.mark(m,'bad');area.setLabels('octave');grade(ok)}
+  function finish(){
+    $('#tQ').hidden=true;$('#tEnd').hidden=false;
+    const total=queue.length,pct=Math.round(score/total*100),pass=pct>=80,avg=times.reduce((a,b)=>a+b,0)/Math.max(1,times.length);
+    S.best=Math.max(S.best||0,pct);S.bestAvg=S.bestAvg?Math.min(S.bestAvg,avg):avg;if(pass)S.test=true;save();
+    $('#tPct').textContent=pct+'%';$('#tPct').style.color=pass?'var(--good)':'var(--bad)';
+    const tier=avg<2.5?'Sight-reader speed':avg<4?'Solid reader':avg<7?'Getting there':'Take your time — speed comes';
+    $('#tVerdict').textContent=pass?'Passed · '+tier:'Not yet — 80% to pass';
+    $('#tDetail').textContent=`${score} of ${total} correct · ${avg.toFixed(1)} s per note · best ${S.best}%`;
+    $('#tBreak').innerHTML=Object.keys(TYPES).map(t=>`<li>${TYPES[t]} — ${stats[t].r}/${stats[t].n}${stats[t].n&&stats[t].r<stats[t].n?' <span class="caption">· review in Learn</span>':''}</li>`).join('');
+    $('#tToApply').hidden=!pass;
+  }
+  $('#tGo').addEventListener('click',start);$('#tRetry').addEventListener('click',start);
+  $('#tNext').addEventListener('click',()=>{qi++;next()});
+  $('#tToApply').addEventListener('click',()=>{location.hash='apply'});
+  if(S.test){$('#tStart').querySelector('h3').textContent=`Passed · best ${S.best}% — retake any time`}
+})();
+
+/* =============== APPLY =============== */
+(function(){
+  const ODE=[64,64,65,67,67,65,64,62,60,60,62,64,64,62,62];
+  const BEATS=[1,1,1,1,1,1,1,1,1,1,1,1,1.5,.5,2];
+  function reader(id,clef,shift,kbStart,kbEnd,flag){
+    const mel=ODE.map(m=>m+shift);let i=0,peek=false;
+    const st=makeStaff($('#'+id),{clef,grow:true,width:600,step:40,S:16,labels:true,minScale:.9});
+    const stat=$('#'+id+'Stat');
+    function draw(hiAll){st.render(mel.map((m,j)=>({m,cls:hiAll===j?'cur':j<i?'good':j===i&&hiAll==null?'cur':'',label:peek||j<i?nm(m,false):''})))}
+    function status(){stat.innerHTML=i>=mel.length?'<span class="ok">✓ Played the whole tune</span>':`Note ${i+1} of ${mel.length}`}
+    const kb=makeKeyboard($('#kb'+id),{start:kbStart,end:kbEnd,labels:'conly',minKeyW:34,height:140,centerOn:mel[0]+2,onPress:m=>{
+      if(i>=mel.length)return;
+      if(m===mel[i]){kb.mark(m,'good');setTimeout(()=>kb.mark(m,null),250);i++;draw();status();
+        if(i>=mel.length){S[flag]=true;checkApply();playSeq(mel.map((m,j)=>({m,beats:BEATS[j]})),.4,(k)=>draw(k>=0?k:null))}}
+      else{kb.mark(m,'bad');setTimeout(()=>kb.mark(m,null),350);stat.innerHTML=`That was ${nm(m)}. The red note is ${where(clef,mel[i])}.`}}});
+    $('#'+id+'Hear').addEventListener('click',()=>playSeq(mel.map((m,j)=>({m,beats:BEATS[j]})),.4,(k)=>draw(k>=0?k:null)));
+    $('#'+id+'Peek').addEventListener('click',e=>{peek=!peek;e.currentTarget.setAttribute('aria-pressed',peek);draw()});
+    $('#'+id+'Reset').addEventListener('click',()=>{i=0;draw();status()});
+    if(S[flag]){i=mel.length}
+    draw();status();
+  }
+  reader('rT','treble',0,60,72,'odeT');
+  reader('rB','bass',-12,48,60,'odeB');
+  /* spell the word */
+  const WORDS=['CAB','BAG','BED','FACE','CAGE','BADGE','DEAF','EGG','ADD','BEEF','FADE','BEAD','DAB','FED','AGE','ACE','DAD','BAD','CAFE','DEED','GAB','FAD'];
+  let word,mel,clef,done=false,round=0;
+  const st=makeStaff($('#wS'),{clef:'treble',width:380,step:46});
+  let wst=st;
+  function newWord(){
+    done=false;word=pick(WORDS.filter(w=>w!==word));clef=pick(['treble','bass']);
+    const ref=CLEF[clef].ref;
+    mel=word.split('').map(L=>{const cands=[];for(let y=-.5;y<=4.5;y+=.5){const dn=ref-2*y;if(LET7[((dn%7)+7)%7]===L)cands.push(midiOf(dn))}return pick(cands)});
+    wst=makeStaff($('#wS'),{clef,width:Math.max(340,140+mel.length*50),step:50,labels:true});
+    wst.render(mel.map(m=>({m,cls:'plain'})));
+    const same=WORDS.filter(w=>w!==word&&w.length===word.length);const opts=shuffle([word,...shuffle(same.length>=3?same:WORDS.filter(w=>w!==word)).slice(0,3)]);
+    $('#wChoices').innerHTML=opts.map(w=>`<button class="cd-button">${w}</button>`).join('');
+    $$('#wChoices .cd-button').forEach(b=>b.addEventListener('click',()=>guess(b)));
+    $('#wMsg').className='msg';$('#wMsg').innerHTML=`<span class="v">Read the notes</span><br>${clef==='treble'?'Treble':'Bass'} clef this time.`;
+    $('#wNext').hidden=true;$('#wStat').textContent=(S.words||0)>=3?'Complete ✓ · bonus words':`Word ${Math.min(3,(S.words||0)+1)} of 3`;
+  }
+  function guess(b){
+    if(done)return;
+    if(b.textContent===word){done=true;b.classList.add('right');wst.render(mel.map(m=>({m,cls:'good',label:nm(m,false)})));
+      playSeq(mel.map(m=>({m,beats:1})),.35);S.words=(S.words||0)+1;checkApply();
+      $('#wMsg').className='msg good';$('#wMsg').innerHTML=`<span class="v">${word}</span><br>${mel.map(m=>nm(m,false)+' '+where(clef,m)).join(' · ')}.`;$('#wNext').hidden=false}
+    else{b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),500);$('#wMsg').className='msg bad';$('#wMsg').innerHTML='<span class="v">Not that one</span><br>Name each note from left to right, then try again.'}
+  }
+  $('#wHear').addEventListener('click',()=>playSeq(mel.map(m=>({m,beats:1})),.45));
+  $('#wNext').addEventListener('click',newWord);
+  newWord();
+})();
+function checkApply(){if(!S.apply&&S.odeT&&S.odeB&&(S.words||0)>=3)S.apply=true;save()}
+
+/* =============== NEXT =============== */
+function renderNextStatus(){
+  const d=partsDone(),left=['learn','play','test','apply'].filter(k=>!d[k]);
+  $('#nextStatus').innerHTML=left.length?`Still to finish: ${left.map(x=>`<a href="#${x}" style="color:var(--bone)">${x}</a>`).join(' · ')}`:'<span class="ok">✓ Lesson 1.2 complete</span>';
+}
+(function(){
+  const OPEN=[64,59,55,50,45,40];
+  function fb(m){const notes=[];if(m!=null)OPEN.forEach((o,s)=>{const f=m-o;if(f>=0&&f<=12)notes.push({s,f,label:nm(m,false),root:true})});
+    $('#fbN').innerHTML=window.castleFretboard({frets:12,notes});return notes.length}
+  const kb=makeKeyboard($('#kbN'),{start:48,end:72,labels:'letters',minKeyW:30,height:130,centerOn:60,onPress:m=>{kb.clear();kb.mark(m,'root');const n=fb(m);
+    $('#nMsg').textContent=`${nm(m)} · ${n} place${n===1?'':'s'} on the first 12 frets`}});
+  fb(null);
+  $('#resetAll').addEventListener('click',()=>{const b=$('#resetAll');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Tap again to confirm';setTimeout(()=>{b.dataset.c='';b.textContent='Reset my progress'},3000);return}
+    try{localStorage.removeItem(KEY)}catch(e){}location.hash='learn';location.reload()});
+})();
+
+/* boot */
+goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>

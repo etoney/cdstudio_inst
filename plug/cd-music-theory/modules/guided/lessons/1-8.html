@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 1.8: Reading the Staff</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 1 · Foundations · Lesson 1.8</p>
+<h1>Reading the Staff</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle,LET=G.LET;
+function N(s){return{l:s.charAt(0),o:+s.slice(-1),a:s.length>2?(s.charAt(1)==="♯"?1:-1):undefined}}
+function M(n){return G.midiOf(n.l,n.o,n.a||0)}
+function nm(n){return n.l+(n.a===1?"♯":n.a===-1?"♭":"")}
+var TRE=["D4","E4","F4","G4","A4","B4","C5","D5","E5","F5","G5"].map(N),BAS=["F2","G2","A2","B2","C3","D3","E3","F3","G3","A3","B3"].map(N);
+function four(ans){return shuffle([ans].concat(shuffle(LET.filter(function(x){return x!==ans})).slice(0,3)))}
+function pc(m){return((m%12)+12)%12}
+
+G.lesson({id:"1-8",v:1,
+ terms:{
+  staff:{t:"Staff",d:"The five horizontal lines that music is written on. Notes sit on the lines or in the spaces between them.",e:"Also spelled “stave”."},
+  linespace:{t:"Lines & spaces",d:"A note can sit on a line (the line runs through it) or in a space (between two lines). The staff has 5 lines and 4 spaces."},
+  clef:{t:"Clef",d:"The symbol at the start of the staff that tells you which note is on which line."},
+  treble:{t:"Treble clef",d:"The curly clef used for higher notes: the right hand on piano, guitar, voice, violin, flute. Also called the G clef.",e:"Its curl wraps around the G line."},
+  ledger:{t:"Ledger line",d:"A short extra line above or below the staff, for notes that don't fit on the five lines.",e:"Middle C sits on one ledger line below the treble staff."},
+  bass:{t:"Bass clef",d:"The clef used for lower notes: the left hand on piano, bass guitar, cello. Also called the F clef.",e:"Its two dots surround the F line."},
+  grand:{t:"Grand staff",d:"A treble staff and a bass staff joined together, used for piano. Middle C sits between them."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Writing music down",
+  html:"<p>So far you've named notes with letters. Real sheet music shows notes as dots on lines, so anyone can read exactly which note to play, how high or low. Learning to read it takes practice, but the system is simple.</p><p><b>In this lesson you'll learn:</b></p><ul><li>the staff: five lines and four spaces</li><li>the treble clef and its notes (with memory tricks)</li><li>ledger lines and middle C</li><li>the bass clef, and the grand staff used for piano</li><li>how sharps and flats are written</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"The staff",terms:["staff","linespace"],need:true,
+  html:"<p>Music is written on a <b>staff</b>: five horizontal lines. A note is a dot placed <b>on a line</b> or <b>in a space</b> between lines.</p><p>The rule is simple: <b>higher on the staff = higher pitch</b>. Each step from a line to the next space (or space to line) is the next letter in the musical alphabet.</p>",
+  task:"Press <b>Play the climb</b> and watch each note light up as it plays. Notice how line, space, line, space each go up one letter.",
+  build:function(c){var notes=["C4","D4","E4","F4","G4","A4","B4","C5"].map(N),st=h("div");c.el.appendChild(st);var s=G.staff(st,{clef:"treble",step:40,notes:notes});
+   var b=h("button",{class:"cd-button is-on",type:"button",style:"margin-top:12px"},"▶ Play the climb");b.addEventListener("click",function(){G.playNotes(notes.map(M),.45,function(k){s.draw(notes.map(function(n,j){return{l:n.l,o:n.o,cls:j===k?"cur":"",label:j<=k||k<0?n.l:""}}));if(k<0){c.say("<div class='v'>Up the staff, up in pitch</div><p>C D E F G A B C: line, space, line, space… one letter each.</p>","good");c.done()}})});c.el.appendChild(b)}},
+
+ {sec:"learn",kind:"explain",title:"The treble clef: lines E G B D F",terms:["clef","treble"],need:true,
+  html:"<p>The five lines alone don't tell you which note is which. That's the job of the <b>clef</b>, the symbol at the start. The curly one is the <b>treble clef</b>, used for higher notes.</p><p>In treble clef, the five <b>lines</b> from bottom to top are <b>E G B D F</b>. Remember them with: <b>E</b>very <b>G</b>ood <b>B</b>oy <b>D</b>oes <b>F</b>ine.</p>",
+  task:"Press each button to see and hear each line note, from the bottom line up.",
+  build:function(c){var L=["E4","G4","B4","D5","F5"].map(N),did={},st=h("div");c.el.appendChild(st);var s=G.staff(st,{clef:"treble",single:true,w:320});var r=h("div",{class:"g-row",style:"margin-top:12px"});
+   L.forEach(function(n,i){var b=h("button",{class:"cd-button",type:"button"},["Every","Good","Boy","Does","Fine"][i]+" = "+n.l);b.addEventListener("click",function(){s.draw([{l:n.l,o:n.o,cls:"cur",label:n.l}]);note(M(n),.9);did[i]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length===5){c.say("<div class='v'>E G B D F</div><p>Every Good Boy Does Fine: the treble lines, bottom to top.</p>","good");c.done()}});r.appendChild(b)});c.el.appendChild(r)}},
+
+ {sec:"learn",kind:"explain",title:"The treble spaces: F A C E",need:true,
+  html:"<p>The four <b>spaces</b> in treble clef are even easier. From bottom to top they spell <b>F A C E</b>: “face”.</p><p>So you can read the whole treble staff from the bottom: E (line), F (space), G (line), A (space), B (line), C (space), D (line), E (space), F (line). It's just the alphabet climbing.</p>",
+  task:"Press each button to see and hear each space note.",
+  build:function(c){var L=["F4","A4","C5","E5"].map(N),did={},st=h("div");c.el.appendChild(st);var s=G.staff(st,{clef:"treble",single:true,w:320});var r=h("div",{class:"g-row",style:"margin-top:12px"});
+   L.forEach(function(n,i){var b=h("button",{class:"cd-button",type:"button"},n.l);b.addEventListener("click",function(){s.draw([{l:n.l,o:n.o,cls:"cur",label:n.l}]);note(M(n),.9);did[i]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length===4){c.say("<div class='v'>F A C E</div><p>The spaces spell FACE.</p>","good");c.done()}});r.appendChild(b)});c.el.appendChild(r)}},
+
+ {sec:"learn",kind:"try",title:"Name the treble note",need:true,needText:"Get 6 right to go on.",
+  html:"<p>Time to read. For each note, decide: is it on a line or in a space? Then use <b>Every Good Boy Does Fine</b> (lines) or <b>FACE</b> (spaces) to name it.</p>",
+  task:"Name the note on the treble staff. Get 6 right.",
+  build:function(c){var last;G.drill(c,{need:6,autoplay:false,make:function(){var n;do{n=pick(TRE.slice(1,10))}while(last&&n.l+n.o===last);last=n.l+n.o;var line=["E4","G4","B4","D5","F5"].indexOf(n.l+n.o)>=0;
+   return{q:"What's this note?",visual:function(el){G.staff(el,{clef:"treble",single:true,w:300,notes:[n]})},play:function(){note(M(n),.9)},playLabel:"Hear it",choices:four(n.l),answer:n.l,why:"It's "+(line?"on a line: Every Good Boy Does Fine":"in a space: F A C E")+", so it's "+n.l+".",hint:"Is the line going through the note (a line note) or is it between lines (a space note)? Count from the bottom."}}})}},
+
+ {sec:"learn",kind:"explain",title:"Ledger lines and middle C",terms:["ledger"],need:true,needText:"Tap middle C on the keyboard to go on.",
+  html:"<p>Some notes are too high or low for the five lines. For those we add short extra lines just for that note, called <b>ledger lines</b>.</p><p>The most important one: <b>middle C</b> (C4) sits on one ledger line just <b>below</b> the treble staff. Just above it, D4 hangs below the bottom line.</p>",
+  task:"Here's middle C on the staff. Tap <b>middle C</b> on the keyboard to match it.",
+  build:function(c){var st=h("div");c.el.appendChild(st);G.staff(st,{clef:"treble",step:60,notes:[{l:"C",o:4,cls:"cur",label:"C4"},{l:"D",o:4,label:"D4"},{l:"A",o:5,label:"A5"}]});
+   var kb=G.keyboard(c.el,{lo:48,hi:72,onKey:function(m){if(m===60){kb.mark(m,"mk-good");c.say("<div class='v'>Middle C</div><p>On the staff: one ledger line below the treble staff. On the keyboard: the C in the middle.</p>","good");c.done()}else{kb.mark(m,"mk-bad",400);c.say("<p>Middle C is the C just left of the two black keys near the middle (it's the 8th white key here).</p>","bad")}}})}},
+
+ {sec:"learn",kind:"explain",title:"The bass clef",terms:["bass"],need:true,
+  html:"<p>Low notes use the <b>bass clef</b>. It looks like a backward C with two dots. The same five lines now mean different notes:</p><ul><li><b>Lines</b>, bottom to top: <b>G B D F A</b>, “<b>G</b>ood <b>B</b>oys <b>D</b>o <b>F</b>ine <b>A</b>lways”.</li><li><b>Spaces</b>, bottom to top: <b>A C E G</b>, “<b>A</b>ll <b>C</b>ows <b>E</b>at <b>G</b>rass”.</li></ul><p>The two dots of the clef sit on either side of the <b>F</b> line.</p>",
+  task:"Play every line and space note in the bass clef with the buttons.",
+  build:function(c){var L=["G2","B2","D3","F3","A3","A2","C3","E3","G3"].map(N),did={},st=h("div");c.el.appendChild(st);var s=G.staff(st,{clef:"bass",single:true,w:320});var r1=h("div",{class:"g-row",style:"margin-top:12px"}),r2=h("div",{class:"g-row",style:"margin-top:8px"});r1.appendChild(h("span",{class:"g-cap"},"Lines:"));r2.appendChild(h("span",{class:"g-cap"},"Spaces:"));
+   L.forEach(function(n,i){var b=h("button",{class:"cd-button small",type:"button"},n.l);b.addEventListener("click",function(){s.draw([{l:n.l,o:n.o,cls:"cur",label:n.l}]);note(M(n),1);did[i]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length===9){c.say("<div class='v'>Bass clef learned</div><p>Lines G B D F A, spaces A C E G.</p>","good");c.done()}});(i<5?r1:r2).appendChild(b)});c.el.appendChild(r1);c.el.appendChild(r2)}},
+
+ {sec:"learn",kind:"try",title:"Name the bass note",need:true,needText:"Get 5 right to go on.",
+  html:"<p>Same idea, different clef. Lines: <b>Good Boys Do Fine Always</b>. Spaces: <b>All Cows Eat Grass</b>.</p>",
+  task:"Name the note on the bass staff. Get 5 right.",
+  build:function(c){var last;G.drill(c,{need:5,autoplay:false,make:function(){var n;do{n=pick(BAS.slice(1,10))}while(last&&n.l+n.o===last);last=n.l+n.o;var line=["G2","B2","D3","F3","A3"].indexOf(n.l+n.o)>=0;
+   return{q:"What's this note? (bass clef)",visual:function(el){G.staff(el,{clef:"bass",single:true,w:300,notes:[n]})},play:function(){note(M(n),1)},playLabel:"Hear it",choices:four(n.l),answer:n.l,why:"It's "+(line?"on a line: Good Boys Do Fine Always":"in a space: All Cows Eat Grass")+", so "+n.l+".",hint:"Bass clef is different from treble! Lines: G B D F A. Spaces: A C E G."}}})}},
+
+ {sec:"learn",kind:"try",title:"The grand staff",terms:["grand"],need:true,needText:"Get 5 right to go on.",
+  html:"<p>Piano music uses both clefs at once, joined into the <b>grand staff</b>: treble on top (usually the right hand), bass below (left hand). Middle C sits on a ledger line right between them.</p>",
+  task:"Read the note on the grand staff, then tap that exact key on the keyboard (right octave!). Get 5 right.",
+  build:function(c){var need=5,score=c.isDone()?5:0,cur,last;var st=h("div");c.el.appendChild(st);var s=G.staff(st,{clef:"grand",single:true,w:320});var stats=h("div",{class:"g-stats"},'<div class="g-stat"><b class="sc">'+score+'</b><small>right of 5</small></div>');
+   var pool=["C3","E3","G3","B3","C4","D4","F4","A4","C5","E5"].map(N);
+   var kb=G.keyboard(c.el,{lo:48,hi:76,onKey:function(m){if(m===M(cur)){kb.mark(m,"mk-good",600);score++;$(".sc",stats).textContent=Math.min(score,need);if(score>=need){c.say("<div class='v'>Reading the grand staff</div><p>Treble on top, bass below, middle C between.</p>","good");c.done()}else{c.say("<p>Yes, "+cur.l+cur.o+".</p>","good");setTimeout(next,600)}}
+    else{kb.mark(m,"mk-bad",400);c.say("<p>That's "+G.NAMES[pc(m)]+(Math.floor(m/12)-1)+". The note is "+(dnHigher(cur)?"in the treble (top) staff":"in the bass (bottom) staff")+"; name it with that clef's memory trick, then find it near middle C.</p>","bad")}}});
+   function dnHigher(n){return G.dnOf(n.l,n.o)>=28}
+   c.el.appendChild(stats);function next(){do{cur=pick(pool)}while(cur===last);last=cur;s.draw([{l:cur.l,o:cur.o,cls:"cur"}])}next()}},
+
+ {sec:"learn",kind:"explain",title:"Sharps and flats on the staff",need:true,needText:"Find both notes to go on.",
+  html:"<p>On the staff, a sharp ♯ or flat ♭ is written just <b>before</b> the note, on the same line or space. The note's position gives the letter; the sign changes it by a half step.</p><p>One rule to know: an accidental lasts until the end of the measure (you'll learn about measures in Lesson 1.10).</p>",
+  task:"",
+  build:function(c){var T=[{l:"F",o:4,a:1},{l:"B",o:4,a:-1}],i=0,steps=["Tap the key for the first note (F♯4).","Tap the key for the second note (B♭4)."];c.todo(steps,0);var st=h("div");c.el.appendChild(st);G.staff(st,{clef:"treble",step:80,notes:[{l:"F",o:4,a:1,label:"F♯"},{l:"B",o:4,a:-1,label:"B♭"}]});
+   var kb=G.keyboard(c.el,{lo:60,hi:72,onKey:function(m){if(i>=2)return;if(m===M(T[i])){kb.mark(m,"mk-good",600);i++;c.todo(steps,i);if(i===2){c.say("<div class='v'>Both found</div><p>Read the letter from the staff, then apply the sign.</p>","good");c.done()}}else{kb.mark(m,"mk-bad",400);c.say("<p>Find the plain letter first, then go one key "+(T[i].a===1?"right (sharp)":"left (flat)")+".</p>","bad")}}});if(c.isDone())c.todo(steps,2)}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"The treble clef lines, bottom to top, are…",choices:["E G B D F","F A C E","G B D F A"],answer:"E G B D F",why:"Every Good Boy Does Fine.",hint:"Every Good Boy…"},
+   {q:"Where is middle C written in treble clef?",choices:["On a ledger line below the staff","On the bottom line","In the top space"],answer:"On a ledger line below the staff",why:"One ledger line below the treble staff.",hint:"It needs an extra short line."},
+   {q:"The bass clef spaces are…",choices:["A C E G","F A C E","E G B D"],answer:"A C E G",why:"All Cows Eat Grass.",hint:"Think about cows."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["staff","linespace","clef","treble","ledger","bass","grand"],
+  html:"<ul class='check'><li>Higher on the staff = higher pitch; each line/space step is the next letter.</li><li>Treble lines <b>E G B D F</b> (Every Good Boy Does Fine), spaces <b>F A C E</b>.</li><li>Bass lines <b>G B D F A</b> (Good Boys Do Fine Always), spaces <b>A C E G</b> (All Cows Eat Grass).</li><li>Middle C sits on a ledger line between the two staffs.</li><li>Sharps and flats are written just before the note.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"See it on the staff",
+  html:"<p>Tap any key and watch where it appears on the grand staff.</p>",
+  task:"<ul class='g-todo'><li>Play middle C, then walk up the white keys and watch the notes climb.</li><li>Find the note on the top line of the treble staff.</li><li>Play a black key and see how its sharp is written.</li></ul>",
+  build:function(c){var st=h("div");c.el.appendChild(st);var s=G.staff(st,{clef:"grand",single:true,w:320});var rd=h("div",{class:"readout"},'<span class="big">—</span>');
+   var SHN=["C","C","D","D","E","F","F","G","G","A","A","B"];G.keyboard(c.el,{lo:43,hi:81,wide:true,onKey:function(m){var p=pc(m),o=Math.floor(m/12)-1,bl=G.isBlack(m);s.draw([{l:SHN[p],o:o,a:bl?1:undefined,cls:"cur"}]);$(".big",rd).textContent=G.NAMES[p]+o}});c.el.appendChild(rd)}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions on reading notes. You need <b>6 right</b>.</p>",
+  build:function(c){function tre(){var n=pick(TRE.slice(1,10));return{q:"Treble clef: what's this note?",visual:function(el){G.staff(el,{clef:"treble",single:true,w:300,notes:[n]})},choices:four(n.l),answer:n.l,why:"It's "+n.l+"."}}
+   function bas(){var n=pick(BAS.slice(1,10));return{q:"Bass clef: what's this note?",visual:function(el){G.staff(el,{clef:"bass",single:true,w:300,notes:[n]})},choices:four(n.l),answer:n.l,why:"It's "+n.l+"."}}
+   G.test(c,{n:8,pass:6,gen:[tre,tre,tre,bas,bas],bank:[
+    {q:"How many lines does a staff have?",choices:["5","4","6"],answer:"5",why:"Five lines, four spaces."},
+    {q:"The treble clef spaces spell…",choices:["FACE","ACEG","EGBDF"],answer:"FACE",why:"F A C E, bottom to top."},
+    {q:"A ledger line is…",choices:["a short extra line above or below the staff","the line the clef sits on","the bottom line"],answer:"a short extra line above or below the staff",why:"For notes beyond the five lines."},
+    {q:"Which hand usually plays the bass staff on piano?",choices:["Left","Right"],answer:"Left",why:"Bass staff: left hand, low notes."},
+    {q:"Where is a sharp sign written?",choices:["Just before the note","Just after the note","Above the staff"],answer:"Just before the note",why:"On the same line or space, before the note."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: read Ode to Joy",need:true,needText:"Play the whole phrase to go on.",
+  html:"<p>Here's the first phrase of Beethoven's “Ode to Joy” written on the treble staff, with no letter names. Read each note and play it on the keyboard. The note to play next is red.</p>",
+  task:"Read the red note, then tap that key. Use Every Good Boy Does Fine and FACE. All the notes are between middle C and G4.",
+  build:function(c){var T=["E4","E4","F4","G4","G4","F4","E4","D4","C4","C4","D4","E4","E4","D4","D4"].map(N),i=0;var st1=h("div"),st2=h("div",{style:"margin-top:8px"});c.el.appendChild(st1);c.el.appendChild(st2);var s1=G.staff(st1,{clef:"treble",step:34,minY:-1.5,maxY:6.5}),s2=G.staff(st2,{clef:"treble",step:34,minY:-1.5,maxY:6.5});
+   function draw(){function part(a,b){return T.slice(a,b).map(function(n,j){var k=a+j;return{l:n.l,o:n.o,cls:k<i?"good":k===i?"cur":""}})}s1.draw(part(0,8));s2.draw(part(8,15))}draw();
+   var kb=G.keyboard(c.el,{lo:55,hi:72,onKey:function(m){if(i>=T.length)return;if(m===M(T[i])){i++;draw();c.say("");if(i===T.length){c.say("<div class='v'>You read Ode to Joy</div><p>Fifteen notes straight off the staff. That's real sight-reading.</p>","good");c.done();G.playNotes(T.map(M),.36)}}
+    else{kb.mark(m,"mk-bad",400);var n=T[i];c.say("<p>Not that one. The red note is "+(["E4","G4","B4","D5","F5"].indexOf(n.l+n.o)>=0?"on a line":n.l+n.o==="C4"?"on the ledger line below the staff (middle C)":n.l+n.o==="D4"?"just below the bottom line":"in a space")+".</p>","bad")}}})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 1.8 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>read notes on the treble staff</li><li>read notes on the bass staff</li><li>find middle C on the staff and the keyboard</li><li>read sharps and flats on the staff</li><li>play a melody straight from sheet music</li></ul><p style='margin-top:16px'><b>Coming up in Lesson 1.9, Beat &amp; Tempo:</b> pitch is only half of music. Next comes time.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.7 — Scale Technique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cd-music-theory/courses/cd-course.css">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/pentatonic-blues-scales/" target="_top">← Lesson 2.6</a> · Castle Danger Music Company · Level 2 Intervals, Scales & Keys · Lesson 2.7 of 34</div>
+  <h1>Scale<br>Technique</h1>
+  <p class="lead">Knowing a scale and playing it well are two different things. This lesson turns the scales you've learned into clean, even, fast playing: good fingering, steady picking, smart tempo work and sequences that sound like music.</p>
+  <nav class="parts" id="parts" aria-label="Lesson parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Lesson progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+    <div class="lesson" data-l="0"><div class="card stack">
+      <div><div class="caption">Lesson 1 of 5</div><h3>One finger per fret</h3><p>Park your hand in a <b>position</b>: four frets, one finger each. Here G major sits in 2nd position, frets 2 to 5. Fret 2 = finger 1, fret 3 = finger 2, fret 4 = finger 3, fret 5 = finger 4. Your hand never moves.</p></div>
+<div class="panel fb" id="fb0"></div>
+<div class="row"><button class="cd-button is-on" id="l0Go">▶ Up &amp; down</button></div>
+<div class="readout"><span class="big" id="l0Big">G major</span><span class="sub" id="l0Sub">numbers are fingers</span></div>
+    </div></div>
+    <div class="lesson" data-l="1"><div class="card stack">
+      <div><div class="caption">Lesson 2 of 5</div><h3>Alternate picking</h3><p>Pick <b>down, up, down, up</b>, strictly alternating, even when you change strings. Downstrokes land on the beat, upstrokes on the "and". It halves the work of your picking hand and keeps the rhythm even.</p></div>
+<div class="pick" id="pk1"></div>
+<div class="row"><button class="cd-button is-on" id="l1Go">▶ Play with click</button></div>
+<div class="readout"><span class="big" id="l1Big">↓ ↑ ↓ ↑</span><span class="sub" id="l1Sub">down on the beat · up on the and</span></div>
+    </div></div>
+    <div class="lesson" data-l="2"><div class="card stack">
+      <div><div class="caption">Lesson 3 of 5</div><h3>The tempo ladder</h3><p>Speed comes from playing slowly <b>without mistakes</b>. Start where it's easy. Play it clean three times, then go up 4 to 8 BPM. Sloppy? Step back down a rung. Hear the same scale climb the ladder.</p></div>
+<div class="row" id="l2Btns"></div>
+<div class="readout"><span class="big" id="l2Big">60 BPM</span><span class="sub" id="l2Sub">eighth notes with a click</span></div>
+    </div></div>
+    <div class="lesson" data-l="3"><div class="card stack">
+      <div><div class="caption">Lesson 4 of 5</div><h3>Sequences</h3><p>Running a scale straight up gets boring. <b>Sequences</b> repeat a small pattern on each note: groups of 3 (1 2 3 · 2 3 4 …), groups of 4, or <b>thirds</b> (1 3 · 2 4 · 3 5 …). They build control and they sound like real melodies.</p></div>
+<div class="panel fb" id="fb3"></div>
+<div class="row"><button class="cd-button is-on" id="l3s3">▶ Groups of 3</button><button class="cd-button" id="l3s4">▶ Groups of 4</button><button class="cd-button" id="l3t">▶ Thirds</button></div>
+<div class="readout"><span class="big" id="l3Big">—</span><span class="sub" id="l3Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="4"><div class="card stack">
+      <div><div class="caption">Lesson 5 of 5</div><h3>A practice routine</h3><p>Five focused minutes a day beats an hour once a week. A simple routine: <b>warm up</b> with 1-2-3-4 on each string, play the <b>scale</b>, a <b>sequence</b>, climb the <b>ladder</b>, then <b>improvise</b>. Hear the warm-up.</p></div>
+<div class="panel fb" id="fb4"></div>
+<div class="row"><button class="cd-button is-on" id="l4Go">▶ 1-2-3-4 warm-up</button></div>
+<div class="readout"><span class="big" id="l4Big">Warm-up</span><span class="sub" id="l4Sub">one finger per fret, every string</span></div>
+    </div></div>
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">Build your own drill: pick a scale, a pattern and a tempo, then loop it with the click.</p>
+    <div class="stack">
+<div class="row"><select class="cd-select" id="pSc"><option value="G">G major (2nd pos.)</option><option value="Am">A minor pent</option><option value="Ab">A blues</option></select><select class="cd-select" id="pPat"><option value="up">Straight up &amp; down</option><option value="g3">Groups of 3</option><option value="g4">Groups of 4</option><option value="t3">Thirds</option></select></div>
+<div class="row"><input type="range" id="pBpm" min="50" max="160" step="4" value="72" style="flex:1;min-width:160px;accent-color:var(--rust)"><span class="status" id="pBpmT">72 BPM</span></div>
+<div class="panel fb" id="fbP"></div>
+<div class="row"><button class="cd-button is-on" id="pGo">▶ Loop it</button><button class="cd-button small" id="pStop">■ Stop</button></div>
+<div class="readout"><span class="big" id="pBig">—</span><span class="sub" id="pSub"></span></div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div><h3>12 questions · pass at 80%</h3><p>Fingering, picking direction, sequences, the tempo ladder, and patterns by ear.</p><p class="muted" style="margin:0">Miss one and a similar question comes back later.</p></div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3><div id="tArea"></div><div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end"><div class="scorebig" id="tPct">0%</div><div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div></div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Climb a real ladder, then run a full practice session.</p>
+    <div class="stack">
+<div class="card stack"><div><h3>1 · Climb the ladder</h3><p class="muted">The scale plays in eighth notes. Tap the pad on every note, like a pick stroke. Hit 13 of 16 in time to clear a rung. Clear 70, 85 and 100 BPM.</p></div>
+<div class="row" id="lRungs"></div>
+<button class="tap" id="lPad">TAP</button>
+<div class="row"><button class="cd-button is-on" id="lGo">▶ Start rung</button><span class="status" id="lStat"></span></div>
+<div class="msg" id="lMsg"><span class="v">Pick a rung and press start</span></div></div>
+<div class="card stack"><div><h3>2 · Five-minute session</h3><p class="muted">Guitar in hand. The timer walks you through the routine, one minute per block, with a click. Finish all five blocks.</p></div>
+<div class="session" id="sBlocks"></div>
+<div class="row"><button class="cd-button is-on" id="sGo">▶ Start session</button><button class="cd-button small" id="sStop">■ Stop</button><span class="status" id="sStat"></span></div>
+<div class="readout"><span class="big" id="sBig">5:00</span><span class="sub" id="sSub"></span></div></div>
+<div class="status" id="aStat"></div>
+    </div>
+  </section>
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card"><h3>You can now</h3><ul class="check"><li>Play a scale in position, one finger per fret</li><li>Alternate pick down-up through any line</li><li>Use a tempo ladder to build speed cleanly</li><li>Play scales in groups of 3, 4 and in thirds</li><li>Run a five-minute daily practice routine</li></ul><p class="status" id="nextStatus" style="margin:14px 0 0"></p></div>
+      <div class="card stack">
+<div><div class="caption">Level 2 complete · Coming up · Level 3</div><h3>Chords &amp; harmony</h3><p class="muted">Stack every other note of a scale and you get a chord. Level 3 starts with triads: major, minor, diminished and augmented.</p></div>
+<div class="row"><button class="cd-button is-on" id="nGo">▶ Hear the four triads</button></div><p class="status" id="nMsg" style="margin:0"></p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <button class="cd-button big" disabled>Lesson 3.1 · coming soon</button>
+      <a class="cd-button" href="/music-theory/" target="_top">All lessons</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 2.7</div>
+</div>
+<script>window.CD_COURSE={"key": "cd-theory-course-2-7", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "play": false, "test": false, "best": 0, "apply": false, "next": false, "x": {}}};</script>
+<script src="../../cd-music-theory/courses/cd-course.js"></script>
+<script src="cd-level.js?v=1.0.0"></script>
+<script>
+cdLessons(['One finger per fret','Alternate picking','Tempo ladder','Sequences','Practice routine']);
+document.head.insertAdjacentHTML('beforeend',`<style>
+.pick{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.pick div{border:2px solid var(--rust);padding:12px 0;text-align:center;font:400 28px/1 var(--font-head);background:var(--bg)}
+.pick div small{display:block;font:400 11px/1.6 var(--font-body);color:var(--muted)}
+.pick div.on{background:var(--rust);color:#000}.pick div.on small{color:#000}
+.tap{width:100%;height:110px;font:400 36px/1 var(--font-head);background:var(--panel);color:var(--bone);border:2px solid var(--rust);box-shadow:6px 6px 0 0 var(--rust);cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.tap.hit{background:var(--good);color:#000}.tap.miss{background:var(--bad);color:#000}
+.session{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.session div{min-width:0;overflow:hidden;border:2px solid var(--rust);padding:8px 2px;text-align:center;font:400 11px/1.3 var(--font-body);letter-spacing:0;text-transform:uppercase;background:var(--bg)}
+.session div.on{background:var(--rust);color:#000}.session div.done{background:var(--good);border-color:var(--good);color:#000}
+</style>`);
+/* position scales: notes sorted low to high within a 4-fret window (+ finger numbers) */
+function posScale(rootPc,ivs,lo,span){const out=[];for(let s=5;s>=0;s--)for(let f=lo;f<=lo+(span||3);f++){const m=OPEN[s]+f;if(ivs.includes(((m-rootPc)%12+12)%12))out.push({s,f,m,fin:f-lo+1,root:((m-rootPc)%12+12)%12===0})}
+  /* one note per pitch, prefer lower string's position */
+  const seen=new Set();return out.sort((a,b)=>a.m-b.m||b.s-a.s).filter(n=>!seen.has(n.m)&&seen.add(n.m))}
+const SCALES={G:{name:'G major',notes:posScale(7,[0,2,4,5,7,9,11],2)},Am:{name:'A minor pent',notes:posScale(9,[0,3,5,7,10],5)},Ab:{name:'A blues',notes:posScale(9,[0,3,5,6,7,10],5)}};
+function pattern(n,type){const L=n.length,ix=[];
+  if(type==='up'){for(let i=0;i<L;i++)ix.push(i);for(let i=L-2;i>=0;i--)ix.push(i)}
+  else if(type==='g3'||type==='g4'){const g=type==='g3'?3:4;for(let i=0;i+g<=L;i++)for(let k=0;k<g;k++)ix.push(i+k)}
+  else for(let i=0;i+2<L;i++)ix.push(i,i+2);
+  return ix.map(i=>n[i])}
+const PATNAME={up:'straight',g3:'groups of 3',g4:'groups of 4',t3:'thirds'};
+const fbTone=m=>tone(m,.5,0,.3);
+function fbFocus(h){const svg=h.querySelector('svg');if(!svg||!h.dataset.fret)return;const w=svg.getBoundingClientRect().width;if(w<=h.clientWidth+2)return;h.scrollLeft=Math.max(0,fretX(+h.dataset.fret,+h.dataset.n)/960*w-44)}
+const fbIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)fbFocus(e.target)}));
+function focusAt(id,fret,N){const h=$('#'+id);h.dataset.fret=fret;h.dataset.n=N;fbIO.observe(h);fbFocus(h)}
+function fbShow(fb,notes,hi,lab){fb.render(notes.map(n=>({s:n.s,f:n.f,root:n.root,label:lab?lab(n):n.fin,dim:hi!=null&&n!==hi})))}
+/* eighth notes with click; returns stop fn. loop=true repeats */
+let runTok=0;
+function runSeq(seq,bpm,onStep,loop,onEnd){const my=++runTok;playToken++;const c=ac();if(!c)return()=>{};const e=60/bpm/2;let i=0;
+  function tick(){if(my!==runTok)return;if(i>=seq.length){if(loop)i=0;else{onStep&&onStep(-1);onEnd&&onEnd();return}}
+    if(i%2===0)click(0,i%8===0);tone(seq[i].m,e*.95,0,.3);onStep&&onStep(i);i++;setTimeout(tick,e*1000)}
+  tick();return()=>{if(my===runTok)runTok++}}
+const stopAll=()=>{runTok++;playToken++};
+window.addEventListener('hashchange',stopAll);document.addEventListener('click',e=>{if(e.target.closest('.pill'))stopAll()});
+
+/* L1 */
+(function(){const n=SCALES.G.notes;const fb=makeFretboard($('#fb0'),{frets:12,onTap(s,f,m){fbTone(m);const q=n.find(x=>x.s===s&&x.f===f);if(q){$('#l0Big').textContent=sharpName(m);$('#l0Sub').textContent=`fret ${f} → finger ${q.fin}`}}});fbShow(fb,n);focusAt('fb0',2,12);
+  $('#l0Go').addEventListener('click',()=>{const seq=pattern(n,'up');runSeq(seq,96,i=>{if(i<0){fbShow(fb,n);return}fbShow(fb,n,seq[i]);$('#l0Big').textContent=sharpName(seq[i].m);$('#l0Sub').textContent=`finger ${seq[i].fin}`})});
+})();
+/* L2 */
+(function(){const seq=SCALES.G.notes.slice(0,8);$('#pk1').innerHTML=seq.map((n,i)=>`<div>${i%2?'↑':'↓'}<small>${i%2?'and':Math.floor(i/2)+1}</small></div>`).join('');
+  $('#l1Go').addEventListener('click',()=>runSeq(seq,80,i=>{[...$('#pk1').children].forEach((d,j)=>d.classList.toggle('on',j===i));if(i>=0){$('#l1Big').textContent=i%2?'↑ up':'↓ down';$('#l1Sub').textContent=`${sharpName(seq[i].m)} · ${i%2?'the and':'beat '+(Math.floor(i/2)+1)}`}}));
+})();
+/* L3 */
+(function(){const T=[60,72,84,96,108,120];$('#l2Btns').innerHTML=T.map(t=>`<button class="cd-button small">${t}</button>`).join('');const seq=pattern(SCALES.G.notes.slice(0,8),'up');
+  $$('#l2Btns .cd-button').forEach((b,j)=>b.addEventListener('click',()=>{$$('#l2Btns .cd-button').forEach(x=>x.classList.toggle('is-on',x===b));$('#l2Big').textContent=T[j]+' BPM';$('#l2Sub').textContent=j?`rung ${j+1}: earned after 3 clean runs at ${T[j-1]}`:'rung 1: easy and clean';runSeq(seq,T[j])}));
+})();
+/* L4 */
+(function(){const n=SCALES.G.notes.slice(0,9);const fb=makeFretboard($('#fb3'),{frets:12,onTap(s,f,m){fbTone(m)}});fbShow(fb,n);focusAt('fb3',2,12);
+  const deg=n=>SCALES.G.notes.indexOf(n)%7+1;
+  [['l3s3','g3'],['l3s4','g4'],['l3t','t3']].forEach(([id,t])=>$('#'+id).addEventListener('click',()=>{$$('#l3s3,#l3s4,#l3t').forEach(x=>x.classList.toggle('is-on',x.id===id));const seq=pattern(n,t);const g=t==='g3'?3:t==='g4'?4:2;
+    $('#l3Big').textContent=PATNAME[t];runSeq(seq,100,i=>{if(i<0){fbShow(fb,n);return}fbShow(fb,n,seq[i],deg);const st=i-i%g;$('#l3Sub').textContent=seq.slice(st,st+g).map(deg).join(' ')})}));
+})();
+/* L5 */
+(function(){const seq=[];for(let s=5;s>=0;s--)for(let f=5;f<=8;f++)seq.push({s,f,m:OPEN[s]+f,fin:f-4});const fb=makeFretboard($('#fb4'),{frets:12,onTap(s,f,m){fbTone(m)}});
+  const draw=hi=>fb.render((hi?[hi]:seq.filter(n=>n.s===5)).map(n=>({s:n.s,f:n.f,root:false,label:n.fin})));draw();focusAt('fb4',5,12);
+  $('#l4Go').addEventListener('click',()=>runSeq(seq,88,i=>{if(i<0){draw();return}draw(seq[i]);$('#l4Sub').textContent=`string ${6-seq[i].s} · finger ${seq[i].fin}`}));
+})();
+
+/* PLAY */
+(function(){let stop=null,seq=[];const fb=makeFretboard($('#fbP'),{frets:12,onTap(s,f,m){fbTone(m)}});
+  const cur=()=>SCALES[$('#pSc').value],bpm=()=>+$('#pBpm').value;
+  function set(){const sc=cur();seq=pattern(sc.notes,$('#pPat').value);fbShow(fb,sc.notes);focusAt('fbP',sc.notes[0].f,12);$('#pBig').textContent=sc.name;$('#pSub').textContent=`${PATNAME[$('#pPat').value]} · ${seq.length} notes`;if(stop)go()}
+  function go(){const sc=cur(),x=X();x.pp=x.pp||{};x.pp[$('#pPat').value]=1;x.pb=Math.max(x.pb||0,bpm());check();
+    stop=runSeq(seq,bpm(),i=>{if(i>=0)fbShow(fb,sc.notes,seq[i])},true)}
+  $('#pSc').addEventListener('change',set);$('#pPat').addEventListener('change',set);
+  $('#pBpm').addEventListener('input',()=>{$('#pBpmT').textContent=bpm()+' BPM'});$('#pBpm').addEventListener('change',()=>{if(stop)go()});
+  $('#pGo').addEventListener('click',go);$('#pStop').addEventListener('click',()=>{stopAll();stop=null;fbShow(fb,cur().notes)});
+  function check(){const n=Object.keys(X().pp||{}).length,b=X().pb||0;playStatus([['loop 3 patterns',n>=3,`${Math.min(n,3)}/3`],['loop at 100+ BPM',b>=100,b?`top ${b}`:'']])}
+  set();check();
+})();
+
+/* TEST */
+cdTest({timed:true,
+  types:{finger:'Fingering',pick:'Picking',seq:'Sequences',ladder:'Tempo ladder',ear:'By ear'},
+  queue:['finger','finger','finger','pick','pick','seq','seq','seq','ladder','ladder','ear','ear'],
+  gen(type){
+    if(type==='finger'){const lo=rand(1,9),f=lo+rand(0,3),a=String(f-lo+1);
+      return{prompt:`Your hand is in position at fret ${lo}, one finger per fret. Which finger plays fret ${f}?`,choices:['1','2','3','4'],answer:a,explain:`Fret ${lo} = finger 1, so fret ${f} = finger ${a}.`}}
+    if(type==='pick'){const k=rand(3,8),a=k%2?'Down ↓':'Up ↑';
+      return{prompt:`Strict alternate picking, starting with a downstroke. Which stroke plays note ${k}?`,choices:['Down ↓','Up ↑'],answer:a,explain:'Odd notes are down, even notes are up: down on the beat, up on the "and".'}}
+    if(type==='seq'){const sc=spell(pick(['C','G','D','F','A']),MAJ).map(n=>n.name);const t=pick(['g3','g4','t3']);const ix=pattern([0,1,2,3,4,5,6,7],t).slice(0,t==='g4'?8:t==='g3'?7:5);const shown=ix.slice(0,-1).map(i=>sc[i%7]),a=sc[ix[ix.length-1]%7];
+      const opts=shuffle([...new Set([a,...shuffle(sc.slice(0,7).filter(x=>x!==a)).slice(0,3)])]);
+      return{prompt:`${PATNAME[t][0].toUpperCase()+PATNAME[t].slice(1)}: ${shown.join(' ')} … what's next?`,choices:opts,answer:a,explain:`${PATNAME[t]}: ${ix.map(i=>sc[i%7]).join(' ')}.`}}
+    if(type==='ladder'){const clean=Math.random()<.5,b=pick([64,72,80,88]),a=clean?`${b+6} BPM`:`${b-6} BPM`;
+      return{prompt:clean?`You played the scale clean 3 times in a row at ${b} BPM. Where next?`:`At ${b} BPM your notes are getting sloppy and uneven. Where next?`,choices:[`${b+6} BPM`,`${b+30} BPM`,`${b} BPM`,`${b-6} BPM`],answer:a,explain:clean?'Climb a small step: 4 to 8 BPM.':'Step back down a rung and get it clean again.'}}
+    const n=SCALES.G.notes.slice(0,8),t=pick(['up','g3','g4','t3']),seq=pattern(n,t).slice(0,12),a=PATNAME[t][0].toUpperCase()+PATNAME[t].slice(1);
+    const go=()=>runSeq(seq,110);
+    return{prompt:'Listen. Which pattern is this?',choices:['Straight','Groups of 3','Groups of 4','Thirds'],answer:a,setup:A=>{const bt=document.createElement('button');bt.className='cd-button small';bt.textContent='▶ Play again';bt.onclick=go;A.appendChild(bt);go()},
+      explain:{up:'One note after another.',g3:'1 2 3 · 2 3 4 · 3 4 5…',g4:'1 2 3 4 · 2 3 4 5…',t3:'1 3 · 2 4 · 3 5: it skips.'}[t]}}});
+
+/* APPLY */
+function checkApply(){const r=X().rung||{};applyStatus('#aStat',[['clear 3 rungs',r[70]&&r[85]&&r[100],`${[70,85,100].filter(t=>r[t]).length}/3`],['five-minute session',!!X().sess]])}
+(function(){const T=[70,85,100];let bpm=70,times=[],hits=0,used=new Set(),running=false;const seq=pattern(SCALES.G.notes.slice(0,9),'up').slice(0,16);
+  const rungs=()=>{const r=X().rung||{};$('#lRungs').innerHTML=T.map(t=>`<button class="cd-button small${t===bpm?' is-on':''}" data-t="${t}">${r[t]?'✓ ':''}${t} BPM</button>`).join('');$$('#lRungs .cd-button').forEach(b=>b.addEventListener('click',()=>{if(running)return;bpm=+b.dataset.t;rungs()}))};rungs();
+  const pad=$('#lPad'),flash=c=>{pad.classList.remove('hit','miss');pad.classList.add(c);setTimeout(()=>pad.classList.remove(c),120)};
+  function tap(e){e.preventDefault();if(!running)return;const now=ac().currentTime;let best=-1,bd=1;times.forEach((t,i)=>{const d=Math.abs(now-t);if(d<bd&&!used.has(i)){bd=d;best=i}});
+    if(best>=0&&bd<.09){used.add(best);hits++;flash('hit')}else flash('miss');$('#lStat').textContent=`${hits} hits`}
+  pad.addEventListener('pointerdown',tap);
+  $('#lGo').addEventListener('click',()=>{if(running)return;running=true;hits=0;used=new Set();const c=ac();const e=60/bpm/2,t0=c.currentTime+e*8;times=seq.map((n,i)=>t0+i*e);
+    for(let k=0;k<4;k++)click(k*e*2,k===0);$('#lMsg').className='msg';$('#lMsg').innerHTML='<span class="v">Count-in…</span> tap on every note';
+    const my=++runTok;seq.forEach((n,i)=>setTimeout(()=>{if(my!==runTok)return;if(i%2===0)click(0,i%8===0);tone(n.m,e*.9,0,.3)},(e*8+i*e)*1000));
+    setTimeout(()=>{running=false;if(my!==runTok){$('#lMsg').innerHTML='<span class="v">Stopped</span>';return}const ok=hits>=13;if(ok){const x=X();x.rung=x.rung||{};x.rung[bpm]=1;checkApply();const nx=T.find(t=>!x.rung[t]);if(nx)bpm=nx}
+      rungs();$('#lMsg').className='msg '+(ok?'good':'bad');$('#lMsg').innerHTML=ok?`<span class="v">${hits}/16 · rung cleared!</span>`:`<span class="v">${hits}/16</span> Need 13. Stay on this rung and try again.`},(e*8+16*e+.25)*1000)});
+})();
+(function(){const B=['Warm-up','Scale','Sequence','Ladder','Jam'],BL=['Warm-up: 1-2-3-4 on every string','Scale: up and down, in position','Sequence: groups of 3 or thirds','Tempo ladder: a notch faster','Jam: improvise with the scale'];let timer=null,t=0,clk=null;
+  $('#sBlocks').innerHTML=B.map(b=>`<div>${b}</div>`).join('');
+  const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+  function paint(){const blk=Math.min(4,Math.floor(t/60));[...$('#sBlocks').children].forEach((d,j)=>{d.classList.toggle('done',j<blk||t>=300);d.classList.toggle('on',j===blk&&t<300)});$('#sBig').textContent=fmt(300-t);$('#sSub').textContent=t<300?`${BL[blk]} · ${60-t%60}s left`:'done'}
+  function stop(){clearInterval(timer);clearInterval(clk);timer=clk=null}
+  $('#sGo').addEventListener('click',()=>{stop();t=0;paint();ac();let beat=0;clk=setInterval(()=>click(0,beat++%4===0),60000/72);
+    timer=setInterval(()=>{t++;if(t%60===0&&t<300)tone(84,.3,0,.25);paint();if(t>=300){stop();X().sess=true;checkApply();tone(72,.4);tone(79,.6,.2);$('#sStat').innerHTML='<span class="ok">✓ Session complete</span>'}},1000)});
+  $('#sStop').addEventListener('click',()=>{stop();$('#sStat').textContent='Stopped · start again when ready'});
+  window.addEventListener('hashchange',()=>{if(clk){clearInterval(clk);clk=null}});
+  paint();$('#sStat').textContent=X().sess?'✓ Done before':'';checkApply();
+})();
+
+/* NEXT */
+function renderNextStatus(){cdNextStatus('Level 2')}
+$('#nGo').addEventListener('click',()=>{const T=[['Major',[60,64,67],'C E G'],['Minor',[60,63,67],'C E♭ G'],['Diminished',[60,63,66],'C E♭ G♭'],['Augmented',[60,64,68],'C E G♯']];const tk=++playToken;
+  T.forEach(([n,ms,lb],i)=>setTimeout(()=>{if(tk!==playToken)return;chord(ms,1);$('#nMsg').textContent=`${n}: ${lb}`},i*1100))});
+cdReset();goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 3.2: Diminished &amp; Augmented</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 3 · Chords &amp; Harmony · Lesson 3.2</p>
+<h1>Diminished &amp; Augmented</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function pc(m){return((m%12)+12)%12}
+function nm(m){return G.NAMES[pc(m)]}
+function chord(ms,dur,when){ms.forEach(function(m,i){note(m,dur||1.4,(when||0)+i*.03,.22)})}
+function arp(ms){G.playNotes(ms,.28);setTimeout(function(){chord(ms)},ms.length*280+80)}
+var Q={Major:[0,4,7],Minor:[0,3,7],Diminished:[0,3,6],Augmented:[0,4,8]};
+var SYM={Major:"",Minor:"m",Diminished:"dim",Augmented:"aug"};
+var ROOTS=[["C",0],["D",0],["E",0],["F",0],["G",0],["A",0],["B",0]];
+
+G.lesson({id:"3-2",v:1,
+ terms:{
+  quality:{t:"Chord quality",d:"The type of chord, set by the sizes of its intervals: major, minor, diminished or augmented."},
+  dim:{t:"Diminished triad",d:"Root + minor 3rd + diminished 5th (6 half steps). Two minor 3rds stacked. Tense and unstable. Written Bdim or B°."},
+  aug:{t:"Augmented triad",d:"Root + major 3rd + augmented 5th (8 half steps). Two major 3rds stacked. Dreamy and unresolved. Written Caug or C+."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Four kinds of triad",
+  html:"<p>In Lesson 3.1 you built major and minor triads. Both have a perfect 5th on top. Change that 5th and you get the two other triads: <b>diminished</b> and <b>augmented</b>.</p><p><b>In this lesson you'll learn:</b></p><ul><li>how to build diminished and augmented triads</li><li>how all four qualities compare</li><li>how to recognize each one by ear</li><li>where diminished chords show up in real music</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Every triad is two 3rds",terms:["quality"],need:true,
+  html:"<p>A triad is two 3rds stacked. Each 3rd can be <b>major</b> (4 half steps) or <b>minor</b> (3 half steps), so there are exactly four combinations:</p><table class='g-tbl'><tr><th>Quality</th><th>Bottom 3rd</th><th>Top 3rd</th><th>Root to 5th</th></tr><tr><td>Major</td><td>major (4)</td><td>minor (3)</td><td>7</td></tr><tr><td>Minor</td><td>minor (3)</td><td>major (4)</td><td>7</td></tr><tr><td>Diminished</td><td>minor (3)</td><td>minor (3)</td><td>6</td></tr><tr><td>Augmented</td><td>major (4)</td><td>major (4)</td><td>8</td></tr></table>",
+  task:"Play all four triads built on C and watch which keys change.",
+  build:function(c){var kb=G.keyboard(c.el,{lo:60,hi:72,labels:true}),did={},r=h("div",{class:"g-row",style:"margin-top:10px"}),out=h("p",{class:"g-qq"});c.el.appendChild(r);c.el.appendChild(out);
+   Object.keys(Q).forEach(function(k,i){var b=h("button",{class:"cd-button",type:"button"},"▶ C"+SYM[k]);b.addEventListener("click",function(){var ms=Q[k].map(function(s){return 60+s});kb.clear();ms.forEach(function(m){kb.mark(m,"mk-note")});kb.mark(60,"mk-root");out.innerHTML="<b>C "+k.toLowerCase()+"</b>: "+G.spell("C",0,4,Q[k],[0,2,4]).map(function(x){return x.name}).join(" ");arp(ms);did[i]=1;if(Object.keys(did).length===4&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"explain",title:"The diminished triad",terms:["dim"],need:true,
+  html:"<p>Stack two <b>minor</b> 3rds and you get a <b>diminished</b> triad. The 5th is squeezed down to 6 half steps: the <b>tritone</b> from Lesson 2.2.</p><p>That tritone makes the chord tense, like it badly wants to move somewhere. In C major, the chord built on B is naturally diminished: <b>B D F</b>.</p><p>Symbols: <b>Bdim</b> or <b>B°</b>.</p>",
+  task:"Play B diminished, then hear it resolve to C major.",
+  build:function(c){var b=h("button",{class:"cd-button is-on",type:"button"},"▶ Bdim → C");b.addEventListener("click",function(){chord([59,62,65],1);setTimeout(function(){chord([60,64,67],1.6)},1050);setTimeout(function(){c.say("<p>The tension melts into C. Diminished chords are great at leading somewhere.</p>","good");c.done()},2200)});c.el.appendChild(b)}},
+
+ {sec:"learn",kind:"explain",title:"The augmented triad",terms:["aug"],need:true,
+  html:"<p>Stack two <b>major</b> 3rds and you get an <b>augmented</b> triad. The 5th is stretched up to 8 half steps. C augmented is <b>C E G♯</b>.</p><p>It sounds dreamy, floating and unfinished. It doesn't occur naturally in the major scale, so it's used as a special color, often between two other chords.</p><p>Symbols: <b>Caug</b> or <b>C+</b>.</p>",
+  task:"Play C → Caug → F and hear how G♯ pulls up toward A.",
+  build:function(c){var b=h("button",{class:"cd-button is-on",type:"button"},"▶ C → Caug → F");b.addEventListener("click",function(){chord([60,64,67],1);setTimeout(function(){chord([60,64,68],1)},950);setTimeout(function(){chord([60,65,69],1.6)},1900);setTimeout(function(){c.say("<p>G → G♯ → A: the augmented chord is a smooth stepping stone.</p>","good");c.done()},3000)});c.el.appendChild(b)}},
+
+ {sec:"learn",kind:"try",title:"Build all four",need:true,needText:"Build 4 chords to go on.",
+  html:"<p>Count half steps from the root:</p><ul><li>Major: 4, then 3</li><li>Minor: 3, then 4</li><li>Diminished: 3, then 3</li><li>Augmented: 4, then 4</li></ul>",
+  task:"Tap the three notes of each chord. The root is red.",
+  build:function(c){var q=h("p",{class:"g-qq"}),host=h("div"),cnt=h("p",{class:"g-count"},"0 / 4"),n=0,cur,got,kb;c.el.appendChild(q);c.el.appendChild(host);c.el.appendChild(cnt);
+   var LIST=[[62,"Diminished"],[65,"Augmented"],[67,"Minor"],[71,"Diminished"]];
+   kb=G.keyboard(host,{lo:60,hi:83,labels:true,wide:true,onKey:function(m){if(!cur||cur.busy)return;var want=Q[cur[1]].map(function(s){return cur[0]+s});if(want.indexOf(m)>=0){got[m]=1;kb.mark(m,"mk-good");note(m,.5);if(Object.keys(got).length===3){cur.busy=1;n++;cnt.textContent=n+" / 4";chord(want);c.say("<p><b>"+nm(cur[0])+SYM[cur[1]]+"</b>: "+want.map(nm).join(" ")+".</p>","good");if(n===4){c.done();return}setTimeout(nx,1300)}}else{kb.mark(m,"mk-bad",400);var s=Q[cur[1]];c.say("<p>"+cur[1]+": up "+s[1]+", then up "+(s[2]-s[1])+".</p>","bad")}}});
+   function nx(){cur=LIST[n].slice();got={};kb.clear();kb.mark(cur[0],"mk-root");q.innerHTML="Build <b>"+nm(cur[0])+" "+cur[1].toLowerCase()+"</b>."}nx()}},
+
+ {sec:"learn",kind:"try",title:"Hear the four qualities",need:true,needText:"Get 6 right to go on.",
+  html:"<p>Listening tips:</p><ul><li><b>Major</b>: bright, stable</li><li><b>Minor</b>: darker, stable</li><li><b>Diminished</b>: tense, small, spooky</li><li><b>Augmented</b>: stretched, dreamy, unresolved</li></ul>",
+  task:"Listen and pick the quality. Get 6 right.",
+  build:function(c){G.drill(c,{need:6,make:function(){var r=57+Math.floor(Math.random()*8),k=pick(Object.keys(Q)),ms=Q[k].map(function(s){return r+s});return{q:"Which chord quality?",play:function(){arp(ms)},playLabel:"Play chord",choices:Object.keys(Q),shuffle:false,keep:true,answer:k,why:{Major:"Bright and stable: major 3rd, perfect 5th.",Minor:"Dark and stable: minor 3rd, perfect 5th.",Diminished:"Tense: two minor 3rds.",Augmented:"Stretched: two major 3rds."}[k],hint:"First decide: stable (major/minor) or unstable (dim/aug)?"}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"A diminished triad stacks…",choices:["Two minor 3rds","Two major 3rds","A major and a minor 3rd"],answer:"Two minor 3rds",why:"3 + 3 half steps.",hint:"Diminished = smaller."},
+   {q:"C augmented is spelled…",choices:["C E G♯","C E♭ G♭","C E G"],answer:"C E G♯",why:"Two major 3rds: C–E, E–G♯.",hint:"Raise the 5th."},
+   {q:"What does B° mean?",choices:["B diminished","B augmented","B major"],answer:"B diminished",why:"The circle means diminished.",hint:"A little circle…"}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["quality","dim","aug"],
+  html:"<ul class='check'><li>Four triad <b>qualities</b>: major, minor, diminished, augmented.</li><li><b>Diminished</b> = 3 + 3 (tritone 5th). Symbol dim or °.</li><li><b>Augmented</b> = 4 + 4. Symbol aug or +.</li><li>Dim and aug sound unstable and want to move.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Quality explorer",
+  html:"<p>Pick a root and a quality.</p>",
+  task:"<ul class='g-todo'><li>Find the three augmented chords that share the same notes (try C, E and G♯).</li><li>Play each white-key root as diminished. Which one is already all white keys?</li></ul>",
+  build:function(c){var root=60,q="Major",r1=h("div",{class:"g-row"}),r2=h("div",{class:"g-row",style:"margin-top:8px"}),out=h("p",{class:"g-qq"}),kh=h("div");c.el.appendChild(r1);c.el.appendChild(r2);c.el.appendChild(out);c.el.appendChild(kh);var kb=G.keyboard(kh,{lo:60,hi:83,labels:true,wide:true});
+   function go(){var ms=Q[q].map(function(s){return root+s});kb.clear();ms.forEach(function(m){kb.mark(m,"mk-note")});kb.mark(root,"mk-root");out.innerHTML="<b>"+nm(root)+SYM[q]+"</b>: "+ms.map(nm).join(" ");arp(ms)}
+   for(var m=60;m<72;m++)(function(m){var b=h("button",{class:"cd-button small",type:"button"},nm(m));b.addEventListener("click",function(){root=m;go()});r1.appendChild(b)})(m);
+   Object.keys(Q).forEach(function(k){var b=h("button",{class:"cd-button small",type:"button"},k);b.addEventListener("click",function(){q=k;go()});r2.appendChild(b)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function sp(){var r=pick(ROOTS),k=pick(["Diminished","Augmented","Minor"]),s=function(kk){return G.spell(r[0],r[1],4,Q[kk],[0,2,4]).map(function(x){return x.name}).join(" ")};return{q:"Which notes spell <b>"+r[0]+SYM[k]+"</b>?",choices:shuffle([s(k),s("Major"),s(k==="Minor"?"Diminished":"Minor")].filter(function(x,i,a){return a.indexOf(x)===i})),answer:s(k),why:k+": "+Q[k][1]+" + "+(Q[k][2]-Q[k][1])+" half steps."}}
+   function ear(){var r=57+Math.floor(Math.random()*8),k=pick(Object.keys(Q)),ms=Q[k].map(function(s){return r+s});return{q:"Which chord quality?",play:function(){arp(ms)},playLabel:"Play",choices:Object.keys(Q),shuffle:false,answer:k,why:k+"."}}
+   G.test(c,{n:8,pass:6,gen:[sp,sp,sp,ear,ear,ear],bank:[
+    {q:"Which two qualities have a perfect 5th?",choices:["Major and minor","Diminished and augmented","Major and augmented"],answer:"Major and minor",why:"Both span 7 half steps."},
+    {q:"In C major, which chord is naturally diminished?",choices:["B (B D F)","D (D F A)","G (G B D)"],answer:"B (B D F)",why:"B to F is a tritone."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: suspense and dreams",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>Film and TV composers use these chords for effect. Diminished chords sound like danger in old silent movies. Augmented chords open dreamy pop songs like “Oh! Darling” and many 1950s doo-wop intros.</p>",
+  task:"",
+  build:function(c){var steps=["Name the suspense chord.","Name the dream chord."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   G.question(a,{q:"A villain appears! Which chord is this tremolo?",play:function(){for(var i=0;i<10;i++)[57,60,63].forEach(function(m){note(m,.12,i*.12,.16)})},playLabel:"Play the villain",choices:["Diminished","Augmented","Major"],answer:"Diminished",why:"A C E♭: two minor 3rds. Classic suspense."},function(){c.todo(steps,1);var b2=h("div");a.appendChild(b2);G.question(b2,{q:"Now a dream sequence. Which chord?",play:function(){G.playNotes([60,64,68,72,68,64],.25)},playLabel:"Play the dream",choices:["Augmented","Diminished","Minor"],answer:"Augmented",why:"C E G♯: two major 3rds, floating and unresolved."},function(){c.todo(steps,2);c.done()})})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 3.2 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>build all four triad qualities</li><li>spell diminished and augmented triads</li><li>recognize each quality by ear</li><li>describe how dim and aug are used</li></ul><p style='margin-top:14px'><b>Next, Lesson 3.3:</b> rearranging chords with <b>inversions</b>.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

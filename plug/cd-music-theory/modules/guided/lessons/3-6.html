@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 3.6: Diatonic Harmony</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 3 · Chords &amp; Harmony · Lesson 3.6</p>
+<h1>Diatonic Harmony</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function chord(ms,dur,when){ms.forEach(function(m,i){note(m,dur||1.3,(when||0)+i*.03,.2)})}
+var RN=["I","ii","iii","IV","V","vi","vii°"],QL=["major","minor","minor","major","major","minor","diminished"],SUF=["","m","m","","","m","°"];
+var FN=["Tonic","Predominant","Tonic","Predominant","Dominant","Tonic","Dominant"];
+var KEYS={C:["C",0,60],G:["G",0,55],F:["F",0,53],D:["D",0,62]};
+function scale(k){var x=KEYS[k];return G.spell(x[0],x[1],4,G.MAJ)}
+function triad(k,d){var sc=scale(k),m=[];for(var i=0;i<3;i++){var j=d+i*2;m.push(sc[j%7].m-sc[0].m+KEYS[k][2]+(j>=7?12:0))}return m}
+function cname(k,d){return scale(k)[d].name+SUF[d]}
+
+G.lesson({id:"3-6",v:1,
+ terms:{
+  diatonic:{t:"Diatonic",d:"Using only the notes of the current key. Diatonic chords are built entirely from the key's scale."},
+  numeral:{t:"Roman numeral",d:"A label for a chord by its scale degree: I, ii, iii, IV, V, vi, vii°. Upper case = major, lower case = minor, ° = diminished."},
+  function:{t:"Chord function",d:"The job a chord does: tonic (home, at rest), predominant (moving away) or dominant (tension, wants to return home)."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"The chords that live in a key",
+  html:"<p>Each key has a family of seven chords built only from its scale. Knowing that family lets you figure out the chords of countless songs, transpose to any key, and write your own progressions.</p><p><b>In this lesson you'll learn:</b></p><ul><li>how to build a chord on every scale degree</li><li>Roman numerals</li><li>the major-key pattern: I ii iii IV V vi vii°</li><li>tonic, predominant and dominant functions</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"A chord on every degree",terms:["diatonic"],need:true,needText:"Play all seven chords to go on.",
+  html:"<p>Take the C major scale and build a triad on each note, using <b>only notes from the scale</b> (no sharps or flats). These are the <b>diatonic</b> chords of C major:</p><p style='font:700 16px/1.7 var(--font-mono)'>C · Dm · Em · F · G · Am · B°</p><p>Their qualities come out automatically from where the scale's half steps fall.</p>",
+  task:"Tap each chord to hear it and see its notes.",
+  build:function(c){var kb=G.keyboard(c.el,{lo:60,hi:83,labels:true,wide:true}),r=h("div",{class:"g-row",style:"margin-top:10px"}),out=h("p",{class:"g-qq"}),seen={};c.el.appendChild(r);c.el.appendChild(out);
+   for(var d=0;d<7;d++)(function(d){var b=h("button",{class:"cd-button small",type:"button"},cname("C",d));b.addEventListener("click",function(){var ms=triad("C",d);kb.clear();ms.forEach(function(m){kb.mark(m,"mk-note")});kb.mark(ms[0],"mk-root");out.innerHTML="Degree "+(d+1)+": <b>"+cname("C",d)+"</b> ("+QL[d]+")";chord(ms);seen[d]=1;if(Object.keys(seen).length===7&&!c.isDone())c.done()});r.appendChild(b)})(d)}},
+
+ {sec:"learn",kind:"explain",title:"Roman numerals",terms:["numeral"],need:true,needText:"Get 5 right to go on.",
+  html:"<p>Musicians label diatonic chords with <b>Roman numerals</b> for their scale degree:</p><p style='font:700 18px/1.7 var(--font-mono)'>I · ii · iii · IV · V · vi · vii°</p><ul><li><b>Upper case</b>: major (I, IV, V)</li><li><b>Lower case</b>: minor (ii, iii, vi)</li><li><b>°</b>: diminished (vii°)</li></ul><p>This pattern is the same in <b>every</b> major key, so “I–IV–V” means C–F–G in C, and G–C–D in G.</p>",
+  task:"Answer each question about the major-key pattern. Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var d=Math.floor(Math.random()*7),t=Math.random()<.5;if(t)return{q:"In any major key, the chord on degree <b>"+(d+1)+"</b> is…",choices:["major","minor","diminished"],shuffle:false,answer:QL[d],why:"Degree "+(d+1)+" = "+RN[d]+".",hint:"I ii iii IV V vi vii°: upper case is major."};return{q:"Which Roman numeral is degree <b>"+(d+1)+"</b>?",choices:shuffle([RN[d],RN[(d+1)%7],RN[(d+3)%7]]),answer:RN[d],why:"I ii iii IV V vi vii°.",hint:"Count up the pattern."}}})}},
+
+ {sec:"learn",kind:"try",title:"Numerals in any key",need:true,needText:"Get 5 right to go on.",
+  html:"<p>To find a numeral's chord in a key: find that scale degree, then add the quality. In <b>G major</b> (G A B C D E F♯):</p><p>I = G, ii = Am, iii = Bm, IV = C, V = D, vi = Em, vii° = F♯°.</p>",
+  task:"Name the chord for each numeral. Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var k=pick(Object.keys(KEYS)),d=pick([0,1,3,4,5]),ans=cname(k,d),ch=[ans];[1,2,3,4].forEach(function(x){var w=cname(k,(d+x)%7);if(ch.indexOf(w)<0&&ch.length<4)ch.push(w)});return{q:"In <b>"+k+" major</b>, what is <b>"+RN[d]+"</b>?",play:function(){chord(triad(k,d))},playLabel:"Hear it",choices:shuffle(ch),answer:ans,why:k+" major: "+[0,1,2,3,4,5,6].map(function(x){return cname(k,x)}).join(" "),hint:"Write the "+k+" major scale and count to degree "+(d+1)+"."}}})}},
+
+ {sec:"learn",kind:"explain",title:"Chord functions",terms:["function"],need:true,
+  html:"<p>Each chord has a job, its <b>function</b>:</p><ul><li><b>Tonic</b> (I, also vi and iii): home, rest.</li><li><b>Predominant</b> (IV, ii): moving away, setting up tension.</li><li><b>Dominant</b> (V, vii°): tension that wants to return to I.</li></ul><p>Most music follows a simple story: <b>home → away → tension → home</b>.</p>",
+  task:"Play the story: I → IV → V → I.",
+  build:function(c){var lab=h("div",{class:"readout"},"<span class='big'>–</span><span class='sub'>function</span>");c.el.appendChild(lab);var b=h("button",{class:"cd-button is-on",type:"button"},"▶ I → IV → V → I");b.addEventListener("click",function(){[[0,"Tonic"],[3,"Predominant"],[4,"Dominant"],[0,"Tonic"]].forEach(function(x,i){chord(triad("C",x[0]),1,i*1.05);note(48+[0,5,7,0][i],1,i*1.05,.25);setTimeout(function(){lab.querySelector(".big").textContent=RN[x[0]];lab.querySelector(".sub").textContent=x[1]},i*1050)});setTimeout(function(){c.say("<p>Home, away, tension, home. You'll hear this shape in endless songs.</p>","good");c.done()},4400)});c.el.appendChild(b)}},
+
+ {sec:"learn",kind:"try",title:"Home or away?",need:true,needText:"Get 4 right to go on.",
+  html:"<p>You'll hear a short progression. Does the last chord sound like <b>home</b> (I, at rest) or <b>away</b> (V, unfinished)?</p>",
+  task:"Listen and choose. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var k=pick(Object.keys(KEYS)),home=Math.random()<.5,seqs=home?[0,3,4,0]:[0,5,3,4];return{q:"Does it end at home?",play:function(){seqs.forEach(function(d,i){chord(triad(k,d),.9,i*.95)})},playLabel:"Play",choices:["Home (I)","Away (V)"],shuffle:false,keep:true,answer:home?"Home (I)":"Away (V)",why:home?"It ended on I, the tonic.":"It stopped on V and wants to continue.",hint:"Could the music stop there?"}}})}},
+
+ {sec:"learn",kind:"explain",title:"Diatonic seventh chords",need:true,
+  html:"<p>Add a diatonic 7th to each chord (Lesson 3.5) and the pattern becomes:</p><p style='font:700 15px/1.7 var(--font-mono)'>Imaj7 · ii7 · iii7 · IVmaj7 · V7 · vi7 · viiø7</p><p>Only one chord is a dominant 7th: <b>V7</b>. That's why the dominant pulls home so strongly.</p>",
+  task:"Play the diatonic sevenths of C major.",
+  build:function(c){var b=h("button",{class:"cd-button is-on",type:"button"},"▶ Cmaj7 Dm7 Em7 Fmaj7 G7 Am7 Bø7");b.addEventListener("click",function(){var sc=scale("C");for(var d=0;d<7;d++){var ms=[0,2,4,6].map(function(x){var j=d+x;return sc[j%7].m+(j>=7?12:0)});chord(ms,.75,d*.8)}setTimeout(function(){c.done()},5800)});c.el.appendChild(b)}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"In a major key, ii is…",choices:["Minor","Major","Diminished"],answer:"Minor",why:"Lower case = minor.",hint:"Case matters."},
+   {q:"In C major, V is…",choices:["G","F","Am"],answer:"G",why:"Degree 5 of C is G, major.",hint:"Count C D E F G."},
+   {q:"Which function wants to return home?",choices:["Dominant","Tonic","Predominant"],answer:"Dominant",why:"V and vii° create tension.",hint:"Tension…"}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["diatonic","numeral","function"],
+  html:"<ul class='check'><li><b>Diatonic</b> chords use only the key's notes.</li><li>Major-key pattern: <b>I ii iii IV V vi vii°</b>.</li><li>Upper case major, lower case minor, ° diminished.</li><li>Functions: <b>tonic</b>, <b>predominant</b>, <b>dominant</b>.</li><li>V7 is the only diatonic dominant 7th.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Key chord explorer",
+  html:"<p>Pick a key, then tap numerals to play its chords. Make up your own progressions.</p>",
+  task:"<ul class='g-todo'><li>Play I–V–vi–IV in every key.</li><li>Try ii–V–I, the jazz favorite.</li><li>End a progression on V and notice it feels unfinished.</li></ul>",
+  build:function(c){var k="C",r1=h("div",{class:"g-row"}),r2=h("div",{class:"g-row",style:"margin-top:8px"}),out=h("p",{class:"g-qq"});c.el.appendChild(r1);c.el.appendChild(r2);c.el.appendChild(out);
+   function lab(){out.innerHTML="<b>"+k+" major</b>: "+[0,1,2,3,4,5,6].map(function(d){return RN[d]+" = "+cname(k,d)}).join(" · ")}lab();
+   Object.keys(KEYS).forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},x+" major");b.addEventListener("click",function(){k=x;lab()});r1.appendChild(b)});
+   RN.forEach(function(n,d){var b=h("button",{class:"cd-button",type:"button"},n);b.addEventListener("click",function(){chord(triad(k,d));note(triad(k,d)[0]-12,1.2,0,.25)});r2.appendChild(b)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function kn(){var k=pick(Object.keys(KEYS)),d=pick([0,1,3,4,5]),a=cname(k,d);return{q:"In "+k+" major, "+RN[d]+" is…",choices:shuffle([a,cname(k,(d+1)%7),cname(k,(d+3)%7)]),answer:a,why:k+" major degree "+(d+1)+"."}}
+   function ql(){var d=Math.floor(Math.random()*7);return{q:"The "+RN[d]+" chord in a major key is…",choices:["major","minor","diminished"],shuffle:false,answer:QL[d],why:RN[d]+"."}}
+   G.test(c,{n:8,pass:6,gen:[kn,kn,kn,ql,ql],bank:[
+    {q:"Which chords are major in any major key?",choices:["I, IV, V","ii, iii, vi","I, ii, iii"],answer:"I, IV, V",why:"Upper-case numerals."},
+    {q:"IV is usually which function?",choices:["Predominant","Tonic","Dominant"],answer:"Predominant",why:"It moves away from home."},
+    {q:"Which diatonic chord is diminished?",choices:["vii°","ii","V"],answer:"vii°",why:"Built on degree 7."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: Twinkle in numerals",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>“Twinkle, Twinkle, Little Star” in C uses <b>C · C · F · C · F · C · G · C</b>. In numerals that's <b>I · I · IV · I · IV · I · V · I</b>. Numerals let you move it to any key instantly.</p>",
+  task:"",
+  build:function(c){var steps=["Name the numeral for G in C major.","Move the song to G major."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   G.question(a,{q:"In C major, the G chord is which numeral?",choices:["V","IV","I"],answer:"V",why:"G is degree 5."},function(){c.todo(steps,1);var b2=h("div");a.appendChild(b2);G.question(b2,{q:"In <b>G major</b>, I · IV · V are…",play:function(){[0,0,3,0,3,0,4,0].forEach(function(d,i){chord(triad("G",d),.7,i*.75)})},playLabel:"Hear Twinkle's chords in G",choices:["G · C · D","G · A · B","C · F · G"],answer:"G · C · D",why:"G major degrees 1, 4 and 5."},function(){c.todo(steps,2);c.done()})})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 3.6 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>build the diatonic chords of a major key</li><li>read and write Roman numerals</li><li>find any numeral's chord in any key</li><li>describe tonic, predominant and dominant</li></ul><p style='margin-top:14px'><b>Next, Lesson 3.7:</b> how chords move in <b>progressions and cadences</b>.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

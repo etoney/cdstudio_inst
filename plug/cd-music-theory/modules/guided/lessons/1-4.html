@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 1.4: Half Steps &amp; Whole Steps</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 1 · Foundations · Lesson 1.4</p>
+<h1>Half Steps &amp; Whole Steps</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function pc(m){return((m%12)+12)%12}
+var LN={0:"C",2:"D",4:"E",5:"F",7:"G",9:"A",11:"B"};
+function nm(m){return G.NAMES[pc(m)]}
+function stepName(d){d=Math.abs(d);return d===0?"Same note":d===1?"Half step":d===2?"Whole step":"Bigger jump"}
+
+G.lesson({id:"1-4",v:1,
+ terms:{
+  step:{t:"Step",d:"A move from one note to a nearby note. Steps are how we measure distance between notes."},
+  half:{t:"Half step",d:"The smallest distance in most music: from one key to the very next key, black or white, with nothing in between.",e:"Also called a semitone."},
+  whole:{t:"Whole step",d:"Two half steps added together: skip exactly one key in between.",e:"Also called a tone."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Measuring distance",
+  html:"<p>You can find notes on the keyboard. The next skill is measuring <b>how far apart</b> two notes are. Musicians do this with <b>steps</b>, a bit like measuring with a ruler.</p><p><b>In this lesson you'll learn:</b></p><ul><li>the half step, the smallest distance</li><li>the whole step, made of two half steps</li><li>the two places where white keys are only a half step apart</li><li>how half and whole steps sound, and how a scale is built from them</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"The half step",terms:["step","half"],need:true,
+  html:"<p>A <b>half step</b> is the distance from one key to the <b>very next key</b>, with nothing in between. That next key might be black or white; it doesn't matter. Just the nearest neighbour.</p><p>It's the smallest step in most music. Two notes a half step apart sound very close, almost rubbing against each other.</p>",
+  task:"",
+  build:function(c){var st=0,first=null,steps=["Tap any key.","Now tap the key <b>immediately to its right</b> (black or white). That's a half step up."];c.todo(steps,0);
+   var kb=G.keyboard(c.el,{lo:48,hi:71,onKey:function(m){if(st===0){first=m;kb.clear();kb.mark(m,"mk-root");st=1;c.todo(steps,1);c.say("<p>Good. Now the very next key to the right of "+nm(m)+".</p>","")}
+    else if(st===1){if(m===first+1){kb.mark(m,"mk-good");st=2;c.todo(steps,2);c.say("<div class='v'>That's a half step</div><p>"+nm(first)+" up to "+nm(m)+": the nearest key, nothing in between. Listen to how close they sound.</p>","good");note(first,.8);note(m,.8,.8);c.done()}
+     else{kb.mark(m,"mk-bad",400);c.say("<p>That's "+(m>first?m-first+" keys":"to the left")+". Tap the key right next to the red one, on its right side. If there's a black key there, that's the one.</p>","bad")}}}});
+   if(c.isDone())c.todo(steps,2)}},
+
+ {sec:"learn",kind:"explain",title:"The whole step",terms:["whole"],need:true,
+  html:"<p>Put two half steps together and you get a <b>whole step</b>. On the keyboard, a whole step <b>skips exactly one key</b> in between.</p><p>From C, a whole step up is D: you skip over the black key between them. From E, a whole step up is the black key after F, because F is only a half step from E.</p>",
+  task:"",
+  build:function(c){var st=0,steps=["The red key is <b>D</b>. Tap the note a <b>whole step up</b> from D.","Now tap the note a <b>whole step down</b> from D."];c.todo(steps,0);
+   var kb=G.keyboard(c.el,{lo:48,hi:71,onKey:function(m){if(st===0){if(m===64){kb.mark(m,"mk-good");st=1;c.todo(steps,1);c.say("<div class='v'>E</div><p>D to E skips one black key: a whole step.</p>","good")}else{kb.mark(m,"mk-bad",400);c.say("<p>Count two half steps to the right of D: first the black key, then the next key after it.</p>","bad")}}
+    else if(st===1){if(m===60){kb.mark(m,"mk-good");st=2;c.todo(steps,2);c.say("<div class='v'>C</div><p>D down to C also skips one black key. Up or down, a whole step is two half steps.</p>","good");c.done()}else{kb.mark(m,"mk-bad",400);c.say("<p>Go two half steps to the <b>left</b> of D.</p>","bad")}}}});
+   kb.mark(62,"mk-root");if(c.isDone())c.todo(steps,2)}},
+
+ {sec:"learn",kind:"explain",title:"Two special spots: E–F and B–C",need:true,
+  html:"<p>Look closely at the keyboard. Between most white keys there's a black key, so most white keys are a whole step apart. But there are two places with <b>no black key in between</b>:</p><ul><li><b>E and F</b> (right of the group of two)</li><li><b>B and C</b> (right of the group of three)</li></ul><p>So E to F and B to C are only <b>half steps</b>, even though they're both white keys. This little fact explains a lot of music theory later on.</p>",
+  task:"Play each pair with the buttons, then find both pairs on the keyboard yourself (tap E then F, and B then C).",
+  build:function(c){var got={},prev=null;var r=h("div",{class:"g-row"});[["E → F",64,65],["B → C",59,60],["C → D (whole)",60,62]].forEach(function(p){var b=h("button",{class:"cd-button",type:"button"},"▶ "+p[0]);b.addEventListener("click",function(){kb.clear();kb.mark(p[1],"mk-root");kb.mark(p[2],"mk-note");note(p[1],.8);note(p[2],.8,.8)});r.appendChild(b)});c.el.appendChild(r);
+   var kb=G.keyboard(c.el,{lo:48,hi:71,onKey:function(m){if(prev!=null&&m===prev+1&&(pc(prev)===4||pc(prev)===11)){got[pc(prev)]=1;kb.mark(prev,"mk-good",700);kb.mark(m,"mk-good",700);c.say("<p>"+nm(prev)+" to "+nm(m)+": a half step between two white keys.</p>","good")}prev=m;
+    if(got[4]&&got[11]){c.say("<div class='v'>Both found</div><p>E–F and B–C: the two white-key half steps.</p>","good");c.done()}}})}},
+
+ {sec:"learn",kind:"try",title:"Half step or whole step?",need:true,needText:"Get 6 right to go on.",
+  html:"<p>Look at the two marked keys and decide how far apart they are. Count the keys: next-door neighbours are a half step; one key skipped is a whole step. Watch out for E–F and B–C!</p>",
+  task:"Look at the red and blue keys, then choose <b>Half step</b> or <b>Whole step</b>. Get 6 right.",
+  build:function(c){G.drill(c,{need:6,autoplay:false,make:function(){var a=pick([48,50,52,53,55,57,59,60,62,64,65,67]),d=pick([1,2,1,2,1]),b=a+d;if(pc(a)===4||pc(a)===11)d=pick([1,2]),b=a+d;
+   return{q:"How far apart are the two marked keys?",visual:function(el){var kb=G.keyboard(el,{lo:48,hi:71});kb.mark(a,"mk-root");kb.mark(b,"mk-note")},play:function(){note(a,.7);note(b,.7,.75)},playLabel:"Hear them",choices:["Half step","Whole step"],keep:true,answer:stepName(d),why:nm(a)+" to "+nm(b)+(d===1?" is a half step: next-door keys.":" is a whole step: one key skipped."),hint:"Count every key from the red one to the blue one, black keys too. One move = half step, two moves = whole step."}}})}},
+
+ {sec:"learn",kind:"try",title:"Build a whole step",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Now you build the step. Start on the red key and find the note a <b>whole step up</b>. Sometimes the answer is a black key, sometimes a white one.</p>",
+  task:"Tap the key a whole step <b>up</b> from the red key. Get 4 right.",
+  build:function(c){var need=4,score=c.isDone()?4:0,start,last;var p=h("p",{class:"g-qq"});c.el.appendChild(p);var st=h("div",{class:"g-stats"},'<div class="g-stat"><b class="sc">'+score+'</b><small>right of 4</small></div>');
+   var kb=G.keyboard(c.el,{lo:48,hi:72,onKey:function(m){if(m===start+2){kb.mark(m,"mk-good",600);score++;$(".sc",st).textContent=Math.min(score,need);if(score>=need){c.say("<div class='v'>Great</div><p>Whole steps found, black keys and all.</p>","good");c.done()}else{c.say("<p>Yes: "+nm(start)+" up to "+nm(m)+".</p>","good");setTimeout(next,700)}}
+    else if(m!==start){kb.mark(m,"mk-bad",400);c.say("<p>A whole step is two keys to the right: first the very next key, then one more.</p>","bad")}}});
+   c.el.appendChild(st);
+   function next(){do{start=pick([48,50,52,53,55,57,59,60,62,64,65,67])}while(start===last);last=start;kb.clear();kb.mark(start,"mk-root");p.innerHTML="Whole step up from <b>"+nm(start)+"</b>"}next()}},
+
+ {sec:"learn",kind:"try",title:"Hear the difference",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Half and whole steps also <b>sound</b> different. A half step sounds tight and tense, like the two-note “shark is coming” music from the film Jaws. A whole step sounds more open, like the move on “Hap-py <b>birth</b>-day”.</p>",
+  task:"Listen to the two notes and choose <b>Half step</b> or <b>Whole step</b>. Get 4 right. Replay as often as you like.",
+  build:function(c){var r=h("div",{class:"g-row",style:"margin-bottom:12px"});[["Example: half step",[64,65,64,65]],["Example: whole step",[60,62,60,62]]].forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){G.playNotes(x[1],.35)});r.appendChild(b)});c.el.appendChild(r);
+   G.drill(c,{need:4,make:function(){var a=55+Math.floor(Math.random()*10),d=pick([1,2]);return{q:"Half step or whole step?",play:function(){note(a,.8);note(a+d,.8,.85)},playLabel:"Play the two notes",choices:["Half step","Whole step"],keep:true,answer:stepName(d),why:d===1?"Tight and close: a half step.":"A little more space: a whole step.",hint:"Compare with the examples above. Does it sound tight (half) or more open (whole)?"}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"A whole step is made of…",choices:["two half steps","one half step","three half steps"],answer:"two half steps",why:"Half + half = whole.",hint:"The name gives it away."},
+   {q:"Which pair of white keys is only a <b>half step</b> apart?",choices:["E and F","C and D","G and A"],answer:"E and F",why:"There's no black key between E and F (or between B and C).",hint:"Look for white keys with no black key between them."},
+   {q:"From C, a whole step up is…",choices:["D","C♯","E"],answer:"D",why:"Skip the black key: C to D.",hint:"Skip exactly one key."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["step","half","whole"],
+  html:"<ul class='check'><li>A <b>half step</b> is the very next key, black or white.</li><li>A <b>whole step</b> is two half steps: skip one key.</li><li>E–F and B–C are half steps, though both are white keys.</li><li>Half steps sound tight; whole steps sound more open.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Step walker",
+  html:"<p>Tap a key to start, then walk with the buttons. Use it to explore how steps add up.</p>",
+  task:"<ul class='g-todo'><li>Start on C and press <b>+ Whole</b> six times. Where do you end up?</li><li>Start on E and take one half step up. Which white key is it?</li><li>Walk C up to the next C using only half steps. How many steps did it take?</li></ul>",
+  build:function(c){var cur=null,path=[];var info=h("p",{class:"g-cap"},"Tap a key to start.");var kb=G.keyboard(c.el,{lo:48,hi:84,wide:true,onKey:function(m){cur=m;path=[m];draw()}});
+   var r=h("div",{class:"g-row",style:"margin-top:12px"});[["− Whole",-2],["− Half",-1],["+ Half",1],["+ Whole",2]].forEach(function(x){var b=h("button",{class:"cd-button",type:"button"},x[0]);b.addEventListener("click",function(){if(cur==null)return;var n=cur+x[1];if(n<48||n>84)return;cur=n;path.push(n);note(n,.7);draw()});r.appendChild(b)});
+   var pl=h("button",{class:"cd-button is-on",type:"button"},"▶ Play path");pl.addEventListener("click",function(){G.playNotes(path,.35)});r.appendChild(pl);c.el.appendChild(r);c.el.appendChild(info);
+   function draw(){kb.clear();path.forEach(function(m,i){kb.mark(m,i===path.length-1?"mk-root":"mk-note")});info.textContent=path.map(nm).join(" → ")}}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions, some by ear and some on the keyboard. You need <b>6 right</b>.</p>",
+  build:function(c){function look(){var a=pick([48,50,52,53,55,57,59,60,62,64,65,67]),d=pick([1,2]);return{q:"How far apart are the marked keys?",visual:function(el){var kb=G.keyboard(el,{lo:48,hi:71});kb.mark(a,"mk-root");kb.mark(a+d,"mk-note")},choices:["Half step","Whole step"],shuffle:false,answer:stepName(d),why:nm(a)+" to "+nm(a+d)+" is a "+stepName(d).toLowerCase()+"."}}
+   function ear(){var a=55+Math.floor(Math.random()*10),d=pick([1,2]);return{q:"Listen. Half step or whole step?",play:function(){note(a,.8);note(a+d,.8,.85)},playLabel:"Play",choices:["Half step","Whole step"],shuffle:false,answer:stepName(d),why:"That was a "+stepName(d).toLowerCase()+"."}}
+   G.test(c,{n:8,pass:6,gen:[look,look,ear,ear],bank:[
+    {q:"A half step is the distance to…",choices:["the very next key","the next white key","the next black key"],answer:"the very next key",why:"Black or white, the nearest key."},
+    {q:"How many half steps make a whole step?",choices:["2","1","4"],answer:"2",why:"Two half steps."},
+    {q:"Which two white keys are a half step apart?",choices:["B and C","A and B","F and G"],answer:"B and C",why:"B–C and E–F have no black key between them."},
+    {q:"A whole step up from E is…",choices:["F♯ (the black key after F)","F","G"],answer:"F♯ (the black key after F)",why:"E to F is only a half step, so you need one more: the black key."},
+    {q:"Which sounds tighter and more tense?",choices:["A half step","A whole step"],answer:"A half step",why:"Half steps are the closest notes; they rub against each other."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: steps in a tune, and your first scale",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>Most melodies move by half and whole steps. Here's how that looks in real music, and a surprise at the end.</p>",
+  task:"",
+  build:function(c){var steps=["Measure each move in the second line of Twinkle Twinkle.","Walk the step pattern below starting on C, and hear what you've built."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   function s1(){var T=[65,64,62,60],moves=[[65,64],[64,62],[62,60]],i=0;a.innerHTML='<p class="g-qq">“How I won-der what you are” uses F, E, D, C. Measure each move.</p><div class="mv"></div>';
+    function ask(){var mv=moves[i],d=mv[0]-mv[1];var host=$(".mv",a);host.innerHTML="";G.question(host,{q:"Move "+(i+1)+" of 3: <b>"+nm(mv[0])+" down to "+nm(mv[1])+"</b>",play:function(){note(mv[0],.7);note(mv[1],.7,.75)},playLabel:"Hear it",choices:["Half step","Whole step"],shuffle:false,answer:stepName(d),why:d===1?"E and F have no black key between them: a half step.":"One key is skipped: a whole step.",hint:"Picture the keyboard: is there a black key between them?"},function(){i++;if(i<3)setTimeout(ask,1300);else{c.todo(steps,1);setTimeout(s2,1500)}})}ask()}
+   function s2(){var pat=[2,2,1,2,2,2,1],k=0,cur=60,path=[60];a.innerHTML='<p class="g-qq">Start on <b>C</b> (red). Take these steps up, one at a time, by tapping the right key:</p><p class="pt" style="font:700 15px/1.8 var(--font-mono);letter-spacing:.06em"></p>';var pt=$(".pt",a);
+    function show(){pt.innerHTML=pat.map(function(d,j){return'<span style="padding:2px 6px;'+(j<k?"color:#7bd389":j===k?"background:#c1121f;color:#E9E2D0":"color:#a39c8e")+'">'+(d===2?"Whole":"Half")+"</span>"}).join(" ")}
+    var kb=G.keyboard(a,{lo:48,hi:76,onKey:function(m){if(k>=7)return;if(m===cur+pat[k]){cur=m;path.push(m);k++;kb.mark(m,"mk-good");show();
+      if(k===7){c.say("<div class='v'>You built the C major scale</div><p>Whole, whole, half, whole, whole, whole, half: C D E F G A B C, all white keys. That step pattern is the <b>major scale</b>, the sound of “Do Re Mi”. You'll study it in Level 2.</p>","good");G.playNotes(path,.38);c.todo(steps,2);c.done()}}
+     else{kb.mark(m,"mk-bad",400);c.say("<p>From "+nm(cur)+", a "+(pat[k]===2?"whole step skips one key":"half step is the very next key")+".</p>","bad")}}});kb.mark(60,"mk-root");show()}
+   s1()}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 1.4 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>find a half step and a whole step on the keyboard</li><li>remember that E–F and B–C are half steps</li><li>hear the difference between half and whole steps</li><li>build a major scale from its step pattern</li></ul><p style='margin-top:16px'><b>Coming up in Lesson 1.5, Octaves &amp; Note Names:</b> why all those C's sound alike, and how to tell them apart by name.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

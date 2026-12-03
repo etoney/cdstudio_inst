@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 3.7: Progressions &amp; Cadences</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 3 · Chords &amp; Harmony · Lesson 3.7</p>
+<h1>Progressions &amp; Cadences</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function chord(ms,dur,when){ms.forEach(function(m,i){note(m,dur||1.2,(when||0)+i*.03,.2)})}
+var RN=["I","ii","iii","IV","V","vi","vii°"],SUF=["","m","m","","","m","°"];
+var KEYS={C:["C",0,60],G:["G",0,55],F:["F",0,53],D:["D",0,62],A:["A",0,57]};
+function scale(k){var x=KEYS[k];return G.spell(x[0],x[1],4,G.MAJ)}
+/* close voicing near middle C, with bass */
+function voice(k,d){var sc=scale(k),base=KEYS[k][2],ms=[];for(var i=0;i<3;i++){var j=d+i*2;var m=sc[j%7].m-sc[0].m+base+(j>=7?12:0);while(m>72)m-=12;while(m<58)m+=12;ms.push(m)}ms.sort(function(a,b){return a-b});return{ms:ms,bass:sc[d].m-sc[0].m+base-12-(base>=60?12:0)}}
+function playProg(k,ds,beat,onStep){ds.forEach(function(d,i){var v=voice(k,d);chord(v.ms,beat*.95,i*beat);note(v.bass,beat*.95,i*beat,.28);if(onStep)setTimeout(function(){onStep(i,d)},i*beat*1000)})}
+function cname(k,d){return scale(k)[d].name+SUF[d]}
+function rn(ds){return ds.map(function(d){return RN[d]}).join(" – ")}
+var PROGS=[["Classic",[0,3,4,0]],["Pop",[0,4,5,3]],["Jazz ii–V–I",[1,4,0]],["’50s",[0,5,3,4]],["Minor start",[5,3,0,4]]];
+var CAD={Authentic:[[0,3,4,0],"V → I: strong, final, like a full stop."],Plagal:[[0,4,3,0],"IV → I: soft “Amen” ending."],Half:[[0,1,3,4],"Ends on V: a comma, a question."],Deceptive:[[0,3,4,5],"V → vi: a surprise, the music fakes the ending."]};
+
+G.lesson({id:"3-7",v:1,
+ terms:{
+  progression:{t:"Chord progression",d:"A sequence of chords, usually repeated. Written in chord symbols (C–G–Am–F) or Roman numerals (I–V–vi–IV)."},
+  cadence:{t:"Cadence",d:"The chords at the end of a phrase, like punctuation in a sentence."},
+  authentic:{t:"Authentic cadence",d:"V → I. The strongest, most final ending: a full stop."},
+  plagal:{t:"Plagal cadence",d:"IV → I. A gentle ending, the “Amen” at the end of hymns."},
+  half:{t:"Half cadence",d:"A phrase that ends on V. Sounds unfinished, like a comma or a question."},
+  deceptive:{t:"Deceptive cadence",d:"V → vi. Sets up an ending and then swerves somewhere unexpected."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"How chords move",
+  html:"<p>In Lesson 3.6 you met the chords in a key. Now let's put them in order. A few chord sequences appear in thousands of songs, and every phrase ends with a recognizable “punctuation mark”.</p><p><b>In this lesson you'll learn:</b></p><ul><li>the most common progressions</li><li>why root movement by 5ths sounds strong</li><li>the four cadences</li><li>how to read a song in Roman numerals</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Famous progressions",terms:["progression"],need:true,needText:"Play 4 progressions to go on.",
+  html:"<p>A <b>chord progression</b> is a sequence of chords. These five are so common you'll recognize them immediately:</p><ul><li><b>I – IV – V – I</b>: folk, blues, rock and roll</li><li><b>I – V – vi – IV</b>: the “four-chord” pop progression</li><li><b>ii – V – I</b>: the core of jazz</li><li><b>I – vi – IV – V</b>: 1950s doo-wop</li><li><b>vi – IV – I – V</b>: the same pop chords, starting on minor</li></ul>",
+  task:"Play at least 4 progressions. Watch the numerals as they go by.",
+  build:function(c){var lab=h("div",{class:"readout"},"<span class='big'>–</span><span class='sub'>C major</span>"),r=h("div",{class:"g-row"}),seen={};c.el.appendChild(r);c.el.appendChild(lab);
+   PROGS.forEach(function(p,i){var b=h("button",{class:"cd-button small",type:"button"},p[0]+": "+rn(p[1]));b.addEventListener("click",function(){playProg("C",p[1],.9,function(j,d){lab.querySelector(".big").textContent=RN[d]+" ("+cname("C",d)+")"});seen[i]=1;if(Object.keys(seen).length>=4&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"explain",title:"Moving by fifths",need:true,
+  html:"<p>Why do ii–V–I and V–I sound so strong? Their roots move <b>down a 5th</b> each time, counter-clockwise around the circle of fifths (Lesson 2.5): D → G → C.</p><p>Chain that motion and you get a famous sequence: <b>vi – ii – V – I</b> (Am – Dm – G – C), heard in jazz standards and Baroque music alike.</p>",
+  task:"Play vi – ii – V – I and listen to the bass fall by fifths.",
+  build:function(c){var lab=h("div",{class:"readout"},"<span class='big'>–</span><span class='sub'>chord</span>");c.el.appendChild(lab);var b=h("button",{class:"cd-button is-on",type:"button"},"▶ vi – ii – V – I");b.addEventListener("click",function(){playProg("C",[5,1,4,0],1,function(j,d){lab.querySelector(".big").textContent=RN[d]});setTimeout(function(){c.say("<p>A – D – G – C: every step lands like it was meant to.</p>","good");c.done()},4300)});c.el.appendChild(b)}},
+
+ {sec:"learn",kind:"explain",title:"The four cadences",terms:["cadence","authentic","plagal","half","deceptive"],need:true,needText:"Play all four to go on.",
+  html:"<p>A <b>cadence</b> is how a phrase ends, like punctuation:</p><ul><li><b>Authentic</b> (V → I): a full stop.</li><li><b>Plagal</b> (IV → I): a gentle “Amen”.</li><li><b>Half</b> (ends on V): a comma or question mark.</li><li><b>Deceptive</b> (V → vi): a plot twist.</li></ul>",
+  task:"Play all four and listen to how each one ends.",
+  build:function(c){var out=h("p",{class:"g-qq"}),r=h("div",{class:"g-row"}),seen={};c.el.appendChild(r);c.el.appendChild(out);Object.keys(CAD).forEach(function(k){var b=h("button",{class:"cd-button",type:"button"},"▶ "+k);b.addEventListener("click",function(){playProg("C",CAD[k][0],.85);out.innerHTML="<b>"+k+"</b> ("+rn(CAD[k][0])+"): "+CAD[k][1];seen[k]=1;if(Object.keys(seen).length===4&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Hear the cadence",need:true,needText:"Get 5 right to go on.",
+  html:"<p>Listen to the last two chords:</p><ul><li>Final and strong? <b>Authentic</b></li><li>Soft and final? <b>Plagal</b></li><li>Left hanging? <b>Half</b></li><li>Surprise minor chord? <b>Deceptive</b></li></ul>",
+  task:"Name each cadence. Get 5 right.",
+  build:function(c){G.drill(c,{need:5,make:function(){var k=pick(["C","G","F","D"]),t=pick(Object.keys(CAD));return{q:"Which cadence?",play:function(){playProg(k,CAD[t][0],.8)},playLabel:"Play phrase",choices:Object.keys(CAD),shuffle:false,keep:true,answer:t,why:t+": "+CAD[t][1],hint:"Could the piece end here? If yes: strong or soft? If no: hanging or surprising?"}}})}},
+
+ {sec:"learn",kind:"try",title:"Complete the progression",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Use what you know about the famous progressions and functions to fill in the gap.</p>",
+  task:"Pick the missing chord. Get 4 right.",
+  build:function(c){var Q=[[[0,4,5,-1],3,"The four-chord pop progression: I–V–vi–IV."],[[1,4,-1],0,"ii–V–I: the dominant goes home."],[[0,3,-1,0],4,"I–IV–V–I: the dominant comes before home."],[[0,5,3,-1],4,"I–vi–IV–V: the ’50s progression ends on V."],[[5,1,-1,0],4,"vi–ii–V–I: roots falling by 5ths."]];G.drill(c,{need:4,autoplay:false,make:function(){var x=pick(Q),ans=RN[x[1]],ch=[ans];while(ch.length<3){var w=pick(["I","ii","IV","V","vi","iii"]);if(ch.indexOf(w)<0)ch.push(w)}return{q:"Fill the gap: <b>"+x[0].map(function(d){return d<0?"?":RN[d]}).join(" – ")+"</b>",choices:shuffle(ch),answer:ans,why:x[2],play:function(){playProg("C",x[0].map(function(d){return d<0?x[1]:d}),.85)},playLabel:"Hear the answer",hint:"Which famous progression is this?"}}})}},
+
+ {sec:"learn",kind:"try",title:"Read a song in numerals",need:true,needText:"Get 4 right to go on.",
+  html:"<p>To turn chord symbols into numerals: work out the key (often the first and last chord), then number each chord by its root's scale degree.</p><p>Example in G: G – D – Em – C = <b>I – V – vi – IV</b>.</p>",
+  task:"Convert each progression to numerals. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,autoplay:false,make:function(){var k=pick(["G","D","F","A"]),p=pick(PROGS)[1],ans=rn(p),ch=[ans];while(ch.length<3){var w=rn(pick(PROGS)[1]);if(ch.indexOf(w)<0)ch.push(w)}return{q:"In <b>"+k+" major</b>: "+p.map(function(d){return cname(k,d)}).join(" – "),choices:shuffle(ch),answer:ans,why:k+" major: "+[0,1,2,3,4,5].map(function(d){return RN[d]+"="+cname(k,d)}).join(", "),hint:"Write the "+k+" major scale and number each chord's root."}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"V → I is a…",choices:["Authentic cadence","Plagal cadence","Deceptive cadence"],answer:"Authentic cadence",why:"The strongest ending.",hint:"Full stop."},
+   {q:"A phrase ending on V is a…",choices:["Half cadence","Plagal cadence","Authentic cadence"],answer:"Half cadence",why:"Unfinished, like a comma.",hint:"Left hanging."},
+   {q:"The “four-chord” pop progression is…",choices:["I – V – vi – IV","I – ii – iii – IV","V – IV – iii – ii"],answer:"I – V – vi – IV",why:"C – G – Am – F in C.",hint:"Thousands of pop songs."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["progression","cadence","authentic","plagal","half","deceptive"],
+  html:"<ul class='check'><li>Famous progressions: I–IV–V–I, I–V–vi–IV, ii–V–I, I–vi–IV–V.</li><li>Roots falling by 5ths sound strong.</li><li>Cadences: <b>authentic</b> V–I, <b>plagal</b> IV–I, <b>half</b> on V, <b>deceptive</b> V–vi.</li><li>Read songs in numerals to understand and transpose them.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Progression player",
+  html:"<p>Pick a key and a progression to loop. Play along on your instrument, or improvise a melody using the key's scale.</p>",
+  task:"<ul class='g-todo'><li>Loop I–V–vi–IV and sing a melody over it.</li><li>Change keys and notice the numerals stay the same.</li></ul>",
+  build:function(c){var k="C",p=PROGS[0][1],tm=null,r1=h("div",{class:"g-row"}),r2=h("div",{class:"g-row",style:"margin-top:8px"}),r3=h("div",{class:"g-row",style:"margin-top:8px"}),lab=h("div",{class:"readout"},"<span class='big'>–</span><span class='sub'>chord</span>");[r1,r2,r3,lab].forEach(function(x){c.el.appendChild(x)});
+   Object.keys(KEYS).forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},x);b.addEventListener("click",function(){k=x});r1.appendChild(b)});
+   PROGS.forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},rn(x[1]));b.addEventListener("click",function(){p=x[1]});r2.appendChild(b)});
+   function loop(){playProg(k,p,1.4,function(i,d){lab.querySelector(".big").textContent=cname(k,d);lab.querySelector(".sub").textContent=RN[d]+" in "+k});tm=setTimeout(loop,p.length*1400)}
+   var go=h("button",{class:"cd-button is-on",type:"button"},"▶ Loop"),st=h("button",{class:"cd-button",type:"button"},"■ Stop");go.addEventListener("click",function(){clearTimeout(tm);loop()});st.addEventListener("click",function(){clearTimeout(tm)});r3.appendChild(go);r3.appendChild(st);c.onLeave(function(){clearTimeout(tm)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function ear(){var t=pick(Object.keys(CAD));return{q:"Which cadence?",play:function(){playProg("C",CAD[t][0],.8)},playLabel:"Play",choices:Object.keys(CAD),shuffle:false,answer:t,why:CAD[t][1]}}
+   function rd(){var k=pick(["G","D","F"]),p=pick(PROGS)[1],ans=rn(p),ch=[ans];while(ch.length<3){var w=rn(pick(PROGS)[1]);if(ch.indexOf(w)<0)ch.push(w)}return{q:"In "+k+": "+p.map(function(d){return cname(k,d)}).join(" – "),choices:shuffle(ch),answer:ans,why:ans+"."}}
+   G.test(c,{n:8,pass:6,gen:[ear,ear,ear,rd,rd],bank:[
+    {q:"IV → I is a…",choices:["Plagal cadence","Half cadence","Deceptive cadence"],answer:"Plagal cadence",why:"The “Amen” cadence."},
+    {q:"V → vi is a…",choices:["Deceptive cadence","Authentic cadence","Plagal cadence"],answer:"Deceptive cadence",why:"It swerves to the minor vi."},
+    {q:"ii – V – I in C is…",choices:["Dm – G – C","D – G – C","Dm – F – C"],answer:"Dm – G – C",why:"ii is minor."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: Amazing Grace",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>“Amazing Grace” in G major uses three chords: <b>G · G · C · G · G · Em · D · D | G · G · C · G · G · D · G</b>. The first line ends on D; the second ends D → G.</p>",
+  task:"",
+  build:function(c){var steps=["Name the cadence at the end of line 1.","Name the cadence at the end of the song."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   var L1=[0,0,3,0,0,5,4,4],L2=[0,0,3,0,0,4,0];
+   G.question(a,{q:"Line 1 ends on D (V in G). Which cadence?",play:function(){playProg("G",L1,.7)},playLabel:"Play line 1",choices:["Half","Authentic","Plagal"],answer:"Half",why:"It stops on V: unfinished."},function(){c.todo(steps,1);var b2=h("div");a.appendChild(b2);G.question(b2,{q:"The song ends D → G. Which cadence?",play:function(){playProg("G",L2,.7)},playLabel:"Play line 2",choices:["Authentic","Deceptive","Half"],answer:"Authentic",why:"V → I: the full stop."},function(){c.todo(steps,2);c.done()})})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 3.7 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>recognize famous progressions</li><li>explain strong root movement by 5ths</li><li>name and hear the four cadences</li><li>read a song in Roman numerals</li></ul><p style='margin-top:14px'><b>Next, Lesson 3.8:</b> <b>color chords</b>: sus, add, 6th and 9th.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

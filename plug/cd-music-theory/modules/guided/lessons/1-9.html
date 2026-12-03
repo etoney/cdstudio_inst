@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 1.9: Beat &amp; Tempo</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 1 · Foundations · Lesson 1.9</p>
+<h1>Beat &amp; Tempo</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle;
+
+/* A beat display: a row of lights, one per beat in the bar. */
+function lights(host,n){var r=h("div",{class:"g-lights"});for(var i=0;i<n;i++)r.appendChild(h("span",{class:"g-light"},String(i+1)));host.appendChild(r);return{set:function(k){$$(".g-light",r).forEach(function(x,j){x.classList.toggle("on",j===k);x.classList.toggle("one",j===k&&k===0)})},el:r}}
+/* Tap-along: listens for taps (button or space bar) and compares them with the beat times. */
+function tapper(host,o){var times=[],good=0,b=h("button",{class:"cd-button big g-tap",type:"button"},o.label||"Tap");host.appendChild(b);
+ function onTap(){var c=G.ac();if(!c)return;var t=c.currentTime,best=1e9,bi=-1;times.forEach(function(x,i){var d=Math.abs(t-x.t);if(d<Math.abs(best)){best=t-x.t;bi=i}});
+  var ok=bi>=0&&Math.abs(best)<=(o.tol||.16)&&(!o.only||o.only(times[bi]))&&!times[bi].hit;if(ok){times[bi].hit=1;good++}o.onTap&&o.onTap(ok,good,best);b.classList.add("hit");setTimeout(function(){b.classList.remove("hit")},90)}
+ b.addEventListener("pointerdown",function(e){e.preventDefault();onTap()});
+ function key(e){if(e.code==="Space"&&document.activeElement!==null){e.preventDefault();onTap()}}window.addEventListener("keydown",key);
+ return{beat:function(t,info){times.push({t:t,info:info});if(times.length>16)times.shift()},reset:function(){times=[];good=0},off:function(){window.removeEventListener("keydown",key)}}}
+var CSS='<style>.g-lights{display:flex;gap:10px;margin:14px 0}.g-light{width:46px;height:46px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(233,226,208,.3);font:400 22px/1 Anton,Impact,sans-serif;color:#a39c8e}.g-light.on{background:#E9E2D0;color:#000}.g-light.one{background:#c1121f;color:#E9E2D0;border-color:#c1121f}.g-tap{min-width:200px;text-align:center;font-size:18px;touch-action:manipulation}.g-tap.hit{filter:brightness(1.4)}</style>';
+
+G.lesson({id:"1-9",v:1,
+ terms:{
+  beat:{t:"Beat",d:"The steady pulse of music: what you tap your foot or nod your head to. Beats are evenly spaced, like a clock ticking."},
+  tempo:{t:"Tempo",d:"How fast the beat goes."},
+  bpm:{t:"BPM",d:"Beats per minute, the number that measures tempo. 60 BPM is one beat every second; 120 BPM is two beats every second."},
+  marking:{t:"Tempo markings",d:"Italian words composers write to describe the speed: Adagio (slow), Moderato (medium), Allegro (fast), Presto (very fast)."},
+  meter:{t:"Meter",d:"How beats are grouped into a repeating pattern of strong and weak beats, usually in 2s, 3s or 4s."},
+  downbeat:{t:"Downbeat",d:"The first beat of each group: the strongest one. Counting “1 2 3 4”, the downbeat is “1”."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Music happens in time",
+  html:CSS+"<p>So far you've studied <b>pitch</b>: how high or low notes are. The other half of music is <b>time</b>: when notes happen and how long they last. Rhythm starts with something you already feel: the beat.</p><p><b>In this lesson you'll learn:</b></p><ul><li>what the <b>beat</b> is, and how to tap along with it</li><li>what <b>tempo</b> and <b>BPM</b> mean</li><li>how beats group into strong and weak patterns (<b>meter</b>)</li></ul><p>Tip: the <b>Tap</b> buttons in this lesson also work with your keyboard's space bar.</p>"},
+
+ {sec:"learn",kind:"explain",title:"The beat",terms:["beat"],need:true,needText:"Tap 8 beats in time to go on.",
+  html:CSS+"<p>Almost all music has a <b>beat</b>: a steady pulse underneath, evenly spaced like a ticking clock. It's what you naturally tap your foot to. Musicians practise with a <b>metronome</b>, a device that clicks the beat.</p>",
+  task:"Press <b>Start</b>. Listen to a few clicks, then tap the <b>Tap</b> button (or the space bar) exactly <b>with</b> each click. Land 8 taps in time.",
+  build:function(c){var mt=null,L=lights(c.el,4),info=h("p",{class:"g-cap"},"In time: 0 of 8");var r=h("div",{class:"g-row"});var st=h("button",{class:"cd-button is-on",type:"button"},"▶ Start");r.appendChild(st);c.el.appendChild(r);
+   var tp=tapper(c.el,{label:"Tap",onTap:function(ok,g){info.textContent="In time: "+Math.min(g,8)+" of 8";if(ok&&g>=8&&!c.isDone()){c.say("<div class='v'>You're on the beat</div><p>Keeping a steady beat is the foundation of all rhythm.</p>","good");c.done()}else if(!ok)c.say("<p>Not quite with the click. Listen and tap exactly when you hear it.</p>","bad");else c.say("")}});c.el.appendChild(info);
+   st.addEventListener("click",function(){if(mt){mt.stop();mt=null;st.textContent="▶ Start";L.set(-1);return}mt=G.metro({bpm:80,beats:4,onBeat:function(b){L.set(b)},onSchedule:function(b,at){tp.beat(at,{})}});st.textContent="■ Stop"});
+   c.onLeave(function(){tp.off();if(mt)mt.stop()})}},
+
+ {sec:"learn",kind:"explain",title:"Tempo and BPM",terms:["tempo","bpm"],need:true,
+  html:CSS+"<p>The speed of the beat is the <b>tempo</b>. It's measured in <b>BPM</b>, beats per minute. At 60 BPM there's exactly one beat per second, like a clock. At 120 BPM the beat is twice as fast.</p><p>A slow ballad might be around 70 BPM, a pop song around 100–120, and fast punk or dance music 160 or more.</p>",
+  task:"Press <b>Start</b>, then move the slider. Set it to <b>60 BPM</b> and listen, then to <b>120 BPM</b>. Hear how 120 is exactly twice as fast?",
+  build:function(c){var mt=null,bpm=90,did={};c.el.innerHTML='<div class="readout"><span class="big bp">90 BPM</span><span class="sub d"></span></div><input class="sl" type="range" min="40" max="200" value="90" aria-label="Tempo"><div class="g-row" style="margin-top:12px"><button class="cd-button is-on st" type="button">▶ Start</button></div>';var L=lights(c.el,4);
+   function word(b){return b<66?"slow":b<108?"medium":b<160?"fast":"very fast"}
+   function upd(){bpm=+$(".sl",c.el).value;$(".bp",c.el).textContent=bpm+" BPM";$(".d",c.el).textContent=word(bpm)+" · "+(60/bpm).toFixed(2)+" seconds per beat";if(mt)mt.set(bpm);if(Math.abs(bpm-60)<=3&&mt)did[60]=1;if(Math.abs(bpm-120)<=3&&mt)did[120]=1;
+    if(did[60]&&did[120]&&!c.isDone()){c.say("<div class='v'>60 and 120</div><p>Twice the BPM, twice as many beats in the same time.</p>","good");c.done()}}
+   $(".sl",c.el).addEventListener("input",upd);$(".st",c.el).addEventListener("click",function(){if(mt){mt.stop();mt=null;this.textContent="▶ Start";L.set(-1);return}mt=G.metro({bpm:bpm,beats:4,onBeat:function(b){L.set(b)}});this.textContent="■ Stop";upd()});upd()}},
+
+ {sec:"learn",kind:"try",title:"Faster or slower?",need:true,needText:"Get 4 right to go on.",
+  html:CSS+"<p>Train your sense of tempo. You'll hear two sets of four clicks. Was the <b>second</b> set faster or slower than the first?</p>",
+  task:"Press play, listen to both, then choose <b>Faster</b> or <b>Slower</b>. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var a=pick([70,80,90,100,110]),f=Math.random()<.5,d=pick([20,30,40]),b=f?a+d:a-d;
+   function play(){for(var i=0;i<4;i++)G.click(i*60/a,i===0);var off=4*60/a+.8;for(i=0;i<4;i++)G.click(off+i*60/b,i===0)}
+   return{q:"Second set: faster or slower?",play:play,playLabel:"Play both",choices:["Faster","Slower"],keep:true,answer:f?"Faster":"Slower",why:"First "+a+" BPM, then "+b+" BPM.",hint:"Listen to the gaps between clicks. Shorter gaps = faster."}}})}},
+
+ {sec:"learn",kind:"explain",title:"Tempo words",terms:["marking"],need:true,
+  html:CSS+"<p>Classical composers often wrote the tempo as an Italian word at the top of the music. You'll still see these words today:</p><ul><li><b>Adagio</b>: slow, at ease (around 66–76 BPM)</li><li><b>Moderato</b>: moderate (around 100 BPM)</li><li><b>Allegro</b>: fast and lively (around 120–150 BPM)</li><li><b>Presto</b>: very fast (170+ BPM)</li></ul>",
+  task:"Play the same little tune at each tempo marking.",
+  build:function(c){var T=[60,62,64,65,67,65,64,62,60],did={};var r=h("div",{class:"g-row"});[["Adagio",70],["Moderato",100],["Allegro",136],["Presto",180]].forEach(function(x){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]+" · "+x[1]);b.addEventListener("click",function(){G.playNotes(T,60/x[1]);did[x[0]]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length===4){c.say("<div class='v'>Same tune, four tempos</div><p>The notes never changed, only the speed of the beat.</p>","good");c.done()}});r.appendChild(b)});c.el.appendChild(r)}},
+
+ {sec:"learn",kind:"explain",title:"Strong and weak beats",terms:["meter","downbeat"],need:true,
+  html:CSS+"<p>Beats aren't all equal. They fall into a repeating pattern of <b>strong</b> and <b>weak</b> beats, and we count them in groups: “<b>1</b> 2 3 4, <b>1</b> 2 3 4…”. That grouping is the <b>meter</b>. The strong first beat of each group is the <b>downbeat</b>.</p><ul><li><b>Groups of 4</b> are the most common: most pop, rock and folk songs.</li><li><b>Groups of 3</b> give a swaying, waltz feel: “<b>1</b> 2 3, <b>1</b> 2 3”.</li></ul>",
+  task:"Play both patterns. The red light and the higher click mark the downbeat. Count along out loud.",
+  build:function(c){var mt=null,did={},host=h("div");c.el.appendChild(host);var L=null;var r=h("div",{class:"g-row"});[["Count in 4",4],["Count in 3",3]].forEach(function(x){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){if(mt)mt.stop();host.innerHTML="";L=lights(host,x[1]);var n0=0;mt=G.metro({bpm:96,beats:x[1],onBeat:function(bt,n){L.set(bt);if(n>=x[1]*3-1){setTimeout(function(){if(mt){mt.stop();mt=null}L.set(-1)},500)}}});did[x[1]]=1;b.setAttribute("aria-pressed","true");if(did[3]&&did[4]){c.say("<div class='v'>Feel the difference?</div><p>In 4 it marches; in 3 it sways.</p>","good");c.done()}});r.appendChild(b)});c.el.insertBefore(r,host)}},
+
+ {sec:"learn",kind:"try",title:"Counting in 3 or 4?",need:true,needText:"Get 4 right to go on.",
+  html:CSS+"<p>Listen for the strong beat (the higher click) and count from it. Does it come back every <b>3</b> beats or every <b>4</b>?</p>",
+  task:"Play the pattern, count along, then choose <b>In 3</b> or <b>In 4</b>. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var n=pick([3,4]),bpm=pick([90,100,110]);function play(){for(var i=0;i<n*3;i++)G.click(i*60/bpm,i%n===0)}
+   return{q:"How many beats in each group?",play:play,playLabel:"Play the pattern",choices:["In 3","In 4"],keep:true,answer:"In "+n,why:"The strong click came every "+n+" beats: "+(n===3?"1 2 3, 1 2 3.":"1 2 3 4, 1 2 3 4."),hint:"Count “1” on the high click and keep counting until the next high click."}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"What does BPM stand for?",choices:["Beats per minute","Bars per measure","Beats per measure"],answer:"Beats per minute",why:"It measures tempo.",hint:"It's about speed over time."},
+   {q:"Which tempo is faster?",choices:["140 BPM","90 BPM"],answer:"140 BPM",why:"More beats per minute = faster.",hint:"Higher number, more beats."},
+   {q:"In “1 2 3 4”, which beat is the downbeat?",choices:["1","4","2"],answer:"1",why:"The first, strongest beat of each group.",hint:"Down = first."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["beat","tempo","bpm","marking","meter","downbeat"],
+  html:"<ul class='check'><li>The <b>beat</b> is music's steady pulse.</li><li><b>Tempo</b> is how fast it goes, measured in <b>BPM</b>.</li><li>Italian words like Adagio and Allegro describe tempo.</li><li>Beats group into strong and weak patterns, the <b>meter</b>: usually 4s or 3s.</li><li>The first, strongest beat is the <b>downbeat</b>.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Metronome",
+  html:CSS+"<p>A full metronome for practice, including <b>tap tempo</b>: tap a song's beat and it tells you the BPM.</p>",
+  task:"<ul class='g-todo'><li>Set 60 BPM and count “1 2 3 4” out loud.</li><li>Think of a favourite song and tap its beat on <b>Tap tempo</b>. What BPM is it?</li><li>Switch between 3 and 4 beats and clap on every downbeat.</li></ul>",
+  build:function(c){var mt=null,bpm=100,beats=4,host=h("div"),taps=[];c.el.innerHTML='<div class="readout"><span class="big bp">100 BPM</span></div><input class="sl" type="range" min="40" max="220" value="100" aria-label="Tempo"><div class="g-row" style="margin-top:12px"><button class="cd-button is-on st" type="button">▶ Start</button><button class="cd-button b3" type="button" aria-pressed="false">3 beats</button><button class="cd-button b4" type="button" aria-pressed="true">4 beats</button><button class="cd-button tt" type="button">Tap tempo</button></div>';c.el.appendChild(host);var L=lights(host,4);
+   function restart(){if(mt){mt.stop();mt=G.metro({bpm:bpm,beats:beats,onBeat:function(b){L.set(b)}})}}
+   $(".sl",c.el).addEventListener("input",function(){bpm=+this.value;$(".bp",c.el).textContent=bpm+" BPM";if(mt)mt.set(bpm)});
+   $(".st",c.el).addEventListener("click",function(){if(mt){mt.stop();mt=null;this.textContent="▶ Start";L.set(-1)}else{mt=G.metro({bpm:bpm,beats:beats,onBeat:function(b){L.set(b)}});this.textContent="■ Stop"}});
+   [[".b3",3],[".b4",4]].forEach(function(x){$(x[0],c.el).addEventListener("click",function(){beats=x[1];$(".b3",c.el).setAttribute("aria-pressed",String(beats===3));$(".b4",c.el).setAttribute("aria-pressed",String(beats===4));host.innerHTML="";L=lights(host,beats);restart()})});
+   $(".tt",c.el).addEventListener("click",function(){var t=performance.now();taps=taps.filter(function(x){return t-x<3000});taps.push(t);if(taps.length>=3){var d=(taps[taps.length-1]-taps[0])/(taps.length-1);bpm=Math.max(40,Math.min(220,Math.round(60000/d)));$(".sl",c.el).value=bpm;$(".bp",c.el).textContent=bpm+" BPM";if(mt)mt.set(bpm)}})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions, some by ear. You need <b>6 right</b>.</p>",
+  build:function(c){function fs(){var a=pick([80,100]),f=Math.random()<.5,b=f?a+40:a-30;return{q:"Listen. Is the second set faster or slower?",play:function(){for(var i=0;i<4;i++)G.click(i*60/a,i===0);var off=4*60/a+.8;for(i=0;i<4;i++)G.click(off+i*60/b,i===0)},playLabel:"Play",choices:["Faster","Slower"],shuffle:false,answer:f?"Faster":"Slower",why:a+" BPM, then "+b+" BPM."}}
+   function m(){var n=pick([3,4]);return{q:"Listen. Is it counted in 3 or in 4?",play:function(){for(var i=0;i<n*3;i++)G.click(i*.6,i%n===0)},playLabel:"Play",choices:["In 3","In 4"],shuffle:false,answer:"In "+n,why:"The strong click came every "+n+" beats."}}
+   G.test(c,{n:8,pass:6,gen:[fs,fs,m,m],bank:[
+    {q:"The tempo of music is…",choices:["how fast the beat goes","how high the notes are","how loud it is"],answer:"how fast the beat goes",why:"Tempo = speed."},
+    {q:"At 60 BPM, how often is there a beat?",choices:["Once per second","Twice per second","Once per minute"],answer:"Once per second",why:"60 beats in 60 seconds."},
+    {q:"Which marking means fast and lively?",choices:["Allegro","Adagio"],answer:"Allegro",why:"Adagio is slow."},
+    {q:"A waltz is counted…",choices:["1 2 3, 1 2 3","1 2 3 4, 1 2 3 4"],answer:"1 2 3, 1 2 3",why:"Waltzes are in 3."},
+    {q:"The strongest beat of each group is called the…",choices:["downbeat","tempo","metronome"],answer:"downbeat",why:"Beat 1."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: feel the beat",need:true,needText:"Finish both tasks to go on.",
+  html:CSS+"<p>Time to feel the beat in actual songs.</p>",
+  task:"",
+  build:function(c){var steps=["Tap along with “Twinkle Twinkle Little Star”: land 8 taps on the beat.","Listen to two songs and decide whether each one counts in 3 or in 4."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   function s1(){var tune=[60,60,67,67,69,69,67,null,65,65,64,64,62,62,60,null],bpm=100,beat=60/bpm,running=false;a.innerHTML='<p class="g-qq">Press play, then tap the Tap button with the steady beat. (Each word of “Twin-kle twin-kle” is one beat.)</p><div class="g-row"><button class="cd-button is-on pl" type="button">▶ Play the song</button></div><p class="g-cap inf">In time: 0 of 8</p>';
+    var tp=tapper(a,{tol:.17,onTap:function(ok,g){$(".inf",a).textContent="In time: "+Math.min(g,8)+" of 8";if(ok&&g>=8){tp.off();c.say("<div class='v'>Right on the beat</div><p>Now let's count some songs.</p>","good");c.todo(steps,1);setTimeout(s2,1500)}}});
+    $(".pl",a).addEventListener("click",function(){var ctx=G.ac();if(!ctx)return;tp.reset();var t0=ctx.currentTime+.15;for(var r=0;r<2;r++)tune.forEach(function(m,i){var t=t0+(r*16+i)*beat;if(m!=null)G.note(m,beat*1.1,t-ctx.currentTime);G.click(t-ctx.currentTime,i%4===0);tp.beat(t,{})})})}
+   function s2(){c.say("");var BD=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2]];
+    a.innerHTML='<div class="q1"></div><div class="q2" style="margin-top:20px"></div>';var done=0;
+    function playBD(){if(!G.ac())return;var t=.3,t0=.3,bt=.5;BD.forEach(function(x){G.note(x[0],x[1]*bt*1.2,t);t+=x[1]*bt});for(var i=0;i<12;i++)G.click(t0+bt+i*bt,i%3===0)}
+    function playMarch(){var tune=[60,64,67,72,67,64,60,null,62,65,69,74,69,65,62,null],t=.3,bt=.42;tune.forEach(function(m,i){if(m!=null)G.note(m,bt,t+i*bt);G.click(t+i*bt,i%4===0)})}
+    G.question($(".q1",a),{q:"“Happy Birthday to You”: counted in 3 or in 4?",play:playBD,playLabel:"Play Happy Birthday",choices:["In 3","In 4"],shuffle:false,answer:"In 3",why:"Hap-py | <b>BIRTH</b>-day to | <b>YOU</b>… it sways in 3, like a waltz.",hint:"Listen to the accented clicks: how many beats from one to the next?"},function(){done++;if(done===2){c.todo(steps,2);c.done()}});
+    G.question($(".q2",a),{q:"This march: counted in 3 or in 4?",play:playMarch,playLabel:"Play the march",choices:["In 3","In 4"],shuffle:false,answer:"In 4",why:"<b>1</b> 2 3 4, <b>1</b> 2 3 4: marches are almost always in 4 (or 2), for left-right walking.",hint:"Count from one accent to the next."},function(){done++;if(done===2){c.todo(steps,2);c.done()}})}
+   s1();c.onLeave(function(){})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 1.9 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>find and tap along with the beat</li><li>explain tempo and BPM, and hear faster and slower</li><li>use tempo words like Adagio and Allegro</li><li>hear whether music is counted in 3 or 4</li></ul><p style='margin-top:16px'><b>Coming up in Lesson 1.10, Note Values &amp; Measures:</b> how long notes last, and how rhythm is written down.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

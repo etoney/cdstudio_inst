@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 2.6: Minor Scales</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 2 · Intervals, Scales &amp; Keys · Lesson 2.6</p>
+<h1>Minor Scales</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+var NPAT=[2,1,2,2,1,2,2];
+function pc(m){return((m%12)+12)%12}
+function nm(m){return G.NAMES[pc(m)]}
+var TYPES={natural:G.NMIN,harmonic:G.HMIN,melodic:G.MMIN,major:G.MAJ};
+function play(t,arr,beat){var ms=arr.map(function(s){return t+s});G.playNotes(ms,beat||.28);return ms}
+function spellStr(l,a,arr){return G.spell(l,a,4,arr).map(function(x){return x.name}).join(" ")}
+function walk(c,host,start,pat,onDone){var cur=start,k=0,path=[start],info=h("p",{class:"g-cap"});var kb=G.keyboard(host,{lo:start-2,hi:start+14,labels:true,onKey:function(m){if(k>=pat.length)return;if(m===cur+pat[k]){cur=m;path.push(m);k++;kb.mark(m,"mk-good");show();if(k===pat.length){G.playNotes(path,.33);onDone(path)}}else if(m!==cur){kb.mark(m,"mk-bad",400);c.say("<p>Next is a "+(pat[k]===2?"whole step (skip one key)":"half step (the very next key)")+".</p>","bad")}}});kb.mark(start,"mk-root");host.appendChild(info);
+ function show(){info.innerHTML="Next: <b>"+(k<pat.length?(pat[k]===2?"whole step":"half step"):"done!")+"</b> · "+path.map(nm).join(" ")}show()}
+
+G.lesson({id:"2-6",v:1,
+ terms:{
+  minor:{t:"Minor scale",d:"A scale with a lowered 3rd degree compared to major. It often sounds darker, sadder or more serious."},
+  natural:{t:"Natural minor",d:"The basic minor scale. Step pattern: W H W W H W W. Compared to major, degrees 3, 6 and 7 are lowered."},
+  harmonic:{t:"Harmonic minor",d:"Natural minor with the 7th degree raised a half step, so it leads strongly back to the tonic. Has an exotic-sounding gap of 3 half steps between degrees 6 and 7."},
+  melodic:{t:"Melodic minor",d:"Natural minor with degrees 6 and 7 raised when going up. In classical music it goes back to natural minor coming down."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"The other side of music",
+  html:"<p>The major scale (Lesson 2.3) usually sounds bright and happy. Its partner, the <b>minor scale</b>, often sounds darker or sadder. Think of the difference between “Happy Birthday” and the theme from a spooky film.</p><p><b>In this lesson you'll learn:</b></p><ul><li>the natural minor step pattern</li><li>how to hear major vs minor</li><li>the harmonic and melodic minor scales</li><li>how to build a minor scale on any note</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Natural minor",terms:["minor","natural"],need:true,
+  html:"<p>The <b>natural minor</b> scale uses a different step pattern:</p><p style='font:700 18px/1.6 var(--font-mono);letter-spacing:.08em'>W H W W H W W</p><p>Start on <b>A</b> and that pattern gives only white keys: <b>A B C D E F G A</b>. The same notes as C major, but with A as home. You'll learn more about that link in Lesson 2.7.</p>",
+  task:"Play A natural minor, then C major. Listen to how the mood changes.",
+  build:function(c){var kb=G.keyboard(c.el,{lo:57,hi:72,labels:true}),did={},r=h("div",{class:"g-row",style:"margin-top:10px"});c.el.appendChild(r);
+   [["A natural minor",57,G.NMIN],["C major",60,G.MAJ]].forEach(function(x,i){var b=h("button",{class:"cd-button"+(i?"":" is-on"),type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){kb.clear();kb.mark(x[1],"mk-root");var ms=x[2].map(function(s){return x[1]+s});G.playNotes(ms,.33,function(k){if(k>=0)kb.mark(ms[k],"mk-note")});did[i]=1;if(did[0]&&did[1]&&!c.isDone()){setTimeout(function(){c.say("<p>Same white keys, different home note, different mood.</p>","good");c.done()},2800)}});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"explain",title:"Major vs minor, degree by degree",need:true,
+  html:"<p>Compare major and natural minor from the <b>same</b> tonic. Three notes are lower in minor: degrees <b>3, 6 and 7</b>. Musicians write them ♭3, ♭6 and ♭7.</p><p>The ♭3 is the most important. It's what makes minor sound minor.</p>",
+  task:"Tap each button to compare C major and C minor. Watch which keys move.",
+  build:function(c){var kb=G.keyboard(c.el,{lo:60,hi:72,labels:true}),out=h("p",{class:"g-qq"}),did={},r=h("div",{class:"g-row",style:"margin-top:10px"});c.el.appendChild(out);c.el.appendChild(r);
+   [["C major","C",G.MAJ],["C natural minor","C",G.NMIN]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){kb.clear();x[2].forEach(function(s,d){kb.mark(60+s,i&&[2,5,6].indexOf(d)>=0?"mk-bad":"mk-note")});out.innerHTML=x[0]+": <b>"+spellStr("C",0,x[2])+"</b>"+(i?" · lowered: E♭ A♭ B♭":"");play(60,x[2]);did[i]=1;if(did[0]&&did[1]&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Hear major or minor",need:true,needText:"Get 6 right to go on.",
+  html:"<p>Now train your ear. Major tends to sound bright; minor tends to sound darker. Focus on the 3rd note of the scale.</p>",
+  task:"Listen and choose <b>Major</b> or <b>Minor</b>. Get 6 right.",
+  build:function(c){G.drill(c,{need:6,make:function(){var t=55+Math.floor(Math.random()*9),mj=Math.random()<.5,arr=mj?G.MAJ:G.NMIN,short=Math.random()<.4;var seq=short?[0,2,4,2,0].map(function(i){return arr[i]}):arr;return{q:"Major or minor?",play:function(){play(t,seq,.3)},playLabel:short?"Play a short tune":"Play the scale",choices:["Major","Minor"],shuffle:false,keep:true,answer:mj?"Major":"Minor",why:mj?"Bright: the 3rd was 4 half steps up (major 3rd).":"Darker: the 3rd was 3 half steps up (minor 3rd).",hint:"Sing the first three notes. Does it feel bright or dark?"}}})}},
+
+ {sec:"learn",kind:"try",title:"Build E minor",need:true,needText:"Finish the scale to go on.",
+  html:"<p>Build natural minor on <b>E</b> with W H W W H W W.</p>",
+  task:"Starting on E (red), tap each next note of E natural minor.",
+  build:function(c){walk(c,c.el,64,NPAT,function(){c.say("<div class='v'>E F♯ G A B C D E</div><p>E minor has one sharp, F♯, the same as G major.</p>","good");c.done()})}},
+
+ {sec:"learn",kind:"explain",title:"Harmonic minor",terms:["harmonic"],need:true,
+  html:"<p>In natural minor, degree 7 is a whole step below the tonic, so it doesn't pull home as strongly as major's Ti → Do (Lesson 2.3).</p><p><b>Harmonic minor</b> fixes that by raising the 7th a half step. In A minor, G becomes <b>G♯</b>. This leaves a wide gap of 3 half steps between F and G♯, which gives harmonic minor its exotic, Middle-Eastern flavor.</p>",
+  task:"Play A natural minor, then A harmonic minor. Listen to the top of the scale.",
+  build:function(c){var kb=G.keyboard(c.el,{lo:57,hi:72,labels:true}),did={},r=h("div",{class:"g-row",style:"margin-top:10px"});c.el.appendChild(r);
+   [["Natural",G.NMIN],["Harmonic",G.HMIN]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ A "+x[0].toLowerCase()+" minor");b.addEventListener("click",function(){kb.clear();x[1].forEach(function(s,d){kb.mark(57+s,i&&d===6?"mk-good":"mk-note")});play(57,x[1]);did[i]=1;if(did[0]&&did[1]&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"explain",title:"Melodic minor",terms:["melodic"],need:true,
+  html:"<p>Singers found harmonic minor's big gap awkward. <b>Melodic minor</b> smooths it by raising <b>both</b> the 6th and 7th when going up: A B C D E <b>F♯ G♯</b> A.</p><p>In classical music, it comes back down as natural minor. In jazz, it stays the same both ways.</p>",
+  task:"Play A melodic minor going up and coming down.",
+  build:function(c){var kb=G.keyboard(c.el,{lo:57,hi:72,labels:true});var b=h("button",{class:"cd-button is-on",type:"button",style:"margin-top:10px"},"▶ Up and down");b.addEventListener("click",function(){kb.clear();var up=G.MMIN.map(function(s){return 57+s}),dn=G.NMIN.slice().reverse().slice(1).map(function(s){return 57+s}),all=up.concat(dn);G.playNotes(all,.28,function(k){if(k<0){c.done();return}kb.clear();kb.mark(all[k],k<8?"mk-good":"mk-note")})});c.el.appendChild(b)}},
+
+ {sec:"learn",kind:"try",title:"Which minor?",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Listen to the top of the scale: degrees 6 and 7.</p><ul><li><b>Natural:</b> both low.</li><li><b>Harmonic:</b> only 7 raised, with a wide gap.</li><li><b>Melodic:</b> both raised, smooth, almost like major at the top.</li></ul>",
+  task:"Listen and pick the type of minor scale. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var t=pick([57,60,62,64]),k=pick(["natural","harmonic","melodic"]);return{q:"Which minor scale?",play:function(){play(t,TYPES[k],.3)},playLabel:"Play scale",choices:["Natural","Harmonic","Melodic"],shuffle:false,keep:true,answer:k.charAt(0).toUpperCase()+k.slice(1),why:{natural:"Degrees 6 and 7 were both lowered.",harmonic:"Only the 7th was raised. Hear that wide gap?",melodic:"Both 6 and 7 were raised going up."}[k],hint:"Listen to the last three notes before the top."}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"The natural minor pattern is…",choices:["W H W W H W W","W W H W W W H","H W W H W W W"],answer:"W H W W H W W",why:"A B C D E F G A on the white keys.",hint:"Start on A."},
+   {q:"What does harmonic minor change?",choices:["Raises the 7th","Raises the 3rd","Lowers the 5th"],answer:"Raises the 7th",why:"So it leads home.",hint:"It's about leading home."},
+   {q:"Which degrees are lower in minor than in major?",choices:["3, 6 and 7","2, 4 and 5","1 and 8"],answer:"3, 6 and 7",why:"♭3, ♭6 and ♭7.",hint:"Remember the C vs C minor comparison."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["minor","natural","harmonic","melodic"],
+  html:"<ul class='check'><li><b>Natural minor</b>: W H W W H W W. ♭3, ♭6, ♭7 compared to major.</li><li>The <b>♭3</b> is what makes it sound minor.</li><li><b>Harmonic minor</b> raises the 7th.</li><li><b>Melodic minor</b> raises 6 and 7 going up.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Minor scale lab",
+  html:"<p>Pick a tonic and a scale type to hear it and see its notes.</p>",
+  task:"<ul class='g-todo'><li>Play each type from D. Sing along.</li><li>Compare D major with D natural minor.</li></ul>",
+  build:function(c){var tonic=["A",0,57],type="natural",r1=h("div",{class:"g-row"}),r2=h("div",{class:"g-row",style:"margin-top:8px"}),out=h("p",{class:"g-qq"}),kbh=h("div");c.el.appendChild(r1);c.el.appendChild(r2);c.el.appendChild(out);c.el.appendChild(kbh);var kb=G.keyboard(kbh,{lo:55,hi:79,labels:true,wide:true});
+   function go(){var ms=TYPES[type].map(function(s){return tonic[2]+s});kb.clear();ms.forEach(function(m){kb.mark(m,"mk-note")});kb.mark(tonic[2],"mk-root");out.innerHTML=tonic[0]+G.accName(tonic[1])+" "+(type==="major"?"major":type+" minor")+": <b>"+spellStr(tonic[0],tonic[1],TYPES[type])+"</b>";G.playNotes(ms,.25)}
+   [["A",0,57],["E",0,64],["B",0,59],["D",0,62],["G",0,55],["C",0,60],["F",0,65]].forEach(function(t){var b=h("button",{class:"cd-button small",type:"button"},t[0]);b.addEventListener("click",function(){tonic=t;go()});r1.appendChild(b)});
+   ["natural","harmonic","melodic","major"].forEach(function(t){var b=h("button",{class:"cd-button small",type:"button"},t);b.addEventListener("click",function(){type=t;go()});r2.appendChild(b)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function mm(){var t=55+Math.floor(Math.random()*9),mj=Math.random()<.5;return{q:"Major or minor?",play:function(){play(t,mj?G.MAJ:G.NMIN)},playLabel:"Play",choices:["Major","Minor"],shuffle:false,answer:mj?"Major":"Minor",why:mj?"Major 3rd.":"Minor 3rd."}}
+   function sp(){var t=pick([["E",0],["D",0],["G",0],["B",0]]),sc=G.spell(t[0],t[1],4,G.NMIN),d=pick([2,5,6]),n=sc[d],wrong=G.spell(t[0],t[1],4,G.MAJ)[d].name;return{q:"In "+t[0]+" natural minor, degree "+(d+1)+" is…",choices:shuffle([n.name,wrong]),answer:n.name,why:sc.slice(0,7).map(function(x){return x.name}).join(" ")+"."}}
+   G.test(c,{n:8,pass:6,gen:[mm,mm,mm,sp,sp],bank:[
+    {q:"A natural minor uses…",choices:["Only white keys","One sharp","One flat"],answer:"Only white keys",why:"A B C D E F G A."},
+    {q:"A harmonic minor's 7th degree is…",choices:["G♯","G","F♯"],answer:"G♯",why:"Raised 7th."},
+    {q:"Melodic minor going up raises…",choices:["Degrees 6 and 7","Only degree 3","Degrees 2 and 3"],answer:"Degrees 6 and 7",why:"F♯ and G♯ in A minor."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: Greensleeves",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>“Greensleeves” (English folk song, 1500s) is in A minor. Listen for something special: sometimes it uses G, and sometimes G♯, the raised 7th of harmonic minor.</p>",
+  task:"",
+  build:function(c){var steps=["Listen and decide: major or minor?","Find the raised 7th: tap the G♯ when it appears."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   var M=[57,60,62,64,65,64,62,59,55,57,59,60,57,57,56,57,59,56,52],D=[.5,1,.5,.75,.25,.5,1,.5,.75,.25,.5,1,.5,.75,.25,.5,1,.5,1];
+   function plSeq(){var t=.15;M.forEach(function(m,i){G.tone(G.hz(m),D[i]*.6,t);t+=D[i]*.62})}
+   G.question(a,{q:"Is “Greensleeves” major or minor?",play:plSeq,playLabel:"Play the opening",choices:["Minor","Major"],answer:"Minor",why:"It's in A minor: home is A, with a minor 3rd (C) above it."},function(){c.todo(steps,1);setTimeout(s2,1200)});
+   function s2(){a.innerHTML='<p class="g-qq">Play the opening again. Then tap the key that is the <b>raised 7th</b> (G♯) in A harmonic minor.</p>';var b=h("button",{class:"cd-button",type:"button"},"▶ Play the opening");b.addEventListener("click",plSeq);a.appendChild(b);var kb=G.keyboard(a,{lo:52,hi:65,labels:true,onKey:function(m){if(pc(m)===8){kb.mark(m,"mk-good");c.say("<div class='v'>G♯</div><p>Greensleeves mixes natural minor (G) and harmonic minor (G♯). Composers borrow freely between the minor scales.</p>","good");c.todo(steps,2);c.done()}else{kb.mark(m,"mk-bad",400);c.say("<p>The 7th of A minor is G. Raise it a half step.</p>","bad")}}})}}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 2.6 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>build natural minor on any note</li><li>hear major vs minor</li><li>explain harmonic and melodic minor</li><li>spot the raised 7th in real music</li></ul><p style='margin-top:14px'><b>Next, Lesson 2.7:</b> how every major key has a <b>relative minor</b>.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

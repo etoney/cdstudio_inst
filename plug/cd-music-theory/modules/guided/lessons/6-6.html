@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 6.6: The Major Scale Across the Neck</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 6 · Fretboard Mastery · Lesson 6.6</p>
+<h1>The Major Scale Across the Neck</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle;
+/* ---- Level 6 fretboard tools ---- strings: 0 = high E ... 5 = low E */
+var OP=G.OPEN,SN=["high E","B","G","D","A","low E"];
+function pc(m){return((m%12)+12)%12}
+var NM=["C","C♯","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
+function nm(m){return NM[pc(m)]}
+var KEYS=["C","G","D","A","E","F","B♭"],KPC={C:0,"C♯":1,D:2,"E♭":3,E:4,F:5,"F♯":6,G:7,"A♭":8,A:9,"B♭":10,B:11};
+var COL={R:"#c1121f",3:"#2f6fb0",b3:"#2f6fb0",5:"#2e8b57",b5:"#2e8b57","#5":"#2e8b57",7:"#7b4bb0",b7:"#7b4bb0",n:"#5b5248",hi:"#e5303a",ok:"#2f8f4e"};
+var DEG={0:"R",1:"♭2",2:"2",3:"♭3",4:"3",5:"4",6:"♭5",7:"5",8:"♭6",9:"6",10:"♭7",11:"7"};
+function degCol(d){return d==="R"?COL.R:/3/.test(d)?COL[3]:/5/.test(d)?COL[5]:/7/.test(d)?COL[7]:COL.n}
+function pluck(m,d,w){if(w)setTimeout(function(){G.pluck(G.hz(m),d||.9)},w*1000);else G.pluck(G.hz(m),d||.9)}
+/* Draw a fretboard with marks: list of {s,f,c,t} */
+function board(host,o){o=o||{};var fb=G.fretboard(host,{frets:o.frets||12,strings:o.strings,minW:o.minW,onTap:o.onTap});fb.show=function(list){fb.clear();(list||[]).forEach(function(p){fb.mark(p.s,p.f,p.c||COL.hi,p.t||"")})};fb.scrollTo=function(fr){var w=fb.el,N=o.frets||12;function go(){if(w&&w.scrollWidth>w.clientWidth)w.scrollTo({left:Math.max(0,w.scrollWidth*(fr/(N+1))-w.clientWidth/2),behavior:"smooth"})}go();requestAnimationFrame(go);setTimeout(go,400)};if(o.marks)fb.show(o.marks);return fb}
+/* All positions of a pitch class in a fret range */
+function where(p,lo,hi,strs){var out=[];(strs||[0,1,2,3,4,5]).forEach(function(s){for(var f=lo;f<=hi;f++)if(pc(OP[s]+f)===p)out.push({s:s,f:f})});return out}
+/* Walk up a scale (pitch classes, root first) placing n notes per string from a starting midi on low E */
+function walk(scale,startM,per){var all=[];for(var m=startM;m<startM+40;m++)if(scale.indexOf(pc(m))>=0)all.push(m);var out=[],k=0;[5,4,3,2,1,0].forEach(function(s){for(var i=0;i<per;i++){var m=all[k++];out.push({s:s,f:m-OP[s],m:m})}});return out}
+/* Pentatonic / 3nps position: key pc, scale intervals, position number (1-based) */
+function position(key,ints,pos,per){var scale=ints.map(function(i){return(key+i)%12}),r=(key-4+12)%12,root=40+r,all=[];for(var m=root;m<root+30;m++)if(scale.indexOf(pc(m))>=0)all.push(m);var st=all[pos-1];var pts=walk(scale,st,per);var mn=Math.min.apply(null,pts.map(function(p){return p.f}));if(mn>=12)pts=walk(scale,st-12,per);if(minF(pts)<0)pts=walk(scale,st+12,per);
+ return pts.map(function(p){var d=DEG[pc(p.m-key)];return{s:p.s,f:p.f,m:p.m,d:d,c:degCol(d),t:d}})}
+function playLine(pts,o){o=o||{};var gap=o.gap||.22;pts.forEach(function(p,i){pluck(p.m||OP[p.s]+p.f,.6,i*gap)});return pts.length*gap+.4}
+function strumPts(pts,o){o=o||{};var arr=pts.slice().sort(function(a,b){return b.s-a.s});arr.forEach(function(p,i){pluck(OP[p.s]+p.f,1.6,(o.when||0)+i*.03)});return 1.8}
+function minF(pts){return Math.min.apply(null,pts.map(function(p){return p.f}))}
+var FCSS='<style>.g-leg{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0;font:700 12px/1 monospace}.g-leg span{display:inline-flex;align-items:center;gap:6px}.g-leg i{width:14px;height:14px;border-radius:50%;display:inline-block}.g-big{font:700 18px/1.6 var(--font-mono,monospace)}</style>';
+function legend(items){return'<div class="g-leg">'+items.map(function(x){return'<span><i style="background:'+x[1]+'"></i>'+x[0]+"</span>"}).join("")+"</div>"}
+/* Compare-style step: done when every button has been pressed */
+function compare(c,pairs,after,host){var did={},r=h("div",{class:"g-row"});(host||c.el).appendChild(r);pairs.forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){var dur=x[1]()||0;did[i]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length===pairs.length&&!c.isDone())setTimeout(function(){if(c.isDone())return;if(after)c.say(after,"good");c.done()},Math.min(3500,Math.max(300,dur*1000)))});r.appendChild(b)});return r}
+/* Tap task on a board: need n correct taps; check(s,f,m) returns true/false/"dup" */
+function tapTask(c,fb,o){var got=0,seen={};return function(s,f,m){var k=s+":"+f;if(seen[k])return;var ok=o.check(s,f,m);if(ok){seen[k]=1;got++;fb.mark(s,f,COL.ok,o.label?o.label(s,f,m):nm(m));if(o.onRight)o.onRight(got);if(got>=o.need&&!c.isDone()){c.say(o.doneText||"<div class='v'>Nice</div>","good");c.done()}}else{fb.mark(s,f,"#7a1a12","✕",500);c.say(o.miss||"<p>Not that one. Try again.</p>","bad")}}}
+
+var MAJ=[0,2,4,5,7,9,11],MODES=["Ionian","Dorian","Phrygian","Lydian","Mixolydian","Aeolian","Locrian"],DN=["1","2","3","4","5","6","7"];
+function sc(key,pos){return position(key,MAJ,pos,3).map(function(p){var i=MAJ.indexOf((pc(p.m)-key+12)%12),d=DN[i];return{s:p.s,f:p.f,m:p.m,d:d,c:d==="1"?COL.R:d==="3"?COL[3]:d==="5"?COL[5]:COL.n,t:d}})}
+function upDown(p){return p.concat(p.slice().reverse().slice(1))}
+var LOWE={E:0,F:1,G:3,A:5,B:7,C:8,D:10};
+var JOY=[[67,1.5],[66,.75],[64,.25],[62,1.5],[60,.5],[59,1],[57,1],[55,2]];
+
+G.lesson({id:"6-6",v:1,
+ terms:{
+  threenps:{t:"Three notes per string",d:"A way of fingering a seven-note scale with exactly three notes on every string. It gives seven patterns that each span the whole neck height and link up the neck."},
+  degree:{t:"Scale degree",d:"A note's number in the scale: 1 is the root, 3 the third, 5 the fifth, and so on. On guitar, knowing the degree of each note under your fingers is the key to playing by ear."},
+  onestring:{t:"One-string scale",d:"Playing a scale up a single string using its step pattern (whole whole half whole whole whole half), which shows the scale as distances along the neck."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Seven notes, whole neck",
+  html:FCSS+"<p>The pentatonic has five notes and five positions. The full <b>major scale</b> has seven notes, and with the <b>three-notes-per-string</b> system it has seven positions that sweep the whole neck. Each one starts on a different scale degree, and each one is also a <b>mode</b> from Lesson 4.4.</p><p><b>In this lesson you'll learn:</b></p><ul><li>three-notes-per-string major scale patterns</li><li>the seven positions and their modes</li><li>scales along <b>one string</b></li><li>finding any <b>scale degree</b> fast</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Position 1: G major",terms:["threenps","degree"],need:true,needText:"Play it to go on.",
+  html:FCSS+"<p><b>G major</b>, position 1, starts on G at the 3rd fret of the low E string. Exactly <b>three notes on each string</b>, labeled by scale degree. You'll need a stretch, but every string follows one of just three finger patterns.</p>"+legend([["1 (root)",COL.R],["3",COL[3]],["5",COL[5]],["others",COL.n]]),
+  task:"Play it up and down.",
+  build:function(c){var p=sc(7,1),fb=board(c.el,{marks:p});fb.scrollTo(5);var b=h("button",{class:"cd-button is-on",type:"button"},"▶ Up and down");c.el.appendChild(b);b.addEventListener("click",function(){playLine(upDown(p),{gap:.16});if(!c.isDone())setTimeout(function(){c.done()},1500)})}},
+
+ {sec:"learn",kind:"explain",title:"Seven positions, seven modes",need:true,needText:"Play all seven to go on.",
+  html:FCSS+"<p>Start the same pattern from each degree of G major on the low E string and you get seven positions. Each begins on a different degree, so if you treat its first note as home, it's that <b>mode</b>: position 2 starts on A (A Dorian), position 5 on D (D Mixolydian), and so on.</p>",
+  task:"Step through all seven.",
+  build:function(c){var fb=board(c.el,{frets:15});compare(c,[1,2,3,4,5,6,7].map(function(n){return[n+" · "+MODES[n-1],function(){var p=sc(7,n);fb.show(p);fb.scrollTo(minF(p)+3);return playLine(p,{gap:.11})}]}),"<p>Seven overlapping patterns: G major everywhere, and every mode of G major for free.</p>")}},
+
+ {sec:"learn",kind:"try",title:"Which mode is this?",need:true,needText:"Get 5 right to go on.",
+  html:FCSS+"<p>Look at the <b>first note</b> on the low E string and its degree. Degree 1 = Ionian, 2 = Dorian, 3 = Phrygian, 4 = Lydian, 5 = Mixolydian, 6 = Aeolian, 7 = Locrian.</p>",
+  task:"Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var n=pick([1,2,3,4,5,6,7]),p=sc(7,n),ch=[MODES[n-1]];while(ch.length<4){var x=pick(MODES);if(ch.indexOf(x)<0)ch.push(x)}var q=p.map(function(x,i){return i===0?{s:x.s,f:x.f,c:COL.hi,t:x.d}:x});
+   return{q:"This G-major pattern starts on its lowest note (bright red). Which mode does it start?",visual:function(el){var fb=board(el,{frets:15,marks:q});fb.scrollTo(minF(p)+3)},choices:ch,answer:MODES[n-1],why:"It starts on degree "+n+": "+MODES[n-1]+".",hint:"Read the degree number on the first note."}}})}},
+
+ {sec:"learn",kind:"explain",title:"Along one string",terms:["onestring"],need:true,needText:"Play it to go on.",
+  html:FCSS+"<p>You can also play a scale <b>along one string</b>. The major scale's step pattern (Lesson 2.3) becomes fret gaps: <b>2 2 1 2 2 2 1</b>. On the low E string from G (fret 3): 3, 5, 7, 8, 10, 12, 14, 15.</p>",
+  task:"Play G major up the low E string.",
+  build:function(c){var fr=[3,5,7,8,10,12,14,15],p=fr.map(function(f,i){return{s:5,f:f,m:43+[0,2,4,5,7,9,11,12][i],c:i%7===0?COL.R:COL.n,t:DN[i%7]}}),fb=board(c.el,{frets:15,marks:p});var b=h("button",{class:"cd-button is-on",type:"button"},"▶ Up the string");c.el.appendChild(b);b.addEventListener("click",function(){playLine(p,{gap:.3});if(!c.isDone())setTimeout(function(){c.say("<p>Whole, whole, half, whole, whole, whole, half: the major scale as a ruler.</p>","good");c.done()},2600)})}},
+
+ {sec:"learn",kind:"try",title:"Climb one string",need:true,needText:"Tap all 8 notes to go on.",
+  html:FCSS+"<p>Play <b>C major</b> up the <b>A string</b>, starting on C at fret 3. Use the fret gaps 2 2 1 2 2 2 1.</p>",
+  task:"Tap the 8 notes in order.",
+  build:function(c){var want=[3,5,7,8,10,12,14,15],i=0,info=h("p",{class:"g-big"},"0 / 8");c.el.appendChild(info);var fb=board(c.el,{frets:15,onTap:function(s,f,m){if(i>=8)return;if(s===4&&f===want[i]){fb.mark(s,f,i%7?COL.ok:COL.R,DN[i%7]);i++;info.textContent=i+" / 8";if(i>=8&&!c.isDone()){c.say("<div class='v'>C major on one string</div><p>Same gaps, any string, any key.</p>","good");c.done()}}else c.say(s!==4?"<p>Stay on the A string.</p>":(i===0?"<p>Start on C, fret 3.</p>":"<p>Next gap: "+(want[i]-want[i-1])+" fret"+((want[i]-want[i-1])===1?"":"s")+".</p>"),"bad")}})}},
+
+ {sec:"learn",kind:"try",title:"Find the degree",need:true,needText:"Get 5 right to go on.",
+  html:FCSS+"<p>Find the root on the bass strings, then count up the scale. Any octave counts, but use the string named.</p>",
+  task:"Tap each scale degree. Get 5 right.",
+  build:function(c){var host=h("div"),info=h("p",{class:"g-big"});c.el.appendChild(info);c.el.appendChild(host);var n=0;
+   function round(){host.innerHTML="";var k=pick(["C","D","F","G","A"]),kp=KPC[k],di=pick([2,3,4,5,6]),s=pick([4,3,2]),target=(kp+MAJ[di])%12;info.textContent="Degree "+DN[di]+" of "+k+" major on the "+SN[s]+" string · "+n+" of 5";
+    var fb=board(host,{frets:12,onTap:function(ts,tf,m){if(ts===s&&pc(m)===target){fb.mark(ts,tf,COL.ok,NM[target]);n++;if(n>=5&&!c.isDone()){c.say("<div class='v'>Degrees found</div><p>Thinking in numbers works in every key.</p>","good");c.done();info.textContent="Done: 5 of 5"}else{c.say("<p>Yes, "+NM[target]+".</p>","good");setTimeout(round,1000)}}else c.say(ts!==s?"<p>Use the "+SN[s]+" string.</p>":"<p>That's "+nm(m)+". Degree "+DN[di]+" of "+k+" is "+NM[target]+".</p>","bad")}})}round()}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"How many three-note-per-string positions does the major scale have?",choices:["7","5","3"],answer:"7",why:"One per scale degree.",hint:"One per note."},
+   {q:"A pattern starting on degree 5 is the…",choices:["Mixolydian mode","Dorian mode","Lydian mode"],answer:"Mixolydian mode",why:"5th mode.",hint:"Lesson 4.4."},
+   {q:"The major scale's fret gaps along one string are…",choices:["2 2 1 2 2 2 1","2 1 2 2 1 2 2","1 2 2 2 1 2 2"],answer:"2 2 1 2 2 2 1",why:"W W H W W W H.",hint:"Lesson 2.3."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["threenps","degree","onestring"],
+  html:"<ul class='check'><li><b>Three notes per string</b> gives seven major-scale positions.</li><li>Each starts on a different degree, matching a <b>mode</b>.</li><li>Along <b>one string</b> the scale is 2 2 1 2 2 2 1.</li><li>Think in <b>scale degrees</b> to play in any key.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Major scale explorer",
+  html:FCSS+"<p>Pick a key and a position.</p>",
+  task:"<ul class='g-todo'><li>Play C major position 1, then position 2 (D Dorian).</li><li>Find the position that starts with your root on the A string.</li></ul>",
+  build:function(c){var k=7,pos=1,r1=h("div",{class:"g-row"}),r2=h("div",{class:"g-row"}),info=h("p",{class:"g-big"});c.el.appendChild(r1);c.el.appendChild(r2);c.el.appendChild(info);var fb=board(c.el,{frets:15});
+   function show(play){var p=sc(k,pos);fb.show(p);fb.scrollTo(minF(p)+3);info.textContent=NM[k]+" major, position "+pos+" ("+NM[(k+MAJ[pos-1])%12]+" "+MODES[pos-1]+")";if(play)playLine(upDown(p),{gap:.14})}
+   ["C","D","E","F","G","A","B♭"].forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},x);b.addEventListener("click",function(){k=KPC[x];show()});r1.appendChild(b)});
+   [1,2,3,4,5,6,7].forEach(function(n){var b=h("button",{class:"cd-button small",type:"button"},"Pos "+n);b.addEventListener("click",function(){pos=n;show(true)});r2.appendChild(b)});show()}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function mq(){var n=pick([1,2,3,4,5,6,7]),p=sc(7,n),ch=[MODES[n-1]];while(ch.length<4){var x=pick(MODES);if(ch.indexOf(x)<0)ch.push(x)}return{q:"This G-major pattern starts on degree "+n+". Which mode?",visual:function(el){var fb=board(el,{frets:15,marks:p});fb.scrollTo(minF(p)+3)},choices:ch,answer:MODES[n-1],why:"Degree "+n+"."}}
+   G.test(c,{n:8,pass:6,gen:[mq,mq],bank:[
+    {q:"G major position 1 starts at which fret of the low E string?",choices:["3","5","1"],answer:"3",why:"G is fret 3."},
+    {q:"How many notes per string in this system?",choices:["3","2","4"],answer:"3",why:"Hence the name."},
+    {q:"Along one string, the half steps in a major scale fall between degrees…",choices:["3–4 and 7–8","1–2 and 5–6","2–3 and 6–7"],answer:"3–4 and 7–8",why:"W W H W W W H."},
+    {q:"The 5th of C major is…",choices:["G","F","A"],answer:"G",why:"C D E F G."},
+    {q:"Starting the G major pattern on E (degree 6) gives…",choices:["E Aeolian (natural minor)","E Dorian","E Lydian"],answer:"E Aeolian (natural minor)",why:"Degree 6 = Aeolian."},
+    {q:"The 3rd of D major is…",choices:["F♯","F","E"],answer:"F♯",why:"D E F♯."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: Joy to the World",need:true,needText:"Finish both tasks to go on.",
+  html:FCSS+"<p>The opening of <b>Joy to the World</b> (words 1719, tune 1839) is simply the <b>major scale walking down</b> from the high root. In G: G F♯ E D C B A G.</p>",
+  task:"",
+  build:function(c){var steps=["Tap G major descending: 8 notes, starting on any G.","Hear the carol."],st=0,prev=null,seq=[7,6,4,2,0,11,9,7],info=h("p",{class:"g-big"},"0 / 8");c.todo(steps,0);c.el.appendChild(info);var fb=board(c.el,{frets:15,onTap:function(s,f,m){if(st>=8)return;var ok=pc(m)===seq[st]&&(st===0||(m<prev&&prev-m<=2));if(ok){fb.mark(s,f,st%7?COL.ok:COL.R,nm(m));prev=m;st++;info.textContent=st+" / 8";if(st>=8){c.todo(steps,1);var b=h("button",{class:"cd-button is-on",type:"button"},"▶ Joy to the World");c.el.appendChild(b);b.addEventListener("click",function(){var t=0;JOY.forEach(function(x){pluck(x[0]+12,x[1]*.45,t);t+=x[1]*.45});setTimeout(function(){if(!c.isDone()){c.todo(steps,2);c.say("<div class='v'>Scale to song</div><p>The whole first line is a major scale, top to bottom.</p>","good");c.done()}},3500)})}}else c.say(st===0?"<p>Start on any G.</p>":"<p>Next note down: "+NM[seq[st]]+", just below "+nm(prev)+".</p>","bad")}})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 6.6 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>play the major scale in seven positions</li><li>link each position to its mode</li><li>play scales along one string</li><li>find any scale degree</li></ul><p style='margin-top:14px'><b>Next, Lesson 6.7:</b> arpeggios.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

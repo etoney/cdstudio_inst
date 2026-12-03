@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.1 — Pitch, Notes &amp; Octaves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cd-course.css?v=1.1.0">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/" target="_top">← Music Theory</a> · Castle Danger Music Company · Level 1 Foundations · Lesson 1.1 of 34</div>
+  <h1>Pitch, Notes<br>&amp; Octaves</h1>
+  <p class="lead">Start from zero. Hear what makes a note high or low, learn the seven letters every song is built from, and find out why notes with the same name sound "the same" when they're far apart.</p>
+
+  <nav class="parts" id="parts" aria-label="Lesson parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Lesson progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <!-- ============ LEARN ============ -->
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+
+    <div class="lesson" data-l="0">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 1 of 5</div>
+          <h3>What is pitch?</h3>
+          <p>Every sound is something vibrating. <b>Pitch</b> is how high or low that sound is. Faster vibration means a higher pitch; slower means lower.</p>
+          <p class="muted">Speed is counted in <b>hertz (Hz)</b>: vibrations per second. Drag the slider and watch the wave squeeze together as the pitch climbs.</p>
+        </div>
+        <div class="panel">
+          <div class="wave" id="wave"></div>
+        </div>
+        <div>
+          <div class="readout"><span class="big" id="hzBig">220 Hz</span><span class="sub" id="hzWord">Low-ish</span></div>
+          <input type="range" id="hzS" min="60" max="1000" value="220" aria-label="Pitch in hertz">
+          <div class="row" style="margin-top:12px">
+            <button class="cd-button" id="hzPlay">▶ Play tone</button>
+            <button class="cd-button small" data-hz="110">Low · 110</button>
+            <button class="cd-button small" data-hz="440">Middle · 440</button>
+            <button class="cd-button small" data-hz="880">High · 880</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="1">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 2 of 5</div>
+          <h3>The musical alphabet</h3>
+          <p>Music names its notes with just <b>seven letters: A B C D E F G</b>. After G, it loops back to A. There's no H.</p>
+          <p class="muted">Tap a letter to hear it, or play the loop and listen: the second A sounds like a higher copy of the first.</p>
+        </div>
+        <div class="tiles" id="alphaTiles"></div>
+        <div class="row">
+          <button class="cd-button" id="alphaPlay">▶ Play the loop</button>
+          <span class="status">A → G, then back to A</span>
+        </div>
+        <p class="muted" style="margin:0">Most lessons start counting from <b>C</b> instead of A. On a piano, C is the white key just left of each pair of black keys, so it's easy to find.</p>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="2">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 3 of 5</div>
+          <h3>Half steps &amp; whole steps</h3>
+          <p>The smallest move in Western music is a <b>half step</b>: go to the very next key, black or white. Two half steps make a <b>whole step</b>.</p>
+          <p class="muted">Tap any two keys to measure the distance. Then try the buttons: E→F and B→C are half steps because there's no black key between them.</p>
+        </div>
+        <div class="panel"><div id="kbSteps"></div></div>
+        <div class="msg" id="stepMsg"><span class="v">Tap a first key</span></div>
+        <div class="row">
+          <button class="cd-button small" data-pair="60,62">C → D</button>
+          <button class="cd-button small" data-pair="60,61">C → C♯</button>
+          <button class="cd-button small" data-pair="64,65">E → F</button>
+          <button class="cd-button small" data-pair="71,72">B → C</button>
+          <button class="cd-button small" data-pair="65,67">F → G</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="3">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 4 of 5</div>
+          <h3>Octaves</h3>
+          <p>Go up <b>12 half steps</b> and you land on the same letter again. That jump is an <b>octave</b>. The higher note vibrates exactly <b>twice as fast</b>, so the two blend almost into one sound.</p>
+          <p class="muted">To tell them apart we add a number. <b>Middle C is C4.</b> The number goes up by one each time you pass a C going up the keyboard.</p>
+        </div>
+        <div class="panel"><div id="kbOct"></div></div>
+        <div class="readout"><span class="big" id="octBig">Tap a key</span><span class="sub" id="octSub">every key with the same letter lights up</span></div>
+        <div class="row">
+          <button class="cd-button" id="octA">▶ A3 · A4 · A5</button>
+          <button class="cd-button" id="octCount">▶ Count 12 half steps</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lesson" data-l="4">
+      <div class="card stack">
+        <div>
+          <div class="caption">Lesson 5 of 5</div>
+          <h3>Same idea on guitar</h3>
+          <p>On guitar, <b>each fret is one half step</b>. Here's the thickest string, low E. Tap any fret to hear it.</p>
+          <p class="muted">Fret 12, with the double dots, is the octave of the open string. Twelve frets, twelve half steps, same letter: E.</p>
+        </div>
+        <div class="panel fb" id="fb"></div>
+        <div class="readout"><span class="big" id="fbBig">Tap a fret</span><span class="sub" id="fbSub">low E string · frets 0 to 12</span></div>
+        <div class="row"><button class="cd-button" id="fbRun">▶ Climb the string</button></div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">Your sandbox. Three octaves, C3 to C6. On a computer, the keys <kbd>A</kbd> to <kbd>K</kbd> play C4 to C5.</p>
+    <div class="stack">
+      <div class="row">
+        <label class="cd-field">Labels
+          <select class="cd-select" id="pLabels"><option value="letters">Letters</option><option value="octave">Letters + octave</option><option value="none">Off</option></select>
+        </label>
+        <label class="cd-field">Light up every
+          <select class="cd-select" id="pLetter"><option value="">— none —</option></select>
+        </label>
+      </div>
+      <div class="panel"><div id="kbPlay"></div></div>
+      <div class="readout"><span class="big" id="pBig">—</span><span class="sub" id="pSub">tap a key</span></div>
+
+      <div class="card">
+        <h3>Step builder</h3>
+        <p class="muted">Tap a key to start, then walk by half and whole steps. Can you walk from C4 to C5 using only whole steps? (Hint: you can't. Try it.)</p>
+        <div class="row">
+          <button class="cd-button small" data-step="-2">− Whole</button>
+          <button class="cd-button small" data-step="-1">− Half</button>
+          <button class="cd-button small" data-step="1">+ Half</button>
+          <button class="cd-button small" data-step="2">+ Whole</button>
+          <button class="cd-button small" id="pathPlay">▶ Play path</button>
+          <button class="cd-button small" id="pathClear">Clear</button>
+        </div>
+        <p id="pathOut" style="margin:14px 0 0;font-weight:700;word-break:break-word">No path yet.</p>
+      </div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+
+  <!-- ============ TEST ============ -->
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div>
+        <h3>10 questions · pass at 80%</h3>
+        <p>Five kinds of questions, mixed up: higher or lower, octave or not, the musical alphabet, half step or whole step, and find-the-note. Miss one and a similar question comes back later.</p>
+        <p class="muted" style="margin:0">Turn your sound on — some questions are listening only.</p>
+      </div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3>
+      <div id="tArea"></div>
+      <div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end">
+        <div class="scorebig" id="tPct">0%</div>
+        <div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div>
+      </div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+
+  <!-- ============ APPLY ============ -->
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Real music. "Twinkle Twinkle Little Star" is an old folk tune, and it uses everything from this course.</p>
+    <div class="stack">
+      <div class="card stack">
+        <div>
+          <h3>1 · Same tune, three octaves</h3>
+          <p class="muted">Play it low, middle and high. The tune doesn't change, and neither do the letter names. Only the octave number moves.</p>
+        </div>
+        <div class="row">
+          <button class="cd-button" data-oct="-12">▶ Low (C3)</button>
+          <button class="cd-button" data-oct="0">▶ Middle (C4)</button>
+          <button class="cd-button" data-oct="12">▶ High (C5)</button>
+        </div>
+        <div class="panel"><div id="kbApply"></div></div>
+      </div>
+
+      <div class="card stack">
+        <div>
+          <h3>2 · Steps or leaps?</h3>
+          <p class="muted">Most melodies move by small steps, with an occasional leap for drama. Here's every move in the tune, measured.</p>
+        </div>
+        <div class="legend"><span><i style="background:var(--muted)"></i>Same note</span><span><i style="background:var(--accent)"></i>Half step</span><span><i style="background:var(--note)"></i>Whole step</span><span><i style="background:var(--good)"></i>Leap</span></div>
+        <div class="tiles" id="stepTiles"></div>
+        <div class="row"><button class="cd-button" id="stepPlay">▶ Play &amp; follow</button></div>
+        <p class="muted" style="margin:0">Spot it: one leap (C up to G, 7 half steps), and just one half step (F down to E). Everything else is whole steps or repeats.</p>
+      </div>
+
+      <div class="card stack">
+        <div>
+          <h3>3 · Fix the tune</h3>
+          <p class="muted">One note has jumped into the wrong octave. The letters still match, so you have to listen. Play it, then tap the note that sounds out of place.</p>
+        </div>
+        <div class="row"><button class="cd-button is-on" id="fixPlay">▶ Play the broken tune</button><button class="cd-button small" id="fixRight">▶ Play it correctly</button><span class="status" id="fixStatus">Round 1 of 3</span></div>
+        <div class="tiles" id="fixTiles"></div>
+        <div class="msg" id="fixMsg"><span class="v">Listen first</span></div>
+        <div class="row"><button class="cd-button is-on" id="fixNext" hidden>Next round →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEXT ============ -->
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>You can now</h3>
+        <ul class="check">
+          <li>Explain pitch as speed of vibration, in Hz</li>
+          <li>Name the 7 letters and know they loop after G</li>
+          <li>Tell a half step from a whole step</li>
+          <li>Find any octave, and read names like C4</li>
+          <li>See the same ideas on a guitar string</li>
+        </ul>
+        <p class="status" id="nextStatus" style="margin:14px 0 0"></p>
+      </div>
+      <div class="card stack">
+        <div>
+          <div class="caption">Coming up · Lesson 1.2</div>
+          <h3>Reading the staff</h3>
+          <p class="muted">You know the names. Next, write them down. Tap a white key and watch it land on the treble staff.</p>
+        </div>
+        <div class="panel staff" id="staff"></div>
+        <div class="panel"><div id="kbStaff"></div></div>
+        <p class="status" id="staffMsg" style="margin:0">Tap a white key</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <a class="cd-button big is-on" style="text-decoration:none;display:inline-block" href="/music-theory/reading-the-staff/" target="_top">Start Lesson 1.2 →</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 1.1</div>
+</div>
+
+<script>window.CD_COURSE={"key": "cd-theory-course-1-1", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "notes": 0, "path": 0, "play": false, "test": false, "best": 0, "apply": false, "fixRounds": 0, "next": false}};</script>
+<script src="cd-course.js?v=1.1.0"></script>
+<script>
+/* =============== LEARN =============== */
+const LESSON_NAMES=['Pitch','Alphabet','Steps','Octaves','Guitar'];
+function renderPills(){
+  $('#pills').innerHTML=LESSON_NAMES.map((n,i)=>`<button class="pill${i===S.lesson?' on':''}${S.lessons[i]?' done':''}" data-i="${i}">${i+1} · ${n}</button>`).join('');
+  $$('#pills .pill').forEach(p=>p.addEventListener('click',()=>goLesson(+p.dataset.i)));
+}
+function goLesson(i){
+  S.lesson=Math.max(0,Math.min(4,i));
+  $$('.lesson').forEach(l=>l.classList.toggle('on',+l.dataset.l===S.lesson));
+  $('#lPrev').disabled=S.lesson===0;
+  $('#lNext').textContent=S.lesson===4?'Got it — finish Learn →':'Got it — next lesson →';
+  renderPills();save();requestAnimationFrame(()=>CENTERS.forEach(f=>f()));
+}
+$('#lPrev').addEventListener('click',()=>goLesson(S.lesson-1));
+$('#lNext').addEventListener('click',()=>{
+  S.lessons[S.lesson]=true;
+  if(S.lesson===4){save();renderPills();location.hash='play'}else goLesson(S.lesson+1);
+  window.scrollTo({top:$('#v-learn').offsetTop-10,behavior:'smooth'});
+});
+
+/* Lesson 1: pitch */
+(function(){
+  const s=$('#hzS');let osc=null,gain=null;
+  function word(f){return f<150?'Low':f<300?'Low-ish':f<600?'Middle':f<850?'High-ish':'High'}
+  function draw(f){
+    const W=600,H=120,cyc=f/60,pts=[];
+    for(let i=0;i<=400;i++){const x=i/400*W;pts.push((i?'L':'M')+x.toFixed(1)+' '+(H/2-Math.sin(i/400*cyc*Math.PI*2)*42).toFixed(1))}
+    $('#wave').innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="#3a3731" stroke-width="1"/><path d="${pts.join('')}" fill="none" stroke="var(--accent)" stroke-width="3"/></svg>`;
+    $('#hzBig').textContent=Math.round(f)+' Hz';$('#hzWord').textContent=word(f)+' · '+Math.round(f)+' vibrations per second';
+    if(osc)osc.frequency.setTargetAtTime(f,AC.currentTime,.02);
+  }
+  function stop(){if(!osc)return;const t=AC.currentTime;gain.gain.setTargetAtTime(0,t,.05);const o=osc;setTimeout(()=>{try{o.stop()}catch(e){}},300);osc=null;$('#hzPlay').textContent='▶ Play tone';$('#hzPlay').classList.remove('is-on')}
+  function start(){const c=ac();if(!c)return;osc=c.createOscillator();osc.type='triangle';osc.frequency.value=+s.value;gain=c.createGain();gain.gain.value=0;osc.connect(gain);gain.connect(master);osc.start();gain.gain.setTargetAtTime(.22,c.currentTime,.03);$('#hzPlay').textContent='■ Stop tone';$('#hzPlay').classList.add('is-on')}
+  $('#hzPlay').addEventListener('click',()=>osc?stop():start());
+  s.addEventListener('input',()=>draw(+s.value));
+  $$('[data-hz]').forEach(b=>b.addEventListener('click',()=>{s.value=b.dataset.hz;draw(+s.value);if(!osc)start()}));
+  window.addEventListener('hashchange',stop);
+  $$('#pills, #lNext, #lPrev').forEach(el=>el.addEventListener('click',stop));
+  draw(+s.value);
+})();
+
+/* Lesson 2: alphabet */
+(function(){
+  const notes=[57,59,60,62,64,65,67,69];
+  const labels=['A','B','C','D','E','F','G','A'];
+  $('#alphaTiles').innerHTML=labels.map((l,i)=>`<button class="tile${i===7?' ghost':''}" data-i="${i}" aria-label="${nm(notes[i])}">${l}</button>`).join('')+'<span class="status" style="margin-left:6px">↺ loops</span>';
+  const tiles=$$('#alphaTiles .tile');
+  const lite=i=>tiles.forEach((t,j)=>t.classList.toggle('lit',j===i));
+  tiles.forEach((t,i)=>t.addEventListener('click',()=>{tone(notes[i]);lite(i);setTimeout(()=>lite(-1),300)}));
+  $('#alphaPlay').addEventListener('click',()=>playSeq(notes.map(m=>({m,beats:1})),.45,i=>lite(i)));
+})();
+
+/* Lesson 3: steps */
+(function(){
+  let sel=[];
+  const msg=$('#stepMsg');
+  function describe(a,b){
+    const d=Math.abs(b-a);
+    if(d===0)return['Same key','Tap a different key.'];
+    if(d===1)return['Half step',`${nm(a,false)} → ${nm(b,false)} is the very next key. The smallest move there is.`];
+    if(d===2)return['Whole step',`${nm(a,false)} → ${nm(b,false)} is two half steps.`];
+    if(d===12)return['12 half steps = an octave',`Same letter, ${nm(a,false)} to ${nm(b,false)}. More on this next lesson.`];
+    return[`${d} half steps`,`Count them: every key in between, black or white, is one half step.`];
+  }
+  const kb=makeKeyboard($('#kbSteps'),{start:60,end:72,labels:'letters',minKeyW:44,onPress:m=>{
+    if(sel.length>=2)sel=[];sel.push(m);kb.clear();
+    sel.forEach((x,i)=>kb.mark(x,i?'note':'root'));
+    if(sel.length===1){msg.className='msg';msg.innerHTML=`<span class="v">${nm(m,false)} — now tap a second key</span>`}
+    else{const[v,t]=describe(sel[0],sel[1]);msg.className='msg good';msg.innerHTML=`<span class="v">${v}</span><br>${t}`}
+  }});
+  $$('[data-pair]').forEach(b=>b.addEventListener('click',async()=>{
+    const[a,c]=b.dataset.pair.split(',').map(Number);sel=[];kb.clear();
+    kb.mark(a,'root');kb.press(a);sel=[a];await sleep(450);kb.mark(c,'note');tone(c);kb.flash(c);sel=[a,c];
+    const[v,t]=describe(a,c);msg.className='msg good';msg.innerHTML=`<span class="v">${v}</span><br>${t}`;
+  }));
+})();
+
+/* Lesson 4: octaves */
+(function(){
+  const kb=makeKeyboard($('#kbOct'),{start:48,end:84,labels:'octave',minKeyW:30,centerOn:66,onPress:m=>{
+    kb.clear();for(let x=48;x<=84;x++)if(pc(x)===pc(m))kb.mark(x,x===m?'root':'note');
+    $('#octBig').textContent=nm(m);$('#octSub').textContent=hz(m).toFixed(1)+' Hz · its octaves are lit';
+  }});
+  $('#octA').addEventListener('click',()=>{
+    const seq=[57,69,81].map(m=>({m,beats:2}));kb.clear();
+    playSeq(seq,.5,(i,s)=>{if(i<0)return;kb.mark(s.m,'root');kb.flash(s.m);kb.center(s.m);$('#octBig').textContent=nm(s.m);$('#octSub').textContent=hz(s.m).toFixed(0)+' Hz'+(i?' · double the one before':'')});
+  });
+  $('#octCount').addEventListener('click',()=>{
+    kb.clear();kb.center(66);const seq=[];for(let m=60;m<=72;m++)seq.push({m,beats:1});
+    playSeq(seq,.32,(i,s)=>{if(i<0){$('#octSub').textContent='12 half steps · back to C, one octave up';return}
+      kb.mark(s.m,i===0||i===12?'root':'note');kb.flash(s.m);$('#octBig').textContent=i===0?'Start · C4':i+(i===12?' · C5':'');$('#octSub').textContent=nm(s.m)});
+  });
+})();
+
+/* Lesson 5: guitar */
+(function(){
+  const N=12,OPEN=40,host=$('#fb');let sel=null;
+  const LL=870/(1-Math.pow(2,-N/12)),fx=k=>60+LL*(1-Math.pow(2,-k/12)),mx=k=>k?(fx(k-1)+fx(k))/2:28;
+  function render(){
+    const notes=[];for(let f=0;f<=N;f++){const m=OPEN+f,isSel=sel!=null&&(f===sel||pc(m)===pc(OPEN+sel));
+      notes.push({s:5,f,label:isBlack(m)&&!isSel?'':nm(m,false),root:pc(m)===4,dim:sel!=null&&!isSel})}
+    host.innerHTML=window.castleFretboard({frets:N,notes});
+  }
+  function hit(f){sel=f;render();tone(OPEN+f);$('#fbBig').textContent=nm(OPEN+f);$('#fbSub').textContent='fret '+f+' · '+(f===0?'open string':f+' half step'+(f>1?'s':'')+' up')+(f===12?' · the octave!':'')}
+  host.addEventListener('click',e=>{const svg=host.querySelector('svg');const r=svg.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*960;
+    let best=0,bd=1e9;for(let k=0;k<=N;k++){const d=Math.abs(mx(k)-x);if(d<bd){bd=d;best=k}}hit(best)});
+  $('#fbRun').addEventListener('click',()=>{const seq=[];for(let f=0;f<=N;f++)seq.push({m:OPEN+f,f,beats:1});
+    playSeq(seq,.3,(i,s)=>{if(i<0)return;sel=s.f;render();$('#fbBig').textContent=nm(s.m);$('#fbSub').textContent='fret '+s.f+(s.f===12?' · the octave!':'')});});
+  render();
+})();
+
+/* =============== PLAY =============== */
+(function(){
+  let last=null,path=[],stepping=false;
+  const kb=makeKeyboard($('#kbPlay'),{start:48,end:84,labels:'letters',minKeyW:30,centerOn:66,onPress:m=>{
+    last=m;$('#pBig').textContent=nm(m);$('#pSub').textContent=hz(m).toFixed(1)+' Hz';
+    S.notes++;if(!stepping)path=[m];renderPath();check();
+  }});
+  $('#pLetter').innerHTML+=LET7.map(l=>`<option value="${l}">${l}</option>`).join('');
+  function letterMarks(){kb.clear();const L=$('#pLetter').value;if(!L)return;for(let m=48;m<=84;m++)if(NAMES[pc(m)]===L)kb.mark(m,'root')}
+  $('#pLetter').addEventListener('change',letterMarks);
+  $('#pLabels').addEventListener('change',e=>kb.setLabels(e.target.value));
+  function renderPath(){
+    if(!path.length){$('#pathOut').textContent='No path yet.';return}
+    let h=`<span class="hl">${nm(path[0])}</span>`;
+    for(let i=1;i<path.length;i++){const d=path[i]-path[i-1];h+=` <span class="caption">${d>0?'+':'−'}${Math.abs(d)===1?'H':'W'}</span> ${nm(path[i])}`}
+    const tot=Math.abs(path[path.length-1]-path[0]);
+    $('#pathOut').innerHTML=h+`<br><span class="caption">${path.length} notes · ${tot} half step${tot===1?'':'s'} from start${tot===12?' · an octave!':''}</span>`;
+  }
+  $$('[data-step]').forEach(b=>b.addEventListener('click',()=>{
+    if(last==null){last=60;path=[60]}
+    const n=last+(+b.dataset.step);if(n<48||n>84)return;
+    path.push(n);stepping=true;kb.press(n);stepping=false;kb.center(n);
+    S.path=Math.max(S.path,path.length);check();
+  }));
+  $('#pathPlay').addEventListener('click',()=>{if(!path.length)return;playSeq(path.map(m=>({m,beats:1})),.38,(i,s)=>{if(i>=0){kb.flash(s.m,300);kb.center(s.m)}})});
+  $('#pathClear').addEventListener('click',()=>{path=[];last=null;renderPath()});
+  const MAP={a:60,w:61,s:62,e:63,d:64,f:65,t:66,g:67,y:68,h:69,u:70,j:71,k:72};
+  document.addEventListener('keydown',e=>{if(current!=='play'||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+    const m=MAP[e.key.toLowerCase()];if(m!=null){e.preventDefault();kb.press(m)}});
+  function check(){
+    const a=Math.min(S.notes,10),b=Math.min(S.path,4);
+    if(!S.play&&a>=10&&b>=4){S.play=true}
+    $('#playStatus').innerHTML=S.play?'<span class="ok">✓ Play complete</span> · keep exploring, or head to the test':
+      `To complete: play 10 notes <span class="${a>=10?'ok':''}">(${a}/10)</span> · build a 4-note step path <span class="${b>=4?'ok':''}">(${b}/4)</span>`;
+    save();
+  }
+  check();
+})();
+
+/* =============== TEST =============== */
+(function(){
+  const TYPES={higher:'Higher or lower',octave:'Octave or not',alpha:'Musical alphabet',step:'Half or whole step',find:'Find the note'};
+  let queue=[],qi=0,score=0,streak=0,extras=0,stats={},q=null,answered=false,area=null;
+  function start(){
+    queue=shuffle(['higher','higher','octave','octave','alpha','alpha','step','step','find','find']);
+    qi=0;score=0;streak=0;extras=0;stats={};Object.keys(TYPES).forEach(t=>stats[t]={r:0,n:0});
+    $('#tStart').hidden=true;$('#tEnd').hidden=true;$('#tQ').hidden=false;ac();next();
+  }
+  function gen(type){
+    const W=[];for(let m=55;m<=79;m++)if(!isBlack(m))W.push(m);
+    if(type==='higher'){const a=pick(W.filter(m=>m<=72));const b=pick(W.filter(m=>m!==a&&Math.abs(m-a)<=7));let d=b-a;return{type,a,b:a+d,prompt:'Was the second note higher or lower?',choices:['Higher','Lower'],answer:d>0?'Higher':'Lower',
+      explain:`${nm(a)} → ${nm(a+d)}: ${Math.abs(d)} half step${Math.abs(d)>1?'s':''} ${d>0?'up':'down'}.`,listen:true}}
+    if(type==='octave'){const a=pick(W.filter(m=>m<=65)),same=Math.random()<.5,d=same?12:pick([7,11,9]);return{type,a,b:a+d,prompt:'Same letter, an octave apart?',choices:['Yes','No'],answer:same?'Yes':'No',
+      explain:same?`${nm(a)} and ${nm(a+d)}: 12 half steps, same letter. That smooth "same note, higher" blend is an octave.`:`${nm(a)} and ${nm(a+d)}: ${d} half steps, different letters. Close to an octave, but it doesn't blend.`,listen:true}}
+    if(type==='alpha'){const i=rand(0,6),n=rand(1,4),ans=ALPHA[(i+n)%7];const opts=shuffle([ans,...shuffle(ALPHA.filter(x=>x!==ans)).slice(0,3)]);
+      return{type,prompt:`Count up ${n} letter${n>1?'s':''} from ${ALPHA[i]}. Where do you land?`,choices:opts,answer:ans,explain:`${ALPHA[i]} → ${Array.from({length:n},(_,k)=>ALPHA[(i+k+1)%7]).join(' → ')}${(i+n)>6?'. Remember: after G comes A.':'.'}`}}
+    if(type==='step'){const[a,b]=pick([[64,65],[71,72],[64,65],[71,72],[60,62],[62,64],[65,67],[67,69],[69,71],[60,61],[63,65],[66,68]]);const d=b-a;
+      return{type,a,b,prompt:'Half step or whole step?',choices:['Half step','Whole step'],answer:d===1?'Half step':'Whole step',
+      explain:d===1?`${nm(a,false)} → ${nm(b,false)}: next-door keys${!isBlack(a)&&!isBlack(b)?', no black key between them':''}. Half step.`:`${nm(a,false)} → ${nm(b,false)}: there's a key in between (${nm(a+1,false)}). Whole step.`,kb:true}}
+    const L=pick(LET7);return{type,letter:L,prompt:`Tap any ${L} on the keyboard.`,choices:[],answer:L,find:true,explain:`Every ${L} is lit. Use the black-key groups as landmarks: C sits left of the pair of two, F left of the group of three.`};
+  }
+  function playQ(){if(q.listen){tone(q.a,.8,0);tone(q.b,.8,.85)}else if(q.kb){tone(q.a,.6,0);tone(q.b,.6,.6)}}
+  function next(){
+    if(qi>=queue.length)return finish();
+    q=gen(queue[qi]);answered=false;
+    $('#tCount').textContent=`Question ${qi+1} of ${queue.length} · ${TYPES[q.type]}`;
+    $('#tScore').textContent=`Score ${score} · Streak ${streak}`;
+    $('#tPrompt').textContent=q.prompt;$('#tFb').hidden=true;$('#tNext').hidden=true;
+    const A=$('#tArea');A.innerHTML='';area=null;
+    if(q.listen){A.innerHTML='<div class="row"><button class="cd-button" id="tRe">▶ Play again</button><span class="status">two notes, one after the other</span></div>';$('#tRe').addEventListener('click',playQ);setTimeout(playQ,250)}
+    if(q.kb){const d=document.createElement('div');d.className='panel';A.appendChild(d);area=makeKeyboard(d,{start:60,end:72,labels:'letters',minKeyW:40,interactive:false,height:140});area.mark(q.a,'root');area.mark(q.b,'note');
+      const r=document.createElement('div');r.className='row';r.style.marginTop='12px';r.innerHTML='<button class="cd-button small">▶ Hear them</button>';r.firstChild.addEventListener('click',playQ);A.appendChild(r)}
+    if(q.find){const d=document.createElement('div');d.className='panel';A.appendChild(d);
+      area=makeKeyboard(d,{start:48,end:71,labels:'none',minKeyW:32,height:150,onPress:m=>answerFind(m)})}
+    $('#tChoices').innerHTML=q.choices.map(c=>`<button class="cd-button">${c}</button>`).join('');
+    $$('#tChoices .cd-button').forEach(b=>b.addEventListener('click',()=>answer(b.textContent,b)));
+  }
+  function grade(ok){
+    answered=true;stats[q.type].n++;
+    if(ok){score++;streak++;stats[q.type].r++}else{streak=0;if(extras<3){queue.push(q.type);extras++}}
+    const fb=$('#tFb');fb.hidden=false;fb.className='msg '+(ok?'good':'bad');
+    fb.innerHTML=`<span class="v">${ok?pick(['Nailed it.','Right on.','Correct.','Yes!']):pick(['Not quite.','Close — listen again.','Almost.'])}</span><br>${q.explain}${!ok&&extras<=3&&queue.length>qi+1&&queue[queue.length-1]===q.type?'<br><span class="caption">A similar question will come back.</span>':''}`;
+    $('#tScore').textContent=`Score ${score} · Streak ${streak}`;
+    $('#tNext').hidden=false;$('#tNext').textContent=qi+1>=queue.length?'See results →':'Next question →';$('#tNext').focus({preventScroll:true});
+  }
+  function answer(c,btn){
+    if(answered)return;const ok=c===q.answer;
+    $$('#tChoices .cd-button').forEach(b=>{if(b.textContent===q.answer)b.classList.add('right');else if(b===btn)b.classList.add('wrong')});
+    grade(ok);
+  }
+  function answerFind(m){
+    if(answered)return;const ok=!isBlack(m)&&NAMES[pc(m)]===q.letter;
+    for(let x=48;x<=71;x++)if(NAMES[pc(x)]===q.letter)area.mark(x,'good');
+    if(!ok)area.mark(m,'bad');area.setLabels('letters');grade(ok);
+  }
+  function finish(){
+    $('#tQ').hidden=true;$('#tEnd').hidden=false;
+    const total=queue.length,pct=Math.round(score/total*100),pass=pct>=80;
+    S.best=Math.max(S.best||0,pct);if(pass)S.test=true;save();
+    $('#tPct').textContent=pct+'%';$('#tPct').style.color=pass?'var(--good)':'var(--bad)';
+    $('#tVerdict').textContent=pass?'Passed':'Not yet — 80% to pass';
+    $('#tDetail').textContent=`${score} of ${total} correct · best ${S.best}%`;
+    $('#tBreak').innerHTML=Object.keys(TYPES).map(t=>`<li>${TYPES[t]} — ${stats[t].r}/${stats[t].n}${stats[t].n&&stats[t].r<stats[t].n?' <span class="caption">· review in Learn</span>':''}</li>`).join('');
+    $('#tToApply').hidden=!pass;
+  }
+  $('#tGo').addEventListener('click',start);$('#tRetry').addEventListener('click',start);
+  $('#tNext').addEventListener('click',()=>{qi++;next()});
+  $('#tToApply').addEventListener('click',()=>{location.hash='apply'});
+  if(S.test){$('#tStart').querySelector('h3').textContent=`Passed · best ${S.best}% — retake any time`}
+})();
+
+/* =============== APPLY =============== */
+(function(){
+  const MEL=[60,60,67,67,69,69,67,65,65,64,64,62,62,60];
+  const BEATS=[1,1,1,1,1,1,2,1,1,1,1,1,1,2];
+  const seqOf=(mel)=>mel.map((m,i)=>({m,beats:BEATS[i]}));
+  /* 1: octaves */
+  const kb=makeKeyboard($('#kbApply'),{start:48,end:84,labels:'octave',minKeyW:30,centerOn:66});
+  $$('[data-oct]').forEach(b=>b.addEventListener('click',()=>{const sh=+b.dataset.oct;
+    $$('[data-oct]').forEach(x=>x.classList.toggle('is-on',x===b));
+    playSeq(seqOf(MEL.map(m=>m+sh)),.42,(i,s)=>{kb.clear();if(i<0){$$('[data-oct]').forEach(x=>x.classList.remove('is-on'));return}kb.mark(s.m,'root');kb.flash(s.m,300);if(i===0)kb.center(s.m+4)})}));
+  /* 2: steps or leaps */
+  const host=$('#stepTiles');let h='';
+  MEL.forEach((m,i)=>{if(i){const d=m-MEL[i-1],a=Math.abs(d);const cls=a===0?'same':a===1?'step-h':a===2?'step-w':'leap';
+    const t=a===0?'same':a===1?'half':a===2?'whole':'leap';h+=`<span class="link ${cls}">${d>0?'↑':d<0?'↓':'='}<br>${t}${a>2?'<br>'+a:''}</span>`}
+    h+=`<button class="tile sm" data-i="${i}">${nm(m,false)}</button>`;if(i===6)h+='<span style="flex-basis:100%;height:0"></span>'});
+  host.innerHTML=h;const tiles=$$('#stepTiles .tile');
+  tiles.forEach((t,i)=>t.addEventListener('click',()=>{tone(MEL[i]);t.classList.add('lit');setTimeout(()=>t.classList.remove('lit'),300)}));
+  $('#stepPlay').addEventListener('click',()=>playSeq(seqOf(MEL),.42,i=>tiles.forEach((t,j)=>t.classList.toggle('lit',j===i))));
+  /* 3: fix the tune */
+  let wrongIdx=0,broken=[],round=S.fixRounds||0,solved=false,goNext=false;
+  function newRound(){
+    solved=false;wrongIdx=rand(1,12);const sh=MEL[wrongIdx]+12<=84&&Math.random()<.6?12:-12;
+    broken=MEL.slice();broken[wrongIdx]+=sh;
+    $('#fixTiles').innerHTML=MEL.map((m,i)=>`<button class="tile sm" data-i="${i}">${nm(m,false)}</button>`).join('');
+    $$('#fixTiles .tile').forEach((t,i)=>t.addEventListener('click',()=>guess(i,t)));
+    $('#fixMsg').className='msg';$('#fixMsg').innerHTML='<span class="v">Listen first</span><br>Same letters on every tile. Your ears have to find it.';
+    $('#fixNext').hidden=true;$('#fixStatus').textContent=round>=3?'Complete ✓ · bonus round':`Round ${round+1} of 3`;
+  }
+  const ftiles=()=>$$('#fixTiles .tile');
+  $('#fixPlay').addEventListener('click',()=>playSeq(seqOf(broken),.42,i=>ftiles().forEach((t,j)=>t.classList.toggle('lit',j===i&&!t.classList.contains('good')&&!t.classList.contains('bad')))));
+  $('#fixRight').addEventListener('click',()=>playSeq(seqOf(MEL),.42,i=>ftiles().forEach((t,j)=>t.classList.toggle('lit',j===i&&!t.classList.contains('good')&&!t.classList.contains('bad')))));
+  function guess(i,t){
+    if(solved)return;tone(broken[i]);
+    if(i===wrongIdx){solved=true;playToken++;ftiles().forEach(x=>x.classList.remove('lit'));t.classList.add('good');
+      $('#fixMsg').className='msg good';$('#fixMsg').innerHTML=`<span class="v">Found it</span><br>Note ${i+1} played ${nm(broken[i])} instead of ${nm(MEL[i])}. Same letter, wrong octave.`;
+      round++;S.fixRounds=round;if(round>=3&&!S.apply){S.apply=true}save();
+      $('#fixNext').hidden=false;if(round===3){goNext=true;$('#fixNext').textContent='Apply complete · go to Next →'}else $('#fixNext').textContent='Next round →';
+      if(round>=3)$('#fixStatus').textContent='Complete ✓';
+    }else{t.classList.add('bad');setTimeout(()=>t.classList.remove('bad'),600);$('#fixMsg').className='msg bad';$('#fixMsg').innerHTML='<span class="v">Not that one</span><br>Play it again and listen for the note that suddenly sounds too high or too low.'}
+  }
+  $('#fixNext').addEventListener('click',()=>{if(goNext){goNext=false;location.hash='next'}newRound()});
+  newRound();
+})();
+
+/* =============== NEXT =============== */
+function renderNextStatus(){
+  const d=partsDone(),left=['learn','play','test','apply'].filter(k=>!d[k]);
+  $('#nextStatus').innerHTML=left.length?`Still to finish: ${left.map(x=>`<a href="#${x}" style="color:var(--bone)">${x}</a>`).join(' · ')}`:'<span class="ok">✓ Lesson 1.1 complete</span>';
+}
+(function(){
+  /* treble staff: lines E4 G4 B4 D5 F5 */
+  const W=360,H=196,SP=20,BOT=146,X0=16;
+  const dn=m=>{const L=NAMES[pc(m)][0];return oct(m)*7+LET7.indexOf(L)};
+  const E4=dn(64);
+  function draw(m){
+    let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Treble staff">`;
+    for(let i=0;i<5;i++){const y=BOT-i*SP;s+=`<line x1="${X0}" x2="${W-20}" y1="${y}" y2="${y}" stroke="var(--bone)" stroke-width="1.6"/>`}
+    s+=`<text x="${X0}" y="22" font-size="12" fill="var(--muted)" font-family="var(--font-body)" letter-spacing="2">TREBLE STAFF</text>`;
+    if(m!=null){const k=dn(m)-E4,y=BOT-k*SP/2,x=170;
+      if(k<=-2)for(let j=-2;j>=k;j-=2)s+=`<line x1="${x-22}" x2="${x+22}" y1="${BOT-j*SP/2}" y2="${BOT-j*SP/2}" stroke="var(--bone)" stroke-width="1.6"/>`;
+      if(k>=10)for(let j=10;j<=k;j+=2)s+=`<line x1="${x-22}" x2="${x+22}" y1="${BOT-j*SP/2}" y2="${BOT-j*SP/2}" stroke="var(--bone)" stroke-width="1.6"/>`;
+      s+=`<ellipse cx="${x}" cy="${y}" rx="11" ry="8" transform="rotate(-20 ${x} ${y})" fill="var(--accent)"/>`;
+      s+=`<text x="${x+30}" y="${y+6}" font-size="20" fill="var(--bone)" font-family="var(--font-head)">${nm(m)}</text>`}
+    $('#staff').innerHTML=s+'</svg>';
+  }
+  makeKeyboard($('#kbStaff'),{start:60,end:72,labels:'letters',minKeyW:34,height:130,onPress:m=>{
+    if(isBlack(m)){draw(null);$('#staffMsg').textContent='Black keys need sharps and flats — that\'s Lesson 1.4';return}
+    draw(m);const k=dn(m)-E4;$('#staffMsg').textContent=nm(m)+(k<0?' · below the staff, on a little ledger line':k%2===0?' · sits on a line':' · sits in a space')}});
+  draw(null);
+  $('#resetAll').addEventListener('click',()=>{const b=$('#resetAll');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Tap again to confirm';setTimeout(()=>{b.dataset.c='';b.textContent='Reset my progress'},3000);return}
+    try{localStorage.removeItem(KEY)}catch(e){}location.hash='learn';location.reload()});
+})();
+
+/* boot */
+goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>

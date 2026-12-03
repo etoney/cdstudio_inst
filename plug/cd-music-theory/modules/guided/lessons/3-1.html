@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 3.1: Triads: Building Chords</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 3 · Chords &amp; Harmony · Lesson 3.1</p>
+<h1>Triads: Building Chords</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function pc(m){return((m%12)+12)%12}
+function nm(m){return G.NAMES[pc(m)]}
+function chord(ms,dur,when){ms.forEach(function(m,i){note(m,dur||1.4,(when||0)+i*.03,.22)})}
+function arp(ms){G.playNotes(ms,.28);setTimeout(function(){chord(ms)},ms.length*280+80)}
+var MAJ3=[0,4,7],MIN3=[0,3,7];
+var ROOTS=[["C",0,60],["D",0,62],["E",0,64],["F",0,65],["G",0,67],["A",0,57],["B",-1,58],["E",-1,63]];
+function spellT(r,q){return G.spell(r[0],r[1],4,q,[0,2,4])}
+function tname(r){return r[0]+G.accName(r[1])}
+
+G.lesson({id:"3-1",v:1,
+ terms:{
+  chord:{t:"Chord",d:"Three or more notes played at the same time."},
+  harmony:{t:"Harmony",d:"Notes sounding together, and how chords move from one to the next. Melody is horizontal; harmony is vertical."},
+  triad:{t:"Triad",d:"A three-note chord built by stacking two 3rds. Its notes are called the root, the 3rd and the 5th."},
+  root:{t:"Root",d:"The note a chord is built on and named after. In a C major chord, C is the root."},
+  majtriad:{t:"Major triad",d:"Root + major 3rd (4 half steps) + perfect 5th (7 half steps). Usually sounds bright. Written as just the letter: C."},
+  mintriad:{t:"Minor triad",d:"Root + minor 3rd (3 half steps) + perfect 5th. Usually sounds darker. Written with “m”: Cm."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Welcome to Level 3",
+  html:"<p>In Levels 1 and 2 you learned notes, intervals, scales and keys. All of that was mostly about <b>melody</b>: one note at a time. Level 3 is about <b>harmony</b>: notes played together as <b>chords</b>.</p><p><b>In this lesson you'll learn:</b></p><ul><li>what a chord and a triad are</li><li>how to build a triad by stacking 3rds</li><li>the difference between major and minor triads</li><li>how to name chords and hear their quality</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"What is a chord?",terms:["chord","harmony"],need:true,
+  html:"<p>A <b>chord</b> is three or more notes sounding at the same time. When you strum a guitar or press several piano keys together, you're playing a chord.</p><p><b>Harmony</b> is the study of those chords: how they're built, how they sound, and how they move. If melody is the tune you sing, harmony is the backing that supports it.</p>",
+  task:"Tap each button. Compare one note, two notes and three notes together.",
+  build:function(c){var did={},r=h("div",{class:"g-row"});c.el.appendChild(r);[["One note",[60]],["Two notes",[60,64]],["Three notes (a chord)",[60,64,67]]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){chord(x[1]);did[i]=1;if(Object.keys(did).length===3&&!c.isDone()){c.say("<p>Three notes together already sound full and complete. That's a chord.</p>","good");c.done()}});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"explain",title:"Stacking 3rds",terms:["triad","root"],need:true,
+  html:"<p>The most common chords are <b>triads</b>: three notes built by stacking <b>3rds</b> (Lesson 2.1). Start on a note, skip a letter, take the next one, skip again, take the next.</p><p>From C: <b>C</b> (skip D) <b>E</b> (skip F) <b>G</b>. These three notes are the chord's:</p><ul><li><b>Root</b>: the bottom note, which names the chord (C)</li><li><b>3rd</b>: a 3rd above the root (E)</li><li><b>5th</b>: a 5th above the root (G)</li></ul><p>On the keyboard that's “play one, skip one, play one, skip one, play one” on the white keys.</p>",
+  task:"Build the C triad: tap C, E and G (the root is marked in red).",
+  build:function(c){var want={60:"root",64:"3rd",67:"5th"},got={};var kb=G.keyboard(c.el,{lo:60,hi:72,labels:true,onKey:function(m){if(want[m]){got[m]=1;kb.mark(m,"mk-good");note(m,.6);c.say("<p><b>"+nm(m)+"</b> is the "+want[m]+".</p>","good");if(Object.keys(got).length===3){setTimeout(function(){chord([60,64,67]);c.say("<div class='v'>C E G</div><p>Root, 3rd, 5th: the C major triad.</p>","good");c.done()},500)}}else{kb.mark(m,"mk-bad",400);c.say("<p>Skip one white key each time: C, skip D, E, skip F, G.</p>","bad")}}});kb.mark(60,"mk-root")}},
+
+ {sec:"learn",kind:"try",title:"Stack 3rds on any white key",need:true,needText:"Get 5 right to go on.",
+  html:"<p>The same “skip a letter” method works from any note. From D: D (skip E) F (skip G) A. From G: G B D.</p>",
+  task:"Pick the three notes of each triad. Get 5 right.",
+  build:function(c){var L="CDEFGAB";G.drill(c,{need:5,autoplay:false,make:function(){var i=Math.floor(Math.random()*7),n=[L[i],L[(i+2)%7],L[(i+4)%7]].join(" "),w1=[L[i],L[(i+1)%7],L[(i+2)%7]].join(" "),w2=[L[i],L[(i+3)%7],L[(i+5)%7]].join(" "),w3=[L[i],L[(i+2)%7],L[(i+5)%7]].join(" ");return{q:"Stack 3rds on <b>"+L[i]+"</b> (white keys only). Which notes?",choices:shuffle([n,w1,w2,w3]),answer:n,why:L[i]+", skip a letter, "+L[(i+2)%7]+", skip a letter, "+L[(i+4)%7]+".",hint:"Write the alphabet from "+L[i]+" and take every other letter."}}})}},
+
+ {sec:"learn",kind:"explain",title:"Major and minor triads",terms:["majtriad","mintriad"],need:true,
+  html:"<p>The size of the 3rd decides the chord's <b>quality</b>:</p><ul><li><b>Major triad</b>: major 3rd (4 half steps) + perfect 5th (7 half steps). C E G. Usually sounds bright.</li><li><b>Minor triad</b>: minor 3rd (3 half steps) + perfect 5th. C E♭ G. Usually sounds darker.</li></ul><p>Only one note changes: the 3rd moves down a half step. Chord symbols show the difference: <b>C</b> means C major, <b>Cm</b> means C minor.</p>",
+  task:"Play C and Cm. Then play A and Am. Listen to the 3rd.",
+  build:function(c){var kb=G.keyboard(c.el,{lo:57,hi:72,labels:true}),did={},r=h("div",{class:"g-row",style:"margin-top:10px"});c.el.appendChild(r);
+   [["C",60,MAJ3],["Cm",60,MIN3],["A",57,MAJ3],["Am",57,MIN3]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){var ms=x[2].map(function(s){return x[1]+s});kb.clear();ms.forEach(function(m,k){kb.mark(m,k===1?(x[2]===MIN3?"mk-bad":"mk-good"):"mk-note")});arp(ms);did[i]=1;if(Object.keys(did).length===4&&!c.isDone()){c.say("<p>The 3rd (green for major, red for minor) is the only note that changed.</p>","good");c.done()}});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Build major and minor chords",need:true,needText:"Build 4 chords to go on.",
+  html:"<p>To build any major or minor triad by ear-free counting:</p><ul><li><b>Major</b>: root, up 4 half steps, up 3 more.</li><li><b>Minor</b>: root, up 3 half steps, up 4 more.</li></ul><p>Either way, root to 5th is 7 half steps.</p>",
+  task:"Tap the three notes of each chord on the keyboard. The root is shown in red.",
+  build:function(c){var q=h("p",{class:"g-qq"}),host=h("div"),cnt=h("p",{class:"g-count"},"0 / 4"),n=0,cur,got,kb;c.el.appendChild(q);c.el.appendChild(host);c.el.appendChild(cnt);
+   var LIST=shuffle([[62,MIN3,"Dm"],[67,MAJ3,"G"],[64,MIN3,"Em"],[65,MAJ3,"F"],[62,MAJ3,"D"],[69,MIN3,"Am"]]).slice(0,4);
+   kb=G.keyboard(host,{lo:60,hi:81,labels:true,wide:true,onKey:function(m){if(!cur||cur.busy)return;var want=cur[1].map(function(s){return cur[0]+s});if(want.indexOf(m)>=0){got[m]=1;kb.mark(m,"mk-good");note(m,.5);if(Object.keys(got).length===3){cur.busy=1;n++;cnt.textContent=n+" / 4";chord(want);c.say("<p><b>"+cur[2]+"</b>: "+want.map(nm).join(" ")+".</p>","good");if(n===4){cur=null;c.done();return}setTimeout(nx,1300)}}else{kb.mark(m,"mk-bad",400);c.say("<p>"+(cur[1]===MAJ3?"Major: up 4, then up 3.":"Minor: up 3, then up 4.")+"</p>","bad")}}});
+   function nx(){cur=LIST[n].slice();got={};kb.clear();kb.mark(cur[0],"mk-root");q.innerHTML="Build <b>"+cur[2]+"</b> ("+(cur[1]===MAJ3?"major":"minor")+")."}nx()}},
+
+ {sec:"learn",kind:"try",title:"Hear major or minor",need:true,needText:"Get 6 right to go on.",
+  html:"<p>Now train your ear. Each chord is played note by note and then together.</p>",
+  task:"Listen and choose <b>Major</b> or <b>Minor</b>. Get 6 right.",
+  build:function(c){G.drill(c,{need:6,make:function(){var r=55+Math.floor(Math.random()*10),mj=Math.random()<.5,ms=(mj?MAJ3:MIN3).map(function(s){return r+s});return{q:"Major or minor chord?",play:function(){arp(ms)},playLabel:"Play chord",choices:["Major","Minor"],shuffle:false,keep:true,answer:mj?"Major":"Minor",why:mj?"Bright: the 3rd was 4 half steps above the root.":"Darker: the 3rd was 3 half steps above the root.",hint:"Focus on the middle note. Does the chord feel bright or dark?"}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"A triad is built by stacking…",choices:["3rds","2nds","5ths"],answer:"3rds",why:"Root, 3rd, 5th.",hint:"Skip a letter each time."},
+   {q:"Which note makes a chord major or minor?",choices:["The 3rd","The root","The 5th"],answer:"The 3rd",why:"Major 3rd or minor 3rd.",hint:"Only one note moved between C and Cm."},
+   {q:"What does the symbol “Dm” mean?",choices:["D minor","D major","D diminished"],answer:"D minor",why:"Lower-case m = minor.",hint:"m stands for…"}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["chord","harmony","triad","root","majtriad","mintriad"],
+  html:"<ul class='check'><li>A <b>chord</b> is three or more notes together; <b>harmony</b> studies chords.</li><li>A <b>triad</b> stacks two 3rds: root, 3rd, 5th.</li><li><b>Major</b>: 4 + 3 half steps. <b>Minor</b>: 3 + 4.</li><li>Chord symbols: C = major, Cm = minor.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Chord builder",
+  html:"<p>Pick a root and a quality to see and hear the chord.</p>",
+  task:"<ul class='g-todo'><li>Play every major chord from C to B. Which ones need black keys?</li><li>Switch between major and minor on the same root.</li></ul>",
+  build:function(c){var root=60,q=MAJ3,r1=h("div",{class:"g-row"}),r2=h("div",{class:"g-row",style:"margin-top:8px"}),out=h("p",{class:"g-qq"}),kh=h("div");c.el.appendChild(r1);c.el.appendChild(r2);c.el.appendChild(out);c.el.appendChild(kh);var kb=G.keyboard(kh,{lo:60,hi:83,labels:true,wide:true});
+   function go(){var ms=q.map(function(s){return root+s});kb.clear();ms.forEach(function(m){kb.mark(m,"mk-note")});kb.mark(root,"mk-root");out.innerHTML="<b>"+nm(root)+(q===MIN3?"m":"")+"</b>: "+ms.map(nm).join(" ");arp(ms)}
+   for(var m=60;m<72;m++)(function(m){var b=h("button",{class:"cd-button small",type:"button"},nm(m));b.addEventListener("click",function(){root=m;go()});r1.appendChild(b)})(m);
+   [["Major",MAJ3],["Minor",MIN3]].forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},x[0]);b.addEventListener("click",function(){q=x[1];go()});r2.appendChild(b)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function sp(){var r=pick(ROOTS),mj=Math.random()<.5,s=spellT(r,mj?MAJ3:MIN3),o=spellT(r,mj?MIN3:MAJ3);return{q:"Which notes spell <b>"+tname(r)+(mj?"":"m")+"</b>?",choices:shuffle([s.map(function(x){return x.name}).join(" "),o.map(function(x){return x.name}).join(" ")]),answer:s.map(function(x){return x.name}).join(" "),why:(mj?"Major: 4 + 3 half steps.":"Minor: 3 + 4 half steps.")}}
+   function ear(){var r=57+Math.floor(Math.random()*8),mj=Math.random()<.5,ms=(mj?MAJ3:MIN3).map(function(s){return r+s});return{q:"Major or minor chord?",play:function(){arp(ms)},playLabel:"Play",choices:["Major","Minor"],shuffle:false,answer:mj?"Major":"Minor",why:mj?"Major 3rd on the bottom.":"Minor 3rd on the bottom."}}
+   G.test(c,{n:8,pass:6,gen:[sp,sp,sp,ear,ear,ear],bank:[
+    {q:"The bottom note that names a chord is the…",choices:["Root","3rd","5th"],answer:"Root",why:"C is the root of a C chord."},
+    {q:"From root to 5th in a major or minor triad is…",choices:["7 half steps","5 half steps","4 half steps"],answer:"7 half steps",why:"A perfect 5th."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: Happy Birthday's chords",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>“Happy Birthday” (Mildred and Patty Hill, 1893) can be accompanied with just three major chords. In the key of C they're <b>C</b>, <b>F</b> and <b>G</b>.</p>",
+  task:"",
+  build:function(c){var steps=["Spell the F major chord.","Listen to the song with chords."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   G.question(a,{q:"Which notes make an <b>F major</b> chord?",choices:["F A C","F A♭ C","F G A"],answer:"F A C",why:"F, up 4 half steps to A, up 3 more to C."},function(){c.todo(steps,1);setTimeout(s2,1100)});
+   function s2(){a.innerHTML='<p class="g-qq">Press play. The melody and its chords play together: watch which chord is used.</p>';var lab=h("div",{class:"readout"},"<span class='big'>–</span><span class='sub'>chord</span>");a.appendChild(lab);var b=h("button",{class:"cd-button is-on",type:"button"},"▶ Happy Birthday");a.appendChild(b);
+    var MEL=[[67,.5],[67,.5],[69,1],[67,1],[72,1],[71,2],[67,.5],[67,.5],[69,1],[67,1],[74,1],[72,2]],CH=[["C",0],["G",6],["C",9]],CM={C:[48,52,55],G:[43,47,50]};
+    b.addEventListener("click",function(){var bt=.42,t=0;MEL.forEach(function(x){note(x[0],x[1]*bt,t,.3);t+=x[1]*bt});var plan=[["C",0],["G",3.5],["C",6],["G",9.5],["C",11]];plan.forEach(function(p){var at=p[1]*bt;CM[p[0]].forEach(function(m,i){note(m,1.6,at+i*.02,.15)});setTimeout(function(){lab.querySelector(".big").textContent=p[0]},at*1000)});setTimeout(function(){if(!c.isDone()){c.say("<div class='v'>Three chords</div><p>Just C, F and G can accompany the whole song (F arrives in the third line). Triads are the backbone of countless songs.</p>","good");c.todo(steps,2);c.done()}},t*1000+300)})}}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 3.1 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>explain chords, triads and harmony</li><li>build a triad by stacking 3rds</li><li>build and spell major and minor triads</li><li>hear major vs minor chords</li></ul><p style='margin-top:14px'><b>Next, Lesson 3.2:</b> the other two triads, <b>diminished and augmented</b>.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

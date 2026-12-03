@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 5.3: Syncopation</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 5 · Rhythm, Melody &amp; Form · Lesson 5.3</p>
+<h1>Syncopation</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle;
+/* ---- Level 5 rhythm tools ----
+ items: {d:beats, r:rest, tie:tie to next, trip:"s"|"m"|"e" (triplet start/middle/end), acc:accent, m:midi, bar:true, lab:"count label"} */
+var RCOL={cur:"#e5303a",dim:"#6d665b",good:"#7bd389"};
+function rbase(d){var b=[4,2,1,.5,.25],i;for(i=0;i<b.length;i++){if(Math.abs(d-b[i])<1e-6)return{b:b[i],dot:false};if(Math.abs(d-b[i]*1.5)<1e-6)return{b:b[i],dot:true}}if(Math.abs(d-1/3)<1e-3)return{b:.5,dot:false};return{b:1,dot:false}}
+function rglyph(x,y,it,col){var s="",B=rbase(it.d),d=B.b,r=it.r;col=col||"#E9E2D0";
+ if(r){if(d===4)s+='<rect x="'+(x-9)+'" y="'+(y-10)+'" width="18" height="7" fill="'+col+'"/>';else if(d===2)s+='<rect x="'+(x-9)+'" y="'+(y-7)+'" width="18" height="7" fill="'+col+'"/>';
+  else if(d===1)s+='<path d="M'+(x-3)+" "+(y-22)+' l8 10 l-7 7 l7 10 c-6-3-11 1-6 7 c-9-4-7-14 1-12 l-8-11 l7-7z" fill="'+col+'"/>';
+  else{s+='<circle cx="'+(x-3)+'" cy="'+(y-6)+'" r="3.5" fill="'+col+'"/><path d="M'+(x-3)+" "+(y-3)+' q6 0 8-6 l-6 18" stroke="'+col+'" stroke-width="2.2" fill="none"/>';if(d===.25)s+='<circle cx="'+(x-6)+'" cy="'+(y+3)+'" r="3.5" fill="'+col+'"/><path d="M'+(x-6)+" "+(y+6)+' q6 0 9-5" stroke="'+col+'" stroke-width="2.2" fill="none"/>'}
+  if(B.dot)s+='<circle cx="'+(x+12)+'" cy="'+(y-4)+'" r="2.6" fill="'+col+'"/>';return s}
+ var filled=d<=1;s+='<ellipse cx="'+x+'" cy="'+y+'" rx="8.5" ry="6.2" transform="rotate(-22 '+x+" "+y+')" fill="'+(filled?col:"none")+'" stroke="'+col+'" stroke-width="'+(filled?0:2.6)+'"/>';
+ if(d<4)s+='<line x1="'+(x+7.6)+'" y1="'+(y-2)+'" x2="'+(x+7.6)+'" y2="'+(y-40)+'" stroke="'+col+'" stroke-width="2"/>';
+ if(d<=.5)s+='<path d="M'+(x+7.6)+" "+(y-40)+' q4 10 12 16 q4 6 0 14 q2-9-12-17" fill="'+col+'"/>';
+ if(d===.25)s+='<path d="M'+(x+7.6)+" "+(y-30)+' q4 10 12 16 q4 6 0 14 q2-9-12-17" fill="'+col+'"/>';
+ if(B.dot)s+='<circle cx="'+(x+14)+'" cy="'+(y-3)+'" r="2.8" fill="'+col+'"/>';
+ if(it.acc)s+='<path d="M'+(x-8)+" "+(y+14)+' l14 4 l-14 4" stroke="'+col+'" stroke-width="2" fill="none"/>';
+ return s}
+function rhythm(items,o){o=o||{};var sp=o.sp||26,x=o.ts?60:22,y=50,W,parts=[],xs=[],tripS=null,hasLab=items.some(function(it){return it.lab});
+ items.forEach(function(it,i){if(it.bar){parts.push('<line x1="'+(x+4)+'" x2="'+(x+4)+'" y1="'+(y-18)+'" y2="'+(y+18)+'" stroke="#E9E2D0" stroke-width="2"/>');x+=20;xs.push(null);return}
+  var nx=x+8;xs.push(nx);parts.push(rglyph(nx,y,it,RCOL[it.cls]));
+  if(it.lab)parts.push('<text x="'+nx+'" y="'+(y+40)+'" font-size="13" text-anchor="middle" fill="'+(RCOL[it.cls]||"#a39c8e")+'" font-family="monospace">'+it.lab+"</text>");
+  if(it.trip==="s")tripS=nx;if(it.trip==="e"&&tripS!=null){parts.push('<path d="M'+(tripS-2)+" "+(y-48)+" v-6 h"+(nx-tripS+14)+' v6" stroke="#E9E2D0" stroke-width="1.5" fill="none"/><text x="'+((tripS+nx)/2+6)+'" y="'+(y-58)+'" font-size="13" text-anchor="middle" fill="#E9E2D0" font-family="Anton,Impact,sans-serif">3</text>');tripS=null}
+  x+=Math.max(it.trip?28:34,it.d*sp*1.6)+(rbase(it.d).dot?10:0)});
+ items.forEach(function(it,i){if(it.tie&&xs[i]!=null){var j=i+1;while(j<items.length&&xs[j]==null)j++;if(j<items.length){var a=xs[i],b=xs[j];parts.push('<path d="M'+(a+2)+" "+(y+9)+" Q"+((a+b)/2)+" "+(y+24)+" "+(b-2)+" "+(y+9)+'" stroke="#E9E2D0" stroke-width="2" fill="none"/>')}}});
+ W=Math.max(o.w||0,x+12);var H=hasLab?116:100,s='<svg viewBox="0 '+(-24)+" "+W+" "+H+'" style="width:100%;max-width:'+W+'px;height:auto;display:block" role="img" aria-label="rhythm"><line x1="8" x2="'+(W-6)+'" y1="'+y+'" y2="'+y+'" stroke="#a39c8e" stroke-width="1.4"/>';
+ if(o.ts)s+='<text x="26" y="'+(y-3)+'" font-size="26" text-anchor="middle" fill="#E9E2D0" font-family="Anton,Impact,sans-serif">'+o.ts[0]+'</text><text x="26" y="'+(y+24)+'" font-size="26" text-anchor="middle" fill="#E9E2D0" font-family="Anton,Impact,sans-serif">'+o.ts[1]+"</text>";
+ if(o.end)s+='<line x1="'+(W-12)+'" x2="'+(W-12)+'" y1="'+(y-18)+'" y2="'+(y+18)+'" stroke="#E9E2D0" stroke-width="2"/><line x1="'+(W-6)+'" x2="'+(W-6)+'" y1="'+(y-18)+'" y2="'+(y+18)+'" stroke="#E9E2D0" stroke-width="5"/>';
+ return s+parts.join("")+"</svg>"}
+/* Onsets in beats for each non-bar item. Swing (0.5 = straight, .667 = triplet swing) moves off-beat eighths. */
+function onsets(items,sw){var t=0,out=[];items.forEach(function(it){if(it.bar)return;out.push({it:it,t:t});t+=it.d});
+ function map(b){if(!sw||sw===.5)return b;var f=Math.floor(b+1e-6),fr=b-f;if(Math.abs(fr-.5)<1e-6)return f+sw;return b}
+ out.forEach(function(o){o.st=map(o.t)});for(var i=0;i<out.length;i++){var nx=i+1<out.length?out[i+1].st:map(out[i].t+out[i].it.d);out[i].len=nx-out[i].st}out.total=t;return out}
+/* Play a rhythm. o: bpm, swing, pitch, click (true), bar (beats per bar for accents), pulse (click spacing in beats), onNote(i) */
+function playR(items,o){o=o||{};var c=G.ac();if(!c)return 0;var bt=60/(o.bpm||90),t0=.25,ons=onsets(items,o.swing),k=0;
+ ons.forEach(function(n,i){var it=n.it;if(it.r)return;var prev=i>0?ons[i-1].it:null;if(prev&&prev.tie&&!prev.r)return;var len=n.len,j=i;while(ons[j]&&ons[j].it.tie&&ons[j+1]){j++;len+=ons[j].len}
+  G.note(it.m||o.pitch||67,Math.max(.12,len*bt*.9),t0+n.st*bt,it.acc?.3:.17);if(o.onNote)setTimeout(function(){o.onNote(items.indexOf(it))},(t0+n.st*bt)*1000)});
+ if(o.click!==false){var pulse=o.pulse||1,bar=o.bar||4,tot=Math.ceil(ons.total/pulse-1e-6);for(var i=0;i<tot;i++)G.click(t0+i*pulse*bt,(i*pulse)%bar<1e-6)}
+ return t0+ons.total*bt}
+function N(d,x){var o={d:d};if(x)for(var k in x)o[k]=x[k];return o}
+function R(d){return{d:d,r:true}}
+var BAR={bar:true};
+/* chords: names like "C","Am","G7" */
+var RT={C:48,"C♯":49,"D♭":49,D:50,"E♭":51,E:52,F:53,"F♯":54,G:55,"A♭":56,A:57,"B♭":58,B:59};
+var QL={"":[0,4,7],m:[0,3,7],"7":[0,4,7,10],m7:[0,3,7,10],maj7:[0,4,7,11],dim:[0,3,6]};
+function chordM(n){var m=n.match(/^([A-G][♯♭]?)(.*)$/),r=RT[m[1]];return{bass:r-12,up:QL[m[2]].map(function(s){var x=r+12+s;while(x<55)x+=12;while(x>67)x-=12;return x})}}
+function strum(n,when,dur,vol){var v=chordM(n);G.note(v.bass,dur,when,(vol||.2)+.06);v.up.forEach(function(m,i){G.note(m,dur,when+i*.012,vol||.14)})}
+/* Play melody [[midi|null, beats],...] optionally over chords [[name,beats],...] */
+function playMel(mel,o){o=o||{};var bt=60/(o.bpm||100),t=.25+(o.pick||0)*bt;var t0=t;mel.forEach(function(x,i){if(x[0]!=null)G.note(x[0],Math.max(.12,x[1]*bt*.92),t,.2);if(o.onNote)(function(i,t){setTimeout(function(){o.onNote(i)},t*1000)})(i,t);t+=x[1]*bt});
+ if(o.chords){var tc=t0;o.chords.forEach(function(ch){if(ch[0])strum(ch[0],tc,ch[1]*bt*.95,.12);tc+=ch[1]*bt})}
+ if(o.click){var b=o.bar||4;for(var i=0;i<Math.round((t-t0)/bt);i++)G.click(t0+i*bt,i%b===0)}return t}
+var RCSS='<style>.g-rh{background:#0d0c0b;border:1px solid rgba(233,226,208,.16);padding:8px 12px;overflow-x:auto;margin:10px 0}.g-opt{display:block;width:100%;text-align:left;cursor:pointer;background:#0d0c0b;border:2px solid rgba(233,226,208,.16);padding:6px 10px;color:inherit}.g-opt.right{border-color:#7bd389}.g-opt.wrong{border-color:#E8452C}.g-lights{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.g-light{min-width:40px;height:40px;padding:0 6px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(233,226,208,.3);font:400 18px/1 Anton,Impact,sans-serif;color:#a39c8e}.g-light.sub{min-width:30px;height:30px;font-size:13px;opacity:.85}.g-light.on{background:#E9E2D0;color:#000}.g-light.one{background:#c1121f;color:#E9E2D0;border-color:#c1121f}.g-grid{display:grid;gap:6px;margin:12px 0}.g-cell{height:44px;border:1px solid rgba(233,226,208,.3);background:#0d0c0b;color:#a39c8e;font:700 13px/1 monospace;cursor:pointer;touch-action:manipulation}.g-cell.on{background:#c1121f;color:#E9E2D0;border-color:#c1121f}.g-cell.now{outline:2px solid #E9E2D0}.g-cell.off{border-style:dashed}.g-big{font:700 18px/1.6 var(--font-mono,monospace)}.g-form{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;min-height:48px}.g-blk{padding:10px 12px;border:1px solid rgba(233,226,208,.3);font:400 15px/1 Anton,Impact,sans-serif;letter-spacing:.04em}.g-blk.now{background:#E9E2D0;color:#000}.g-blk b{color:#c1121f;margin-right:6px}</style>';
+/* lights */
+function lights(host,labels,subs){var r=h("div",{class:"g-lights"});labels.forEach(function(l,i){r.appendChild(h("span",{class:"g-light"+(subs&&subs[i]?" sub":"")},String(l)))});host.appendChild(r);return{set:function(k){[].forEach.call(r.children,function(x,j){x.classList.toggle("on",j===k);x.classList.toggle("one",j===k&&k===0)})},el:r}}
+/* choice question with rhythm pictures as options */
+function rq(host,o,onDone){var box=h("div",{class:"g-q"});host.appendChild(box);box.appendChild(h("p",{class:"g-qq"},o.q));if(o.play){var pb=h("button",{class:"cd-button is-on",type:"button",style:"margin-bottom:10px"},"▶ "+(o.playLabel||"Play"));pb.addEventListener("click",o.play);box.appendChild(pb)}
+ var msg=h("div",{class:"msg g-msg"});msg.hidden=true;var grid=h("div",{style:"display:grid;gap:10px"});box.appendChild(grid);box.appendChild(msg);var done=false,tries=0;
+ o.options.forEach(function(op,i){var b=h("button",{class:"g-opt",type:"button"},rhythm(op,{ts:o.ts,w:300}));b.addEventListener("click",function(){if(done)return;tries++;var ok=i===o.answer;b.classList.add(ok?"right":"wrong");msg.hidden=false;msg.className="msg g-msg "+(ok?"good":"bad");
+  if(ok||o.once){done=true;if(!ok)grid.children[o.answer].classList.add("right");msg.innerHTML="<div class='v'>"+(ok?"Right":"Not quite")+"</div><p>"+o.why+"</p>";onDone&&onDone(ok&&tries===1)}else msg.innerHTML="<div class='v'>Not quite</div><p>"+(o.hint||"Try another one.")+"</p>"});grid.appendChild(b)});return box}
+/* a two-button compare step: done when both played */
+function compare(c,pairs,after){var did={},r=h("div",{class:"g-row"});c.el.appendChild(r);pairs.forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){var dur=x[1]()||0;did[i]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length===pairs.length&&!c.isDone())setTimeout(function(){if(c.isDone())return;if(after)c.say(after,"good");c.done()},Math.min(4000,Math.max(300,dur*1000)))});r.appendChild(b)});return r}
+
+var CNT=["1","&","2","&","3","&","4","&"],CNTL=["1","& of 1","2","& of 2","3","& of 3","4","& of 4"];
+function box(items,o){return'<div class="g-rh">'+rhythm(items,o||{ts:[4,4],w:320})+"</div>"}
+/* Turn a list of 8 on/off slots into rhythm items (each hit lasts until the next hit). */
+function fromSlots(sl,lab){var it=[],i=0;while(i<8&&!sl[i]){i++}if(i>0){var r=i;while(r>0){var d=r>=2&&(8-r)%2===0?1:.5;d=Math.min(d,r/2);it.push(R(d));r-=d*2}}
+ for(;i<8;){var j=i+1;while(j<8&&!sl[j])j++;var rem=(j-i)/2,first=true;while(rem>1e-6){var d=[4,3,2,1.5,1,.5].filter(function(v){return v<=rem+1e-6})[0],o={};if(first&&lab)o.lab=CNT[i];rem-=d;if(rem>1e-6)o.tie=true;it.push(N(d,o));first=false}i=j}return it}
+var PAT={straight:[1,0,1,0,1,0,1,0],eighths:[1,1,1,1,1,1,1,1],sync1:[1,1,0,1,0,1,0,1],sync2:[1,0,0,1,0,0,1,0],sync3:[1,0,1,1,0,1,0,0],charleston:[1,0,0,1,0,0,0,0],backbeat:[1,0,1,0,1,0,1,0],push:[1,0,1,0,1,0,1,1]};
+function playSlots(sl,o){o=o||{};var bt=60/(o.bpm||96),T=.25,bars=o.bars||2;for(var b=0;b<bars;b++){for(var i=0;i<8;i++){var t=T+(b*8+i)*bt/2;if(i%2===0)G.click(t,i===0);if(sl[i]){if(o.chord)strum(o.chord,t,bt*.45,.13);else note(o.pitch||60,bt*.4,t,.24)}}}return T+bars*4*bt}
+function grid(host,sl,onChange){var g=h("div",{class:"g-grid",style:"grid-template-columns:repeat(8,1fr)"});host.appendChild(g);var cells=[];CNT.forEach(function(l,i){var b=h("button",{class:"g-cell"+(i%2?" off":"")+(sl[i]?" on":""),type:"button","aria-pressed":sl[i]?"true":"false"},l);b.addEventListener("click",function(){sl[i]=sl[i]?0:1;b.classList.toggle("on",!!sl[i]);b.setAttribute("aria-pressed",sl[i]?"true":"false");onChange&&onChange()});g.appendChild(b);cells.push(b)});return{cells:cells,set:function(s){sl=s;cells.forEach(function(b,i){b.classList.toggle("on",!!s[i]);b.setAttribute("aria-pressed",s[i]?"true":"false")})}}}
+
+G.lesson({id:"5-3",v:1,
+ terms:{
+  offbeat:{t:"Off-beat",d:"The point halfway between two beats: the “&” when you count “1 & 2 & 3 & 4 &”. The beats themselves (1, 2, 3, 4) are on-beats."},
+  syncopation:{t:"Syncopation",d:"Putting the emphasis where you don't expect it: on an off-beat or a weak beat, often by holding a note through the next beat. It makes rhythm feel funky and alive."},
+  anticipation:{t:"Anticipation (push)",d:"Arriving early: a note or chord change lands an eighth note before the beat it belongs to and is held through it."},
+  backbeat:{t:"Backbeat",d:"Accents on beats 2 and 4 in 4/4, like the snare drum in rock and pop."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Where the beat isn't",
+  html:RCSS+"<p>Most rhythms you've heard so far land squarely on the beat. But the music that makes people move (funk, reggae, Latin, jazz, pop) loves to hit <b>between</b> the beats. That's <b>syncopation</b>.</p><p><b>In this lesson you'll learn:</b></p><ul><li>on-beats and <b>off-beats</b></li><li>what makes a rhythm <b>syncopated</b></li><li><b>anticipations</b>, where a chord arrives early</li><li>how to build your own grooves</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"On-beats and off-beats",terms:["offbeat"],need:true,needText:"Play both to go on.",
+  html:RCSS+"<p>Count eighth notes: <b>1 & 2 & 3 & 4 &</b>. The numbers are <b>on-beats</b>, where you'd tap your foot. The “&”s are <b>off-beats</b>, where your foot is in the air.</p><p>The grid below has 8 boxes, one per eighth. Solid boxes are on-beats; dashed boxes are off-beats.</p>",
+  task:"Hear notes on the beats only, then on the off-beats only.",
+  build:function(c){var host=h("div");c.el.appendChild(host);var gr=grid(host,PAT.straight.slice());
+   compare(c,[["On-beats",function(){gr.set([1,0,1,0,1,0,1,0]);return playSlots([1,0,1,0,1,0,1,0])}],["Off-beats",function(){gr.set([0,1,0,1,0,1,0,1]);return playSlots([0,1,0,1,0,1,0,1])}]],"<p>Off-beat notes bounce against the clicks. Reggae guitar lives right there.</p>")}},
+
+ {sec:"learn",kind:"explain",title:"What syncopation is",terms:["syncopation"],need:true,needText:"Play both to go on.",
+  html:RCSS+"<p><b>Syncopation</b> means emphasizing a spot the listener doesn't expect: an <b>off-beat</b>, or a weak beat. The usual trick is to start a note on an “&” and <b>hold it through the next beat</b>, so that beat gets no new note.</p><p>Compare these two. The second one starts notes on “& of 1” and “& of 2” and skips beats 2 and 3.</p>",
+  task:"Play the straight rhythm, then the syncopated one.",
+  build:function(c){var a=fromSlots(PAT.straight,true),b=fromSlots(PAT.sync1,true);c.el.insertAdjacentHTML("beforeend",'<p style="margin:10px 0 0"><b>Straight</b></p>'+box(a)+'<p style="margin:10px 0 0"><b>Syncopated</b></p>'+box(b));
+   compare(c,[["Straight",function(){return playSlots(PAT.straight)}],["Syncopated",function(){return playSlots(PAT.sync1)}]],"<p>Same tempo, same clicks, but the syncopated one pulls against the beat. That tug is the whole point.</p>")}},
+
+ {sec:"learn",kind:"try",title:"Count the red note",need:true,needText:"Get 5 right to go on.",
+  html:RCSS+"<p>Work out where the <b>red</b> note starts. Count eighth notes along the measure: each quarter note takes up two counts, each eighth takes one.</p>",
+  task:"Name the count where the red note begins. Get 5 right.",
+  build:function(c){var POOL=[PAT.sync1,PAT.sync2,PAT.sync3,PAT.charleston,[1,1,0,1,1,0,1,0],[0,1,1,0,1,1,1,0],[1,0,1,1,0,1,1,0]];
+   G.drill(c,{need:5,autoplay:false,make:function(){var sl=pick(POOL),items=fromSlots(sl),hits=[];sl.forEach(function(v,i){if(v)hits.push(i)});var k=pick(hits),idx=-1,t=0;items.forEach(function(it,i){if(Math.abs(t*2-k)<1e-6&&!it.r&&idx<0)idx=i;t+=it.d});if(idx>=0)items[idx]=Object.assign({},items[idx],{cls:"cur"});
+    var ans=CNTL[k],ch=[ans];while(ch.length<4){var x=pick(CNTL);if(ch.indexOf(x)<0)ch.push(x)}
+    return{q:"Where does the red note start?",visual:function(el){el.innerHTML=box(items)},play:function(){playSlots(sl,{bars:1})},playLabel:"Hear it",choices:ch,answer:ans,why:"It starts on “"+ans+"”"+(k%2?": an off-beat.":": an on-beat."),hint:"Count 1 & 2 & 3 & 4 &, two counts per quarter note."}}})}},
+
+ {sec:"learn",kind:"try",title:"Straight or syncopated?",need:true,needText:"Get 4 right to go on.",
+  html:RCSS+"<p>Listen against the clicks. Do the notes line up with them (<b>straight</b>), or do some land in between and hold (<b>syncopated</b>)?</p>",
+  task:"Listen and choose. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var s=Math.random()<.5,sl=s?pick([PAT.sync1,PAT.sync2,PAT.sync3,PAT.charleston]):pick([PAT.straight,[1,0,1,0,1,1,1,0],[1,1,1,1,1,0,1,0],[1,0,1,0,1,0,0,0]]);
+   return{q:"Straight or syncopated?",play:function(){playSlots(sl)},playLabel:"Play",choices:["Straight","Syncopated"],keep:true,answer:s?"Syncopated":"Straight",why:s?"Notes started on off-beats and held over the beat.":"Every note started on a beat or a plain & between beats.",hint:"Do the notes fight the clicks?"}}})}},
+
+ {sec:"learn",kind:"explain",title:"Anticipation: arriving early",terms:["anticipation"],need:true,needText:"Play both to go on.",
+  html:RCSS+"<p>Chords can be syncopated too. In an <b>anticipation</b> (or <b>push</b>), the next chord comes in an eighth note <b>early</b>, on the “& of 4”, and is held across the bar line. Rock, pop and Latin music push chords all the time.</p>",
+  task:"Hear C to F on the beat, then pushed.",
+  build:function(c){function play(push){var bt=60/100,T=.25;for(var i=0;i<8;i++)G.click(T+i*bt,i%4===0);[0,1,2,3].forEach(function(b){if(push&&b===3){strum("C",T+b*bt,bt*.45,.13);strum("F",T+3.5*bt,bt*1.4,.13)}else strum("C",T+b*bt,bt*.8,.13)});if(!push)strum("F",T+4*bt,bt*.8,.13);[5,6,7].forEach(function(b){strum("F",T+b*bt,bt*.8,.13)});return T+8*bt}
+   compare(c,[["On the beat",function(){return play(false)}],["Pushed",function(){return play(true)}]],"<p>The pushed F lands on “& of 4” and rings over beat 1. It gives the change forward momentum.</p>")}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"Counting “1 & 2 & 3 & 4 &”, the off-beats are…",choices:["the &s","the numbers","beats 1 and 3"],answer:"the &s",why:"Halfway between beats.",hint:"Foot in the air."},
+   {q:"Syncopation means…",choices:["accenting unexpected off-beats","playing faster","playing only on beat 1"],answer:"accenting unexpected off-beats",why:"Emphasis against the beat.",hint:"Where you don't expect it."},
+   {q:"A chord change that arrives on the “& of 4” before the bar is a…",choices:["push (anticipation)","downbeat","cadence"],answer:"push (anticipation)",why:"It arrives early.",hint:"Early arrival."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["offbeat","syncopation","anticipation","backbeat"],
+  html:"<ul class='check'><li>Numbers are <b>on-beats</b>; “&”s are <b>off-beats</b>.</li><li><b>Syncopation</b> puts emphasis on off-beats, usually by holding a note through the next beat.</li><li>An <b>anticipation</b> brings a note or chord in an eighth early.</li><li>Accents on 2 and 4 are the <b>backbeat</b>.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Groove lab",
+  html:RCSS+"<p>Tap boxes to switch hits on and off, then play your groove over a click. Try the presets.</p>",
+  task:"<ul class='g-todo'><li>Load Tresillo (3+3+2), the heartbeat of Latin and pop music.</li><li>Make a groove that never plays on beat 3.</li><li>Play your groove with chords.</li></ul>",
+  build:function(c){var sl=PAT.straight.slice(),pr=h("div",{class:"g-row"}),host=h("div"),view=h("div"),ctl=h("div",{class:"g-row"});c.el.appendChild(pr);c.el.appendChild(host);c.el.appendChild(view);c.el.appendChild(ctl);
+   function draw(){view.innerHTML=box(fromSlots(sl,true))}var gr=grid(host,sl,draw);draw();
+   [["Straight",PAT.straight],["Charleston",PAT.charleston],["Tresillo",PAT.sync2],["Off-beats",[0,1,0,1,0,1,0,1]],["Funky",PAT.sync3]].forEach(function(x){var b=h("button",{class:"cd-button small",type:"button"},x[0]);b.addEventListener("click",function(){sl=x[1].slice();gr.set(sl);gr=null;host.innerHTML="";gr=grid(host,sl,draw);draw()});pr.appendChild(b)});
+   [["▶ Play (notes)",function(){playSlots(sl)}],["▶ Play (chords)",function(){playSlots(sl,{chord:"Am"})}]].forEach(function(x,i){var b=h("button",{class:"cd-button"+(i?"":" is-on"),type:"button"},x[0]);b.addEventListener("click",x[1]);ctl.appendChild(b)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function ear(){var s=Math.random()<.5,sl=s?pick([PAT.sync1,PAT.sync2,PAT.charleston]):pick([PAT.straight,[1,1,1,1,1,0,1,0]]);return{q:"Straight or syncopated?",play:function(){playSlots(sl)},playLabel:"Play",choices:["Straight","Syncopated"],shuffle:false,answer:s?"Syncopated":"Straight",why:s?"Off-beat hits held over the beat.":"Notes on the beats."}}
+   function push(){var p=Math.random()<.5;return{q:"Does the F chord arrive on the beat, or pushed early?",play:function(){var bt=.6,T=.25;for(var i=0;i<8;i++)G.click(T+i*bt,i%4===0);for(var b=0;b<3;b++)strum("C",T+b*bt,bt*.8,.13);if(p){strum("C",T+3*bt,bt*.45,.13);strum("F",T+3.5*bt,bt*1.4,.13)}else{strum("C",T+3*bt,bt*.8,.13);strum("F",T+4*bt,bt*.8,.13)}for(b=5;b<8;b++)strum("F",T+b*bt,bt*.8,.13)},playLabel:"Play",choices:["On the beat","Pushed"],shuffle:false,answer:p?"Pushed":"On the beat",why:p?"It came in on the & of 4.":"It came in on beat 1."}}
+   G.test(c,{n:8,pass:6,gen:[ear,ear,push],bank:[
+    {q:"In “1 & 2 & 3 & 4 &”, which is an off-beat?",choices:["& of 2","2","4"],answer:"& of 2",why:"The &s."},
+    {q:"Accents on beats 2 and 4 are called the…",choices:["backbeat","downbeat","pickup"],answer:"backbeat",why:"The snare's job in rock."},
+    {q:"Which rhythm is syncopated?",choices:["a note on the & of 1 held through beat 2","four quarter notes","a whole note"],answer:"a note on the & of 1 held through beat 2",why:"It skips beat 2."},
+    {q:"Tresillo groups eight eighths as…",choices:["3 + 3 + 2","4 + 4","2 + 2 + 2 + 2"],answer:"3 + 3 + 2",why:"Hits on 1, & of 2, and 4."},
+    {q:"Another name for an anticipation is a…",choices:["push","tie","rest"],answer:"push",why:"It pushes in early."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: the Charleston",need:true,needText:"Finish both tasks to go on.",
+  html:RCSS+"<p>The <b>Charleston</b> rhythm powered 1920s dance bands and still shows up in jazz and swing. It's just two hits per measure: a dotted quarter and an eighth.</p>",
+  task:"",
+  build:function(c){var steps=["Hear the Charleston.","Find the second hit."];c.todo(steps,0);c.el.insertAdjacentHTML("beforeend",box(fromSlots(PAT.charleston,false)));
+   var a=h("div"),b=h("button",{class:"cd-button is-on",type:"button"},"▶ The Charleston");c.el.appendChild(b);c.el.appendChild(a);var asked=false;
+   b.addEventListener("click",function(){playSlots(PAT.charleston,{chord:"F",bars:4,bpm:120});if(asked)return;asked=true;c.todo(steps,1);
+    G.question(a,{q:"Where does the second hit land?",choices:["& of 2","beat 2","beat 3","& of 3"],answer:"& of 2",why:"The dotted quarter lasts 1½ beats, so the next hit lands halfway through beat 2."},function(){c.todo(steps,2);c.say("<div class='v'>Syncopated</div><p>Beat 1, then the “& of 2”: the off-beat hit is what makes it swing.</p>","good");c.done()})})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 5.3 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>count on-beats and off-beats</li><li>spot and hear syncopation</li><li>recognize pushed chords</li><li>build your own grooves</li></ul><p style='margin-top:14px'><b>Next, Lesson 5.4:</b> triplets and swing.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.3 — Minor Scales</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cd-music-theory/courses/cd-course.css">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/major-scale/" target="_top">← Lesson 2.2</a> · Castle Danger Music Company · Level 2 Intervals, Scales & Keys · Lesson 2.3 of 34</div>
+  <h1>Minor<br>Scales</h1>
+  <p class="lead">Minor scales give music its darker, sadder or more dramatic colors. Learn the natural, harmonic and melodic minor, and how every major key has a minor twin.</p>
+  <nav class="parts" id="parts" aria-label="Lesson parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Lesson progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+    <div class="lesson" data-l="0"><div class="card stack">
+      <div><div class="caption">Lesson 1 of 5</div><h3>Natural minor</h3><p>The <b>natural minor</b> scale follows <b>W H W W H W W</b>. Start on A and it uses only the white keys: A B C D E F G A. Compared with major, the 3rd, 6th and 7th notes are a half step lower.</p></div>
+<div class="panel"><div id="kb0"></div></div>
+<div class="readout"><span class="big" id="l0Big">A minor</span><span class="sub" id="l0Sub"></span></div>
+<div class="row"><button class="cd-button" id="l0Go">▶ Step through</button></div>
+    </div></div>
+    <div class="lesson" data-l="1"><div class="card stack">
+      <div><div class="caption">Lesson 2 of 5</div><h3>The relative minor</h3><p>Every major scale has a <b>relative minor</b> that uses the exact same notes. It starts on the major scale's <b>6th degree</b>. C major and A minor share every note; G major's relative is E minor.</p><p class="muted">Pick a major key to find its relative minor.</p></div>
+<div class="row" id="l1Keys"></div>
+<div class="panel staffbox" id="st1a"></div>
+<div class="panel staffbox" id="st1b"></div>
+<div class="readout"><span class="big" id="l1Big">—</span><span class="sub" id="l1Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="2"><div class="card stack">
+      <div><div class="caption">Lesson 3 of 5</div><h3>Hear the difference</h3><p>Same tune, two moods. Here's "Twinkle Twinkle Little Star" in C major, then in C minor (E, A and B lowered). The melody's shape doesn't change; the color does.</p></div>
+<div class="row"><button class="cd-button is-on" id="l2Maj">▶ C major</button><button class="cd-button" id="l2Min">▶ C minor</button></div>
+<div class="tiles" id="l2Tiles"></div>
+<div class="readout"><span class="big" id="l2Big">—</span><span class="sub" id="l2Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="3"><div class="card stack">
+      <div><div class="caption">Lesson 4 of 5</div><h3>Harmonic minor</h3><p>Raise the 7th note of natural minor by a half step and you get the <b>harmonic minor</b>. In A minor, G becomes <b>G♯</b>. Now the 7th pulls strongly up to the tonic, and the jump from F to G♯ gives it that exotic sound.</p></div>
+<div class="panel staffbox" id="st3"></div>
+<div class="row"><button class="cd-button is-on" id="l3Nat">▶ Natural</button><button class="cd-button" id="l3Har">▶ Harmonic</button></div>
+<div class="readout"><span class="big" id="l3Big">—</span><span class="sub" id="l3Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="4"><div class="card stack">
+      <div><div class="caption">Lesson 5 of 5</div><h3>Melodic minor</h3><p>The <b>melodic minor</b> smooths that jump: going <b>up</b>, raise both the 6th and the 7th (A minor: F♯, G♯). Coming <b>down</b>, classical musicians use the plain natural minor.</p></div>
+<div class="panel staffbox" id="st4"></div>
+<div class="row"><button class="cd-button is-on" id="l4Up">▶ Up</button><button class="cd-button" id="l4Down">▶ Down</button></div>
+<div class="readout"><span class="big" id="l4Big">—</span><span class="sub" id="l4Sub"></span></div>
+    </div></div>
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">Minor scale explorer. Pick a root and a type; compare with its parallel major (same root).</p>
+    <div class="stack">
+<div class="row" id="pRoots"></div>
+<div class="row" id="pTypes"></div>
+<div class="panel staffbox" id="stP"></div>
+<div class="panel"><div id="kbP"></div></div>
+<div class="row"><button class="cd-button is-on" id="pPlay">▶ Play</button><button class="cd-button small" id="pMaj">▶ Parallel major</button></div>
+<div class="readout"><span class="big" id="pBig">—</span><span class="sub" id="pSub"></span></div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div><h3>12 questions · pass at 80%</h3><p>Major or minor by ear, natural vs harmonic vs melodic, relative minors, and spelling minor scales.</p><p class="muted" style="margin:0">Miss one and a similar question comes back later.</p></div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3><div id="tArea"></div><div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end"><div class="scorebig" id="tPct">0%</div><div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div></div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Train your ears and find every key's minor twin.</p>
+    <div class="stack">
+<div class="card stack"><div><h3>1 · Major or minor?</h3><p class="muted">Eight short phrases. Major or minor? Get 6 to pass.</p></div>
+<div class="row"><button class="cd-button is-on" id="mGo">Start</button><button class="cd-button small" id="mRe">▶ Again</button><span class="status" id="mStat"></span></div>
+<div class="choices" style="margin:0"><button class="cd-button" id="mMaj">Major</button><button class="cd-button" id="mMin">Minor</button></div>
+<div class="msg" id="mMsg"><span class="v">Press start</span></div></div>
+<div class="card stack"><div><h3>2 · Find the relative minor</h3><p class="muted">Tap the tonic of each major key's relative minor (count down three half steps, or up to degree 6).</p></div>
+<div class="readout"><span class="big" id="rBig">—</span><span class="sub" id="rSub"></span></div>
+<div class="panel"><div id="kbR"></div></div><div class="status" id="rStat"></div></div>
+<div class="status" id="aStat"></div>
+    </div>
+  </section>
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card"><h3>You can now</h3><ul class="check"><li>Build a natural minor scale with W H W W H W W</li><li>Find the relative minor of any major key</li><li>Hear major vs minor</li><li>Raise the 7th for harmonic minor</li><li>Play melodic minor up and down</li></ul><p class="status" id="nextStatus" style="margin:14px 0 0"></p></div>
+      <div class="card stack">
+<div><div class="caption">Coming up · Lesson 2.4</div><h3>Keys &amp; key signatures</h3><p class="muted">Instead of writing a sharp on every F, music puts it once at the start: the key signature. Here's G major's.</p></div>
+<div class="panel staffbox" id="stN"></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <a class="cd-button big is-on" href="/music-theory/keys-key-signatures/" target="_top">Start Lesson 2.4 →</a>
+      <a class="cd-button" href="/music-theory/" target="_top">All lessons</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 2.3</div>
+</div>
+<script>window.CD_COURSE={"key": "cd-theory-course-2-3", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "play": false, "test": false, "best": 0, "apply": false, "next": false, "x": {}}};</script>
+<script src="../../cd-music-theory/courses/cd-course.js"></script>
+<script src="cd-level.js?v=1.0.0"></script>
+<script>
+cdLessons(['Natural minor','Relative minor','Hear it','Harmonic','Melodic']);
+const MROOTS=['A','E','B','D','G','C','F','F♯'];
+const TYPES={nat:['Natural',NMIN],har:['Harmonic',HMIN],mel:['Melodic',MMIN]};
+const scaleStaff=h=>makeStaff(h,{clef:'treble',width:470,step:44,labels:true,minScale:.7});
+const showScale=(st,sc,cur,hl)=>st.render(sc.map((n,i)=>sNote(n,{label:n.name,cls:i===cur?'cur':(hl&&hl.includes(i))?'note':''})));
+const playScale=(sc,cb)=>playSeq(sc.map(n=>({m:n.m,beats:1})),.4,cb);
+const STEPS_NM=['','W','H','W','W','H','W','W'];
+
+/* L1 */
+(function(){const kb=makeKeyboard($('#kb0'),{start:57,end:72,labels:'letters',minKeyW:32,height:150,centerOn:64});const sc=spell('A',NMIN,3);
+  $('#l0Go').addEventListener('click',()=>{kb.clear();playScale(sc,i=>{if(i<0)return;kb.mark(sc[i].m,i?'note':'root');kb.flash(sc[i].m);$('#l0Big').textContent=sc[i].name;$('#l0Sub').textContent=i?`${STEPS_NM[i]==='W'?'whole':'half'} step`+([2,5].includes(i)?' — a half step here, unlike major':''):'tonic: A'})});
+})();
+/* L2 relative */
+(function(){const a=scaleStaff($('#st1a')),b=scaleStaff($('#st1b'));
+  const K=[['C','A'],['G','E'],['D','B'],['F','D'],['B♭','G'],['E♭','C']];
+  $('#l1Keys').innerHTML=K.map(k=>`<button class="cd-button small">${k[0]} major</button>`).join('');
+  $$('#l1Keys .cd-button').forEach((btn,i)=>btn.addEventListener('click',()=>{$$('#l1Keys .cd-button').forEach(x=>x.classList.toggle('is-on',x===btn));const [M,m]=K[i];
+    const ms=spell(M,MAJ),ns=spell(m,NMIN,parseName(m).pc>=parseName(M).pc?3:4);showScale(a,ms,null,[5]);showScale(b,ns,null,[0]);
+    playScale(ms);setTimeout(()=>playScale(ns),3600);$('#l1Big').textContent=`${M} major → ${m} minor`;$('#l1Sub').textContent=`degree 6 of ${M} major is ${m} · same notes, different home`}));
+  a.render([]);b.render([]);
+})();
+/* L3 hear it */
+(function(){const MEL=[60,60,67,67,69,69,67,65,65,64,64,62,62,60],B=[1,1,1,1,1,1,2,1,1,1,1,1,1,2];
+  const minor=MEL.map(m=>[64,69,71].includes(m)?m-1:m);
+  function play(mel,lab){$('#l2Tiles').innerHTML=mel.map(m=>`<span class="tile sm">${flatName(m)}</span>`).join('');const t=$$('#l2Tiles .tile');
+    playSeq(mel.map((m,i)=>({m,beats:B[i]})),.38,i=>t.forEach((x,j)=>x.classList.toggle('lit',j===i)));$('#l2Big').textContent=lab}
+  $('#l2Maj').addEventListener('click',()=>{play(MEL,'C major');$('#l2Sub').textContent='bright, settled'});
+  $('#l2Min').addEventListener('click',()=>{play(minor,'C minor');$('#l2Sub').textContent='E→E♭ and A→A♭: darker, more serious'});
+})();
+/* L4 harmonic */
+(function(){const st=scaleStaff($('#st3'));const nat=spell('A',NMIN,3),har=spell('A',HMIN,3);showScale(st,nat);
+  $('#l3Nat').addEventListener('click',()=>{showScale(st,nat);playScale(nat,i=>showScale(st,nat,i));$('#l3Big').textContent='A natural minor';$('#l3Sub').textContent='G → A is a whole step: a soft landing'});
+  $('#l3Har').addEventListener('click',()=>{showScale(st,har,null,[6]);playScale(har,i=>i>=0?showScale(st,har,i,[6]):showScale(st,har,null,[6]));$('#l3Big').textContent='A harmonic minor';$('#l3Sub').textContent='G♯ → A is a half step: strong pull home · F → G♯ is a 3-half-step jump'});
+})();
+/* L5 melodic */
+(function(){const st=scaleStaff($('#st4'));const up=spell('A',MMIN,3),down=spell('A',NMIN,3).slice().reverse();showScale(st,up,null,[5,6]);
+  $('#l4Up').addEventListener('click',()=>{showScale(st,up,null,[5,6]);playScale(up,i=>i>=0&&showScale(st,up,i,[5,6]));$('#l4Big').textContent='Up: F♯ and G♯';$('#l4Sub').textContent='raised 6th and 7th climb smoothly to A'});
+  $('#l4Down').addEventListener('click',()=>{showScale(st,down);playScale(down,i=>i>=0&&showScale(st,down,i));$('#l4Big').textContent='Down: natural minor';$('#l4Sub').textContent='G and F come back down unaltered'});
+})();
+
+/* PLAY */
+(function(){let root='A',type='nat',sc;const st=scaleStaff($('#stP'));
+  const kb=makeKeyboard($('#kbP'),{start:53,end:79,labels:'letters',minKeyW:26,centerOn:64});
+  $('#pRoots').innerHTML=MROOTS.map(r=>`<button class="cd-button small">${r}</button>`).join('');
+  $('#pTypes').innerHTML=Object.keys(TYPES).map(k=>`<button class="cd-button small" data-t="${k}">${TYPES[k][0]}</button>`).join('');
+  function set(){const oct=parseName(root).pc>=5?3:4;sc=spell(root,TYPES[type][1],oct);kb.clear();sc.forEach((n,i)=>kb.mark(n.m,i%7?'note':'root'));showScale(st,sc);kb.center(sc[3].m);
+    $$('#pRoots .cd-button').forEach(x=>x.classList.toggle('is-on',x.textContent===root));$$('#pTypes .cd-button').forEach(x=>x.classList.toggle('is-on',x.dataset.t===type));
+    $('#pBig').textContent=`${root} ${TYPES[type][0].toLowerCase()} minor`;$('#pSub').textContent=sc.map(n=>n.name).join(' ');X().pt=X().pt||{};X().pt[type]=1;X().pr=X().pr||{};X().pr[root]=1;check()}
+  $$('#pRoots .cd-button').forEach(b=>b.addEventListener('click',()=>{root=b.textContent;set()}));
+  $$('#pTypes .cd-button').forEach(b=>b.addEventListener('click',()=>{type=b.dataset.t;set()}));
+  $('#pPlay').addEventListener('click',()=>playScale(sc,i=>{if(i>=0){showScale(st,sc,i);kb.flash(sc[i].m)}else showScale(st,sc)}));
+  $('#pMaj').addEventListener('click',()=>{const M=spell(root,MAJ,parseName(root).pc>=5?3:4);showScale(st,M);playScale(M,i=>{if(i<0)showScale(st,sc)});$('#pSub').textContent=`${root} major: ${M.map(n=>n.name).join(' ')}`});
+  function check(){const t=Object.keys(X().pt||{}).length,r=Object.keys(X().pr||{}).length;playStatus([['try all 3 types',t>=3,`${t}/3`],['try 4 roots',r>=4,`${Math.min(r,4)}/4`]])}
+  set();
+})();
+
+/* TEST */
+const PHR=[[0,4,7,4,0],[0,2,4,5,7],[7,4,2,0],[0,4,7,12],[0,2,4,2,0]];
+const minorize=p=>p.map(x=>x===4?3:x===9?8:x===11?10:x);
+cdTest({
+  types:{ear:'Major or minor',type:'Which minor',rel:'Relative minor',spell:'Spelling'},
+  queue:['ear','ear','ear','type','type','type','rel','rel','rel','spell','spell','spell'],
+  gen(type){
+    if(type==='ear'){const r=rand(57,65),p=pick(PHR),maj=Math.random()<.5,seq=(maj?p:minorize(p)).map(x=>r+x);const play=()=>playSeq(seq.map(m=>({m,beats:1})),.35);
+      return{prompt:'Major or minor?',choices:['Major','Minor'],answer:maj?'Major':'Minor',setup:A=>{A.innerHTML='<div class="row"><button class="cd-button small">▶ Again</button></div>';A.querySelector('button').addEventListener('click',play);setTimeout(play,250)},
+        explain:maj?'Major: the 3rd is 4 half steps above the root.':'Minor: the 3rd is only 3 half steps above the root.'}}
+    if(type==='type'){const k=pick(['nat','har','mel']),sc=spell('A',TYPES[k][1],3);const play=()=>playScale(sc);
+      return{prompt:'Which minor scale is this?',choices:['Natural','Harmonic','Melodic'],answer:TYPES[k][0],setup:A=>{A.innerHTML='<div class="row"><button class="cd-button small">▶ Again</button></div>';A.querySelector('button').addEventListener('click',play);setTimeout(play,250)},
+        explain:{nat:'Natural: G back to A is a whole step.',har:'Harmonic: raised 7th only, with the F→G♯ jump.',mel:'Melodic: raised 6th and 7th, smooth to the top.'}[k]}}
+    if(type==='rel'){const K=[['C','A'],['G','E'],['D','B'],['A','F♯'],['F','D'],['B♭','G'],['E♭','C'],['E','C♯']];const k=pick(K);const opts=shuffle([k[1],...shuffle(K.map(x=>x[1]).filter(x=>x!==k[1])).slice(0,3)]);
+      return{prompt:`What is the relative minor of ${k[0]} major?`,choices:opts.map(x=>x+' minor'),answer:k[1]+' minor',explain:`Degree 6 of ${k[0]} major is ${k[1]}.`}}
+    const r=pick(['A','E','D','G','C','B']),sc=spell(r,NMIN,3),good=sc.map(n=>n.name).join(' ');
+    const maj=spell(r,MAJ,3).map(n=>n.name).join(' '),har=spell(r,HMIN,3).map(n=>n.name).join(' ');const bad=sc.map((n,i)=>i===2?spell(r,MAJ,3)[2].name:n.name).join(' ');
+    return{prompt:`Which is ${r} natural minor?`,choices:shuffle([...new Set([good,maj,har,bad])]),answer:good,explain:`W H W W H W W from ${r}: ${good}.`};
+  }});
+
+/* APPLY */
+function checkApply(){applyStatus('#aStat',[['major or minor 6/8',!!X().mm,X().mmBest!=null?`best ${X().mmBest}/8`:''],['find 4 relatives',(X().rel||0)>=4,`${Math.min(X().rel||0,4)}/4`]])}
+(function(){let q=0,score=0,cur=null,wait=false;
+  function next(){if(q>=8){X().mmBest=Math.max(X().mmBest||0,score);if(score>=6)X().mm=true;checkApply();$('#mMsg').className='msg '+(score>=6?'good':'bad');$('#mMsg').innerHTML=`<span class="v">${score}/8</span> ${score>=6?'Passed.':'6 to pass.'}`;cur=null;return}
+    const r=rand(55,65),p=pick(PHR),maj=Math.random()<.5;cur={seq:(maj?p:minorize(p)).map(x=>r+x),maj};wait=true;playSeq(cur.seq.map(m=>({m,beats:1})),.35);$('#mStat').textContent=`${q+1} of 8 · score ${score}`}
+  function ans(maj){if(!cur||!wait)return;wait=false;const ok=maj===cur.maj;if(ok)score++;$('#mMsg').className='msg '+(ok?'good':'bad');$('#mMsg').innerHTML=`<span class="v">${ok?'Yes':'No'} — ${cur.maj?'major':'minor'}</span>`;q++;setTimeout(next,1000)}
+  $('#mGo').addEventListener('click',()=>{q=0;score=0;next()});$('#mRe').addEventListener('click',()=>cur&&playSeq(cur.seq.map(m=>({m,beats:1})),.35));
+  $('#mMaj').addEventListener('click',()=>ans(true));$('#mMin').addEventListener('click',()=>ans(false));
+})();
+(function(){let k=null;const K=[['C',69],['G',64],['D',71],['F',62],['A',66],['B♭',67],['E',73],['E♭',72]];
+  const kb=makeKeyboard($('#kbR'),{start:60,end:76,labels:'letters',minKeyW:30,centerOn:68,onPress:m=>{if(!k)return;const ok=pc(m)===pc(k[1]);kb.mark(m,ok?'good':'bad');setTimeout(()=>kb.mark(m,null),500);
+    if(ok){X().rel=(X().rel||0)+1;checkApply();playScale(spell(k[0],MAJ).slice(5,8));$('#rStat').innerHTML=`<span class="ok">✓ ${k[0]} major → ${sharpName(k[1]).replace('A♯','B♭').replace('D♯','E♭')} minor</span>`;setTimeout(nextK,1400)}else $('#rStat').textContent=`Not ${nm(m,false)}. Count up to degree 6 of ${k[0]} major.`}});
+  function nextK(){k=pick(K.filter(x=>x!==k));$('#rBig').textContent=`${k[0]} major`;$('#rSub').textContent='tap its relative minor tonic';tone(parseName(k[0]).pc+60,.8)}
+  nextK();checkApply();
+})();
+
+/* NEXT */
+function renderNextStatus(){cdNextStatus('Lesson 2.3')}
+(function(){const st=makeKeyStaff($('#stN'),{clef:'treble',width:380});st.setKey(keyOf('G'));st.render([{m:67,cls:'plain'}]);})();
+cdReset();goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>

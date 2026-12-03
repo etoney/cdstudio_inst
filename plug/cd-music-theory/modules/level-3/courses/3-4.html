@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 3.4 — Diatonic Harmony</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cd-music-theory/courses/cd-course.css">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/seventh-chords/" target="_top">← Lesson 3.3</a> · Castle Danger Music Company · Level 3 Chords & Harmony · Lesson 3.4 of 34</div>
+  <h1>Diatonic<br>Harmony</h1>
+  <p class="lead">Build a chord on every note of a scale and you get the seven chords of the key. Roman numerals name them in any key at once, and each one has a job: home, away, or pulling back home.</p>
+  <nav class="parts" id="parts" aria-label="Course parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Course progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+    <div class="lesson" data-l="0"><div class="card stack">
+      <div><div class="caption">Lesson 1 of 5</div><h3>A chord on every degree</h3><p>Stack 3rds using <b>only the notes of the scale</b>. On C you get C E G, on D you get D F A, on E you get E G B, and so on up to B D F. Seven notes, seven chords, all made from the same seven letters.</p><p class="muted">Tap a chord to hear it.</p></div>
+<div class="panel staffbox scroll" id="st0"></div>
+<div class="pcards" id="l0Cards"></div>
+<div class="readout"><span class="big" id="l0Big">—</span><span class="sub" id="l0Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="1"><div class="card stack">
+      <div><div class="caption">Lesson 2 of 5</div><h3>Roman numerals</h3><p>Number the chords by scale degree: <b>uppercase</b> for major (I, IV, V), <b>lowercase</b> for minor (ii, iii, vi), <b>°</b> for diminished (vii°). The pattern is the same in every major key, so "I – vi – IV – V" means the same song in C, G or E♭.</p></div>
+<div class="row"><label class="cd-field">Key<select class="cd-select" id="l1Key"></select></label></div>
+<div class="pcards" id="l1Cards"></div>
+<div class="readout"><span class="big" id="l1Big">Maj · min · min · Maj · Maj · min · dim</span></div>
+<div class="deeper"><span class="k">Go deeper</span>Nashville session players use plain numbers: 1, 2m, 3m, 4, 5, 6m, 7°. A chart in numbers can be played in any key the singer calls on the spot.</div>
+    </div></div>
+    <div class="lesson" data-l="2"><div class="card stack">
+      <div><div class="caption">Lesson 3 of 5</div><h3>Three jobs</h3><p>Chords share notes, so they group by job. <b>Tonic</b> (I, also vi and iii) feels like home. <b>Predominant</b> (IV, ii) moves away. <b>Dominant</b> (V, vii°) holds the leading tone and pulls hard back to I. Most progressions go home → away → pull → home.</p><p class="muted">Tap one chord from each column, then play your path.</p></div>
+<div class="grid3" id="l2Cols"></div>
+<div class="row"><button class="cd-button play is-on" id="l2Go">▶ Play T → PD → D → T</button></div>
+<div class="readout"><span class="big" id="l2Big">I → IV → V → I</span><span class="sub" id="l2Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="3"><div class="card stack">
+      <div><div class="caption">Lesson 4 of 5</div><h3>Sevenths in the key</h3><p>Stack one more 3rd and the key gives you: <b>Imaj7, ii7, iii7, IVmaj7, V7, vi7, viiø7</b>. There is only one dominant 7th in a major key, on V. That's how your ear finds the key: the V7 points straight at I.</p></div>
+<div class="row"><button class="cd-button" id="l3Tri">Triads</button><button class="cd-button is-on" id="l3Sev">Sevenths</button></div>
+<div class="pcards" id="l3Cards"></div>
+<div class="readout"><span class="big" id="l3Big">—</span><span class="sub" id="l3Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="4"><div class="card stack">
+      <div><div class="caption">Lesson 5 of 5</div><h3>Minor keys</h3><p>Natural minor gives <b>i, ii°, III, iv, v, VI, VII</b>. But that minor v is weak: it has no leading tone. So minor music borrows the raised 7th from <b>harmonic minor</b>, making a major <b>V</b> (and V7) that pulls home as hard as in major.</p></div>
+<div class="row"><button class="cd-button" id="l4Nat">▶ v → i (natural)</button><button class="cd-button is-on" id="l4Har">▶ V7 → i (harmonic)</button></div>
+<div class="pcards" id="l4Cards"></div>
+<div class="readout"><span class="big" id="l4Big">—</span><span class="sub" id="l4Sub"></span></div>
+<div class="deeper"><span class="k">Go deeper</span>Harmonic minor also turns III into an <b>augmented</b> triad (III+), and melodic minor makes the iv major (IV). Real minor-key music mixes all three versions of the scale.</div>
+    </div></div>
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">Key harmonizer: pick a key and a scale, tap chords to build a progression, and hear it voice-led.</p>
+    <div class="stack">
+<div class="row"><label class="cd-field">Key<select class="cd-select" id="pKey"></select></label><label class="cd-field">Scale<select class="cd-select" id="pMode"><option value="maj">Major</option><option value="min">Natural minor</option><option value="hmin">Harmonic minor</option></select></label><label class="cd-field">Chords<select class="cd-select" id="pSev"><option value="0">Triads</option><option value="1">Sevenths</option></select></label></div>
+<div class="pcards" id="pCards"></div>
+<div class="slots" id="pSlots"></div>
+<div class="row"><button class="cd-button play is-on" id="pPlay">▶ Play progression</button><button class="cd-button small" id="pUndo">Undo</button><button class="cd-button small" id="pClr">Clear</button></div>
+<div class="readout"><span class="big" id="pBig">Tap chords</span><span class="sub" id="pSub"></span></div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div><h3>12 questions · pass at 80%</h3><p>Numerals to chords and back in any key, chord qualities by degree, harmonic function, and minor-key harmony.</p><p class="muted" style="margin:0">Miss one and a similar question comes back later.</p></div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3><div id="tArea"></div><div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end"><div class="scorebig" id="tPct">0%</div><div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div></div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Read numeral charts in any key, then learn to hear where a chord sits in the key.</p>
+    <div class="stack">
+<div class="card stack"><div><h3>1 · Numeral chart</h3><p class="muted">Play the chart in the key shown by tapping the chords in order. Four charts.</p></div>
+<div class="readout"><span class="big" id="cBig">—</span><span class="sub" id="cSub"></span></div>
+<div class="pcards" id="cCards"></div>
+<div class="slots" id="cSlots"></div>
+<div class="row"><button class="cd-button play is-on" id="cGo">New chart</button><span class="status" id="cStat"></span></div>
+<div class="msg" id="cMsg"><span class="v">Press new chart</span></div></div>
+<div class="card stack"><div><h3>2 · Hear the degree</h3><p class="muted">You'll hear the key's home chord, then a mystery chord. Which numeral is it? Ten rounds; get 8.</p></div>
+<div class="stats" id="dStats"></div>
+<div class="row"><button class="cd-button play is-on" id="dGo">Start</button><button class="cd-button small" id="dRe">▶ Again</button></div>
+<div class="choices" id="dCh" style="margin:0"></div>
+<div class="msg" id="dMsg"><span class="v">Press start</span></div></div>
+<div class="status" id="aStat"></div>
+    </div>
+  </section>
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card"><h3>You can now</h3><ul class="check"><li>Build the seven chords of any major or minor key</li><li>Read and write Roman numerals in any key</li><li>Group chords as tonic, predominant and dominant</li><li>Use the diatonic sevenths and find the single V7</li><li>Borrow V from harmonic minor to strengthen minor keys</li></ul><p class="status" id="nextStatus" style="margin:14px 0 0"></p></div>
+      <div class="card stack">
+<div><div class="caption">Coming up · Lesson 3.5</div><h3>Progressions &amp; cadences</h3><p class="muted">The chord moves behind thousands of songs, and the four ways a phrase can end: full stop, comma, question or surprise.</p></div>
+<div class="row"><button class="cd-button is-on" id="nGo">▶ I – V – vi – IV</button></div><p class="status" id="nMsg" style="margin:0"></p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <a class="cd-button big is-on" href="/music-theory/progressions-cadences/" target="_top">Start Lesson 3.5 →</a>
+      <a class="cd-button" href="/music-theory/" target="_top">All courses</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 3.4</div>
+</div>
+<script>window.CD_COURSE={"key": "cd-theory-course-3-4", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "play": false, "test": false, "best": 0, "apply": false, "next": false, "x": {}}};</script>
+<script src="../../cd-music-theory/courses/cd-course.js"></script>
+<script src="cd-level.js?v=2.0.0"></script>
+<script>
+cdLessons(['Every degree','Roman numerals','Three jobs','Sevenths','Minor keys']);
+document.head.insertAdjacentHTML('beforeend','<style>.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grid3 .col .caption{margin-bottom:8px}.grid3 .pcards{grid-template-columns:1fr}@container (max-width:600px){.grid3{gap:8px}.grid3 .pcard .rn{font-size:24px}}</style>');
+const MKEYS=['C','G','D','A','E','F','B♭','E♭','A♭'],NKEYS=['A','E','D','G','C','F♯','B'];
+const vlead=chords=>{const v=[closeVoicing(pcsOf(chords[0].notes),57)];for(let i=1;i<chords.length;i++)v.push(leadTo(v[i-1],pcsOf(chords[i].notes)));return v};
+const QW={maj:'major',min:'minor',dim:'diminished',aug:'augmented'};
+const cardData=d=>d.map(c=>({rn:c.roman,sy:c.sym,sub:FUNC_NAME[c.fn],fn:c.fn}));
+
+/* L1 */
+(function(){const d=diatonic('C','maj',false);const st=makeStaff($('#st0'),{clef:'treble',width:640,labels:true,minScale:.85});
+  const draw=hi=>{let out=[];d.forEach((c,i)=>{const n=chordStaffNotes(c.notes,95+i*76,{cls:hi===i?'cur':''});n[0].label=c.roman;out=out.concat(n)});st.render(out)};draw();
+  const cards=paperCards($('#l0Cards'),d.map(c=>({rn:c.sym,sy:c.notes.map(n=>n.name).join(' ')})),i=>{cards.mark(i,'on');draw(i);strum(d[i].notes.map(n=>n.m),1.5);$('#l0Big').textContent=d[i].sym;$('#l0Sub').textContent=`${d[i].notes.map(n=>n.name).join(' ')} · ${QW[d[i].q]} · on degree ${i+1}`});
+})();
+/* L2 */
+(function(){$('#l1Key').innerHTML=MKEYS.map(k=>`<option>${k}</option>`).join('');let d,cards;
+  function set(){d=diatonic($('#l1Key').value,'maj',false);cards=paperCards($('#l1Cards'),d.map(c=>({rn:c.roman,sy:c.sym})),i=>{cards.mark(i,'on');strum(d[i].notes.map(n=>n.m),1.4)})}
+  $('#l1Key').addEventListener('change',()=>{set();playVoicings(vlead(d),.55,i=>cards.mark(i>=0?i:null,'on'))});set();
+})();
+/* L3 functions */
+(function(){const d=diatonic('C','maj',false);const cols=[['Tonic',[0,5,2],'T'],['Predominant',[3,1],'PD'],['Dominant',[4,6],'D']];const pickd={T:0,PD:3,D:4};
+  $('#l2Cols').innerHTML=cols.map((c,i)=>`<div class="col"><div class="caption">${c[0]}</div><div class="pcards" id="l2c${i}"></div></div>`).join('');
+  const groups=cols.map((c,i)=>paperCards($('#l2c'+i),c[1].map(k=>({rn:d[k].roman,sy:d[k].sym})),j=>{pickd[c[2]]=c[1][j];groups[i].mark(j,'on');strum(d[c[1][j]].notes.map(n=>n.m),1.2);label()}));
+  groups.forEach((g,i)=>g.mark(cols[i][1].indexOf(pickd[cols[i][2]]),'on'));
+  const path=()=>[0,pickd.PD,pickd.D,pickd.T===0?0:pickd.T];
+  function label(){const p=[pickd.T,pickd.PD,pickd.D,0];$('#l2Big').textContent=p.map(k=>d[k].roman).join(' → ');$('#l2Sub').textContent=p.map(k=>d[k].sym).join(' – ')}
+  $('#l2Go').addEventListener('click',()=>{const p=[pickd.T,pickd.PD,pickd.D,0];playVoicings(vlead(p.map(k=>d[k])),1,i=>{if(i<0)return;$('#l2Sub').textContent=`${['Home','Away','Pull','Home again'][i]}: ${d[p[i]].sym}`})});label();
+})();
+/* L4 sevenths */
+(function(){let sev=true,cards;
+  function set(){const d=diatonic('C','maj',sev);$('#l3Tri').classList.toggle('is-on',!sev);$('#l3Sev').classList.toggle('is-on',sev);
+    cards=paperCards($('#l3Cards'),d.map(c=>({rn:c.roman,sy:c.sym})),i=>{cards.mark(i,'on');strum(d[i].notes.map(n=>n.m),1.6,0,.04);$('#l3Big').textContent=d[i].sym;$('#l3Sub').textContent=`${d[i].notes.map(n=>n.name).join(' ')} · ${Q[d[i].q].n}${i===4&&sev?' · the only dominant 7th in the key':''}`})}
+  $('#l3Tri').addEventListener('click',()=>{sev=false;set()});$('#l3Sev').addEventListener('click',()=>{sev=true;set()});set();
+})();
+/* L5 minor */
+(function(){const nat=diatonic('A','min',false),har=diatonic('A','hmin',true);
+  const mix=nat.map((c,i)=>i===4?har[4]:c);const cards=paperCards($('#l4Cards'),mix.map(c=>({rn:c.roman,sy:c.sym})),i=>{cards.mark(i,'on');strum(mix[i].notes.map(n=>n.m),1.4)});
+  $('#l4Nat').addEventListener('click',()=>{$('#l4Nat').classList.add('is-on');$('#l4Har').classList.remove('is-on');playVoicings(vlead([nat[4],nat[0]]),1.3,null);$('#l4Big').textContent='Em → Am';$('#l4Sub').textContent='v → i: G natural, no leading tone, a soft landing'});
+  $('#l4Har').addEventListener('click',()=>{$('#l4Har').classList.add('is-on');$('#l4Nat').classList.remove('is-on');playVoicings(vlead([har[4],nat[0]]),1.3,null);$('#l4Big').textContent='E7 → Am';$('#l4Sub').textContent='V7 → i: G♯ leads up to A, a strong arrival'});
+  $('#l4Big').textContent='i ii° III iv V VI VII';$('#l4Sub').textContent='A minor, with V borrowed from harmonic minor';
+})();
+
+/* PLAY */
+(function(){let prog=[],d;$('#pKey').innerHTML=MKEYS.concat(['B','F♯']).map(k=>`<option>${k}</option>`).join('');let cards;
+  function set(){d=diatonic($('#pKey').value,$('#pMode').value,$('#pSev').value==='1');cards=paperCards($('#pCards'),cardData(d),i=>{prog.push(d[i]);strum(d[i].notes.map(n=>n.m),1.2,0,.04);slots();const x=X();x.pk=x.pk||{};x.pk[$('#pKey').value+$('#pMode').value]=1;check()})}
+  function slots(hi){$('#pSlots').innerHTML=prog.map((c,i)=>`<div class="slot${hi===i?' on':''}">${c.roman}<small>${c.sym}</small></div>`).join('')||'<div class="slot"><small>empty</small></div>';
+    $('#pBig').textContent=prog.length?prog.map(c=>c.roman).join(' – '):'Tap chords';$('#pSub').textContent=prog.map(c=>c.sym).join(' – ')}
+  ['#pKey','#pMode','#pSev'].forEach(s=>$(s).addEventListener('change',()=>{const nums=prog.map(c=>c.deg);set();prog=nums.map(k=>d[k]);slots()}));
+  $('#pPlay').addEventListener('click',()=>{if(!prog.length)return;playVoicings(vlead(prog),.9,i=>slots(i>=0?i:null));if(prog.length>=4){X().pp=1;check()}});
+  $('#pUndo').addEventListener('click',()=>{prog.pop();slots()});$('#pClr').addEventListener('click',()=>{prog=[];slots()});
+  function check(){const k=Object.keys(X().pk||{}).length;playStatus([['harmonize 3 keys or scales',k>=3,`${Math.min(k,3)}/3`],['play a progression of 4+ chords',!!X().pp]])}
+  set();slots();check();
+})();
+
+/* TEST */
+cdTest({timed:true,
+  types:{roman:'Chord → numeral',chord:'Numeral → chord',quality:'Quality',func:'Function',minor:'Minor keys'},
+  queue:['roman','roman','roman','chord','chord','chord','quality','quality','func','func','minor','minor'],
+  gen(type){const key=pick(MKEYS),d=diatonic(key,'maj',false),i=rand(0,6),c=d[i];
+    if(type==='roman')return{prompt:`In ${key} major, what numeral is ${c.sym}?`,choices:shuffle([c.roman,...shuffle(d.filter(x=>x!==c).map(x=>x.roman)).slice(0,3)]),answer:c.roman,explain:`${c.sym} is built on degree ${i+1} of ${key} major: ${c.roman}.`};
+    if(type==='chord')return{prompt:`In ${key} major, which chord is ${c.roman}?`,choices:shuffle([c.sym,...shuffle(d.filter(x=>x!==c).map(x=>x.sym)).slice(0,3)]),answer:c.sym,explain:`Degree ${i+1} of ${key} major is ${c.root}, and ${c.roman} is ${QW[c.q]}: ${c.sym}.`};
+    if(type==='quality'){const j=rand(0,6),dd=diatonic('C','maj',false)[j];return{prompt:`In any major key, the chord on degree ${j+1} is…`,choices:['major','minor','diminished'],answer:QW[dd.q],explain:'Major keys: Maj, min, min, Maj, Maj, min, dim.'}}
+    if(type==='func'){const j=pick([0,1,3,4,5,6]),fn=FUNC[j];return{prompt:`What job does ${diatonic('C','maj',false)[j].roman} usually do?`,choices:['Tonic','Predominant','Dominant'],answer:FUNC_NAME[fn],explain:'Tonic: I, vi, iii · Predominant: IV, ii · Dominant: V, vii°.'}}
+    const mk=pick(NKEYS),h=diatonic(mk,'hmin',false)[4],n=diatonic(mk,'min',false)[4];return{prompt:`In ${mk} minor, which V chord has the leading tone?`,choices:shuffle([h.sym,n.sym]),answer:h.sym,explain:`Harmonic minor raises the 7th, so v (${n.sym}) becomes V (${h.sym}).`};
+  }});
+
+/* APPLY */
+function checkApply(){applyStatus('#aStat',[['play 4 numeral charts',(X().ch||0)>=4,`${Math.min(X().ch||0,4)}/4`],['hear the degree 8/10',!!X().dg,X().dgBest!=null?`best ${X().dgBest}/10`:'']])}
+(function(){const CHARTS=[[0,4,5,3],[0,5,3,4],[1,4,0,0],[0,3,4,0],[5,3,0,4],[0,2,5,3],[0,3,1,4]];let chart=null,d=null,pos=0,miss=0,cards;
+  function slots(){$('#cSlots').innerHTML=chart.map((k,i)=>`<div class="slot${i<pos?' good':i===pos?' on':''}">${d[k].roman}<small>${i<pos?d[k].sym:'?'}</small></div>`).join('')}
+  $('#cGo').addEventListener('click',()=>{const key=pick(MKEYS);d=diatonic(key,'maj',false);chart=pick(CHARTS);pos=0;miss=0;
+    $('#cBig').textContent=`Key of ${key}`;$('#cSub').textContent=chart.map(k=>d[k].roman).join(' – ');$('#cMsg').className='msg';$('#cMsg').innerHTML='<span class="v">Tap the chords in order</span>';
+    cards=paperCards($('#cCards'),shuffle(d.map((c,i)=>({rn:c.sym,i}))).map(x=>({rn:x.rn,sub:'',i:x.i})),(j,b)=>{const want=d[chart[pos]].sym;if(b.querySelector('.rn').textContent===want){strum(d[chart[pos]].notes.map(n=>n.m),1);pos++;slots();
+      if(pos>=chart.length){X().ch=(X().ch||0)+1;checkApply();$('#cStat').textContent=`${X().ch} played`;$('#cMsg').className='msg good';$('#cMsg').innerHTML=`<span class="v">${miss?'Done':'Clean'}</span> ${chart.map(k=>d[k].sym).join(' – ')}`;playVoicings(vlead(chart.map(k=>d[k])),.9,null)}}
+      else{miss++;cards.flash(j,'bad');$('#cMsg').className='msg bad';$('#cMsg').innerHTML=`<span class="v">Not that one</span> ${d[chart[pos]].roman} is degree ${chart[pos]+1}.`}});slots()});
+  $('#cStat').textContent=`${X().ch||0} played`;
+})();
+(function(){const OPTS=[0,1,3,4,5];let q=0,score=0,cur=null,done=true,key='C',d=null;
+  const play=()=>{if(!cur)return;playVoicings(vlead([d[0],d[cur]]),1.1,null)};
+  function draw(){$('#dCh').innerHTML=OPTS.map(k=>`<button class="cd-button" data-k="${k}">${diatonic('C','maj',false)[k].roman}</button>`).join('');$$('#dCh .cd-button').forEach(b=>b.addEventListener('click',()=>answer(b)));stats($('#dStats'),[['Round',Math.min(q+1,10)+'/10'],['Score',score],['Best',X().dgBest||0]])}
+  function next(){if(q>=10){X().dgBest=Math.max(X().dgBest||0,score);if(score>=8)X().dg=true;checkApply();draw();$('#dCh').innerHTML='';$('#dMsg').className='msg '+(score>=8?'good':'bad');$('#dMsg').innerHTML=`<span class="v">${score}/10</span> ${score>=8?'Passed.':'8 to pass. Listen for the bass: does it climb or fall from home?'}`;done=true;return}
+    key=pick(['C','D','E♭','F','G','A']);d=diatonic(key,'maj',false);cur=pick(OPTS);done=false;draw();$('#dMsg').className='msg';$('#dMsg').innerHTML=`<span class="v">Home, then…?</span> key of ${key}`;play()}
+  function answer(b){if(done)return;done=true;const ok=+b.dataset.k===cur;if(ok)score++;b.classList.add(ok?'right':'wrong');$('#dMsg').className='msg '+(ok?'good':'bad');$('#dMsg').innerHTML=`<span class="v">${d[cur].roman} · ${d[cur].sym}</span> ${FUNC_NAME[d[cur].fn]}`;q++;setTimeout(next,1300)}
+  $('#dGo').addEventListener('click',()=>{q=0;score=0;next()});$('#dRe').addEventListener('click',play);draw();checkApply();
+})();
+
+/* NEXT */
+function renderNextStatus(){cdNextStatus('Lesson 3.4')}
+$('#nGo').addEventListener('click',()=>{const d=diatonic('C','maj',false),p=[0,4,5,3];playVoicings(vlead(p.map(k=>d[k])),.9,i=>{if(i>=0)$('#nMsg').textContent=`${d[p[i]].roman} · ${d[p[i]].sym}`})});
+cdReset();goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>

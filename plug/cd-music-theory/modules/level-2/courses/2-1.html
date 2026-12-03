@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.1 — Intervals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cd-music-theory/courses/cd-course.css">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/" target="_top">← Music Theory</a> · Castle Danger Music Company · Level 2 Intervals, Scales & Keys · Lesson 2.1 of 34</div>
+  <h1>Intervals</h1>
+  <p class="lead">An interval is the distance between two notes, and it's the building block of every scale, chord and melody. Learn to count them, name them, see them on the staff, and hear them.</p>
+  <nav class="parts" id="parts" aria-label="Lesson parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Lesson progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+    <div class="lesson" data-l="0"><div class="card stack">
+      <div><div class="caption">Lesson 1 of 5</div><h3>Counting the distance</h3><p>To name an interval, <b>count the letters</b> from the bottom note to the top, including both. C up to E is C-D-E: three letters, a <b>3rd</b>. C to G is a <b>5th</b>. Same letter, eight apart, is an <b>octave</b>.</p><p class="muted">Tap a bottom key, then a top key.</p></div>
+<div class="panel"><div id="kb0"></div></div>
+<div class="readout"><span class="big" id="l0Big">Tap two keys</span><span class="sub" id="l0Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="1"><div class="card stack">
+      <div><div class="caption">Lesson 2 of 5</div><h3>Major, minor, perfect</h3><p>Letters give the number; <b>half steps</b> give the quality. 2nds, 3rds, 6ths and 7ths come in <b>major</b> (bigger) and <b>minor</b> (one half step smaller). Unisons, 4ths, 5ths and octaves are <b>perfect</b>. The 6-half-step gap between them is the <b>tritone</b>.</p><p class="muted">Tap any interval to hear it from C.</p></div>
+<div class="tiles" id="l1Tiles" style="gap:10px"></div>
+<div class="readout"><span class="big" id="l1Big">Pick one</span><span class="sub" id="l1Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="2"><div class="card stack">
+      <div><div class="caption">Lesson 3 of 5</div><h3>Hearing intervals</h3><p>Melodic intervals are played one after the other; harmonic ones together. A famous tune that starts with an interval is the fastest way to remember its sound.</p><p class="muted">Play each one both ways, and match it to its tune.</p></div>
+<div class="row" id="l2Btns"></div>
+<div class="readout"><span class="big" id="l2Big">—</span><span class="sub" id="l2Sub"></span></div>
+<div class="row"><button class="cd-button small" id="l2Mel">▶ Melodic</button><button class="cd-button small" id="l2Har">▶ Harmonic</button></div>
+    </div></div>
+    <div class="lesson" data-l="3"><div class="card stack">
+      <div><div class="caption">Lesson 4 of 5</div><h3>Intervals on the staff</h3><p>On the staff you can count lines and spaces. <b>Odd numbers</b> (3rds, 5ths, 7ths) are line-to-line or space-to-space. <b>Even numbers</b> (2nds, 4ths, 6ths) go line-to-space. The quality still depends on half steps.</p></div>
+<div class="panel staffbox" id="st3"></div>
+<div class="readout"><span class="big" id="l3Big">—</span><span class="sub" id="l3Sub"></span></div>
+<div class="row"><button class="cd-button" id="l3New">▶ Show another</button></div>
+    </div></div>
+    <div class="lesson" data-l="4"><div class="card stack">
+      <div><div class="caption">Lesson 5 of 5</div><h3>Consonant &amp; dissonant</h3><p><b>Consonant</b> intervals sound stable and blend: unison, 3rds, 5ths, 6ths, octaves. <b>Dissonant</b> ones sound tense and want to move: 2nds, 7ths and the tritone. Music lives on the push and pull between the two.</p></div>
+<div class="row"><button class="cd-button" id="l4Con">▶ Consonant set</button><button class="cd-button" id="l4Dis">▶ Dissonant set</button><button class="cd-button small" id="l4Res">▶ Tension → resolution</button></div>
+<div class="readout"><span class="big" id="l4Big">—</span><span class="sub" id="l4Sub"></span></div>
+    </div></div>
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">Interval builder. Pick a bottom note on the keyboard, then an interval, or tap any two keys to have them named.</p>
+    <div class="stack">
+<div class="panel"><div id="kbP"></div></div>
+<div class="tiles" id="pTiles" style="gap:8px"></div>
+<div class="panel staffbox" id="stP"></div>
+<div class="readout"><span class="big" id="pBig">Tap a key</span><span class="sub" id="pSub"></span></div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div><h3>12 questions · pass at 80%</h3><p>Count half steps, name intervals off the staff and by ear, and build an interval above a given note.</p><p class="muted" style="margin:0">Miss one and a similar question comes back later.</p></div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3><div id="tArea"></div><div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end"><div class="scorebig" id="tPct">0%</div><div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div></div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Put your ears to work.</p>
+    <div class="stack">
+<div class="card stack"><div><h3>1 · Ear trainer: 10 in a row</h3><p class="muted">Ten intervals, played melodically. Choose the name. Get 7 or more to pass.</p></div>
+<div class="row"><button class="cd-button is-on" id="eGo">Start</button><button class="cd-button small" id="eRe">▶ Again</button><span class="status" id="eStat"></span></div>
+<div class="choices" id="eChoices" style="margin:0"></div><div class="msg" id="eMsg"><span class="v">Press start</span></div></div>
+<div class="card stack"><div><h3>2 · Name that opening</h3><p class="muted">Each of these public-domain tunes opens with a famous interval. Hear the first two notes and name it.</p></div>
+<div class="row"><button class="cd-button is-on" id="oGo">▶ Play an opening</button><span class="status" id="oStat"></span></div>
+<div class="choices" id="oChoices" style="margin:0"></div><div class="msg" id="oMsg"><span class="v">Press play</span></div></div>
+<div class="status" id="aStat"></div>
+    </div>
+  </section>
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card"><h3>You can now</h3><ul class="check"><li>Count an interval's number from its letters</li><li>Tell major, minor, perfect and tritone by half steps</li><li>Hear the difference between melodic and harmonic</li><li>Read intervals on the staff</li><li>Feel consonance and dissonance</li></ul><p class="status" id="nextStatus" style="margin:14px 0 0"></p></div>
+      <div class="card stack">
+<div><div class="caption">Coming up · Lesson 2.2</div><h3>The major scale</h3><p class="muted">Chain whole and half steps in the pattern W W H W W W H and you get the major scale. Hear it.</p></div>
+<div class="row"><button class="cd-button is-on" id="nGo">▶ W W H W W W H</button></div><p class="status" id="nMsg" style="margin:0"></p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <a class="cd-button big is-on" href="/music-theory/major-scale/" target="_top">Start Lesson 2.2 →</a>
+      <a class="cd-button" href="/music-theory/" target="_top">All lessons</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 2.1</div>
+</div>
+<script>window.CD_COURSE={"key": "cd-theory-course-2-1", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "play": false, "test": false, "best": 0, "apply": false, "next": false, "x": {}}};</script>
+<script src="../../cd-music-theory/courses/cd-course.js"></script>
+<script src="cd-level.js?v=1.0.0"></script>
+<script>
+cdLessons(['Counting','Quality','Hearing','On the staff','Consonance']);
+const CUES={1:'"Jaws" theme',2:'"Happy Birthday"',3:'"Greensleeves"',4:'"When the Saints Go Marching In"',5:'"Here Comes the Bride"',6:'"The Simpsons" theme',7:'"Twinkle Twinkle Little Star"',8:'"Love Story" theme',9:'"My Bonnie Lies Over the Ocean"',10:'"Somewhere" (West Side Story)',11:'"Take On Me" chorus',12:'"Somewhere Over the Rainbow"'};
+const describe=(a,b)=>{const lo=Math.min(a,b),hi=Math.max(a,b),d=hi-lo;const letters=dnOf(hi)-dnOf(lo)+1;return{d,name:d<=12?INT_NAMES[d]:'Wider than an octave',letters}};
+const melodic=(a,b)=>{tone(a,.7,0);tone(b,.9,.6)};
+const harmonic=(a,b)=>{tone(a,1.4,0,.22);tone(b,1.4,0,.22)};
+
+/* L1 counting */
+(function(){let sel=[];
+  const kb=makeKeyboard($('#kb0'),{start:60,end:84,labels:'letters',minKeyW:30,centerOn:66,onPress:m=>{
+    if(sel.length>=2)sel=[];sel.push(m);kb.clear();sel.forEach((x,i)=>kb.mark(x,i?'note':'root'));
+    if(sel.length<2){$('#l0Big').textContent=nm(m,false);$('#l0Sub').textContent='now tap a higher key';return}
+    const[a,b]=sel,lo=Math.min(a,b),hi=Math.max(a,b);const L=[];for(let dn=dnOf(lo);dn<=dnOf(hi);dn++)L.push(LET7[dn%7]);
+    const n=L.length;$('#l0Big').textContent=n===1?'Unison':n===8?'Octave':n+(n===2?'nd':n===3?'rd':'th');
+    $('#l0Sub').textContent=`${L.join('-')} · ${n} letter${n>1?'s':''}${isBlack(lo)||isBlack(hi)?' (black keys count by their letter, e.g. C♯ is a C)':''}`;setTimeout(()=>melodic(lo,hi),50)}});
+})();
+/* L2 quality */
+(function(){
+  $('#l1Tiles').innerHTML=INT_NAMES.map((n,i)=>`<button class="cd-button small" data-i="${i}">${n}<br><span class="caption" style="color:inherit">${i} half step${i===1?'':'s'}</span></button>`).join('');
+  $$('#l1Tiles .cd-button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;$$('#l1Tiles .cd-button').forEach(x=>x.classList.toggle('is-on',x===b));melodic(60,60+i);setTimeout(()=>harmonic(60,60+i),1500);
+    $('#l1Big').textContent=INT_NAMES[i];$('#l1Sub').textContent=`C up to ${nm(60+i,false)} · ${i} half steps`+([1,3,8,10].includes(i)?' · one half step smaller than major':[2,4,9,11].includes(i)?' · the major (larger) version':i===6?' · halfway across the octave':'')}));
+})();
+/* L3 hearing */
+(function(){let cur=7;
+  $('#l2Btns').innerHTML=[1,2,3,4,5,6,7,8,9,10,11,12].map(i=>`<button class="cd-button small" data-i="${i}">${INT_NAMES[i]}</button>`).join('');
+  function sel(i){cur=i;$$('#l2Btns .cd-button').forEach(x=>x.classList.toggle('is-on',+x.dataset.i===i));$('#l2Big').textContent=INT_NAMES[i];$('#l2Sub').textContent='Think: '+CUES[i];melodic(60,60+i)}
+  $$('#l2Btns .cd-button').forEach(b=>b.addEventListener('click',()=>sel(+b.dataset.i)));
+  $('#l2Mel').addEventListener('click',()=>melodic(60,60+cur));$('#l2Har').addEventListener('click',()=>harmonic(60,60+cur));
+})();
+/* L4 staff */
+(function(){const st=makeStaff($('#st3'),{clef:'treble',width:360});
+  function another(){const whites=[];for(let m=62;m<=77;m++)if(!isBlack(m))whites.push(m);const a=pick(whites.filter(m=>m<=72));const b=pick(whites.filter(m=>m>a&&m-a<=12));
+    const d=describe(a,b);st.render([{m:a,cls:'note',x:150},{m:b,cls:'cur',x:150+(d.letters<=2?28:0)}]);melodic(a,b);
+    $('#l3Big').textContent=d.name;$('#l3Sub').textContent=`${nm(a,false)} to ${nm(b,false)} · ${d.letters} letters · ${d.letters%2?(isLine('treble',a)?'line to line':'space to space'):'line to space'} · ${d.d} half steps`}
+  $('#l3New').addEventListener('click',another);st.render([]);
+})();
+/* L5 consonance */
+(function(){
+  $('#l4Con').addEventListener('click',()=>{[3,4,7,9,12].forEach((i,k)=>{tone(60,.9,k*1.1,.2);tone(60+i,.9,k*1.1,.2)});$('#l4Big').textContent='Consonant';$('#l4Sub').textContent='minor 3rd · Major 3rd · Perfect 5th · Major 6th · Octave'});
+  $('#l4Dis').addEventListener('click',()=>{[1,2,6,10,11].forEach((i,k)=>{tone(60,.9,k*1.1,.2);tone(60+i,.9,k*1.1,.2)});$('#l4Big').textContent='Dissonant';$('#l4Sub').textContent='minor 2nd · Major 2nd · Tritone · minor 7th · Major 7th'});
+  $('#l4Res').addEventListener('click',()=>{tone(65,1.2,0,.2);tone(71,1.2,0,.2);tone(64,1.6,1.3,.2);tone(72,1.6,1.3,.2);$('#l4Big').textContent='F–B → E–C';$('#l4Sub').textContent='a tritone squeezes outward into a 6th: tension, then release'});
+})();
+
+/* PLAY */
+(function(){let base=null,a=null,kb;const st=makeStaff($('#stP'),{clef:'treble',width:360});
+  $('#pTiles').innerHTML=[1,2,3,4,5,6,7,8,9,10,11,12].map(i=>`<button class="cd-button small" data-i="${i}">${INT_NAMES[i]}</button>`).join('');
+  function show(lo,hi){kb.clear();kb.mark(lo,'root');kb.mark(hi,'note');const d=describe(lo,hi);st.render([{m:lo,cls:'note',x:150},{m:hi,cls:'cur',x:150+(d.letters<=2?28:0)}]);
+    $('#pBig').textContent=d.name;$('#pSub').textContent=`${nm(lo,false)} → ${nm(hi,false)} · ${d.d} half steps · think ${CUES[d.d]||'—'}`;X().pn=(X().pn||0)+1;X().seen=X().seen||{};X().seen[d.d]=1;check()}
+  kb=makeKeyboard($('#kbP'),{start:60,end:84,labels:'letters',minKeyW:30,centerOn:66,onPress:m=>{if(a==null){a=m;base=m;kb.clear();kb.mark(m,'root');$('#pBig').textContent=nm(m,false);$('#pSub').textContent='tap a second key, or pick an interval';return}
+    const lo=Math.min(a,m),hi=Math.max(a,m);a=null;show(lo,hi);setTimeout(()=>melodic(lo,hi),50)}});
+  $$('#pTiles .cd-button').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;const lo=base==null?60:base;a=null;if(lo+i>84)return;show(lo,lo+i);melodic(lo,lo+i);setTimeout(()=>harmonic(lo,lo+i),1300)}));
+  function check(){const n=Object.keys(X().seen||{}).length;playStatus([['hear 8 different intervals',n>=8,`${Math.min(n,8)}/8`]])}
+  st.render([]);check();
+})();
+
+/* TEST */
+cdTest({
+  types:{steps:'Half steps',staff:'Read the staff',ear:'By ear',build:'Build it'},
+  queue:['steps','steps','steps','staff','staff','staff','ear','ear','ear','build','build','build'],
+  gen(type){
+    if(type==='steps'){const i=rand(1,12),a=INT_NAMES[i];return{prompt:`How many half steps in a ${a}?`,choices:shuffle([String(i),...shuffle([1,2,3,4,5,6,7,8,9,10,11,12].filter(x=>x!==i)).slice(0,3).map(String)]),answer:String(i),
+      after:()=>melodic(60,60+i),explain:`${a} = ${i} half steps (C to ${nm(60+i,false)}).`}}
+    if(type==='staff'){const whites=[];for(let m=62;m<=77;m++)if(!isBlack(m))whites.push(m);const a=pick(whites.filter(m=>m<=72)),b=pick(whites.filter(m=>m>a&&m-a<=12));const d=describe(a,b);
+      const nums=['2nd','3rd','4th','5th','6th','7th','Octave'];const ans=d.letters===8?'Octave':d.letters+(d.letters===2?'nd':d.letters===3?'rd':'th');let st;
+      return{prompt:'What number is this interval?',choices:shuffle([ans,...shuffle(nums.filter(x=>x!==ans)).slice(0,3)]),answer:ans,
+        setup:A=>{const p=document.createElement('div');p.className='panel staffbox';A.appendChild(p);st=makeStaff(p,{clef:'treble',width:300});st.render([{m:a,cls:'plain',x:140},{m:b,cls:'plain',x:140+(d.letters<=2?28:0)}])},
+        after:()=>melodic(a,b),explain:`${nm(a,false)} to ${nm(b,false)}: count ${d.letters} letters. It's a ${d.name}.`}}
+    if(type==='ear'){const pool=[2,3,4,5,7,9,12];const i=pick(pool),root=rand(57,67);const opts=shuffle([i,...shuffle(pool.filter(x=>x!==i)).slice(0,3)]);
+      return{prompt:'Which interval do you hear?',choices:opts.map(x=>INT_NAMES[x]),answer:INT_NAMES[i],
+        setup:A=>{A.innerHTML='<div class="row"><button class="cd-button small">▶ Play again</button></div>';A.querySelector('button').addEventListener('click',()=>melodic(root,root+i));setTimeout(()=>melodic(root,root+i),250)},
+        explain:`${INT_NAMES[i]}, ${i} half steps. Think ${CUES[i]}.`}}
+    const i=pick([2,3,4,5,7,8,9,10,11,12]),a=pick([60,62,64,65,67]);let kb;
+    return{prompt:`Tap the note a ${INT_NAMES[i]} above ${nm(a,false)}.`,choices:[],answer:nm(a+i),
+      setup:(A,submit)=>{const p=document.createElement('div');p.className='panel';A.appendChild(p);kb=makeKeyboard(p,{start:60,end:84,labels:'letters',minKeyW:28,height:140,centerOn:a+6,onPress:m=>{kb.mark(a+i,'good');if(m!==a+i)kb.mark(m,'bad');melodic(a,a+i);submit(m===a+i)}});kb.mark(a,'root')},
+      explain:`${nm(a,false)} + ${i} half steps = ${nm(a+i,false)}.`};
+  }});
+
+/* APPLY */
+function checkApply(){applyStatus('#aStat',[['ear trainer 7/10',X().ear,X().earBest!=null?`best ${X().earBest}/10`:''],['name 4 openings',(X().op||0)>=4,`${Math.min(X().op||0,4)}/4`]])}
+(function(){let q=0,score=0,cur=null,wait=false;const pool=[2,3,4,5,7,9,12];
+  function next(){if(q>=10){X().earBest=Math.max(X().earBest||0,score);if(score>=7)X().ear=true;checkApply();$('#eMsg').className='msg '+(score>=7?'good':'bad');$('#eMsg').innerHTML=`<span class="v">${score}/10</span><br>${score>=7?'Passed.':'Try again: 7 to pass.'}`;$('#eChoices').innerHTML='';cur=null;return}
+    const i=pick(pool),r=rand(55,67);cur={i,r};wait=true;melodic(r,r+i);$('#eStat').textContent=`${q+1} of 10 · score ${score}`;
+    $('#eChoices').innerHTML=pool.map(x=>`<button class="cd-button small" data-i="${x}">${INT_NAMES[x]}</button>`).join('');
+    $$('#eChoices .cd-button').forEach(b=>b.addEventListener('click',()=>{if(!wait)return;wait=false;const ok=+b.dataset.i===cur.i;if(ok)score++;b.classList.add(ok?'right':'wrong');
+      $('#eMsg').className='msg '+(ok?'good':'bad');$('#eMsg').innerHTML=`<span class="v">${ok?'Yes':'It was a '+INT_NAMES[cur.i]}</span>`;q++;setTimeout(next,1100)}))}
+  $('#eGo').addEventListener('click',()=>{q=0;score=0;$('#eMsg').className='msg';$('#eMsg').innerHTML='<span class="v">Listen…</span>';next()});
+  $('#eRe').addEventListener('click',()=>{if(cur)melodic(cur.r,cur.r+cur.i)});
+})();
+(function(){const OP=[['Twinkle Twinkle Little Star',[60,67],7],['Here Comes the Bride (Wagner)',[60,65],5],['My Bonnie Lies Over the Ocean',[67,76],9],['When the Saints Go Marching In',[60,64],4],['Happy Birthday',[60,62],2],['Greensleeves',[69,72],3],['Taps',[67,72],5]];let cur=null,done=false;
+  $('#oGo').addEventListener('click',()=>{cur=pick(OP.filter(o=>o!==cur));done=false;melodic(cur[1][0],cur[1][1]);
+    const opts=shuffle([cur[2],...shuffle([2,3,4,5,7,9,12].filter(x=>x!==cur[2])).slice(0,3)]);$('#oMsg').className='msg';$('#oMsg').innerHTML='<span class="v">Name it</span>';
+    $('#oChoices').innerHTML=opts.map(x=>`<button class="cd-button small" data-i="${x}">${INT_NAMES[x]}</button>`).join('');
+    $$('#oChoices .cd-button').forEach(b=>b.addEventListener('click',()=>{if(done)return;done=true;const ok=+b.dataset.i===cur[2];b.classList.add(ok?'right':'wrong');if(ok){X().op=(X().op||0)+1;checkApply()}
+      $('#oMsg').className='msg '+(ok?'good':'bad');$('#oMsg').innerHTML=`<span class="v">${INT_NAMES[cur[2]]}</span><br>${cur[0]} opens with a ${INT_NAMES[cur[2]].toLowerCase()}.`;$('#oStat').textContent=`${X().op||0} named`}))});
+  $('#oStat').textContent=`${X().op||0} named`;checkApply();
+})();
+
+/* NEXT */
+function renderNextStatus(){cdNextStatus('Lesson 2.1')}
+$('#nGo').addEventListener('click',()=>{const s=MAJ.map(x=>60+x);playSeq(s.map(m=>({m,beats:1})),.42,i=>{if(i>=0)$('#nMsg').textContent=['C','W → D','W → E','H → F','W → G','W → A','W → B','H → C'][i]})});
+cdReset();
+goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>

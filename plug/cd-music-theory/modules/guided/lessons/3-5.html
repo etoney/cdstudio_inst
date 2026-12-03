@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 3.5: Seventh Chords</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 3 · Chords &amp; Harmony · Lesson 3.5</p>
+<h1>Seventh Chords</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function pc(m){return((m%12)+12)%12}
+function nm(m){return G.NAMES[pc(m)]}
+function chord(ms,dur,when){ms.forEach(function(m,i){note(m,dur||1.5,(when||0)+i*.03,.18)})}
+function arp(ms){G.playNotes(ms,.25);setTimeout(function(){chord(ms)},ms.length*250+80)}
+var S={"maj7":[0,4,7,11],"7":[0,4,7,10],"m7":[0,3,7,10],"m7♭5":[0,3,6,10],"dim7":[0,3,6,9]};
+var NAME={"maj7":"Major 7th","7":"Dominant 7th","m7":"Minor 7th","m7♭5":"Half-diminished","dim7":"Diminished 7th"};
+var MOOD={"maj7":"soft, dreamy, jazzy","7":"bluesy, restless, wants to resolve","m7":"mellow, smooth","m7♭5":"dark, uneasy","dim7":"very tense, dramatic"};
+var ROOTS=[["C",0],["D",0],["F",0],["G",0],["A",0],["E",0]];
+
+G.lesson({id:"3-5",v:1,
+ terms:{
+  seventh:{t:"Seventh chord",d:"A triad with one more 3rd stacked on top, adding the 7th above the root. Four notes: root, 3rd, 5th, 7th."},
+  maj7:{t:"Major 7th chord (maj7)",d:"Major triad + major 7th (11 half steps). Cmaj7 = C E G B."},
+  dom7:{t:"Dominant 7th chord (7)",d:"Major triad + minor 7th (10 half steps). C7 = C E G B♭. Just a number 7 means dominant."},
+  m7:{t:"Minor 7th chord (m7)",d:"Minor triad + minor 7th. Cm7 = C E♭ G B♭."},
+  halfdim:{t:"Half-diminished (m7♭5 or ø)",d:"Diminished triad + minor 7th. Bm7♭5 = B D F A."},
+  dim7:{t:"Diminished 7th (dim7 or °7)",d:"Diminished triad + diminished 7th (9 half steps). Every interval is a minor 3rd. B°7 = B D F A♭."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Adding a fourth note",
+  html:"<p>Triads have three notes. Stack one more 3rd on top and you get a <b>seventh chord</b>. That one extra note adds color and tension, and it's everywhere in jazz, blues, soul and pop.</p><p><b>In this lesson you'll learn:</b></p><ul><li>how seventh chords are built</li><li>the five main types and their symbols</li><li>why the dominant 7th pulls so strongly to the tonic</li><li>how to hear the difference</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Triad + one more 3rd",terms:["seventh"],need:true,
+  html:"<p>Continue the “skip a letter” pattern from Lesson 3.1: C (skip) E (skip) G (skip) <b>B</b>. The new note is a 7th above the root, so this is a <b>seventh chord</b>.</p><p>The 7th can be <b>major</b> (11 half steps above the root) or <b>minor</b> (10 half steps). Combined with the triad underneath, that gives the different types.</p>",
+  task:"Play C (triad), then add the 7th to hear Cmaj7.",
+  build:function(c){var kb=G.keyboard(c.el,{lo:60,hi:72,labels:true}),did={},r=h("div",{class:"g-row",style:"margin-top:10px"});c.el.appendChild(r);
+   [["C triad",[60,64,67]],["Cmaj7 (+B)",[60,64,67,71]]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){kb.clear();x[1].forEach(function(m,k){kb.mark(m,k===3?"mk-good":"mk-note")});arp(x[1]);did[i]=1;if(did[0]&&did[1]&&!c.isDone()){c.say("<p>The B (green) adds a soft, jazzy shimmer.</p>","good");c.done()}});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"explain",title:"Three common types",terms:["maj7","dom7","m7"],need:true,
+  html:"<ul><li><b>Major 7th</b> (Cmaj7): major triad + major 7th. C E G B. Soft and dreamy.</li><li><b>Dominant 7th</b> (C7): major triad + minor 7th. C E G B♭. Bluesy and restless.</li><li><b>Minor 7th</b> (Cm7): minor triad + minor 7th. C E♭ G B♭. Mellow and smooth.</li></ul><p>Watch the symbols carefully: <b>Cmaj7</b> and <b>C7</b> are different chords. A plain 7 always means dominant.</p>",
+  task:"Play all three on C.",
+  build:function(c){var kb=G.keyboard(c.el,{lo:60,hi:72,labels:true}),did={},r=h("div",{class:"g-row",style:"margin-top:10px"}),out=h("p",{class:"g-qq"});c.el.appendChild(r);c.el.appendChild(out);
+   ["maj7","7","m7"].forEach(function(k,i){var b=h("button",{class:"cd-button",type:"button"},"▶ C"+k);b.addEventListener("click",function(){var ms=S[k].map(function(s){return 60+s});kb.clear();ms.forEach(function(m){kb.mark(m,"mk-note")});out.innerHTML="<b>C"+k+"</b> ("+NAME[k]+"): "+G.spell("C",0,4,S[k],[0,2,4,6]).map(function(x){return x.name}).join(" ")+" · "+MOOD[k];arp(ms);did[i]=1;if(Object.keys(did).length===3&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"explain",title:"The dominant 7th wants to go home",need:true,
+  html:"<p>In C major, the chord on G (the 5th degree) is <b>G7</b>: G B D F. Inside it, B and F form a <b>tritone</b>, the tense interval from Lesson 2.2.</p><p>That tension resolves beautifully: B steps up to C and F steps down to E. That's why G7 → C sounds like “coming home”, and why the 7th chord on degree 5 is called the <b>dominant</b>.</p>",
+  task:"Play G7 → C and watch B and F resolve.",
+  build:function(c){var kb=G.keyboard(c.el,{lo:55,hi:72,labels:true});var b=h("button",{class:"cd-button is-on",type:"button",style:"margin-top:10px"},"▶ G7 → C");b.addEventListener("click",function(){kb.clear();[55,59,62,65].forEach(function(m){kb.mark(m,m===59||m===65?"mk-bad":"mk-note")});chord([55,59,62,65],1.2);setTimeout(function(){kb.clear();[48+12,64,67].forEach(function(m){kb.mark(m,m===60||m===64?"mk-good":"mk-note")});chord([48,60,64,67],1.8)},1200);setTimeout(function(){c.say("<div class='v'>B → C, F → E</div><p>The tritone (red) resolves inward to the tonic chord (green).</p>","good");c.done()},2600)});c.el.appendChild(b)}},
+
+ {sec:"learn",kind:"explain",title:"The two diminished sevenths",terms:["halfdim","dim7"],need:true,
+  html:"<p>Starting from a diminished triad there are two options:</p><ul><li><b>Half-diminished</b> (m7♭5 or ø): diminished triad + minor 7th. In C major, B D F A. Dark and uneasy; common in jazz and minor keys.</li><li><b>Diminished 7th</b> (dim7 or °7): diminished triad + diminished 7th. B D F A♭. Every gap is a minor 3rd. Very tense; the sound of silent-film drama.</li></ul>",
+  task:"Play both on B.",
+  build:function(c){var did={},r=h("div",{class:"g-row"});c.el.appendChild(r);["m7♭5","dim7"].forEach(function(k,i){var b=h("button",{class:"cd-button",type:"button"},"▶ B"+k);b.addEventListener("click",function(){arp(S[k].map(function(s){return 59+s}));did[i]=1;if(did[0]&&did[1]&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Build seventh chords",need:true,needText:"Build 4 chords to go on.",
+  html:"<p>Build the triad first, then add the 7th:</p><ul><li>Major 7th = 11 half steps above the root (one below the octave)</li><li>Minor 7th = 10 half steps above the root (two below the octave)</li></ul>",
+  task:"Tap the four notes of each chord. The root is red.",
+  build:function(c){var q=h("p",{class:"g-qq"}),host=h("div"),cnt=h("p",{class:"g-count"},"0 / 4"),n=0,cur,got,kb;c.el.appendChild(q);c.el.appendChild(host);c.el.appendChild(cnt);
+   var LIST=[[67,"7"],[62,"m7"],[65,"maj7"],[69,"m7"]];
+   kb=G.keyboard(host,{lo:60,hi:83,labels:true,wide:true,onKey:function(m){if(!cur||cur.busy)return;var want=S[cur[1]].map(function(s){return cur[0]+s});if(want.indexOf(m)>=0){got[m]=1;kb.mark(m,"mk-good");note(m,.5);if(Object.keys(got).length===4){cur.busy=1;n++;cnt.textContent=n+" / 4";chord(want);c.say("<p><b>"+nm(cur[0])+cur[1]+"</b>: "+want.map(nm).join(" ")+".</p>","good");if(n===4){c.done();return}setTimeout(nx,1300)}}else{kb.mark(m,"mk-bad",400);c.say("<p>"+NAME[cur[1]]+": "+(cur[1]==="m7"?"minor":"major")+" triad, then the "+(cur[1]==="maj7"?"major 7th (11 half steps up)":"minor 7th (10 half steps up)")+".</p>","bad")}}});
+   function nx(){cur=LIST[n].slice();got={};kb.clear();kb.mark(cur[0],"mk-root");q.innerHTML="Build <b>"+nm(cur[0])+cur[1]+"</b>."}nx()}},
+
+ {sec:"learn",kind:"try",title:"Hear the three common types",need:true,needText:"Get 5 right to go on.",
+  html:"<p>Listening tips: <b>maj7</b> is soft and shimmering; <b>7</b> (dominant) is bluesy and wants to move; <b>m7</b> is mellow and dark-ish.</p>",
+  task:"Listen and pick the type. Get 5 right.",
+  build:function(c){G.drill(c,{need:5,make:function(){var r=55+Math.floor(Math.random()*8),k=pick(["maj7","7","m7"]),ms=S[k].map(function(s){return r+s});return{q:"Which seventh chord?",play:function(){arp(ms)},playLabel:"Play chord",choices:["Major 7th","Dominant 7th","Minor 7th"],shuffle:false,keep:true,answer:NAME[k],why:NAME[k]+": "+MOOD[k]+".",hint:"First: is the triad major or minor? Then: is the top note close to the octave?"}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"C7 is spelled…",choices:["C E G B♭","C E G B","C E♭ G B♭"],answer:"C E G B♭",why:"A plain 7 means dominant: minor 7th on a major triad.",hint:"7 alone = dominant."},
+   {q:"Which interval inside G7 creates its tension?",choices:["B–F (tritone)","G–D (5th)","G–B (3rd)"],answer:"B–F (tritone)",why:"6 half steps that resolve inward.",hint:"Lesson 2.2's tense interval."},
+   {q:"Cmaj7 has which 7th?",choices:["Major 7th (B)","Minor 7th (B♭)","No 7th"],answer:"Major 7th (B)",why:"maj7 = major 7th.",hint:"It says maj."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["seventh","maj7","dom7","m7","halfdim","dim7"],
+  html:"<ul class='check'><li>Seventh chord = triad + another 3rd.</li><li><b>maj7</b>, <b>7</b> (dominant), <b>m7</b>, <b>m7♭5</b>, <b>dim7</b>.</li><li>The dominant 7th's tritone resolves to the tonic.</li><li>Cmaj7 ≠ C7: read symbols carefully.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Seventh chord explorer",
+  html:"<p>Pick a root and a type.</p>",
+  task:"<ul class='g-todo'><li>Play Cmaj7, C7 and Cm7 back to back.</li><li>Try dim7 on C, E♭, F♯ and A: what do you notice?</li></ul>",
+  build:function(c){var root=60,q="maj7",r1=h("div",{class:"g-row"}),r2=h("div",{class:"g-row",style:"margin-top:8px"}),out=h("p",{class:"g-qq"}),kh=h("div");c.el.appendChild(r1);c.el.appendChild(r2);c.el.appendChild(out);c.el.appendChild(kh);var kb=G.keyboard(kh,{lo:60,hi:83,labels:true,wide:true});
+   function go(){var ms=S[q].map(function(s){return root+s});kb.clear();ms.forEach(function(m){kb.mark(m,"mk-note")});kb.mark(root,"mk-root");out.innerHTML="<b>"+nm(root)+q+"</b> ("+NAME[q]+"): "+ms.map(nm).join(" ");arp(ms)}
+   for(var m=60;m<72;m++)(function(m){var b=h("button",{class:"cd-button small",type:"button"},nm(m));b.addEventListener("click",function(){root=m;go()});r1.appendChild(b)})(m);
+   Object.keys(S).forEach(function(k){var b=h("button",{class:"cd-button small",type:"button"},k);b.addEventListener("click",function(){q=k;go()});r2.appendChild(b)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function sp(){var r=pick(ROOTS),k=pick(["maj7","7","m7"]),s=function(kk){return G.spell(r[0],r[1],4,S[kk],[0,2,4,6]).map(function(x){return x.name}).join(" ")};return{q:"Which notes spell <b>"+r[0]+k+"</b>?",choices:shuffle(["maj7","7","m7"].map(s)),answer:s(k),why:NAME[k]+"."}}
+   function ear(){var r=57+Math.floor(Math.random()*6),k=pick(["maj7","7","m7"]),ms=S[k].map(function(s){return r+s});return{q:"Which seventh chord?",play:function(){arp(ms)},playLabel:"Play",choices:["Major 7th","Dominant 7th","Minor 7th"],shuffle:false,answer:NAME[k],why:NAME[k]+"."}}
+   G.test(c,{n:8,pass:6,gen:[sp,sp,sp,ear,ear],bank:[
+    {q:"How many notes in a seventh chord?",choices:["4","3","7"],answer:"4",why:"Root, 3rd, 5th, 7th."},
+    {q:"In C major, the dominant 7th chord is…",choices:["G7","C7","F7"],answer:"G7",why:"Built on degree 5."},
+    {q:"Which chord stacks only minor 3rds?",choices:["Diminished 7th","Minor 7th","Dominant 7th"],answer:"Diminished 7th",why:"3 + 3 + 3."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: blues sevenths",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>In the 12-bar blues (Lesson 2.8), every chord is usually a <b>dominant 7th</b>: A7, D7 and E7. That's a big part of the blues sound.</p>",
+  task:"",
+  build:function(c){var steps=["Spell A7.","Compare plain triads with sevenths."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   G.question(a,{q:"Which notes make <b>A7</b>?",choices:["A C♯ E G","A C♯ E G♯","A C E G"],answer:"A C♯ E G",why:"A major triad + minor 7th (G)."},function(){c.todo(steps,1);setTimeout(s2,1000)});
+   function s2(){a.innerHTML='<p class="g-qq">Play the first four bars both ways.</p>';var did={},r=h("div",{class:"g-row"});a.appendChild(r);
+    var P=[[45,0],[50,5],[45,0],[45,0]];
+    [["Triads",[0,4,7]],["Dominant 7ths",[0,4,7,10]]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){P.forEach(function(p,k){note(p[0],.9,k*1,.3);chord(x[1].map(function(s){return p[0]+12+s}),.9,k*1)});did[i]=1;if(did[0]&&did[1]&&!c.isDone())setTimeout(function(){c.todo(steps,2);c.say("<div class='v'>That's the blues</div><p>The minor 7th on top gives the chords their bluesy bite.</p>","good");c.done()},4200)});r.appendChild(b)})}}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 3.5 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>build seventh chords</li><li>name all five types and their symbols</li><li>explain why the dominant 7th resolves</li><li>hear maj7, 7 and m7</li></ul><p style='margin-top:14px'><b>Next, Lesson 3.6:</b> the chords that belong to a key, and <b>Roman numerals</b>.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

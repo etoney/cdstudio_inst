@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 1.7: Sharps, Flats &amp; Enharmonics</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 1 · Foundations · Lesson 1.7</p>
+<h1>Sharps, Flats &amp; Enharmonics</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function pc(m){return((m%12)+12)%12}
+var SH=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"],FL=["C","D♭","D","E♭","E","F","G♭","G","A♭","A","B♭","B"];
+var BLK=[1,3,6,8,10];
+/* note name -> pitch class */
+function pcOf(n){var i=SH.indexOf(n);if(i<0)i=FL.indexOf(n);if(n==="E♯")i=5;if(n==="F♭")i=4;if(n==="B♯")i=0;if(n==="C♭")i=11;return i}
+function both(p){return BLK.indexOf(p)>=0?SH[p]+" / "+FL[p]:SH[p]}
+function labelBlacks(kb){for(var k in kb.keys){var m=+k;if(G.isBlack(m))kb.keys[k].innerHTML='<span class="kl" style="font-size:9px;line-height:1.15">'+SH[pc(m)]+"<br>"+FL[pc(m)]+"</span>"}}
+
+G.lesson({id:"1-7",v:1,
+ terms:{
+  sharp:{t:"Sharp ♯",d:"Raises a note by one half step. C♯ (“C sharp”) is the key just to the right of C."},
+  flat:{t:"Flat ♭",d:"Lowers a note by one half step. B♭ (“B flat”) is the key just to the left of B."},
+  accidental:{t:"Accidental",d:"Any sharp, flat or natural sign added to a note."},
+  enharmonic:{t:"Enharmonic",d:"Two different names for the same key and the same sound.",e:"C♯ and D♭ are enharmonic: same black key."},
+  natural:{t:"Natural ♮",d:"Cancels a sharp or flat and puts the note back to its plain letter, a white key."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Naming the black keys",
+  html:"<p>So far you've named the white keys with the seven letters. But there are 12 different notes in an octave, and only 7 letters. The black keys need names too, and they borrow the names of their neighbours.</p><p><b>In this lesson you'll learn:</b></p><ul><li>what <b>sharps</b> and <b>flats</b> do</li><li>why every black key has two names</li><li>how to find any sharp or flat on the keyboard</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Sharp: one half step up",terms:["sharp","accidental"],need:true,
+  html:"<p>A <b>sharp</b>, written <b>♯</b>, raises a note by one <b>half step</b>. So <b>C♯</b> (“C sharp”) is the key just to the right of C. That's the black key between C and D.</p><p>Signs like ♯ are called <b>accidentals</b>.</p>",
+  task:"",
+  build:function(c){var T=[[61,"C♯"],[66,"F♯"],[68,"G♯"]],i=0,steps=T.map(function(t){return"Find <b>"+t[1]+"</b>: start on "+t[1].charAt(0)+" and go one key to the right."});c.todo(steps,0);
+   var kb=G.keyboard(c.el,{lo:48,hi:71,labels:true,onKey:function(m){if(i>=3)return;if(pc(m)===pc(T[i][0])){kb.mark(m,"mk-good",600);i++;c.todo(steps,i);if(i===3){c.say("<div class='v'>Sharps found</div><p>Each one is the very next key to the right of its letter.</p>","good");c.done()}}else{kb.mark(m,"mk-bad",400);c.say("<p>Find "+T[i][1].charAt(0)+" first, then take the next key to its right.</p>","bad")}}});if(c.isDone())c.todo(steps,3)}},
+
+ {sec:"learn",kind:"explain",title:"Flat: one half step down",terms:["flat"],need:true,
+  html:"<p>A <b>flat</b>, written <b>♭</b>, lowers a note by one half step. So <b>B♭</b> (“B flat”) is the key just to the left of B. That's the black key between A and B.</p><p>A handy way to remember: sharp points <b>up</b> (to the right on the piano), flat goes <b>down</b> (to the left).</p>",
+  task:"",
+  build:function(c){var T=[[70,"B♭"],[63,"E♭"],[68,"A♭"]],i=0,steps=T.map(function(t){return"Find <b>"+t[1]+"</b>: start on "+t[1].charAt(0)+" and go one key to the left."});c.todo(steps,0);
+   var kb=G.keyboard(c.el,{lo:48,hi:71,labels:true,onKey:function(m){if(i>=3)return;if(pc(m)===pc(T[i][0])){kb.mark(m,"mk-good",600);i++;c.todo(steps,i);if(i===3){c.say("<div class='v'>Flats found</div><p>Each one is the very next key to the left of its letter.</p>","good");c.done()}}else{kb.mark(m,"mk-bad",400);c.say("<p>Find "+T[i][1].charAt(0)+" first, then take the next key to its left.</p>","bad")}}});if(c.isDone())c.todo(steps,3)}},
+
+ {sec:"learn",kind:"explain",title:"One key, two names",terms:["enharmonic"],need:true,needText:"Tap all five black keys to go on.",
+  html:"<p>Did you notice? The black key between C and D is C♯ (one up from C) <b>and</b> D♭ (one down from D). Same key, same sound, two names. Notes like this are called <b>enharmonic</b>.</p><p>Every black key has a sharp name and a flat name. Which one musicians use depends on the key of the song; you'll learn the rules in Level 2. For now, just know both names are right.</p>",
+  task:"Tap each of the five black keys in one octave to see both of its names.",
+  build:function(c){var seen={};var rd=h("div",{class:"readout"},'<span class="big">—</span><span class="sub">tap a black key</span>');var kb=G.keyboard(c.el,{lo:60,hi:71,onKey:function(m){$(".big",rd).textContent=both(pc(m));if(G.isBlack(m)){seen[m]=1;kb.mark(m,"mk-note");if(Object.keys(seen).length===5){c.say("<div class='v'>Five black keys, ten names</div><p>C♯/D♭, D♯/E♭, F♯/G♭, G♯/A♭ and A♯/B♭.</p>","good");c.done()}}}});labelBlacks(kb);c.el.appendChild(rd)}},
+
+ {sec:"learn",kind:"try",title:"Name the black key",need:true,needText:"Get 5 right to go on.",
+  html:"<p>The red key is a black key. Pick its two names. Use its neighbours: sharp name from the white key on its left, flat name from the white key on its right.</p>",
+  task:"Choose both names of the red key. Get 5 right.",
+  build:function(c){var last;G.drill(c,{need:5,autoplay:false,make:function(){var p;do{p=pick(BLK)}while(p===last);last=p;var m=60+p,ans=both(p),opts=[ans];BLK.forEach(function(q){if(q!==p&&opts.length<4&&Math.abs(q-p)<=3)opts.push(both(q))});if(opts.length<3)opts.push(both(pick(BLK.filter(function(q){return opts.indexOf(both(q))<0}))));
+   return{q:"What are the names of the red key?",visual:function(el){var kb=G.keyboard(el,{lo:60,hi:71,labels:true});kb.mark(m,"mk-root")},play:function(){note(m,.9)},playLabel:"Hear it",choices:opts,answer:ans,why:"It's one up from "+SH[p-1]+" ("+SH[p]+") and one down from "+FL[p+1].charAt(0)+" ("+FL[p]+").",hint:"Look at the white key on its left: add a sharp. The white key on its right: add a flat."}}})}},
+
+ {sec:"learn",kind:"try",title:"Find the sharp or flat",need:true,needText:"Find 6 to go on.",
+  html:"<p>Now the other way round. You'll be given a name; find the key. No labels this time, so use the black-key groups to find the letter first, then step one key right (sharp) or left (flat).</p>",
+  task:"Tap the key for the name shown. Find 6.",
+  build:function(c){var need=6,score=c.isDone()?6:0,tgt,last;var p=h("p",{class:"g-qq"});c.el.appendChild(p);var st=h("div",{class:"g-stats"},'<div class="g-stat"><b class="sc">'+score+'</b><small>found of 6</small></div>');
+   var kb=G.keyboard(c.el,{lo:48,hi:71,onKey:function(m){if(pc(m)===pcOf(tgt)){kb.mark(m,"mk-good",600);score++;$(".sc",st).textContent=Math.min(score,need);if(score>=need){c.say("<div class='v'>Great</div><p>You can find any sharp or flat: letter first, then one key.</p>","good");c.done()}else{c.say("<p>Yes: "+tgt+" = "+both(pcOf(tgt))+".</p>","good");setTimeout(next,500)}}else{kb.mark(m,"mk-bad",400);c.say("<p>Find "+tgt.charAt(0)+", then go one key to the "+(tgt.indexOf("♯")>0?"right":"left")+".</p>","bad")}}});
+   c.el.appendChild(st);function next(){do{tgt=pick(["C♯","D♯","F♯","G♯","A♯","D♭","E♭","G♭","A♭","B♭"])}while(tgt===last);last=tgt;p.innerHTML="Tap <b style='font-size:1.4em'>"+tgt+"</b>"}next()}},
+
+ {sec:"learn",kind:"explain",title:"White keys can be sharp or flat too",terms:["natural"],need:true,
+  html:"<p>Remember E–F and B–C, the white keys with no black key between them? That means:</p><ul><li><b>E♯</b> (one up from E) is the same key as <b>F</b>.</li><li><b>F♭</b> (one down from F) is the same key as <b>E</b>.</li><li><b>B♯</b> is the same key as <b>C</b>, and <b>C♭</b> is the same as <b>B</b>.</li></ul><p>These names are rare, but they show up in some keys. And one more sign: the <b>natural ♮</b> cancels a sharp or flat, putting the note back to its plain white key.</p>",
+  task:"Use the buttons to check that each pair really is the same key.",
+  build:function(c){var did={};var kb=G.keyboard(c.el,{lo:59,hi:72,labels:true});var r=h("div",{class:"g-row",style:"margin-top:12px"});[["E♯ = F",65],["F♭ = E",64],["B♯ = C",72],["C♭ = B",59]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){kb.clear();kb.mark(x[1],"mk-root");note(x[1],.9);did[i]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length===4){c.say("<div class='v'>Same keys</div><p>Different names, same sound. That's enharmonic again.</p>","good");c.done()}});r.appendChild(b)});c.el.appendChild(r)}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"A sharp ♯ moves a note…",choices:["up a half step","down a half step","up a whole step"],answer:"up a half step",why:"Sharp = one key to the right.",hint:"Think of the C♯ you found."},
+   {q:"Which note is the same key as <b>G♭</b>?",choices:["F♯","G♯","A♭"],answer:"F♯",why:"The black key between F and G is F♯ and G♭.",hint:"G♭ is one down from G. What's one up from the white key below it?"},
+   {q:"Two names for the same note are called…",choices:["enharmonic","natural","an octave"],answer:"enharmonic",why:"Like C♯ and D♭.",hint:"It's the new word in this lesson."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["sharp","flat","accidental","enharmonic","natural"],
+  html:"<ul class='check'><li><b>Sharp ♯</b> = one half step up. <b>Flat ♭</b> = one half step down.</li><li>Every black key has two names, like C♯ and D♭ (<b>enharmonic</b>).</li><li>E♯ = F and B♯ = C, because there's no black key between them.</li><li>The <b>natural ♮</b> cancels a sharp or flat.</li><li>All 12 notes: C, C♯/D♭, D, D♯/E♭, E, F, F♯/G♭, G, G♯/A♭, A, A♯/B♭, B.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Free play",
+  html:"<p>Every key labeled with all its names.</p>",
+  task:"<ul class='g-todo'><li>Play all 12 notes from C to B, one after the other.</li><li>Play only the black keys from F♯ to A♯.</li><li>Find B♭ and E♭, two of the most common flats.</li></ul>",
+  build:function(c){var rd=h("div",{class:"readout"},'<span class="big">—</span><span class="sub">tap a key</span>');var kb=G.keyboard(c.el,{lo:48,hi:72,labels:true,onKey:function(m){$(".big",rd).textContent=both(pc(m))}});labelBlacks(kb);c.el.appendChild(rd)}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions, some on the keyboard. You need <b>6 right</b>.</p>",
+  build:function(c){function find(){var t=pick(["C♯","E♭","F♯","A♭","B♭","D♭","G♯"]);return{custom:function(host,done){host.appendChild(h("p",{class:"g-qq"},"Tap <b>"+t+"</b>. One try."));var tried=false,msg=h("div",{class:"msg g-msg"});msg.hidden=true;
+    var kb=G.keyboard(host,{lo:48,hi:71,onKey:function(m){if(tried)return;tried=true;var ok=pc(m)===pcOf(t);kb.mark(m,ok?"mk-good":"mk-bad");if(!ok)for(var k in kb.keys)if(pc(+k)===pcOf(t))kb.mark(+k,"mk-good");msg.hidden=false;msg.className="msg g-msg "+(ok?"good":"bad");msg.innerHTML="<div class='v'>"+(ok?"Right":"Not quite")+"</div><p>"+t+" = "+both(pcOf(t))+".</p>";done(ok)}});host.appendChild(msg)}}}
+   function enh(){var p=pick(BLK),q=Math.random()<.5,ans=q?FL[p]:SH[p],pool=[];BLK.forEach(function(x){if(x!==p){pool.push(SH[x]);pool.push(FL[x])}});return{q:"What's another name for <b>"+(q?SH[p]:FL[p])+"</b>?",choices:shuffle([ans].concat(shuffle(pool).slice(0,2))),answer:ans,why:SH[p]+" and "+FL[p]+" are the same black key."}}
+   G.test(c,{n:8,pass:6,gen:[find,find,find,enh,enh],bank:[
+    {q:"A flat ♭ moves a note…",choices:["down a half step","up a half step"],answer:"down a half step",why:"Flat = one key to the left."},
+    {q:"Which note is the same as <b>E♯</b>?",choices:["F","E","F♯"],answer:"F",why:"No black key between E and F, so E♯ lands on F."},
+    {q:"How many different notes are in one octave?",choices:["12","7","10"],answer:"12",why:"7 white + 5 black."},
+    {q:"What does a natural sign ♮ do?",choices:["Cancels a sharp or flat","Raises a note","Makes a note louder"],answer:"Cancels a sharp or flat",why:"It returns the note to its plain letter."},
+    {q:"C♯ is…",choices:["the black key just right of C","the white key just right of C","the black key just left of C"],answer:"the black key just right of C",why:"Sharp = one half step up."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: Für Elise",need:true,needText:"Play the opening to go on.",
+  html:"<p>Beethoven's “Für Elise” (about 1810) is one of the most recognised piano pieces in the world, and it opens with a sharp: <b>E D♯ E D♯ E B D C A</b>. You know everything you need to play it.</p>",
+  task:"Play the opening by tapping the notes in order. The next note is shown in red. D♯ is the black key just right of D.",
+  build:function(c){var T=["E","D♯","E","D♯","E","B","D","C","A"],M=[76,75,76,75,76,71,74,72,69],i=0;var row=h("div",{class:"tiles",style:"margin-bottom:14px"});T.forEach(function(l){row.appendChild(h("span",{class:"tile sm"},l))});c.el.appendChild(row);var ts=$$(".tile",row);ts[0].classList.add("lit");
+   var kb=G.keyboard(c.el,{lo:67,hi:79,onKey:function(m){if(i>=T.length)return;if(pc(m)===pc(M[i])){ts[i].classList.remove("lit");ts[i].classList.add("good");i++;c.say("");if(i<T.length)ts[i].classList.add("lit");else{c.say("<div class='v'>Für Elise</div><p>That famous back-and-forth between E and D♯ is a half step: the tightest sound in music, rocking back and forth.</p>","good");c.done();G.playNotes(M,.3)}}
+    else{kb.mark(m,"mk-bad",400);c.say("<p>The next note is <b>"+T[i]+"</b>.</p>","bad")}}});
+   c.el.appendChild(h("p",{class:"g-cap"},"This keyboard starts on G4, so E and D♯ are near the right side."))}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 1.7 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>explain sharps, flats and naturals</li><li>give both names of every black key</li><li>find any sharp or flat on the keyboard</li><li>play a famous tune that uses a sharp</li></ul><p style='margin-top:16px'><b>Coming up in Lesson 1.8, Reading the Staff:</b> how all these notes are written down.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

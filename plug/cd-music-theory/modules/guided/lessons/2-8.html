@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 2.8: Pentatonic &amp; Blues Scales</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 2 · Intervals, Scales &amp; Keys · Lesson 2.8</p>
+<h1>Pentatonic &amp; Blues Scales</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+var MPENT=[0,2,4,7,9,12],mPENT=[0,3,5,7,10,12],BLUES=[0,3,5,6,7,10,12];
+function pc(m){return((m%12)+12)%12}
+function nm(m,fl){return G.noteName(m,fl)}
+function play(t,arr,b){G.playNotes(arr.map(function(s){return t+s}),b||.28)}
+var FORM=[0,0,0,0,5,5,0,0,7,5,0,0];
+/* 12-bar blues groove in A; returns stop() */
+function groove(opt){opt=opt||{};var bpm=opt.bpm||120,beat=60/bpm,timers=[],alive=true,bar=0;
+ function doBar(){if(!alive)return;var r=45+FORM[bar%12];if(opt.onBar)opt.onBar(bar%12);
+  [0,7,9,7].forEach(function(x,i){note(r+x-12,beat*.9,i*beat,.35)});
+  [1,3].forEach(function(i){[12,16,19,22].forEach(function(x){note(r+x,beat*.35,i*beat,.07)})});
+  
+  bar++;if(!opt.loop&&bar>=12){timers.push(setTimeout(function(){if(alive&&opt.onEnd)opt.onEnd()},4*beat*1000));return}
+  timers.push(setTimeout(doBar,4*beat*1000))}
+ doBar();return{stop:function(){alive=false;timers.forEach(clearTimeout)}}}
+function blueGrid(host){var g=h("div",{style:"display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:420px"});var cells=FORM.map(function(f){var d=h("div",{class:"tile",style:"height:46px;min-width:0;font-size:17px"},f===0?"A (I)":f===5?"D (IV)":"E (V)");g.appendChild(d);return d});host.appendChild(g);return function(i){cells.forEach(function(c,j){c.classList.toggle("lit",j===i);c.style.outline=j===i?"2px solid #e5303a":""})}}
+
+G.lesson({id:"2-8",v:1,
+ terms:{
+  pentatonic:{t:"Pentatonic scale",d:"A scale with five notes per octave (penta = five). It leaves out the two notes that form half steps, so almost any combination sounds good."},
+  majpent:{t:"Major pentatonic",d:"Degrees 1 2 3 5 6 of the major scale. C major pentatonic: C D E G A."},
+  minpent:{t:"Minor pentatonic",d:"Degrees 1 ♭3 4 5 ♭7. A minor pentatonic: A C D E G. The most-used scale in rock and blues guitar."},
+  blues:{t:"Blues scale",d:"The minor pentatonic plus one extra note, the ♭5 or “blue note”. A blues: A C D E♭ E G."},
+  twelvebar:{t:"12-bar blues",d:"A chord pattern 12 bars (measures) long, using the chords on degrees 1, 4 and 5 (written I, IV and V). It's the backbone of blues and early rock 'n' roll."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Five-note scales",
+  html:"<p>The scales so far have seven notes. Some of the world's most popular music uses just <b>five</b>. These pentatonic scales show up in folk songs from every continent, and they're the first scales most guitarists learn for soloing.</p><p><b>In this lesson you'll learn:</b></p><ul><li>major and minor pentatonic scales</li><li>the blues scale and its “blue note”</li><li>the A minor pentatonic shape on guitar</li><li>the 12-bar blues</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"The black-key scale",terms:["pentatonic"],need:true,needText:"Play 12 black keys to go on.",
+  html:"<p>Here's a trick: play <b>only the black keys</b>, in any order. It's hard to make it sound bad.</p><p>The five black keys form a <b>pentatonic</b> scale (penta = five). It has no half steps, so no two notes clash.</p>",
+  task:"Make up a tune using only black keys. Play at least 12 notes.",
+  build:function(c){var n=0,cnt=h("p",{class:"g-count"},"0 / 12");var kb=G.keyboard(c.el,{lo:60,hi:84,wide:true,onKey:function(m){if(!G.isBlack(m)){kb.mark(m,"mk-bad",300);return}kb.mark(m,"mk-good",250);n++;cnt.textContent=Math.min(n,12)+" / 12";if(n===12&&!c.isDone()){c.say("<p>See? Five notes, no clashes. That's the pentatonic sound.</p>","good");c.done()}}});c.el.appendChild(cnt)}},
+
+ {sec:"learn",kind:"explain",title:"Major pentatonic",terms:["majpent"],need:true,
+  html:"<p>Take a major scale and remove degrees <b>4 and 7</b>, the two notes that make half steps. What's left is the <b>major pentatonic</b>: degrees 1 2 3 5 6.</p><p>C major: C D E <s>F</s> G A <s>B</s> C<br>C major pentatonic: <b>C D E G A</b></p>",
+  task:"Play C major, then C major pentatonic. Hear how open and simple the pentatonic sounds?",
+  build:function(c){var kb=G.keyboard(c.el,{lo:60,hi:72,labels:true}),did={},r=h("div",{class:"g-row",style:"margin-top:10px"});c.el.appendChild(r);
+   [["C major",G.MAJ],["C major pentatonic",MPENT]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){kb.clear();x[1].forEach(function(s){kb.mark(60+s,"mk-note")});play(60,x[1],.3);did[i]=1;if(did[0]&&did[1]&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Minor pentatonic",terms:["minpent"],need:true,needText:"Tap all 6 notes to go on.",
+  html:"<p>Do the same with natural minor: remove degrees 2 and 6. You get the <b>minor pentatonic</b>: 1 ♭3 4 5 ♭7.</p><p>A minor pentatonic: <b>A C D E G</b>. Look familiar? Same notes as C major pentatonic, starting on A. They're relatives (Lesson 2.7).</p>",
+  task:"Tap A minor pentatonic going up, from A (red) to the A above: A C D E G A.",
+  build:function(c){var want=mPENT.map(function(s){return 57+s}),i=1;var kb=G.keyboard(c.el,{lo:55,hi:72,labels:true,onKey:function(m){if(i>=want.length)return;if(m===want[i]){kb.mark(m,"mk-good");i++;if(i===want.length){play(57,mPENT,.3);c.say("<div class='v'>A C D E G A</div><p>This is the most-played scale in rock and blues guitar.</p>","good");c.done()}}else{kb.mark(m,"mk-bad",400);c.say("<p>Next is "+nm(want[i])+".</p>","bad")}}});kb.mark(57,"mk-root")}},
+
+ {sec:"learn",kind:"explain",title:"The blues scale",terms:["blues"],need:true,
+  html:"<p>Add one note to the minor pentatonic, the <b>♭5</b>, and you get the <b>blues scale</b>. In A: A C D <b>E♭</b> E G.</p><p>That extra note is called the <b>blue note</b>. It's slightly “wrong” on purpose. Blues players slide through it to add grit and tension.</p>",
+  task:"Play the blues scale. Then tap the blue note on its own.",
+  build:function(c){var did=0,kb=G.keyboard(c.el,{lo:57,hi:69,labels:true,onKey:function(m){if(m===63){kb.mark(63,"mk-good",500);G.playNotes([62,63,64],.18);if(did&&!c.isDone()){c.say("<p>D → E♭ → E: the classic blues slide.</p>","good");c.done()}}}});BLUES.forEach(function(s){kb.mark(57+s,s===6?"mk-bad":"mk-note")});var b=h("button",{class:"cd-button is-on",type:"button",style:"margin-top:10px"},"▶ A blues scale");b.addEventListener("click",function(){play(57,BLUES,.25);did=1});c.el.appendChild(b)}},
+
+ {sec:"learn",kind:"try",title:"The box shape on guitar",need:true,needText:"Play all 12 notes to go on.",
+  html:"<p>On guitar, A minor pentatonic fits in one hand position at the <b>5th fret</b>. Guitarists call this “box 1”. Your first finger plays fret 5 and your third or fourth finger plays frets 7 and 8.</p><p>Two notes per string, from the low E string up to the high E string.</p>",
+  task:"Tap the 12 notes of the box in order, starting on the low E string at fret 5 (the red dot is the root, A).",
+  build:function(c){var SEQ=[[5,5],[5,8],[4,5],[4,7],[3,5],[3,7],[2,5],[2,7],[1,5],[1,8],[0,5],[0,8]],i=0,cnt=h("p",{class:"g-count"},"0 / 12");
+   var fb=G.fretboard(c.el,{strings:[0,1,2,3,4,5],frets:9,onTap:function(s,f,m){if(i>=12)return;if(s===SEQ[i][0]&&f===SEQ[i][1]){fb.mark(s,f,"#2f8f4e",nm(m));G.pluck(G.hz(m),.6);i++;cnt.textContent=i+" / 12";if(i===12){c.say("<div class='v'>Box 1</div><p>This shape is used in thousands of guitar solos. Move it to another fret and it works in another key.</p>","good");c.done()}}else{c.say("<p>Next: "+["low E","A","D","G","B","high E"][5-SEQ[i][0]]+" string, fret "+SEQ[i][1]+".</p>","bad")}}});
+   SEQ.forEach(function(p){var m=G.OPEN[p[0]]+p[1];fb.mark(p[0],p[1],pc(m)===9?"#e5303a":"#3a3a3a",nm(m))});c.el.appendChild(cnt);
+   function sc(){var w=fb.el;if(w&&w.scrollWidth>w.clientWidth)w.scrollTo({left:w.scrollWidth*.74-w.clientWidth/2,behavior:"smooth"})}sc();requestAnimationFrame(sc);setTimeout(sc,400)}},
+
+ {sec:"learn",kind:"explain",title:"The 12-bar blues",terms:["twelvebar"],need:true,
+  html:"<p>The blues has a famous chord pattern that lasts <b>12 bars</b>. It uses three chords built on degrees 1, 4 and 5 of the key, written in Roman numerals as <b>I, IV and V</b>. In A, that's A, D and E. (These are the circle-of-fifths neighbors from Lesson 2.5.)</p><p>The pattern: I I I I · IV IV I I · V IV I I</p>",
+  task:"Press play and follow the highlighted bar through all 12.",
+  build:function(c){var hl=blueGrid(c.el),gv=null;var b=h("button",{class:"cd-button is-on",type:"button",style:"margin-top:10px"},"▶ Play 12 bars");b.addEventListener("click",function(){if(gv)gv.stop();gv=groove({bpm:132,onBar:hl,onEnd:function(){hl(-1);c.say("<p>That's one chorus of the 12-bar blues. Songs repeat it over and over.</p>","good");c.done()}})});c.el.appendChild(b);c.onLeave(function(){if(gv)gv.stop()})}},
+
+ {sec:"learn",kind:"try",title:"Which scale?",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Listen for the mood and the blue note:</p><ul><li><b>Major pentatonic</b>: bright, country or folk.</li><li><b>Minor pentatonic</b>: dark, rock.</li><li><b>Blues</b>: like minor pentatonic but with an extra crunchy note in the middle.</li></ul>",
+  task:"Listen and pick the scale. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var t=pick([57,55,60]),k=pick(["Major pentatonic","Minor pentatonic","Blues scale"]),arr={"Major pentatonic":MPENT,"Minor pentatonic":mPENT,"Blues scale":BLUES}[k];return{q:"Which scale?",play:function(){play(t,arr,.27)},playLabel:"Play scale",choices:["Major pentatonic","Minor pentatonic","Blues scale"],shuffle:false,keep:true,answer:k,why:k==="Blues scale"?"Seven notes, with the ♭5 blue note.":k==="Major pentatonic"?"Five notes with a major 3rd.":"Five notes with a minor 3rd.",hint:"Count the notes. Then listen to the 2nd note: is it far from the first?"}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"How many notes in a pentatonic scale (per octave)?",choices:["5","7","12"],answer:"5",why:"Penta = five.",hint:"Penta…"},
+   {q:"The blues scale adds which note to minor pentatonic?",choices:["♭5","♭2","Major 3rd"],answer:"♭5",why:"The blue note.",hint:"The blue note."},
+   {q:"The chords in a 12-bar blues are built on degrees…",choices:["I, IV and V","I, II and III","I, VI and VII"],answer:"I, IV and V",why:"In A: A, D and E.",hint:"The tonic and its circle neighbors."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["pentatonic","majpent","minpent","blues","twelvebar"],
+  html:"<ul class='check'><li><b>Major pentatonic</b>: 1 2 3 5 6. <b>Minor pentatonic</b>: 1 ♭3 4 5 ♭7.</li><li>A minor pentatonic and C major pentatonic share notes.</li><li><b>Blues scale</b> = minor pentatonic + ♭5.</li><li>Box 1 at the 5th fret for A minor pentatonic.</li><li>The <b>12-bar blues</b> uses I, IV and V.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Jam over the blues",
+  html:"<p>Start the backing track, then improvise with the A blues scale. Only the scale's keys are marked, so any of them will fit.</p>",
+  task:"<ul class='g-todo'><li>Start with just 2 or 3 notes and play a short rhythm.</li><li>Leave space: rests make solos sound musical.</li><li>Slide D → E♭ → E for the blues sound.</li><li>Try ending your phrases on A.</li></ul>",
+  build:function(c){var hl=blueGrid(c.el),gv=null,r=h("div",{class:"g-row",style:"margin:10px 0"});c.el.appendChild(r);var b=h("button",{class:"cd-button is-on",type:"button"},"▶ Start backing");var s=h("button",{class:"cd-button",type:"button"},"■ Stop");b.addEventListener("click",function(){if(gv)gv.stop();gv=groove({bpm:110,loop:true,onBar:hl})});s.addEventListener("click",function(){if(gv)gv.stop();hl(-1)});r.appendChild(b);r.appendChild(s);
+   var kb=G.keyboard(c.el,{lo:57,hi:81,labels:true,wide:true});[0,12,24].forEach(function(o){BLUES.forEach(function(x){if(57+o+x<=81)kb.mark(57+o+x,x===6?"mk-bad":x%12===0?"mk-root":"mk-note")})});c.onLeave(function(){if(gv)gv.stop()})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function ear(){var t=pick([57,60]),k=pick(["Major pentatonic","Minor pentatonic","Blues scale"]),arr={"Major pentatonic":MPENT,"Minor pentatonic":mPENT,"Blues scale":BLUES}[k];return{q:"Which scale?",play:function(){play(t,arr,.27)},playLabel:"Play",choices:["Major pentatonic","Minor pentatonic","Blues scale"],shuffle:false,answer:k,why:k+"."}}
+   function sp(){var o=pick([["C","C D E G A","C D E F G","C E♭ F G B♭"],["G","G A B D E","G A B C D","G B♭ C D F"],["D","D E F♯ A B","D E F♯ G A","D F G A C"]]);return{q:o[0]+" major pentatonic is…",choices:shuffle(o.slice(1)),answer:o[1],why:"Degrees 1 2 3 5 6 of "+o[0]+" major."}}
+   G.test(c,{n:8,pass:6,gen:[ear,ear,ear,sp],bank:[
+    {q:"A minor pentatonic is…",choices:["A C D E G","A B C E F","A C♯ E F♯ G"],answer:"A C D E G",why:"1 ♭3 4 5 ♭7."},
+    {q:"The blue note in A blues is…",choices:["E♭","C♯","B♭"],answer:"E♭",why:"The ♭5 of A."},
+    {q:"A minor pentatonic box 1 starts at which fret?",choices:["5","3","7"],answer:"5",why:"A is at fret 5 on the low E string."},
+    {q:"The 12-bar blues in A uses which chords?",choices:["A, D and E","A, B and C","A, C and G"],answer:"A, D and E",why:"I, IV and V."},
+    {q:"The major pentatonic leaves out degrees…",choices:["4 and 7","2 and 6","3 and 5"],answer:"4 and 7",why:"The notes that form half steps."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: Amazing Grace",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>“Amazing Grace” (melody “New Britain”, 1829) uses only <b>five</b> different notes. In the key of G it's built entirely from the G major pentatonic: G A B D E.</p>",
+  task:"",
+  build:function(c){var steps=["Listen and count the different notes.","Tap each of the five notes on the keyboard."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   var M=[62,67,71,67,71,69,67,64,62,62,67,71,67,71,69,74],D=[1,2,.5,.5,2,1,2,1,2,1,2,.5,.5,2,1,4];
+   function pl(){var t=.15;M.forEach(function(m,i){note(m,D[i]*.38,t);t+=D[i]*.38})}
+   G.question(a,{q:"How many different note names does this melody use?",play:pl,playLabel:"Play “Amazing Grace”",choices:["5","7","3"],answer:"5",why:"D, E, G, A and B: the G major pentatonic."},function(){c.todo(steps,1);setTimeout(s2,1200)});
+   function s2(){a.innerHTML='<p class="g-qq">Tap the five notes of G major pentatonic: <b>G A B D E</b> (any octave).</p>';var got={},want={7:1,9:1,11:1,2:1,4:1};var kb=G.keyboard(a,{lo:60,hi:76,labels:true,onKey:function(m){if(want[pc(m)]){kb.mark(m,"mk-good");got[pc(m)]=1;if(Object.keys(got).length===5){pl();c.say("<div class='v'>Five notes, one famous song</div><p>Pentatonic melodies are easy to sing, which is one reason they're so common in folk and hymns.</p>","good");c.todo(steps,2);c.done()}}else{kb.mark(m,"mk-bad",400);c.say("<p>"+nm(m)+" isn't in G major pentatonic.</p>","bad")}}})}}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 2.8 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>build major and minor pentatonic scales</li><li>add the blue note to make the blues scale</li><li>play the A minor pentatonic box on guitar</li><li>follow the 12-bar blues</li></ul><p style='margin-top:14px'><b>Next, Lesson 2.9:</b> playing <b>scales on the guitar</b> and how to practice them.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

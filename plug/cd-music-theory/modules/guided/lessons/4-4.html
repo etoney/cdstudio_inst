@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 4.4: The Modes</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 4 · Advanced Harmony · Lesson 4.4</p>
+<h1>The Modes</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function pc(m){return((m%12)+12)%12}
+function nm(m){return G.NAMES[pc(m)]}
+var M=[["Ionian",[0,2,4,5,7,9,11,12],"C","= major","",3],["Dorian",[0,2,3,5,7,9,10,12],"D","♭3 ♭7","natural 6",4],["Phrygian",[0,1,3,5,7,8,10,12],"E","♭2 ♭3 ♭6 ♭7","♭2",5],["Lydian",[0,2,4,6,7,9,11,12],"F","♯4","♯4",1],["Mixolydian",[0,2,4,5,7,9,10,12],"G","♭7","♭7",2],["Aeolian",[0,2,3,5,7,8,10,12],"A","♭3 ♭6 ♭7 (= natural minor)","",6],["Locrian",[0,1,3,5,6,8,10,12],"B","♭2 ♭3 ♭5 ♭6 ♭7","♭5",7]];
+var WK={C:60,D:62,E:64,F:65,G:67,A:69,B:71};
+var BRIGHT=["Lydian","Ionian","Mixolydian","Dorian","Aeolian","Phrygian","Locrian"];
+function play(t,arr,b){G.playNotes(arr.map(function(s){return t+s}),b||.26)}
+
+G.lesson({id:"4-4",v:1,
+ terms:{
+  mode:{t:"Mode",d:"A scale made by starting the major scale's pattern of steps from a different note. Each mode keeps the same notes but has a different home note and mood."},
+  parallelmode:{t:"Parallel modes",d:"Different modes built on the same tonic (C Ionian, C Dorian, C Lydian…), so you can compare their sounds directly."},
+  charnote:{t:"Characteristic note",d:"The note that gives a mode its unique flavor compared with major or minor: Dorian's natural 6th, Lydian's ♯4, Mixolydian's ♭7, Phrygian's ♭2."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Seven colors from one scale",
+  html:"<p>In Lesson 4.3 you borrowed chords from the parallel minor. Minor is just one of seven <b>modes</b>: seven different scales hiding inside the major scale. Each has its own mood, from dreamy to dark.</p><p><b>In this lesson you'll learn:</b></p><ul><li>what modes are and their names</li><li>how each mode differs from major</li><li>the brightness ladder from Lydian to Locrian</li><li>each mode's characteristic note</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Same notes, new home",terms:["mode"],need:true,needText:"Play all seven modes to go on.",
+  html:"<p>Play only the white keys, but start and end on a different note each time. You get seven different scales, the <b>modes</b>:</p><p style='font:700 15px/1.8 var(--font-mono)'>C Ionian · D Dorian · E Phrygian · F Lydian · G Mixolydian · A Aeolian · B Locrian</p><p>Because the half steps (E–F, B–C) fall in different places, each one sounds different.</p>",
+  task:"Tap each mode to hear it on the white keys.",
+  build:function(c){var kb=G.keyboard(c.el,{lo:60,hi:84,labels:true,wide:true}),r=h("div",{class:"g-row",style:"margin-top:10px"}),out=h("p",{class:"g-qq"}),seen={};c.el.appendChild(r);c.el.appendChild(out);
+   M.forEach(function(x,i){var b=h("button",{class:"cd-button small",type:"button"},x[2]+" "+x[0]);b.addEventListener("click",function(){var t=WK[x[2]],ms=x[1].map(function(s){return t+s});kb.clear();ms.forEach(function(m){kb.mark(m,"mk-note")});kb.mark(t,"mk-root");kb.mark(t+12,"mk-root");G.playNotes(ms,.26);out.innerHTML="<b>"+x[2]+" "+x[0]+"</b>: "+ms.map(nm).join(" ");seen[i]=1;if(Object.keys(seen).length===7&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"explain",title:"Comparing on one tonic",terms:["parallelmode"],need:true,needText:"Play all seven to go on.",
+  html:"<p>To really hear the differences, play all seven modes from the <b>same</b> tonic (C). Each one is major with a few notes lowered or raised:</p><ul><li><b>Lydian</b>: ♯4</li><li><b>Ionian</b>: major</li><li><b>Mixolydian</b>: ♭7</li><li><b>Dorian</b>: ♭3 ♭7</li><li><b>Aeolian</b>: ♭3 ♭6 ♭7 (natural minor)</li><li><b>Phrygian</b>: ♭2 ♭3 ♭6 ♭7</li><li><b>Locrian</b>: ♭2 ♭3 ♭5 ♭6 ♭7</li></ul>",
+  task:"Play each mode on C. The altered notes are shown in red.",
+  build:function(c){var kb=G.keyboard(c.el,{lo:60,hi:72,labels:true}),r=h("div",{class:"g-row",style:"margin-top:10px"}),out=h("p",{class:"g-qq"}),seen={};c.el.appendChild(r);c.el.appendChild(out);
+   M.forEach(function(x,i){var b=h("button",{class:"cd-button small",type:"button"},"C "+x[0]);b.addEventListener("click",function(){var ms=x[1].map(function(s){return 60+s});kb.clear();x[1].forEach(function(s,d){kb.mark(60+s,s!==M[0][1][d]?"mk-bad":"mk-note")});play(60,x[1]);out.innerHTML="<b>C "+x[0]+"</b>: "+x[3];seen[i]=1;if(Object.keys(seen).length===7&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"explain",title:"The brightness ladder",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Order the modes by how many notes are raised or lowered and you get a ladder from brightest to darkest:</p><p style='font:700 15px/1.8 var(--font-mono)'>Lydian → Ionian → Mixolydian → Dorian → Aeolian → Phrygian → Locrian</p><p>Each step down lowers one more note. Major-sounding modes are at the top, minor-sounding ones below.</p>",
+  task:"Answer each brightness question. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,autoplay:false,make:function(){var a=Math.floor(Math.random()*7),b=a;while(b===a)b=Math.floor(Math.random()*7);var A=BRIGHT[a],B=BRIGHT[b];return{q:"Which is <b>brighter</b>?",choices:[A,B],shuffle:true,answer:a<b?A:B,why:"Ladder: "+BRIGHT.join(" → ")+".",hint:"Fewer flats = brighter."}}})}},
+
+ {sec:"learn",kind:"try",title:"Name the mode",need:true,needText:"Get 5 right to go on.",
+  html:"<p>On the white keys, the starting note tells you the mode: C Ionian, D Dorian, E Phrygian, F Lydian, G Mixolydian, A Aeolian, B Locrian.</p><p>Memory trick: <i>I Don't Particularly Like Modes A Lot</i>.</p>",
+  task:"Name each white-key mode. Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var x=pick(M),ch=[x[0]];while(ch.length<4){var y=pick(M)[0];if(ch.indexOf(y)<0)ch.push(y)}return{q:"White keys from <b>"+x[2]+"</b> up to "+x[2]+". Which mode?",play:function(){play(WK[x[2]],x[1])},playLabel:"Hear it",choices:shuffle(ch),answer:x[0],why:x[2]+" is the home of "+x[0]+".",hint:"I Don't Particularly Like Modes A Lot: C D E F G A B."}}})}},
+
+ {sec:"learn",kind:"try",title:"The characteristic note",terms:["charnote"],need:true,needText:"Get 4 right to go on.",
+  html:"<p>Each mode has one note that defines its flavor:</p><ul><li><b>Lydian</b>: the ♯4, dreamy and floating</li><li><b>Mixolydian</b>: the ♭7, bluesy-major, rock and folk</li><li><b>Dorian</b>: the natural 6 in a minor scale, cool and soulful</li><li><b>Phrygian</b>: the ♭2, Spanish and metal</li></ul>",
+  task:"Listen to each scale on C and name the mode. Get 4 right.",
+  build:function(c){var ear=[M[3],M[4],M[1],M[2]];G.drill(c,{need:4,make:function(){var x=pick(ear);return{q:"Which mode?",play:function(){play(60,x[1],.28)},playLabel:"Play scale",choices:ear.map(function(y){return y[0]}),shuffle:false,keep:true,answer:x[0],why:x[0]+": "+x[4]+".",hint:"Major or minor 3rd first? Then listen for the odd note."}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"D Dorian uses which notes?",choices:["The white keys from D","D major with ♭7","D minor with ♭2"],answer:"The white keys from D",why:"Same notes as C major.",hint:"White keys."},
+   {q:"The brightest mode is…",choices:["Lydian","Ionian","Locrian"],answer:"Lydian",why:"It raises the 4th.",hint:"It has a ♯4."},
+   {q:"Mixolydian is major with…",choices:["a ♭7","a ♯4","a ♭2"],answer:"a ♭7",why:"G Mixolydian has F, not F♯.",hint:"Bluesy-major."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["mode","parallelmode","charnote"],
+  html:"<ul class='check'><li>Seven <b>modes</b>: Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian, Locrian.</li><li>Same notes, different home; or compared on one tonic.</li><li>Brightness: Lydian → Ionian → Mixolydian → Dorian → Aeolian → Phrygian → Locrian.</li><li>Characteristic notes: ♯4, ♭7, natural 6, ♭2.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Mode explorer",
+  html:"<p>Pick any tonic and mode.</p>",
+  task:"<ul class='g-todo'><li>Play every mode on A and climb the brightness ladder.</li><li>Sing over each mode's scale and describe its mood.</li></ul>",
+  build:function(c){var t=60,mi=0,r1=h("div",{class:"g-row"}),r2=h("div",{class:"g-row",style:"margin-top:8px"}),out=h("p",{class:"g-qq"}),kh=h("div");[r1,r2,out,kh].forEach(function(x){c.el.appendChild(x)});var kb=G.keyboard(kh,{lo:57,hi:84,labels:true,wide:true});
+   function go(){var x=M[mi],ms=x[1].map(function(s){return t+s});kb.clear();ms.forEach(function(m){kb.mark(m,"mk-note")});kb.mark(t,"mk-root");out.innerHTML="<b>"+nm(t)+" "+x[0]+"</b>: "+ms.map(nm).join(" ")+" · "+x[3];G.playNotes(ms,.24)}
+   for(var m=57;m<69;m++)(function(m){var b=h("button",{class:"cd-button small",type:"button"},nm(m));b.addEventListener("click",function(){t=m;go()});r1.appendChild(b)})(m);
+   BRIGHT.forEach(function(n){var b=h("button",{class:"cd-button small",type:"button"},n);b.addEventListener("click",function(){mi=M.findIndex(function(x){return x[0]===n});go()});r2.appendChild(b)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function wk(){var x=pick(M),ch=[x[0]];while(ch.length<3){var y=pick(M)[0];if(ch.indexOf(y)<0)ch.push(y)}return{q:"White keys from "+x[2]+" to "+x[2]+" is…",choices:shuffle(ch),answer:x[0],why:x[2]+" "+x[0]+"."}}
+   function al(){var x=pick(M.slice(1)),ch=[x[3]];while(ch.length<3){var y=pick(M.slice(1))[3];if(ch.indexOf(y)<0)ch.push(y)}return{q:"Compared with major, "+x[0]+" has…",choices:shuffle(ch),answer:x[3],why:x[0]+": "+x[3]+"."}}
+   G.test(c,{n:8,pass:6,gen:[wk,wk,al,al],bank:[
+    {q:"The darkest mode is…",choices:["Locrian","Phrygian","Aeolian"],answer:"Locrian",why:"It even lowers the 5th."},
+    {q:"Natural minor is also called…",choices:["Aeolian","Dorian","Mixolydian"],answer:"Aeolian",why:"The 6th mode."},
+    {q:"Which mode has a ♭2?",choices:["Phrygian","Lydian","Dorian"],answer:"Phrygian",why:"Its Spanish-sounding note."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: Scarborough Fair",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>The old English folk song “Scarborough Fair” is usually sung in the <b>Dorian</b> mode. It sounds minor, but brighter than natural minor because of one note.</p>",
+  task:"",
+  build:function(c){var steps=["Compare Dorian with natural minor.","Name the difference."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);var did={},r=h("div",{class:"g-row"});a.appendChild(r);var q=h("div");a.appendChild(q);
+   [["D Aeolian (natural minor)",M[5][1]],["D Dorian",M[1][1]]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){play(62,x[1],.28);did[i]=1;if(did[0]&&did[1]&&!q.dataset.s){q.dataset.s=1;c.todo(steps,1);setTimeout(function(){G.question(q,{q:"Which note makes D Dorian brighter than D natural minor?",choices:["B (the natural 6th)","F (the 3rd)","C (the 7th)"],answer:"B (the natural 6th)",why:"Natural minor has B♭; Dorian raises it to B. That's the folk-song glow."},function(){c.todo(steps,2);c.done()})},2400)}});r.appendChild(b)})}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 4.4 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>name and build the seven modes</li><li>compare modes on one tonic</li><li>order them by brightness</li><li>hear their characteristic notes</li></ul><p style='margin-top:14px'><b>Next, Lesson 4.5:</b> using <b>modes in practice</b>.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

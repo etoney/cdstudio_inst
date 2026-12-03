@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 1.5: Octaves &amp; Note Names</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 1 · Foundations · Lesson 1.5</p>
+<h1>Octaves &amp; Note Names</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,$=G.$,$$=G.$$,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function pc(m){return((m%12)+12)%12}
+function full(m){return G.NAMES[pc(m)]+(Math.floor(m/12)-1)}
+var WH=[0,2,4,5,7,9,11];
+function whites(lo,hi){var r=[];for(var m=lo;m<=hi;m++)if(WH.indexOf(pc(m))>=0)r.push(m);return r}
+
+G.lesson({id:"1-5",v:1,
+ terms:{
+  octave:{t:"Octave",d:"The distance from one note to the next note with the same letter name: 12 half steps. The higher note vibrates exactly twice as fast.",e:"C up to the next C is an octave."},
+  octnum:{t:"Octave number",d:"A number after the letter that says which octave a note is in, like C4 or A3. Higher numbers are higher notes.",e:"Middle C is C4."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Same letter, different height",
+  html:"<p>Back in Lesson 1.2 you heard that after G the letters start over, and the new A sounds like a higher copy of the first A. In Lesson 1.3 you found a C next to every pair of black keys. Now we'll name that idea and learn to say exactly which C (or D, or E…) we mean.</p><p><b>In this lesson you'll learn:</b></p><ul><li>what an <b>octave</b> is, and why octaves sound alike</li><li>how to count an octave in half steps</li><li>how musicians label notes with numbers, like <b>C4</b></li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"The octave",terms:["octave"],need:true,
+  html:"<p>From any note to the next note with the <b>same letter</b> is called an <b>octave</b>. (“Oct” means eight: count the letters C D E F G A B C and you get eight.)</p><p>Octaves sound so similar because of vibration speed (Lesson 1.1). The higher note vibrates <b>exactly twice as fast</b>. A is 220 Hz, the next A up is 440 Hz, the next is 880 Hz. The two fit together so neatly that they almost blend into one sound.</p>",
+  task:"Play the three A's one at a time, then press <b>Play together</b> and notice how smoothly they blend.",
+  build:function(c){var did={};var r=h("div",{class:"g-row"});[["A3 · 220 Hz",57],["A4 · 440 Hz",69],["A5 · 880 Hz",81]].forEach(function(x){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){note(x[1],1.1);did[x[1]]=1;b.setAttribute("aria-pressed","true");chk()});r.appendChild(b)});
+   var t=h("button",{class:"cd-button is-on",type:"button"},"▶ Play together");t.addEventListener("click",function(){note(57,1.6);note(69,1.6);note(81,1.6);did.t=1;chk()});r.appendChild(t);c.el.appendChild(r);
+   var t2=h("button",{class:"cd-button",type:"button",style:"margin-top:10px"},"▶ Compare: A with a non-octave note");t2.addEventListener("click",function(){note(57,1.6);note(68,1.6)});c.el.appendChild(t2);
+   function chk(){if(did[57]&&did[69]&&did[81]&&did.t){c.say("<div class='v'>That's the octave</div><p>Three different heights, one letter name. Try the compare button to hear how a non-octave pair clashes instead.</p>","good");c.done()}}}},
+
+ {sec:"learn",kind:"explain",title:"An octave is 12 half steps",need:true,
+  html:"<p>Count the keys from one C to the next C, every key, black and white: there are <b>12 half steps</b> in an octave. Seven white keys plus five black keys.</p><p>That's true from any key. Twelve half steps up from E is the next E; twelve up from a black key is the same black key, one octave higher.</p>",
+  task:"Tap any key to start, then press <b>Walk 12 half steps</b> and watch the count. You'll always land on the same letter.",
+  build:function(c){var start=60,txt=h("p",{class:"g-cap"},"Start: C4");var kb=G.keyboard(c.el,{lo:48,hi:84,wide:true,onKey:function(m){if(m>72)m-=12;start=m;kb.clear();kb.mark(m,"mk-root");txt.textContent="Start: "+G.NAMES[pc(m)]}});
+   var b=h("button",{class:"cd-button is-on",type:"button",style:"margin-top:12px"},"▶ Walk 12 half steps");b.addEventListener("click",function(){var seq=[];for(var i=0;i<=12;i++)seq.push(start+i);kb.clear();G.playNotes(seq,.22,function(k){if(k<0){kb.mark(start,"mk-root");kb.mark(start+12,"mk-good");txt.textContent=G.NAMES[pc(start)]+" → 12 half steps → "+G.NAMES[pc(start)];c.say("<div class='v'>Same letter again</div><p>Twelve half steps always bring you back to the same letter, one octave higher.</p>","good");c.done();return}kb.mark(seq[k],"mk-note");txt.textContent="Half steps: "+k})});
+   c.el.appendChild(b);c.el.appendChild(txt);kb.mark(60,"mk-root")}},
+
+ {sec:"learn",kind:"try",title:"Octave or not?",need:true,needText:"Get 4 right to go on.",
+  html:"<p>Let's train your ear. You'll hear two notes. If they're an <b>octave</b> apart they'll sound like the same note at two heights, smooth and “matching”. If not, they'll sound like two different notes.</p>",
+  task:"Listen, then choose <b>Octave</b> or <b>Not an octave</b>. Get 4 right.",
+  build:function(c){G.drill(c,{need:4,make:function(){var a=50+Math.floor(Math.random()*10),oct=Math.random()<.5,d=oct?12:pick([7,9,10,11,13]);return{q:"Are these two notes an octave apart?",play:function(){note(a,.9);note(a+d,.9,1)},playLabel:"Play the two notes",choices:["Octave","Not an octave"],keep:true,answer:oct?"Octave":"Not an octave",why:oct?"Same letter, twice the speed: an octave.":"Those were two different notes.",hint:"Does the second note sound like a higher copy of the first, or like a different note?"}}})}},
+
+ {sec:"learn",kind:"explain",title:"Naming the octave: C4, A3…",terms:["octnum"],need:true,needText:"Find the three notes to go on.",
+  html:"<p>To say exactly which note we mean, we add an <b>octave number</b> after the letter. <b>Middle C is C4.</b> The number goes up by one each time you pass a <b>C</b> going up.</p><p>So the notes from middle C upward are C4, D4, E4, F4, G4, A4, B4, then <b>C5</b>. Going down from middle C: B3, A3, G3… The number always changes at C, not at A.</p>",
+  task:"",
+  build:function(c){var T=[60,64,55],i=0,steps=["Tap <b>C4</b> (middle C).","Tap <b>E4</b>.","Tap <b>G3</b>."];c.todo(steps,0);var rd=h("div",{class:"readout"},'<span class="big">—</span><span class="sub">tap a key to see its full name</span>');
+   var kb=G.keyboard(c.el,{lo:48,hi:72,labels:true,onKey:function(m){$(".big",rd).textContent=full(m);if(i>=3)return;if(m===T[i]){kb.mark(m,"mk-good",500);i++;c.todo(steps,i);if(i===3){c.say("<div class='v'>Exactly</div><p>G3 is below middle C, so it has a lower number.</p>","good");c.done()}}else{kb.mark(m,"mk-bad",400);c.say("<p>That's "+full(m)+". Middle C is C4; count letters from there.</p>","bad")}}});
+   c.el.appendChild(rd);kb.keys[60].style.boxShadow="inset 0 -6px 0 #c1121f";if(c.isDone())c.todo(steps,3)}},
+
+ {sec:"learn",kind:"try",title:"Name that note",need:true,needText:"Get 5 right to go on.",
+  html:"<p>The red key is marked. Work out its full name: the letter, then the octave number. Middle C (C4) has a red line along its bottom edge to help you count.</p>",
+  task:"Choose the full name of the red key. Get 5 right.",
+  build:function(c){var last;G.drill(c,{need:5,autoplay:false,make:function(){var m;do{m=pick(whites(48,72))}while(m===last||m===60);last=m;var ans=full(m),o=Math.floor(m/12)-1,L=G.NAMES[pc(m)],ws=whites(48,72),j=ws.indexOf(m),nb=ws[j+1]||ws[j-1],opts=[ans,L+(o===4?3:4),G.NAMES[pc(nb)]+o];opts=opts.filter(function(x,i){return opts.indexOf(x)===i});
+   return{q:"What's the full name of the red key?",visual:function(el){var kb=G.keyboard(el,{lo:48,hi:72});kb.mark(m,"mk-root");kb.keys[60].style.boxShadow="inset 0 -6px 0 #c1121f"},play:function(){note(m,.9)},playLabel:"Hear it",choices:opts,answer:ans,why:ans+(m<60?": below middle C, so octave 3.":m<72?": from middle C up to the next C, octave 4.":": the C above middle C starts octave 5."),hint:"Find middle C (C4) first, then count the letters. The number changes at C."}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"How many half steps are in an octave?",choices:["12","8","7"],answer:"12",why:"7 white keys + 5 black keys.",hint:"Count every key from C to the next C, black keys too."},
+   {q:"The higher note of an octave vibrates…",choices:["twice as fast","half as fast","the same speed"],answer:"twice as fast",why:"220 Hz → 440 Hz → 880 Hz.",hint:"Think of the three A's."},
+   {q:"What is the note just below C4 (middle C)?",choices:["B3","B4","C3"],answer:"B3",why:"The number changes at C, so the white key below C4 is B3.",hint:"The octave number changes when you cross a C."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["octave","octnum"],
+  html:"<ul class='check'><li>An <b>octave</b> is from one letter to the next same letter: 12 half steps.</li><li>The higher note vibrates twice as fast, so octaves blend.</li><li>Octave numbers name the exact note: middle C is <b>C4</b>.</li><li>The number goes up each time you pass a C.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Free play",
+  html:"<p>A three-octave keyboard that shows each key's full name.</p>",
+  task:"<ul class='g-todo'><li>Find C3, C4 and C5, then play them together.</li><li>Play A2 or the lowest A you can find, then the A's above it.</li><li>Find the highest B in octave 4.</li></ul>",
+  build:function(c){var rd=h("div",{class:"readout"},'<span class="big">—</span><span class="sub">tap a key</span>');G.keyboard(c.el,{lo:36,hi:84,wide:true,onKey:function(m){$(".big",rd).textContent=full(m)}});c.el.appendChild(rd)}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions, some by ear. You need <b>6 right</b>.</p>",
+  build:function(c){function ear(){var a=50+Math.floor(Math.random()*10),oct=Math.random()<.5,d=oct?12:pick([7,10,11]);return{q:"Listen. Octave or not?",play:function(){note(a,.9);note(a+d,.9,1)},playLabel:"Play",choices:["Octave","Not an octave"],shuffle:false,answer:oct?"Octave":"Not an octave",why:oct?"That was an octave.":"Those were different notes."}}
+   function look(){var m=pick(whites(48,71).filter(function(x){return x!==60})),a=full(m);return{q:"What's the full name of the red key? (Middle C has a red line.)",visual:function(el){var kb=G.keyboard(el,{lo:48,hi:72});kb.mark(m,"mk-root");kb.keys[60].style.boxShadow="inset 0 -6px 0 #c1121f"},choices:shuffle([a,G.NAMES[pc(m)]+(Math.floor(m/12)-1+(m>=60?-1:1))]),answer:a,why:"It's "+a+"."}}
+   G.test(c,{n:8,pass:6,gen:[ear,ear,look,look],bank:[
+    {q:"An octave is…",choices:["12 half steps","8 half steps","2 whole steps"],answer:"12 half steps",why:"Twelve half steps from a letter to the same letter."},
+    {q:"A4 is 440 Hz. What is A5?",choices:["880 Hz","660 Hz","220 Hz"],answer:"880 Hz",why:"Up an octave doubles the frequency."},
+    {q:"Middle C is called…",choices:["C4","C1","C0"],answer:"C4",why:"Middle C = C4."},
+    {q:"Which is higher, G3 or G4?",choices:["G4","G3"],answer:"G4",why:"Bigger number, higher octave."},
+    {q:"Going up from B4, the next white key is…",choices:["C5","C4","A5"],answer:"C5",why:"The number goes up at C."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: one tune, three octaves",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>Singers and instruments often play the same tune in different octaves: a man and a child singing together, or a bass doubling a melody. The letters stay the same; only the octave changes.</p>",
+  task:"",
+  build:function(c){var steps=["Play Twinkle Twinkle in three octaves and notice what changes.","Fix the tune: one note jumped into the wrong octave. Find it."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);var T=[60,60,67,67,69,69,67];
+   function s1(){var did={};a.innerHTML='<p class="g-qq">Same tune, C3, C4 and C5 versions:</p><div class="g-row r"></div>';[["Low (C3)",-12],["Middle (C4)",0],["High (C5)",12]].forEach(function(x){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){G.playNotes(T.map(function(m){return m+x[1]}),.38);did[x[1]]=1;b.setAttribute("aria-pressed","true");if(Object.keys(did).length===3){c.say("<div class='v'>Same letters</div><p>C C G G A A G every time; only the octave number changed. Now the tricky one.</p>","good");c.todo(steps,1);setTimeout(s2,2500)}});$(".r",a).appendChild(b)})}
+   var round=0;function s2(){var bad=1+Math.floor(Math.random()*6),dir=Math.random()<.5?12:-12,B=T.slice();B[bad]+=dir;var W=["Twin","kle","twin","kle","lit","tle","star"];
+    a.innerHTML='<p class="g-qq">Round '+(round+1)+' of 2. One note is in the wrong octave. The letters still match, so you have to listen. Play it, then tap the word that sounds out of place.</p><div class="g-row"><button class="cd-button is-on pb" type="button">▶ Play the broken tune</button><button class="cd-button pg" type="button">▶ Play it correctly</button></div><div class="tiles ws" style="margin-top:14px"></div>';
+    $(".pb",a).addEventListener("click",function(){var ts=$$(".ws .tile",a);G.playNotes(B,.4,function(k){ts.forEach(function(t,j){t.classList.toggle("lit",j===k)})})});$(".pg",a).addEventListener("click",function(){G.playNotes(T,.4)});
+    W.forEach(function(w,i){var t=h("button",{class:"tile",type:"button",style:"font-size:20px"},w);t.addEventListener("click",function(){note(B[i],.8);if(i===bad){t.classList.add("good");round++;c.say("<div class='v'>Found it</div><p>“"+w+"” jumped "+(dir>0?"up":"down")+" an octave: same letter, wrong height.</p>","good");if(round>=2){c.todo(steps,2);c.done()}else setTimeout(s2,1800)}else{t.classList.add("bad");setTimeout(function(){t.classList.remove("bad")},500);c.say("<p>That one is in the right place. Play the broken tune again and listen for the note that suddenly jumps.</p>","bad")}});$(".ws",a).appendChild(t)})}
+   s1()}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 1.5 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>explain what an octave is and why octaves sound alike</li><li>count 12 half steps from a note to its octave</li><li>name notes with octave numbers, like C4 and G3</li><li>hear when a note is in the wrong octave</li></ul><p style='margin-top:16px'><b>Coming up in Lesson 1.6, Notes on the Guitar:</b> everything you've learned, on six strings.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

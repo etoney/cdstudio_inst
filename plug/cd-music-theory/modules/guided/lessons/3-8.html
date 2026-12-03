@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 3.8: Color Chords &amp; Extensions</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 3 · Chords &amp; Harmony · Lesson 3.8</p>
+<h1>Color Chords &amp; Extensions</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+function pc(m){return((m%12)+12)%12}
+function nm(m){return G.NAMES[pc(m)]}
+function chord(ms,dur,when){ms.forEach(function(m,i){note(m,dur||1.5,(when||0)+i*.03,.18)})}
+function arp(ms){G.playNotes(ms,.23);setTimeout(function(){chord(ms)},ms.length*230+80)}
+var C={"5":[0,7,12],"sus2":[0,2,7],"sus4":[0,5,7],"6":[0,4,7,9],"add9":[0,4,7,14],"9":[0,4,7,10,14],"maj9":[0,4,7,11,14],"":[0,4,7]};
+var DESC={"5":"Power chord: root + 5th, no 3rd. Neither major nor minor.","sus2":"3rd replaced by the 2nd. Open and airy.","sus4":"3rd replaced by the 4th. Tense, wants to fall back to the 3rd.","6":"Major triad + 6th. Sweet and vintage.","add9":"Major triad + 9th (the 2nd an octave up). Shimmering.","9":"Dominant 7th + 9th. Funky and soulful.","maj9":"Major 7th + 9th. Lush and jazzy.","":"Plain major triad."};
+
+G.lesson({id:"3-8",v:1,
+ terms:{
+  power:{t:"Power chord (5)",d:"Just the root and 5th (often with the root doubled). No 3rd, so it's neither major nor minor. The backbone of rock guitar. Written C5."},
+  sus:{t:"Suspended chord (sus2, sus4)",d:"A chord where the 3rd is replaced by the 2nd (sus2) or 4th (sus4). Without a 3rd it sounds open or tense."},
+  add:{t:"Added-note chord (add9, 6)",d:"A triad with one extra color note but no 7th. Cadd9 = C E G D; C6 = C E G A."},
+  extension:{t:"Extension",d:"A chord tone above the octave: 9th, 11th or 13th. The 9th is the 2nd an octave higher, the 11th is the 4th, the 13th is the 6th."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Painting with chords",
+  html:"<p>Major, minor and seventh chords are the basic colors. Songwriters add, remove or swap notes to get new shades: the open sound of a sus chord, the shimmer of an add9, the crunch of a power chord.</p><p><b>In this lesson you'll learn:</b></p><ul><li>power chords</li><li>suspended chords</li><li>added-note chords (add9 and 6)</li><li>extensions: 9th, 11th and 13th</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Power chords",terms:["power"],need:true,
+  html:"<p>Remove the 3rd from a triad and you're left with just the root and 5th: a <b>power chord</b>, written <b>C5</b>. With no 3rd, it's neither major nor minor.</p><p>Through a distorted guitar amp, full chords get muddy, but power chords stay clear and heavy. That's why they drive rock and metal. On guitar it's a two-finger shape: root on the low E string, 5th two frets up on the A string (the shape below is G5).</p>",
+  task:"Play C5 clean, then hear the shape moved to E5, G5 and A5.",
+  build:function(c){var fb=G.fretboard(c.el,{frets:9});var b=h("button",{class:"cd-button is-on",type:"button",style:"margin-top:8px"},"▶ C5, then E5 G5 A5");b.addEventListener("click",function(){[48,40,43,45].forEach(function(r,i){[0,7,12].forEach(function(x){note(r+x,.7,i*.75,.25)})});setTimeout(function(){c.say("<p>Same two-finger shape, slid up and down the neck.</p>","good");c.done()},3200)});c.el.appendChild(b);fb.clear();fb.mark(5,3,"#e5303a","G");fb.mark(4,5,"#2f8f4e","D");fb.mark(3,5,"#e5303a","G")}},
+
+ {sec:"learn",kind:"explain",title:"Suspended chords",terms:["sus"],need:true,
+  html:"<p>A <b>sus</b> chord replaces the 3rd with a neighbor:</p><ul><li><b>sus2</b>: 2nd instead of 3rd. Dsus2 = D E A. Open, airy.</li><li><b>sus4</b>: 4th instead of 3rd. Dsus4 = D G A. Tense; the 4th wants to drop to the 3rd.</li></ul><p>A classic move is <b>Dsus4 → D</b>: the tension resolves when the 3rd arrives.</p>",
+  task:"Play Dsus2, Dsus4, then Dsus4 → D.",
+  build:function(c){var did={},r=h("div",{class:"g-row"}),kb=G.keyboard(c.el,{lo:60,hi:72,labels:true});c.el.insertBefore(r,c.el.lastChild);
+   [["Dsus2",[[62,64,69]]],["Dsus4",[[62,67,69]]],["Dsus4 → D",[[62,67,69],[62,66,69]]]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){x[1].forEach(function(ms,k){chord(ms,1,k*1.05);setTimeout(function(){kb.clear();ms.forEach(function(m){kb.mark(m,"mk-note")})},k*1050)});did[i]=1;if(Object.keys(did).length===3&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"explain",title:"Added notes: add9 and 6",terms:["add"],need:true,
+  html:"<p>Keep the full triad and add one extra color note, without a 7th:</p><ul><li><b>C6</b>: add the 6th (A). C E G A. Sweet, vintage, a jazz-era ending.</li><li><b>Cadd9</b>: add the 9th (D, one octave above the 2nd). C E G D. Bright and shimmering, a favorite in pop and acoustic guitar.</li></ul>",
+  task:"Compare C, C6 and Cadd9.",
+  build:function(c){var did={},r=h("div",{class:"g-row"}),out=h("p",{class:"g-qq"});c.el.appendChild(r);c.el.appendChild(out);["","6","add9"].forEach(function(k,i){var b=h("button",{class:"cd-button",type:"button"},"▶ C"+k);b.addEventListener("click",function(){arp(C[k].map(function(s){return 60+s}));out.textContent=DESC[k];did[i]=1;if(Object.keys(did).length===3&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"explain",title:"Extensions: 9, 11, 13",terms:["extension"],need:true,needText:"Get 4 right to go on.",
+  html:"<p>Keep stacking 3rds past the 7th and you go beyond the octave. These are <b>extensions</b>:</p><ul><li><b>9th</b> = the 2nd, an octave higher</li><li><b>11th</b> = the 4th, an octave higher</li><li><b>13th</b> = the 6th, an octave higher</li></ul><p>Quick rule: <b>add 7</b>. 2 + 7 = 9, 4 + 7 = 11, 6 + 7 = 13.</p><p>A plain <b>9</b> chord (C9) means dominant 7th plus 9th: C E G B♭ D. <b>Cmaj9</b> uses the major 7th: C E G B D.</p>",
+  task:"Name each extension. Get 4 right.",
+  build:function(c){var L="CDEFGAB";G.drill(c,{need:4,autoplay:false,make:function(){var i=Math.floor(Math.random()*7),e=pick([9,11,13]),n=L[(i+e-1)%7],ch=[n];while(ch.length<3){var w=L[Math.floor(Math.random()*7)];if(ch.indexOf(w)<0)ch.push(w)}return{q:"Which letter is the <b>"+e+"th</b> above <b>"+L[i]+"</b>?",choices:shuffle(ch),answer:n,why:"The "+e+"th is the "+(e-7)+(e===9?"nd":"th")+" an octave up: "+n+".",hint:"Subtract 7, then count letters from "+L[i]+"."}}})}},
+
+ {sec:"learn",kind:"try",title:"Build color chords",need:true,needText:"Build 4 chords to go on.",
+  html:"<p>Build each chord on C. Use the keyboard's second C (C5) and above for the 9th.</p><ul><li>Csus2: C D G</li><li>Csus4: C F G</li><li>C6: C E G A</li><li>Cadd9: C E G and the D above the octave</li></ul>",
+  task:"Tap the notes of each chord. The root is red.",
+  build:function(c){var q=h("p",{class:"g-qq"}),host=h("div"),cnt=h("p",{class:"g-count"},"0 / 4"),n=0,cur,got,kb;c.el.appendChild(q);c.el.appendChild(host);c.el.appendChild(cnt);var LIST=["sus2","sus4","6","add9"];
+   kb=G.keyboard(host,{lo:60,hi:79,labels:true,wide:true,onKey:function(m){if(!cur||cur.busy)return;var want=C[cur.k].map(function(s){return 60+s});if(want.indexOf(m)>=0){got[m]=1;kb.mark(m,"mk-good");note(m,.5);if(Object.keys(got).length===want.length){cur.busy=1;n++;cnt.textContent=n+" / 4";chord(want);c.say("<p><b>C"+cur.k+"</b>: "+DESC[cur.k]+"</p>","good");if(n===4){c.done();return}setTimeout(nx,1500)}}else{kb.mark(m,"mk-bad",400);c.say("<p>C"+cur.k+" is "+C[cur.k].map(function(s){return nm(60+s)}).join(" ")+".</p>","bad")}}});
+   function nx(){cur={k:LIST[n]};got={};kb.clear();kb.mark(60,"mk-root");q.innerHTML="Build <b>C"+cur.k+"</b>."}nx()}},
+
+ {sec:"learn",kind:"try",title:"Hear the color",need:true,needText:"Get 5 right to go on.",
+  html:"<p>Listening tips: <b>power chord</b> is hollow; <b>sus4</b> is tense and unresolved; <b>add9</b> is bright with a high shimmer; <b>6</b> is sweet and old-fashioned.</p>",
+  task:"Listen and pick the chord type. Get 5 right.",
+  build:function(c){var T={"Power chord":"5","sus4":"sus4","add9":"add9","6th chord":"6"};G.drill(c,{need:5,make:function(){var r=55+Math.floor(Math.random()*7),k=pick(Object.keys(T)),ms=C[T[k]].map(function(s){return r+s});return{q:"Which color chord?",play:function(){arp(ms)},playLabel:"Play chord",choices:Object.keys(T),shuffle:false,keep:true,answer:k,why:DESC[T[k]],hint:"Is there a 3rd? Is there a high extra note?"}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"A power chord leaves out the…",choices:["3rd","Root","5th"],answer:"3rd",why:"Root + 5th only.",hint:"Neither major nor minor."},
+   {q:"Csus4 is spelled…",choices:["C F G","C E G","C D G"],answer:"C F G",why:"4th (F) replaces the 3rd.",hint:"sus4 = 4th."},
+   {q:"The 9th is the same letter as the…",choices:["2nd","4th","6th"],answer:"2nd",why:"9 − 7 = 2.",hint:"Subtract 7."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["power","sus","add","extension"],
+  html:"<ul class='check'><li><b>Power chord</b> (5): root + 5th.</li><li><b>sus2 / sus4</b>: the 3rd replaced by the 2nd or 4th.</li><li><b>add9</b> and <b>6</b>: one color note, no 7th.</li><li><b>Extensions</b>: 9 = 2, 11 = 4, 13 = 6, an octave up.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Color explorer",
+  html:"<p>Pick a root and a color.</p>",
+  task:"<ul class='g-todo'><li>Play Gsus4 → G and Dsus2 → D.</li><li>Compare C9 and Cmaj9.</li></ul>",
+  build:function(c){var root=60,q="",r1=h("div",{class:"g-row"}),r2=h("div",{class:"g-row",style:"margin-top:8px"}),out=h("p",{class:"g-qq"}),kh=h("div");c.el.appendChild(r1);c.el.appendChild(r2);c.el.appendChild(out);c.el.appendChild(kh);var kb=G.keyboard(kh,{lo:55,hi:86,labels:true,wide:true});
+   function go(){var ms=C[q].map(function(s){return root+s});kb.clear();ms.forEach(function(m){kb.mark(m,"mk-note")});kb.mark(root,"mk-root");out.innerHTML="<b>"+nm(root)+q+"</b>: "+ms.map(nm).join(" ")+" · "+DESC[q];arp(ms)}
+   for(var m=60;m<72;m++)(function(m){var b=h("button",{class:"cd-button small",type:"button"},nm(m));b.addEventListener("click",function(){root=m;go()});r1.appendChild(b)})(m);
+   Object.keys(C).forEach(function(k){var b=h("button",{class:"cd-button small",type:"button"},k===""?"major":k);b.addEventListener("click",function(){q=k;go()});r2.appendChild(b)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function ear(){var T={"Power chord":"5","sus4":"sus4","add9":"add9","6th chord":"6"},r=57+Math.floor(Math.random()*5),k=pick(Object.keys(T)),ms=C[T[k]].map(function(s){return r+s});return{q:"Which color chord?",play:function(){arp(ms)},playLabel:"Play",choices:Object.keys(T),shuffle:false,answer:k,why:DESC[T[k]]}}
+   function sp(){var r=pick([["G",67],["D",62],["A",57],["E",64]]),k=pick(["sus2","sus4","5"]),s=function(kk){return C[kk].slice(0,kk==="5"?2:3).map(function(x){return nm(r[1]+x)}).join(" ")};return{q:"Which notes make <b>"+r[0]+k+"</b>?",choices:shuffle([s("sus2"),s("sus4"),s("5"),s("")].filter(function(x,i,a){return a.indexOf(x)===i})),answer:s(k),why:DESC[k]}}
+   G.test(c,{n:8,pass:6,gen:[ear,ear,ear,sp,sp],bank:[
+    {q:"The 13th is the same letter as the…",choices:["6th","3rd","5th"],answer:"6th",why:"13 − 7 = 6."},
+    {q:"C9 contains which 7th?",choices:["B♭ (minor 7th)","B (major 7th)","No 7th"],answer:"B♭ (minor 7th)",why:"A plain 9 is a dominant chord."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: color a progression",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>Take the ’50s progression I–vi–IV–V in C (C – Am – F – G). Swap in color chords and the same progression sounds modern: <b>Cmaj7 – Am7 – Fadd9 – Gsus4 – G</b>.</p>",
+  task:"",
+  build:function(c){var steps=["Spot the chord that delays the 3rd.","Compare plain and colored versions."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   G.question(a,{q:"Which chord in the colored version holds back its 3rd until the next chord?",choices:["Gsus4","Fadd9","Cmaj7"],answer:"Gsus4",why:"Its C resolves to B when G arrives."},function(){c.todo(steps,1);setTimeout(s2,1000)});
+   function s2(){a.innerHTML="";var did={},r=h("div",{class:"g-row"});a.appendChild(r);
+    var P=[[[60,64,67],[48]],[[57,60,64],[45]],[[65,69,72],[41]],[[62,67,71],[43]]],Q=[[[60,64,67,71],[48]],[[57,60,64,67],[45]],[[65,69,72,79],[41]],[[60,62,67],[43]],[[59,62,67],[43]]];
+    [["Plain",P],["Colored",Q]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){x[1].forEach(function(ch,k){chord(ch[0],1,k*1.1);note(ch[1][0],1,k*1.1,.28)});did[i]=1;if(did[0]&&did[1]&&!c.isDone())setTimeout(function(){c.todo(steps,2);c.say("<div class='v'>Same story, new colors</div><p>The progression didn't change. Only the chord colors did.</p>","good");c.done()},5000)});r.appendChild(b)})}}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 3.8 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>play power chords</li><li>build and resolve sus chords</li><li>add 6ths and 9ths for color</li><li>name 9th, 11th and 13th extensions</li></ul><p style='margin-top:14px'><b>Next, Lesson 3.9:</b> putting it all together in <b>Harmony in Practice</b>.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

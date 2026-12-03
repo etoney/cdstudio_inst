@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lesson 2.7: Relative &amp; Parallel Keys</title></head>
+<body>
+<div class="wrap">
+<p class="eyebrow">Level 2 · Intervals, Scales &amp; Keys · Lesson 2.7</p>
+<h1>Relative &amp; Parallel Keys</h1>
+<div id="g"></div>
+</div>
+<script src="guided.js"></script>
+<script>
+(function(){
+var h=G.h,note=G.note,pick=G.pick,shuffle=G.shuffle;
+/* major key -> relative minor */
+var PAIRS=[["C","A"],["G","E"],["D","B"],["A","F♯"],["E","C♯"],["F","D"],["B♭","G"],["E♭","C"],["A♭","F"]];
+var RM={C:60,G:55,D:62,A:57,E:64,F:65,"B♭":58,"E♭":63,"A♭":56};
+function pk(k){return{l:k[0],a:k.length>1?(k[1]==="♯"?1:-1):0}}
+function cntL(n){return n===0?"no sharps or flats":Math.abs(n)+" "+(n>0?"sharp":"flat")+(Math.abs(n)>1?"s":"")}
+function play(t,arr,b){G.playNotes(arr.map(function(s){return t+s}),b||.28)}
+
+G.lesson({id:"2-7",v:1,
+ terms:{
+  relative:{t:"Relative keys",d:"A major key and a minor key that share the same notes and the same key signature, but have different tonics. C major and A minor are relatives."},
+  relminor:{t:"Relative minor",d:"The minor key that shares a major key's signature. Its tonic is the major scale's 6th degree, or 3 half steps below the major tonic."},
+  parallel:{t:"Parallel keys",d:"A major key and a minor key with the same tonic, like C major and C minor. They have different key signatures."}
+ },
+ steps:[
+ {sec:"learn",kind:"intro",title:"Keys come in pairs",
+  html:"<p>In Lesson 2.6 you saw that A minor uses the same white keys as C major. That's no accident. Every major key has a minor partner with exactly the same notes.</p><p><b>In this lesson you'll learn:</b></p><ul><li>what relative keys are, and how to find the relative minor</li><li>how to read minor key signatures</li><li>what parallel keys are</li><li>how to hear whether a song is in major or minor</li></ul>"},
+
+ {sec:"learn",kind:"explain",title:"Relative keys share notes",terms:["relative","relminor"],need:true,
+  html:"<p><b>Relative keys</b> use the same notes and the same key signature, but a different note feels like home.</p><p>C major: <b>C</b> D E F G A B C<br>A minor: <b>A</b> B C D E F G A</p><p>A is the <b>6th degree</b> of C major. That's the rule: the <b>relative minor</b> starts on degree 6 of the major scale. Shortcut: go <b>down 3 half steps</b> from the major tonic.</p>",
+  task:"Play both scales. Same keys, but where does each one feel at rest?",
+  build:function(c){var kb=G.keyboard(c.el,{lo:57,hi:72,labels:true}),did={},r=h("div",{class:"g-row",style:"margin-top:10px"});c.el.appendChild(r);
+   [["C major",60,G.MAJ],["A minor",57,G.NMIN]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){kb.clear();kb.mark(x[1],"mk-root");kb.mark(x[1]+12,"mk-root");play(x[1],x[2],.3);did[i]=1;if(did[0]&&did[1]&&!c.isDone()){c.say("<p>Same seven notes. Only the home note changed.</p>","good");c.done()}});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Find the relative minor",need:true,needText:"Get 5 right to go on.",
+  html:"<p>Count <b>down 3 half steps</b> from the major tonic. Then check the letter: it should be <b>two letters down</b> (C → B → A). For G major: G → F♯ → F → E, so the relative minor is <b>E minor</b>.</p>",
+  task:"Tap the tonic of the relative minor on the keyboard. The major tonic is shown in red. Get 5 right.",
+  build:function(c){var host=h("div"),q=h("p",{class:"g-qq"}),cnt=h("p",{class:"g-count"}),n=0,cur;c.el.appendChild(q);c.el.appendChild(host);c.el.appendChild(cnt);var kb=G.keyboard(host,{lo:52,hi:72,labels:true,onKey:function(m){if(n>=5)return;var want=RM[cur[0]]-3;if(((m-want)%12+12)%12===0){kb.mark(m,"mk-good");n++;cnt.textContent=n+" / 5";G.playNotes([RM[cur[0]],m],.4);c.say("<p>"+cur[0]+" major → <b>"+cur[1]+" minor</b>.</p>","good");if(n===5){c.done();return}setTimeout(nx,1200)}else{kb.mark(m,"mk-bad",400);c.say("<p>Count three keys down from "+cur[0]+", black keys included.</p>","bad")}}});
+   function nx(){cur=pick(PAIRS);kb.clear();kb.mark(RM[cur[0]],"mk-root");q.innerHTML="Relative minor of <b>"+cur[0]+" major</b>?"}nx()}},
+
+ {sec:"learn",kind:"explain",title:"Minor key signatures",need:true,needText:"Get 5 right to go on.",
+  html:"<p>Because relatives share notes, they share a key signature. So every key signature stands for <b>two</b> keys: a major key and its relative minor.</p><ul><li>No sharps or flats: C major <b>or</b> A minor</li><li>1 sharp: G major <b>or</b> E minor</li><li>1 flat: F major <b>or</b> D minor</li></ul><p>To name the minor key from a signature: find the major key (Lesson 2.4), then go down 3 half steps.</p>",
+  task:"Name the <b>minor</b> key for each key signature. Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var p=pick(PAIRS),n=G.MAJKEYS[p[0]],ch=[p[1]+" minor"];while(ch.length<4){var x=pick(PAIRS)[pick([0,1])]+" minor";if(ch.indexOf(x)<0)ch.push(x)}return{q:"Which <b>minor</b> key has this signature?",visual:function(el){G.staff(el,{clef:"treble",ks:n,step:30})},choices:shuffle(ch),answer:p[1]+" minor",why:"This signature is "+p[0]+" major; down 3 half steps is "+p[1]+".",hint:"First name the major key, then go down 3 half steps."}}})}},
+
+ {sec:"learn",kind:"explain",title:"Parallel keys share a tonic",terms:["parallel"],need:true,
+  html:"<p><b>Parallel keys</b> are the opposite: the same tonic, different notes. C major and C minor are parallel. C major has no flats; C minor has three (B♭ E♭ A♭).</p><p>Switching between parallel keys keeps the same home but changes the mood, a favorite trick in film music.</p>",
+  task:"Play C major, then C minor. Then play A minor, its relative. Hear the difference?",
+  build:function(c){var did={},r=h("div",{class:"g-row"});c.el.appendChild(r);var out=h("p",{class:"g-qq"});c.el.appendChild(out);
+   [["C major",60,G.MAJ,"Home C, no flats."],["C minor (parallel)",60,G.NMIN,"Same home, C. New notes: E♭ A♭ B♭."],["A minor (relative)",57,G.NMIN,"Different home, A. Same notes as C major."]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ "+x[0]);b.addEventListener("click",function(){play(x[1],x[2]);out.textContent=x[3];did[i]=1;if(Object.keys(did).length===3&&!c.isDone())c.done()});r.appendChild(b)})}},
+
+ {sec:"learn",kind:"try",title:"Relative or parallel?",need:true,needText:"Get 5 right to go on.",
+  html:"<p>Remember:</p><ul><li><b>Relative</b>: same notes, different tonic (C major / A minor).</li><li><b>Parallel</b>: same tonic, different notes (C major / C minor).</li></ul>",
+  task:"Is each pair relative or parallel? Get 5 right.",
+  build:function(c){G.drill(c,{need:5,autoplay:false,make:function(){var p=pick(PAIRS),rel=Math.random()<.5;return{q:"<b>"+p[0]+" major</b> and <b>"+(rel?p[1]:p[0])+" minor</b> are…",choices:["Relative","Parallel"],shuffle:false,answer:rel?"Relative":"Parallel",why:rel?"Different tonics, same key signature.":"Same tonic.",hint:"Do they start on the same note?"}}})}},
+
+ {sec:"learn",kind:"check",title:"Quick check",need:true,needText:"Answer all three to go on.",
+  html:"<p>Three quick questions.</p>",
+  build:function(c){G.checks(c,[
+   {q:"The relative minor of C major is…",choices:["A minor","C minor","E minor"],answer:"A minor",why:"Degree 6 of C major.",hint:"Down 3 half steps."},
+   {q:"Relative keys share…",choices:["The same key signature","The same tonic","Nothing"],answer:"The same key signature",why:"Same notes.",hint:"Same notes."},
+   {q:"C major and C minor are…",choices:["Parallel keys","Relative keys","Enharmonic keys"],answer:"Parallel keys",why:"Same tonic.",hint:"Same tonic."}])}},
+
+ {sec:"learn",kind:"recap",title:"What you learned",terms:["relative","relminor","parallel"],
+  html:"<ul class='check'><li><b>Relative</b> keys share notes and a key signature.</li><li>Relative minor = degree 6, or down 3 half steps.</li><li>Every key signature means a major key <b>or</b> its relative minor.</li><li><b>Parallel</b> keys share a tonic but not notes.</li></ul>"},
+
+ {sec:"practice",kind:"practice",title:"Key pair finder",
+  html:"<p>Pick a major key to see its relative and parallel minors.</p>",
+  task:"<ul class='g-todo'><li>Say each relative minor before you tap.</li><li>Notice the relative is always 3 half steps down.</li></ul>",
+  build:function(c){var r=h("div",{class:"g-row"}),out=h("p",{class:"g-qq"}),st=h("div");c.el.appendChild(r);c.el.appendChild(out);c.el.appendChild(st);
+   PAIRS.forEach(function(p){var b=h("button",{class:"cd-button small",type:"button"},p[0]);b.addEventListener("click",function(){var n=G.MAJKEYS[p[0]],pm=G.MINKEYS[p[0]];out.innerHTML="<b>"+p[0]+" major</b> ("+cntL(n)+")<br>Relative minor: <b>"+p[1]+" minor</b> ("+cntL(n)+")<br>Parallel minor: <b>"+p[0]+" minor</b> ("+cntL(pm)+")";G.staff(st,{clef:"treble",ks:n,step:30});play(RM[p[0]],G.MAJ,.2)});r.appendChild(b)})}},
+
+ {sec:"test",kind:"test",title:"Lesson test",need:true,needText:"Pass the test (6 of 8) to go on.",
+  html:"<p>Eight questions. You need <b>6 right</b>.</p>",
+  build:function(c){function rm(){var p=pick(PAIRS),w=PAIRS.filter(function(x){return x!==p}),ch=[p[1],pick(w)[1],p[0]];ch=ch.filter(function(x,i){return ch.indexOf(x)===i});return{q:"The relative minor of "+p[0]+" major is…",choices:shuffle(ch.map(function(x){return x+" minor"})),answer:p[1]+" minor",why:"Down 3 half steps from "+p[0]+"."}}
+   function rp(){var p=pick(PAIRS),rel=Math.random()<.5;return{q:p[0]+" major and "+(rel?p[1]:p[0])+" minor are…",choices:["Relative","Parallel"],shuffle:false,answer:rel?"Relative":"Parallel",why:rel?"Same signature.":"Same tonic."}}
+   G.test(c,{n:8,pass:6,gen:[rm,rm,rm,rp,rp],bank:[
+    {q:"A key signature with 1 sharp could be…",choices:["G major or E minor","G major or G minor","D major or B minor"],answer:"G major or E minor",why:"Relatives share signatures."},
+    {q:"The relative minor starts on which degree of the major scale?",choices:["6","3","5"],answer:"6",why:"C major's 6th degree is A."},
+    {q:"Which pair has the same tonic?",choices:["Parallel keys","Relative keys","Neighboring keys"],answer:"Parallel keys",why:"Same tonic, different notes."}]})}},
+
+ {sec:"apply",kind:"apply",title:"Real music: Twinkle in minor",need:true,needText:"Finish both tasks to go on.",
+  html:"<p>Composers sometimes switch a tune to its <b>parallel minor</b> for a dramatic effect. Here's “Twinkle, Twinkle, Little Star” in C major, and then in C minor. Same home note, very different feeling.</p>",
+  task:"",
+  build:function(c){var steps=["Listen to both versions.","Identify which version is in minor."];c.todo(steps,0);var a=h("div");c.el.appendChild(a);
+   var DEG=[0,0,4,4,5,5,4,3,3,2,2,1,1,0];function mel(arr){return DEG.map(function(d){return 60+arr[d]})}
+   var heard={},r=h("div",{class:"g-row"});a.appendChild(r);[["C major",G.MAJ],["C minor",G.NMIN]].forEach(function(x,i){var b=h("button",{class:"cd-button",type:"button"},"▶ Twinkle in "+x[0]);b.addEventListener("click",function(){G.playNotes(mel(x[1]),.32);heard[i]=1;if(heard[0]&&heard[1]&&!q.dataset.started){q.dataset.started=1;c.todo(steps,1);setTimeout(s2,2000)}});r.appendChild(b)});var q=h("div");a.appendChild(q);
+   function s2(){var minorFirst=Math.random()<.5;G.question(q,{q:"Mystery version: is this major or minor?",play:function(){G.playNotes(mel(minorFirst?G.NMIN:G.MAJ),.32)},playLabel:"Play mystery version",choices:["Major","Minor"],shuffle:false,answer:minorFirst?"Minor":"Major",why:minorFirst?"The 3rd (E♭) and 6th (A♭) were lowered.":"It used E and A, the major notes."},function(){c.todo(steps,2);c.say("<div class='v'>Parallel keys</div><p>Same tonic, same tune, different mood. Film composers use this all the time.</p>","good");c.done()})}}},
+
+ {sec:"apply",kind:"finish",title:"Lesson 2.7 complete",
+  html:"<p><b>You can now:</b></p><ul class='check'><li>find the relative minor of any major key</li><li>read a key signature as major or minor</li><li>tell relative from parallel keys</li><li>hear a tune switch to its parallel minor</li></ul><p style='margin-top:14px'><b>Next, Lesson 2.8:</b> <b>pentatonic and blues scales</b>, the sound of rock, blues and folk.</p>",
+  build:function(c){var r=h("div",{class:"g-row"});r.innerHTML='<a class="cd-button big" href="/music-theory/">Back to Music Theory →</a>';c.el.appendChild(r)}}
+ ]});
+})();
+</script>
+</body></html>

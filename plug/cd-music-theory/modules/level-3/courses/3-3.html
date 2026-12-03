@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course 3.3 — Seventh Chords</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cd-music-theory/courses/cd-course.css">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/inversions-voice-leading/" target="_top">← Lesson 3.2</a> · Castle Danger Music Company · Level 3 Chords & Harmony · Lesson 3.3 of 34</div>
+  <h1>Seventh<br>Chords</h1>
+  <p class="lead">Stack one more 3rd on a triad and you get a seventh chord: richer, jazzier, and full of pull. Learn the five main types, why the dominant 7th wants to resolve, and how to hear each one.</p>
+  <nav class="parts" id="parts" aria-label="Course parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Course progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+    <div class="lesson" data-l="0"><div class="card stack">
+      <div><div class="caption">Lesson 1 of 5</div><h3>One more third</h3><p>A triad is root, 3rd, 5th. Keep stacking and the next 3rd up is the <b>7th</b>: C E G <b>B</b>. Four notes, still every other letter. The 7th is a 2nd below the octave, which gives seventh chords their extra colour and tension.</p></div>
+<div class="panel"><div id="kb0"></div></div>
+<div class="row"><button class="cd-button" id="l0Tri">▶ C triad</button><button class="cd-button is-on" id="l0Sev">▶ Add the 7th</button></div>
+<div class="readout"><span class="big" id="l0Big">C E G B</span><span class="sub" id="l0Sub">root · 3rd · 5th · 7th</span></div>
+    </div></div>
+    <div class="lesson" data-l="1"><div class="card stack">
+      <div><div class="caption">Lesson 2 of 5</div><h3>The five main types</h3><p>Each type is a triad plus a kind of 7th. <b>Major 7th</b>: major triad + Major 7th. <b>Dominant 7th</b>: major triad + minor 7th. <b>Minor 7th</b>: minor triad + minor 7th. <b>Half-diminished</b> (m7♭5): diminished triad + minor 7th. <b>Diminished 7th</b>: diminished triad + diminished 7th.</p><p class="muted">Tap a card to hear it on C.</p></div>
+<div class="pcards" id="l1Cards"></div>
+<div class="panel"><div id="kb1"></div></div>
+<div class="readout"><span class="big" id="l1Big">—</span><span class="sub" id="l1Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="2"><div class="card stack">
+      <div><div class="caption">Lesson 3 of 5</div><h3>The dominant pull</h3><p>G7 is G B D <b>F</b>. B and F are a <b>tritone</b> apart, the most unstable interval there is. It resolves by squeezing in: B rises a half step to C, F falls a half step to E. That's the engine of the V7 → I cadence in every major key.</p></div>
+<div class="panel"><div id="kb2"></div></div>
+<div class="row"><label class="cd-field">Dominant<select class="cd-select" id="l2Key"></select></label><button class="cd-button is-on" id="l2Go">▶ Resolve</button></div>
+<div class="readout"><span class="big" id="l2Big">G7 → C</span><span class="sub" id="l2Sub"></span></div>
+<div class="deeper"><span class="k">Go deeper</span>D♭7 contains the same tritone (F and C♭ = B). Swap it in for G7 and it still resolves to C, with the bass sliding down a half step. That's the jazz <b>tritone substitution</b>.</div>
+    </div></div>
+    <div class="lesson" data-l="3"><div class="card stack">
+      <div><div class="caption">Lesson 4 of 5</div><h3>Diminished symmetry</h3><p>A diminished 7th is nothing but minor 3rds: B D F A♭. Keep stacking and you're back on B. So only <b>three</b> different diminished 7ths exist, and any of their notes can act as the root. That's why one dim7 can lead into four different keys.</p></div>
+<div class="panel"><div id="kb3"></div></div>
+<div class="row" id="l3Btns"></div>
+<div class="readout"><span class="big" id="l3Big">—</span><span class="sub" id="l3Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="4"><div class="card stack">
+      <div><div class="caption">Lesson 5 of 5</div><h3>Inversions of sevenths</h3><p>Four notes give four positions. Figured bass names them by the intervals above the bass: root position <b>7</b>, 1st inversion <b>6/5</b>, 2nd <b>4/3</b>, 3rd <b>4/2</b> (7th in the bass). In 4/2 position the bass note is the 7th, so it must step down: V4/2 → I6 is a classic move.</p></div>
+<div class="panel staffbox" id="st4"></div>
+<div class="row" id="l4Btns"></div>
+<div class="readout"><span class="big" id="l4Big">—</span><span class="sub" id="l4Sub"></span></div>
+    </div></div>
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">Seventh-chord explorer: choose a root and type, see it and hear it, then hear where it naturally wants to go.</p>
+    <div class="stack">
+<div class="row"><label class="cd-field">Root<select class="cd-select" id="pRoot"></select></label></div>
+<div class="pcards" id="pCards"></div>
+<div class="panel staffbox" id="stP"></div>
+<div class="row"><button class="cd-button play is-on" id="pPlay">▶ Play</button><button class="cd-button" id="pRes">▶ Resolve it</button></div>
+<div class="readout"><span class="big" id="pBig">—</span><span class="sub" id="pSub"></span></div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div><h3>12 questions · pass at 80%</h3><p>Spell and name seventh chords, know their formulas, find the tritone, and hear the types.</p><p class="muted" style="margin:0">Miss one and a similar question comes back later.</p></div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3><div id="tArea"></div><div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end"><div class="scorebig" id="tPct">0%</div><div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div></div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Resolve tritones by hand, then train your ear on all five types.</p>
+    <div class="stack">
+<div class="card stack"><div><h3>1 · Resolve the tritone</h3><p class="muted">A dominant 7th sounds. Tap the two notes its tritone resolves to (3rd up a half step, 7th down a step). Do 5.</p></div>
+<div class="readout"><span class="big" id="rBig">—</span><span class="sub" id="rSub"></span></div>
+<div class="panel"><div id="kbR"></div></div>
+<div class="row"><button class="cd-button play is-on" id="rGo">New chord</button><span class="status" id="rStat"></span></div>
+<div class="msg" id="rMsg"><span class="v">Press new chord</span></div></div>
+<div class="card stack"><div><h3>2 · Seventh-chord ear streak</h3><p class="muted">Starts with major 7th and dominant 7th. Minor 7th joins at a streak of 3, half-diminished at 5, diminished at 7. Reach 10.</p></div>
+<div class="stats" id="eStats"></div>
+<div class="row"><button class="cd-button play is-on" id="eGo">▶ Next chord</button><button class="cd-button small" id="eRe">▶ Again</button><button class="cd-button small" id="eArp">▶ Note by note</button></div>
+<div class="choices" id="eCh" style="margin:0"></div>
+<div class="msg" id="eMsg"><span class="v">Press next chord</span></div></div>
+<div class="status" id="aStat"></div>
+    </div>
+  </section>
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card"><h3>You can now</h3><ul class="check"><li>Build any seventh chord by adding a 3rd to a triad</li><li>Spell and recognise maj7, 7, m7, m7♭5 and °7</li><li>Find the tritone in a dominant 7th and resolve it</li><li>Use the symmetry of diminished 7ths</li><li>Name seventh-chord inversions: 7, 6/5, 4/3, 4/2</li></ul><p class="status" id="nextStatus" style="margin:14px 0 0"></p></div>
+      <div class="card stack">
+<div><div class="caption">Coming up · Lesson 3.4</div><h3>Diatonic harmony</h3><p class="muted">Build a chord on every note of a scale and you get the seven chords of a key, with Roman numerals and a job for each one.</p></div>
+<div class="row"><button class="cd-button is-on" id="nGo">▶ The chords of C major</button></div><p class="status" id="nMsg" style="margin:0"></p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <a class="cd-button big is-on" href="/music-theory/diatonic-harmony/" target="_top">Start Lesson 3.4 →</a>
+      <a class="cd-button" href="/music-theory/" target="_top">All courses</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 3.3</div>
+</div>
+<script>window.CD_COURSE={"key": "cd-theory-course-3-3", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "play": false, "test": false, "best": 0, "apply": false, "next": false, "x": {}}};</script>
+<script src="../../cd-music-theory/courses/cd-course.js"></script>
+<script src="cd-level.js?v=2.0.0"></script>
+<script>
+cdLessons(['One more 3rd','Five types','Dominant pull','Dim symmetry','Inversions']);
+const T7=['maj7','dom7','min7','hdim7','dim7'],T7N={maj7:'Major 7th',dom7:'Dominant 7th',min7:'Minor 7th',hdim7:'Half-diminished',dim7:'Diminished 7th'};
+const T7F={maj7:'major triad + M7',dom7:'major triad + m7',min7:'minor triad + m7',hdim7:'dim triad + m7',dim7:'dim triad + dim7'};
+const SND={maj7:'lush, dreamy',dom7:'bluesy, wants to move',min7:'mellow, soulful',hdim7:'dark, searching',dim7:'tense, suspenseful'};
+const sev=(r,q)=>spellChord(r,q,octFor(r));const ms=ns=>ns.map(n=>n.m);
+const ROOTS=['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+/* resolution of a seventh chord by its usual job */
+function resolveOf(r,q){
+  if(q==='dom7'){const t=spellIv(r,[[5,3]])[0].name;return{to:t,tq:'maj',label:`${cname(r,q)} → ${t}`}}
+  if(q==='dim7'){const t=spellIv(r,[[1,1]])[0].name;return{to:t,tq:'min',label:`${cname(r,q)} → ${t}m`}}
+  if(q==='hdim7'){const t=spellIv(r,[[5,3]])[0].name;return{to:t,tq:'dom7',label:`${cname(r,q)} → ${t}7`}}
+  if(q==='min7'){const t=spellIv(r,[[5,3]])[0].name;return{to:t,tq:'dom7',label:`${cname(r,q)} → ${t}7 (ii–V)`}}
+  const t=spellIv(r,[[5,3]])[0].name;return{to:t,tq:'maj7',label:`${cname(r,q)} → ${t}maj7 (I–IV)`}}
+function resVoicings(r,q){const a=closeVoicing(pcsOf(sev(r,q)),55);const R=resolveOf(r,q);const b=leadTo(a,pcsOf(spellChord(R.to,R.tq,octFor(R.to))));return[a,b]}
+
+/* L1 */
+(function(){const kb=makeKeyboard($('#kb0'),{start:60,end:72,labels:'letters',minKeyW:34,height:150});const ns=sev('C','maj7');
+  function set(n){kb.clear();ns.slice(0,n).forEach((x,i)=>kb.mark(x.m,i?'note':'root'));$('#l0Tri').classList.toggle('is-on',n===3);$('#l0Sev').classList.toggle('is-on',n===4);
+    $('#l0Big').textContent=ns.slice(0,n).map(x=>x.name).join(' ');$('#l0Sub').textContent=n===4?'root · 3rd · 5th · 7th · Cmaj7':'root · 3rd · 5th · C major';strum(ms(ns.slice(0,n)),1.8,0,.05)}
+  $('#l0Tri').addEventListener('click',()=>set(3));$('#l0Sev').addEventListener('click',()=>set(4));kb.clear();ns.forEach((x,i)=>kb.mark(x.m,i?'note':'root'));
+})();
+/* L2 five types */
+(function(){const kb=makeKeyboard($('#kb1'),{start:60,end:72,labels:'letters',minKeyW:34,height:150});
+  const cards=paperCards($('#l1Cards'),T7.map(q=>({rn:cname('C',q),sy:T7N[q],sub:T7F[q]})),i=>{const q=T7[i],ns=sev('C',q);cards.mark(i,'on');kb.clear();ns.forEach((x,j)=>kb.mark(x.m,j?'note':'root'));
+    $('#l1Big').textContent=ns.map(x=>x.name).join(' ');$('#l1Sub').textContent=`${T7F[q]} · ${SND[q]}`;strum(ms(ns),2,0,.05)});
+})();
+/* L3 dominant */
+(function(){const kb=makeKeyboard($('#kb2'),{start:48,end:84,labels:'letters',minKeyW:24,centerOn:64});
+  const DOM=['G','D','A','E','C','F','B♭','E♭'];$('#l2Key').innerHTML=DOM.map(d=>`<option>${d}</option>`).join('');
+  function show(v,phase,r){kb.clear();const ns=sev(r,'dom7');v.forEach(m=>{const pc=((m%12)+12)%12;const tt=phase===0&&(pc===pcsOf(ns)[1]||pc===pcsOf(ns)[3]);kb.mark(m,tt?'root':'note')})}
+  function go(){const r=$('#l2Key').value,ns=sev(r,'dom7'),R=resolveOf(r,'dom7');const[a,b]=resVoicings(r,'dom7');
+    $('#l2Big').textContent=`${r}7 → ${R.to}`;$('#l2Sub').textContent=`tritone ${ns[1].name}–${ns[3].name} · ${ns[1].name} up to ${R.to}, ${ns[3].name} down to ${spellChord(R.to,'maj')[1].name}`;
+    playVoicings([a,b],1.4,i=>{if(i>=0)show(i?b:a,i,r)})}
+  $('#l2Go').addEventListener('click',go);$('#l2Key').addEventListener('change',go);const[a]=resVoicings('G','dom7');show(a,0,'G');
+  $('#l2Sub').textContent='tritone B–F · B up to C, F down to E';
+})();
+/* L4 dim symmetry */
+(function(){const kb=makeKeyboard($('#kb3'),{start:59,end:84,labels:'letters',minKeyW:26,centerOn:68});
+  $('#l3Btns').innerHTML=['B°7','C°7','C♯°7','B°7 → four keys'].map((t,i)=>`<button class="cd-button${i===0?' is-on':''}" data-i="${i}">▶ ${t}</button>`).join('');
+  function set(i){$$('#l3Btns .cd-button').forEach((b,j)=>b.classList.toggle('is-on',i===j));
+    if(i<3){const r=['B','C','C♯'][i],ns=sev(r,'dim7');kb.clear();const stack=[ns[0].m,ns[1].m,ns[2].m,ns[3].m,ns[0].m+12];stack.forEach((m,j)=>kb.mark(m,j%4?'note':'root'));
+      $('#l3Big').textContent=ns.map(n=>n.name).join(' ');$('#l3Sub').textContent='3 + 3 + 3 + 3 half steps: back to the start';playSeq(stack.map(m=>({m,beats:1})),.28);setTimeout(()=>strum(ms(ns),1.4),1500);return}
+    /* B dim7 resolving to four keys: each note acts as leading tone */
+    const lead=[[59,62,65,68],[62,65,68,71],[65,68,71,74],[56,59,62,65]],to=[['C','min'],['E♭','min'],['G♭','min'],['A','min']];
+    const vs=[];lead.forEach((v,j)=>{vs.push(v);vs.push(leadTo(v,pcsOf(spellChord(to[j][0],to[j][1]))))});
+    kb.clear();playVoicings(vs,1,k=>{if(k<0)return;kb.clear();vs[k].forEach(m=>kb.mark(m,k%2?'note':'root'));const j=k>>1;$('#l3Big').textContent=k%2?`${to[j][0]}m`:`${['B','D','F','A♭'][j]}°7`;$('#l3Sub').textContent=`same four keys, read with ${['B','D','F','A♭'][j]} as the root → ${to[j][0]} minor`})}
+  $$('#l3Btns .cd-button').forEach(b=>b.addEventListener('click',()=>set(+b.dataset.i)));kb.clear();sev('B','dim7').forEach((n,j)=>kb.mark(n.m,j?'note':'root'));$('#l3Big').textContent='B D F A♭';
+})();
+/* L5 inversions */
+(function(){const ns=sev('G','dom7');const FG=['7','6/5','4/3','4/2'],NM=['Root position','1st inversion','2nd inversion','3rd inversion'];
+  const vs=[0,1,2,3].map(k=>toNotes(closeVoicing([0,1,2,3].map(i=>pcsOf(ns)[(i+k)%4]),55),ns));
+  $('#l4Btns').innerHTML=FG.map((f,i)=>`<button class="cd-button${i?'':' is-on'}" data-k="${i}">▶ V${f}</button>`).join('');
+  function set(k,play){$$('#l4Btns .cd-button').forEach((b,i)=>b.classList.toggle('is-on',i===k));const st=makeStaff($('#st4'),{clef:'treble',width:470,labels:true,minScale:.75});
+    let out=[];vs.forEach((v,i)=>{const n=chordStaffNotes(v,110+i*100,{cls:i===k?'cur':''});n[0].label='V'+FG[i];out=out.concat(n)});st.render(out);
+    $('#l4Big').textContent='G7 '+FG[k];$('#l4Sub').textContent=`${NM[k]} · ${vs[k][0].name} in the bass${k===3?' · resolves to C/E (I6)':''}`;
+    if(play){if(k===3){const b=leadTo(vs[k].map(n=>n.m),pcsOf(spellChord('C','maj')));playVoicings([vs[k].map(n=>n.m),b],1.2,null)}else strum(vs[k].map(n=>n.m),1.6)}}
+  $$('#l4Btns .cd-button').forEach(b=>b.addEventListener('click',()=>set(+b.dataset.k,true)));set(0);
+})();
+
+/* PLAY */
+(function(){let q='dom7';$('#pRoot').innerHTML=ROOTS.map(r=>`<option${r==='G'?' selected':''}>${r}</option>`).join('');
+  const cards=paperCards($('#pCards'),T7.map(t=>({rn:Q[t].sym||'maj',sy:T7N[t]})),i=>{q=T7[i];draw(true)});
+  const st=makeStaff($('#stP'),{clef:'treble',width:300,single:true,minScale:.8});
+  function draw(play){const r=$('#pRoot').value,ns=sev(r,q);cards.mark(T7.indexOf(q),'on');$$('#pCards .rn').forEach((e,i)=>e.textContent=cname(r,T7[i]));st.render(chordStaffNotes(ns,170));
+    $('#pBig').textContent=cname(r,q);$('#pSub').textContent=`${ns.map(n=>n.name).join(' ')} · ${T7F[q]}`;if(play){strum(ms(ns),1.8,0,.04);const x=X();x.pt=x.pt||{};x.pt[q]=1;check()}}
+  $('#pRoot').addEventListener('change',()=>draw(true));$('#pPlay').addEventListener('click',()=>draw(true));
+  $('#pRes').addEventListener('click',()=>{const r=$('#pRoot').value,R=resolveOf(r,q);playVoicings(resVoicings(r,q),1.3,null);$('#pSub').textContent=R.label;const x=X();x.pr=x.pr||{};x.pr[q]=1;check()});
+  function check(){const t=Object.keys(X().pt||{}).length,r=Object.keys(X().pr||{}).length;playStatus([['hear all 5 types',t>=5,`${t}/5`],['hear 3 resolutions',r>=3,`${Math.min(r,3)}/3`]])}
+  draw(false);check();
+})();
+
+/* TEST */
+cdTest({timed:true,
+  types:{spell:'Spell it',name:'Name it',formula:'Formula',tritone:'Tritone',ear:'By ear'},
+  queue:['spell','spell','spell','name','name','name','formula','formula','tritone','tritone','ear','ear'],
+  gen(type){const r=pick(['C','D','E','F','G','A','B♭','E♭']),q=pick(T7),ns=sev(r,q),ans=ns.map(n=>n.name).join(' ');
+    if(type==='spell'){const opts=shuffle([ans,...shuffle(T7.filter(x=>x!==q)).slice(0,3).map(x=>sev(r,x).map(n=>n.name).join(' '))]);return{prompt:`Spell ${cname(r,q)}.`,choices:opts,answer:ans,explain:`${cname(r,q)} = ${ans}: ${T7F[q]}.`}}
+    if(type==='name'){const a=cname(r,q);return{prompt:'Name this seventh chord.',choices:shuffle([a,...shuffle(T7.filter(x=>x!==q)).slice(0,3).map(x=>cname(r,x))]),answer:a,
+      setup:A=>{const p=document.createElement('div');p.className='panel staffbox';A.appendChild(p);makeStaff(p,{clef:'treble',width:260,single:true}).render(chordStaffNotes(ns,150))},explain:`${ans}: ${T7F[q]} → ${T7N[q].toLowerCase()}.`}}
+    if(type==='formula')return{prompt:`Which chord is a ${T7F[q]}?`,choices:T7.map(x=>T7N[x]),answer:T7N[q],explain:`${T7N[q]} = ${T7F[q]}.`};
+    if(type==='tritone'){const d=pick(['G','D','A','E','F','B♭','C']),dn=sev(d,'dom7'),a=`${dn[1].name} and ${dn[3].name}`;
+      const wrong=[`${dn[0].name} and ${dn[2].name}`,`${dn[0].name} and ${dn[3].name}`,`${dn[1].name} and ${dn[2].name}`];return{prompt:`Which two notes form the tritone in ${d}7?`,choices:shuffle([a,...wrong]),answer:a,explain:`The 3rd and 7th: ${a}, 6 half steps apart. They resolve to ${resolveOf(d,'dom7').to}.`}}
+    const go=()=>strum(ms(ns),1.8,0,.04);return{prompt:'Listen. Which type?',choices:T7.map(x=>T7N[x]),answer:T7N[q],setup:A=>{const b=document.createElement('button');b.className='cd-button small';b.textContent='▶ Play again';b.onclick=go;A.appendChild(b);go()},explain:`${cname(r,q)}: ${SND[q]}.`};
+  }});
+
+/* APPLY */
+function checkApply(){applyStatus('#aStat',[['resolve 5 tritones',(X().rs||0)>=5,`${Math.min(X().rs||0,5)}/5`],['ear streak 10',(X().eBest||0)>=10,`best ${X().eBest||0}`]])}
+(function(){let cur=null,got=[],done=true;
+  const kb=makeKeyboard($('#kbR'),{start:48,end:84,labels:'letters',minKeyW:24,centerOn:64,onPress:m=>{if(done||!cur)return;
+    if(cur.targets.includes(m)&&!got.includes(m)){got.push(m);kb.mark(m,'good');tone(m,.4)}else if(!cur.targets.includes(m)){kb.mark(m,'bad');setTimeout(()=>kb.mark(m,cur.from.includes(m)?'root':null),400);cur.miss=1}
+    if(got.length===2){done=true;X().rs=(X().rs||0)+1;checkApply();$('#rStat').textContent=`${X().rs} resolved`;$('#rMsg').className='msg good';$('#rMsg').innerHTML=`<span class="v">Resolved to ${cur.to}</span> ${cur.expl}`;playVoicings([cur.from,cur.b],1.2,null)}}});
+  $('#rGo').addEventListener('click',()=>{const r=pick(['G','D','A','E','C','F','B♭','E♭']),ns=sev(r,'dom7'),R=resolveOf(r,'dom7');const[a,b]=resVoicings(r,'dom7');
+    const t3=a.find(m=>((m%12)+12)%12===pcsOf(ns)[1]),t7=a.find(m=>((m%12)+12)%12===pcsOf(ns)[3]);
+    cur={from:a,b,to:R.to,targets:[t3+1,t7-(((pcsOf(ns)[3]-pcsOf(spellChord(R.to,'maj'))[1])%12+12)%12)],miss:0,expl:`${ns[1].name} → ${R.to}, ${ns[3].name} → ${spellChord(R.to,'maj')[1].name}`};got=[];done=false;
+    kb.clear();a.forEach(m=>kb.mark(m,'root'));$('#rBig').textContent=`${r}7 → ?`;$('#rSub').textContent=`tritone ${ns[1].name}–${ns[3].name}`;$('#rMsg').className='msg';$('#rMsg').innerHTML='<span class="v">Tap the two resolution notes</span>';strum(a,1.4)});
+  $('#rStat').textContent=`${X().rs||0} resolved`;
+})();
+(function(){let cur=null,done=true,streak=0;const pool=()=>streak>=7?T7:streak>=5?['maj7','dom7','min7','hdim7']:streak>=3?['maj7','dom7','min7']:['maj7','dom7'];
+  function draw(){$('#eCh').innerHTML=pool().map(q=>`<button class="cd-button" data-q="${q}">${T7N[q]}</button>`).join('');$$('#eCh .cd-button').forEach(b=>b.addEventListener('click',()=>answer(b)));stats($('#eStats'),[['Streak',streak],['Best',X().eBest||0],['Types',pool().length]])}
+  const play=arp=>{if(!cur)return;arp?playSeq(ms(cur.ns).map(m=>({m,beats:1})),.32):strum(ms(cur.ns),1.8,0,.04)};
+  function answer(b){if(done||!cur)return;done=true;const ok=b.dataset.q===cur.q;b.classList.add(ok?'right':'wrong');if(ok){streak++;X().eBest=Math.max(X().eBest||0,streak);checkApply()}else streak=0;
+    const msg=`<span class="v">${ok?'Yes':'No'} · ${cname(cur.r,cur.q)}</span> ${T7N[cur.q]}, ${SND[cur.q]}${ok?'':' · streak reset'}`;draw();$('#eMsg').className='msg '+(ok?'good':'bad');$('#eMsg').innerHTML=msg}
+  $('#eGo').addEventListener('click',()=>{const q=pick(pool()),r=pick(['C','D','E','F','G','A','B♭','E♭']);cur={q,r,ns:sev(r,q)};done=false;draw();$('#eMsg').className='msg';$('#eMsg').innerHTML='<span class="v">Which type?</span>';play()});
+  $('#eRe').addEventListener('click',()=>play());$('#eArp').addEventListener('click',()=>play(true));draw();checkApply();
+})();
+
+/* NEXT */
+function renderNextStatus(){cdNextStatus('Lesson 3.3')}
+$('#nGo').addEventListener('click',()=>{const d=diatonic('C','maj',false);let v=[closeVoicing(pcsOf(d[0].notes),60)];for(let i=1;i<7;i++)v.push(leadTo(v[i-1],pcsOf(d[i].notes)));
+  playVoicings(v,.8,i=>{if(i>=0)$('#nMsg').textContent=`${d[i].roman} · ${d[i].sym}`})});
+cdReset();goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>

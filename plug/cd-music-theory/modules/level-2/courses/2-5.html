@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2.5 — The Circle of Fifths</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../cd-music-theory/courses/cd-course.css">
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <div class="eyebrow"><a class="back" href="/music-theory/keys-key-signatures/" target="_top">← Lesson 2.4</a> · Castle Danger Music Company · Level 2 Intervals, Scales & Keys · Lesson 2.5 of 34</div>
+  <h1>The Circle<br>of Fifths</h1>
+  <p class="lead">Every major and minor key, arranged on one wheel. It shows how many sharps or flats each key has, which minor key goes with each major, and which keys sound closest. Musicians use it every day.</p>
+  <nav class="parts" id="parts" aria-label="Lesson parts">
+    <button class="cd-button" data-v="learn"><span class="num">01</span>Learn<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="play"><span class="num">02</span>Play<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="test"><span class="num">03</span>Test<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="apply"><span class="num">04</span>Apply<span class="tick">✓</span></button>
+    <button class="cd-button" data-v="next"><span class="num">05</span>Next<span class="tick">✓</span></button>
+  </nav>
+  <div class="caption" id="meterLabel">Lesson progress 0%</div>
+  <div class="meter"><i id="meter"></i></div>
+
+  <section class="view" id="v-learn">
+    <h2>Learn</h2>
+    <div class="pills" id="pills"></div>
+    <div class="lesson" data-l="0"><div class="card stack">
+      <div><div class="caption">Lesson 1 of 5</div><h3>Up a fifth, clockwise</h3><p>Start at C at the top. Go up a <b>Perfect 5th</b> (7 half steps) and you reach G. Up another: D, then A, E, B, F♯. Each step clockwise is a 5th higher.</p></div>
+<div class="panel" id="c0"></div>
+<div class="row"><button class="cd-button is-on" id="l0Go">▶ Walk clockwise</button></div>
+<div class="readout"><span class="big" id="l0Big">C</span><span class="sub" id="l0Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="1"><div class="card stack">
+      <div><div class="caption">Lesson 2 of 5</div><h3>One more sharp each step</h3><p>Each step clockwise <b>adds one sharp</b> to the key signature. C has none, G has 1, D has 2, A has 3, all the way to F♯ with 6 (and C♯ with 7).</p><p class="muted">Tap a key on the right side of the circle.</p></div>
+<div class="panel" id="c1"></div>
+<div class="panel staffbox" id="st1"></div>
+<div class="readout"><span class="big" id="l1Big">—</span><span class="sub" id="l1Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="2"><div class="card stack">
+      <div><div class="caption">Lesson 3 of 5</div><h3>Counter-clockwise: fourths and flats</h3><p>Go the other way and each step is a <b>Perfect 4th</b> up (or a 5th down): C, F, B♭, E♭, A♭, D♭, G♭. Each step <b>adds a flat</b>. At the bottom, F♯ and G♭ are the same keys spelled two ways.</p></div>
+<div class="panel" id="c2"></div>
+<div class="panel staffbox" id="st2"></div>
+<div class="readout"><span class="big" id="l2Big">—</span><span class="sub" id="l2Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="3"><div class="card stack">
+      <div><div class="caption">Lesson 4 of 5</div><h3>The inner ring: relative minors</h3><p>Inside each major key sits its <b>relative minor</b>, which shares the same signature: C and A minor, G and E minor, F and D minor. The whole minor ring moves in fifths too.</p></div>
+<div class="panel" id="c3"></div>
+<div class="readout"><span class="big" id="l3Big">Tap a key</span><span class="sub" id="l3Sub"></span></div>
+    </div></div>
+    <div class="lesson" data-l="4"><div class="card stack">
+      <div><div class="caption">Lesson 5 of 5</div><h3>Neighbors are close relatives</h3><p>Keys next to each other differ by only <b>one note</b>, so music moves easily between them. A key's two neighbors are also its <b>IV</b> and <b>V</b> chords: in C, they're F and G. Together with C, those three chords play thousands of songs.</p></div>
+<div class="panel" id="c4"></div>
+<div class="row"><button class="cd-button is-on" id="l4Go">▶ Play I – IV – V – I</button></div>
+<div class="readout"><span class="big" id="l4Big">Tap a key</span><span class="sub" id="l4Sub"></span></div>
+    </div></div>
+    <div class="row" style="margin-top:20px;justify-content:space-between">
+      <button class="cd-button" id="lPrev">← Back</button>
+      <button class="cd-button is-on" id="lNext">Got it — next lesson →</button>
+    </div>
+  </section>
+  <section class="view" id="v-play">
+    <h2>Play</h2>
+    <p class="lead">The full circle. Tap any key to see its signature, relative minor and neighbors, and hear its I–IV–V–I.</p>
+    <div class="stack">
+<div class="panel" id="cP"></div>
+<div class="panel staffbox" id="stP"></div>
+<div class="row"><button class="cd-button is-on" id="pChords">▶ I – IV – V – I</button><button class="cd-button small" id="pScale">▶ Scale</button></div>
+<div class="readout"><span class="big" id="pBig">C major</span><span class="sub" id="pSub"></span></div>
+      <div class="status" id="playStatus"></div>
+    </div>
+  </section>
+  <section class="view" id="v-test">
+    <h2>Test</h2>
+    <div id="tStart" class="card stack">
+      <div><h3>12 questions · pass at 80%</h3><p>Next key clockwise or counter-clockwise, sharps and flats by position, relative minors, and neighbors.</p><p class="muted" style="margin:0">Miss one and a similar question comes back later.</p></div>
+      <div><button class="cd-button big is-on" id="tGo">Start test</button></div>
+    </div>
+    <div id="tQ" class="card" hidden>
+      <div class="qhead"><span class="caption" id="tCount"></span><span class="caption" id="tScore"></span></div>
+      <h3 id="tPrompt"></h3><div id="tArea"></div><div class="choices" id="tChoices"></div>
+      <div class="msg" id="tFb" hidden></div>
+      <div class="row" style="margin-top:14px"><button class="cd-button is-on" id="tNext" hidden>Next question →</button></div>
+    </div>
+    <div id="tEnd" class="card stack" hidden>
+      <div class="row" style="gap:24px;align-items:flex-end"><div class="scorebig" id="tPct">0%</div><div><h3 id="tVerdict"></h3><p class="muted" id="tDetail" style="margin:0"></p></div></div>
+      <ul class="check" id="tBreak"></ul>
+      <div class="row"><button class="cd-button" id="tRetry">Retake</button><button class="cd-button is-on" id="tToApply">On to Apply →</button></div>
+    </div>
+  </section>
+  <section class="view" id="v-apply">
+    <h2>Apply</h2>
+    <p class="lead">Build the circle from memory, then use it.</p>
+    <div class="stack">
+<div class="card stack"><div><h3>1 · Fill the circle</h3><p class="muted">The wheel is blank except for C. Tap a slot, then pick its key, until all 12 are filled.</p></div>
+<div class="panel" id="cF"></div>
+<div class="choices" id="fChoices" style="margin:0"></div><div class="status" id="fStat"></div></div>
+<div class="card stack"><div><h3>2 · Neighbor chords</h3><p class="muted">You'll get a key. Tap its two neighbors on the circle: those are its IV and V chords. Then hear the progression. Do 4.</p></div>
+<div class="readout"><span class="big" id="nbBig">—</span><span class="sub" id="nbSub"></span></div>
+<div class="panel" id="cN"></div><div class="status" id="nbStat"></div></div>
+<div class="status" id="aStat"></div>
+    </div>
+  </section>
+  <section class="view" id="v-next">
+    <h2>Next</h2>
+    <div class="grid2">
+      <div class="card"><h3>You can now</h3><ul class="check"><li>Walk the circle in fifths clockwise</li><li>Count sharps from a key's position</li><li>Walk counter-clockwise in fourths and count flats</li><li>Find every relative minor on the inner ring</li><li>Find a key's IV and V chords next door</li></ul><p class="status" id="nextStatus" style="margin:14px 0 0"></p></div>
+      <div class="card stack">
+<div><div class="caption">Coming up · Lesson 2.6</div><h3>Pentatonic &amp; blues scales</h3><p class="muted">Drop two notes from the major scale and you get a five-note scale that's hard to play wrong. Add one "blue" note and you're playing the blues.</p></div>
+<div class="row"><button class="cd-button is-on" id="nPen">▶ Pentatonic</button><button class="cd-button" id="nBlu">▶ Blues</button></div><p class="status" id="nMsg" style="margin:0"></p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <a class="cd-button big is-on" href="/music-theory/pentatonic-blues-scales/" target="_top">Start Lesson 2.6 →</a>
+      <a class="cd-button" href="/music-theory/" target="_top">All lessons</a>
+      <button class="cd-button" id="resetAll">Reset my progress</button>
+    </div>
+  </section>
+  <div class="foot caption">Castle Danger Music Company · We make music · Music Theory · Lesson 2.5</div>
+</div>
+<script>window.CD_COURSE={"key": "cd-theory-course-2-5", "defaults": {"lessons": [false, false, false, false, false], "lesson": 0, "play": false, "test": false, "best": 0, "apply": false, "next": false, "x": {}}};</script>
+<script src="../../cd-music-theory/courses/cd-course.js"></script>
+<script src="cd-level.js?v=1.0.0"></script>
+<script>
+cdLessons(['Up a fifth','Adding sharps','Fourths & flats','Relative minors','Neighbors']);
+const MAJ12=['C','G','D','A','E','B','F♯','D♭','A♭','E♭','B♭','F'];
+const MIN12=['A','E','B','F♯','C♯','G♯','D♯','B♭','F','C','G','D'];
+const majLbl=i=>i===6?'F♯/G♭':MAJ12[i], minLbl=i=>i===6?'D♯/E♭':MIN12[i];
+const keyAt=i=>keyOf(MAJ12[i]);
+const sigShort=i=>i===0?'0':i<=6?i+'♯':(12-i)+'♭';
+const sigWords=i=>i===0?'no sharps or flats':i<=6?`${i} sharp${i>1?'s':''}`:`${12-i} flat${12-i>1?'s':''}`;
+document.head.insertAdjacentHTML('beforeend',`<style>
+.cof{display:block;width:100%;max-width:420px;margin:0 auto;height:auto;user-select:none;-webkit-user-select:none}
+.cof .slot{cursor:pointer}.cof .slot circle{fill:var(--bg);stroke:var(--rust);stroke-width:2.5;transition:fill .15s}
+.cof .slot text{fill:var(--bone);font-family:var(--font-head);text-anchor:middle;pointer-events:none}
+.cof .slot .sg{fill:var(--muted);font-family:var(--font-body)}
+.cof .slot.on circle{fill:var(--rust)}.cof .slot.on text{fill:#000}
+.cof .slot.nb circle{fill:var(--paper)}.cof .slot.nb text{fill:#000}
+.cof .slot.good circle{fill:var(--good);stroke:var(--good)}.cof .slot.good text{fill:#000}
+.cof .slot.bad circle{fill:var(--bad);stroke:var(--bad)}.cof .slot.bad text{fill:#000}
+.cof .slot.sel circle{stroke:var(--bone);stroke-width:4;stroke-dasharray:5 4}
+.cof .slot.min circle{stroke-width:1.5}
+</style>`);
+/* circle widget */
+function makeCircle(host,o){o=o||{};const C=200,R1=158,R2=96,r1=30,r2=22;let g='';
+  g+=`<circle cx="${C}" cy="${C}" r="${R1}" fill="none" stroke="var(--rust)" stroke-width="1" opacity=".5"/>`;
+  if(o.min)g+=`<circle cx="${C}" cy="${C}" r="${R2}" fill="none" stroke="var(--rust)" stroke-width="1" opacity=".5"/>`;
+  for(let i=0;i<12;i++){const a=(i*30-90)*Math.PI/180,x=C+R1*Math.cos(a),y=C+R1*Math.sin(a);
+    g+=`<g class="slot maj" data-i="${i}" data-r="maj"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r1}"/><text class="lb" x="${x.toFixed(1)}" y="${(y+(o.sig?2:8)).toFixed(1)}" font-size="${i===6?17:24}"></text>${o.sig?`<text class="sg" x="${x.toFixed(1)}" y="${(y+19).toFixed(1)}" font-size="12">${sigShort(i)}</text>`:''}</g>`;
+    if(o.min){const X2=C+R2*Math.cos(a),Y2=C+R2*Math.sin(a);g+=`<g class="slot min" data-i="${i}" data-r="min"><circle cx="${X2.toFixed(1)}" cy="${Y2.toFixed(1)}" r="${r2}"/><text class="lb" x="${X2.toFixed(1)}" y="${(Y2+6).toFixed(1)}" font-size="${i===6?12:17}"></text></g>`}}
+  g+=`<text x="${C}" y="${C+6}" text-anchor="middle" font-size="15" fill="var(--muted)" font-family="var(--font-body)" letter-spacing="2" class="ctr">${o.center||''}</text>`;
+  host.innerHTML=`<svg class="cof" viewBox="0 0 400 400">${g}</svg>`;
+  const sl=(i,ring)=>host.querySelector(`.slot[data-r="${ring||'maj'}"][data-i="${i}"]`);
+  const api={
+    label(i,t,ring){sl(i,ring).querySelector('.lb').textContent=t},
+    mark(i,cls,ring){const s=sl(i,ring);['on','nb','good','bad','sel'].forEach(c=>s.classList.remove(c));if(cls)s.classList.add(cls)},
+    add(i,cls,ring){sl(i,ring).classList.add(cls)},
+    clear(){host.querySelectorAll('.slot').forEach(s=>['on','nb','good','bad','sel'].forEach(c=>s.classList.remove(c)))},
+    center(t){host.querySelector('.ctr').textContent=t},
+    flash(i,cls,ring){api.mark(i,cls,ring);setTimeout(()=>api.mark(i,null,ring),450)}};
+  for(let i=0;i<12;i++){if(o.maj!==false)api.label(i,majLbl(i));if(o.min)api.label(i,minLbl(i),'min')}
+  host.querySelectorAll('.slot').forEach(s=>s.addEventListener('click',()=>o.onTap&&o.onTap(+s.dataset.i,s.dataset.r)));
+  return api;
+}
+const rootM=name=>{const pc=parseName(name).pc;return 48+pc+(pc>4?0:12)};
+const triad=(name,minor)=>{const r=rootM(name);return[r,r+(minor?3:4),r+7]};
+function playChords(list,onStep){const tk=++playToken;const d=.85;list.forEach((c,j)=>{const ms=triad(c.n,c.m);tone(ms[0]-12,d*.95,j*d,.22);chord(ms,d*.9,j*d);setTimeout(()=>{if(tk===playToken)onStep&&onStep(j)},j*d*1000)});setTimeout(()=>{if(tk===playToken)onStep&&onStep(-1)},list.length*d*1000)}
+const IVVI=i=>[{n:MAJ12[i]},{n:MAJ12[(i+11)%12]},{n:MAJ12[(i+1)%12]},{n:MAJ12[i]}];
+const keyStaff=h=>makeKeyStaff(h,{clef:'treble',width:380,step:40,labels:true,minScale:.75});
+const playScale=i=>{const sc=spell(MAJ12[i],MAJ);playSeq(sc.map(n=>({m:n.m,beats:1})),.3)};
+
+/* L1 */
+(function(){const c=makeCircle($('#c0'),{onTap(i){c.clear();c.mark(i,'on');tone(rootM(MAJ12[i]),.8);$('#l0Big').textContent=majLbl(i);$('#l0Sub').textContent=i?`${i} step${i>1?'s':''} clockwise from C`:'the top of the circle'}});c.mark(0,'on');
+  $('#l0Go').addEventListener('click',()=>{const seq=[0,1,2,3,4,5,6];let m=60;const ms=seq.map((x,j)=>{if(j){m+=7;if(m>72)m-=12}return m});c.clear();
+    playSeq(ms.map(m=>({m,beats:1.4})),.42,j=>{if(j<0)return;c.clear();for(let k=0;k<=j;k++)c.mark(seq[k],k===j?'on':'nb');$('#l0Big').textContent=majLbl(seq[j]);$('#l0Sub').textContent=j?`${MAJ12[seq[j-1]]} up a Perfect 5th → ${MAJ12[seq[j]]}`:'start at the top'})});
+})();
+/* L2 / L3 */
+function sigCircle(cid,sid,big,sub,side){const st=keyStaff($('#'+sid));st.setKey(null);st.render([]);const fl=side==='flat';
+  const c=makeCircle($('#'+cid),{sig:true,onTap(i){c.clear();const mine=i===0||i===6||(fl?i>6:i<6);
+    if(mine&&i){const path=fl?[0,11,10,9,8,7,6].slice(0,13-i):[0,1,2,3,4,5,6].slice(0,i+1);path.forEach(k=>c.mark(k,'nb'))}c.mark(i,'on');
+    const name=i===6?(fl?'G♭':'F♯'):MAJ12[i],k=keyOf(name),steps=fl?(12-i)%12:i;st.setKey(k);st.render([]);
+    const sc=spell(name,MAJ);playSeq(sc.map(n=>({m:n.m,beats:1})),.3);
+    $('#'+big).textContent=name+' major';
+    $('#'+sub).textContent=i===0?'no sharps or flats':!mine?`${sigText(k)} · that’s the ${fl?'sharp side: clockwise':'flat side: next lesson'}`:`${sigText(k)} · ${steps} step${steps>1?'s':''} ${fl?'counter-clockwise':'clockwise'} from C`}});
+  c.mark(0,'on');}
+sigCircle('c1','st1','l1Big','l1Sub','sharp');
+sigCircle('c2','st2','l2Big','l2Sub','flat');
+/* L4 */
+(function(){const c=makeCircle($('#c3'),{min:true,onTap(i,r){c.clear();c.mark(i,'on','maj');c.mark(i,'on','min');
+  playChords([{n:MAJ12[i]},{n:MIN12[i],m:1}]);$('#l3Big').textContent=`${majLbl(i)} ↔ ${minLbl(i)}m`;$('#l3Sub').textContent=`same signature: ${sigWords(i)}`}});})();
+/* L5 */
+(function(){let cur=0;const c=makeCircle($('#c4'),{onTap(i){cur=i;show5()}});
+  function show5(){c.clear();c.mark(cur,'on');c.mark((cur+11)%12,'nb');c.mark((cur+1)%12,'nb');$('#l4Big').textContent=`${majLbl(cur)} major`;$('#l4Sub').textContent=`IV = ${MAJ12[(cur+11)%12]} · V = ${MAJ12[(cur+1)%12]}`}
+  show5();
+  $('#l4Go').addEventListener('click',()=>{const nm=['I','IV','V','I'],ix=[cur,(cur+11)%12,(cur+1)%12,cur];playChords(IVVI(cur),j=>{if(j<0){show5();return}c.clear();c.mark(ix[j],'on');$('#l4Big').textContent=`${nm[j]} · ${MAJ12[ix[j]]}`})});
+})();
+
+/* PLAY */
+(function(){let cur=0;const st=keyStaff($('#stP'));
+  const c=makeCircle($('#cP'),{min:true,sig:true,center:'TAP A KEY',onTap(i,r){set(i)}});
+  function set(i){cur=i;c.clear();c.mark(i,'on');c.mark(i,'on','min');c.mark((i+11)%12,'nb');c.mark((i+1)%12,'nb');st.setKey(keyAt(i));st.render([]);
+    $('#pBig').textContent=`${majLbl(i)} major`;$('#pSub').textContent=`${sigWords(i)} · relative minor ${minLbl(i)} · IV ${MAJ12[(i+11)%12]} · V ${MAJ12[(i+1)%12]}`;
+    const x=X();x.pk=x.pk||{};x.pk[i]=1;check()}
+  $('#pChords').addEventListener('click',()=>{playChords(IVVI(cur));const x=X();x.ph=x.ph||{};x.ph[cur]=1;check()});
+  $('#pScale').addEventListener('click',()=>playScale(cur));
+  function check(){const n=Object.keys(X().pk||{}).length,h=Object.keys(X().ph||{}).length;playStatus([['explore 6 keys',n>=6,`${Math.min(n,6)}/6`],['hear I–IV–V–I in 3 keys',h>=3,`${Math.min(h,3)}/3`]])}
+  set(0);
+})();
+
+/* TEST */
+const pairTxt=i=>`${MAJ12[(i+11)%12]} & ${MAJ12[(i+1)%12]}`;
+cdTest({timed:true,
+  types:{cw:'Clockwise',ccw:'Counter-clockwise',count:'Sharps & flats',rel:'Relative minor',nb:'Neighbors'},
+  queue:['cw','cw','ccw','ccw','count','count','count','rel','rel','nb','nb','nb'],
+  gen(type){
+    if(type==='cw'){const i=pick([0,1,2,3,4,5,7,8,9,10]),a=MAJ12[i+1];const opts=shuffle([a,...shuffle(MAJ12.filter(x=>x!==a&&x!==MAJ12[i])).slice(0,3)]);
+      return{prompt:`Going clockwise (up a Perfect 5th) from ${MAJ12[i]}, which key is next?`,choices:opts,answer:a,explain:`${MAJ12[i]} up 7 half steps is ${a}.`}}
+    if(type==='ccw'){const i=pick([1,2,3,4,5,6,8,9,10,11,0]),j=(i+11)%12,a=j===6?'G♭':MAJ12[j],from=i===6?'F♯':MAJ12[i];const opts=shuffle([a,...shuffle(MAJ12.filter(x=>x!==MAJ12[j]&&x!==MAJ12[i])).slice(0,3)]);
+      return{prompt:`Going counter-clockwise (up a Perfect 4th) from ${from}, which key is next?`,choices:opts,answer:a,explain:`${from} up 5 half steps is ${a}. Counter-clockwise adds a flat.`}}
+    if(type==='count'){const i=rand(1,11),a=sigWords(i);const opts=new Set([a]);while(opts.size<4)opts.add(sigWords(rand(1,11)));
+      return{prompt:'How many sharps or flats does the highlighted key have?',choices:shuffle([...opts]),answer:a,
+        setup:A=>{const p=document.createElement('div');p.className='panel';A.appendChild(p);const c=makeCircle(p,{maj:false});c.label(0,'C');c.mark(i,'on')},
+        explain:i<=6?`It's ${i} step${i>1?'s':''} clockwise from C (${MAJ12[i]}): one sharp per step.`:`It's ${12-i} step${12-i>1?'s':''} counter-clockwise from C (${MAJ12[i]}): one flat per step.`}}
+    if(type==='rel'){const i=rand(0,11),a=MIN12[i]+' minor';const opts=shuffle([a,...shuffle(MIN12.filter(x=>x!==MIN12[i])).slice(0,3).map(x=>x+' minor')]);
+      return{prompt:`What is the relative minor of ${MAJ12[i]} major?`,choices:opts,answer:a,explain:`${MAJ12[i]} major and ${a} share ${sigWords(i)}. The relative minor is 3 half steps below.`}}
+    const i=rand(0,11),a=pairTxt(i);const others=shuffle([...Array(12).keys()].filter(x=>x!==i)).slice(0,3).map(pairTxt);
+    return{prompt:`Which two keys are next to ${MAJ12[i]} major on the circle (its IV and V)?`,choices:shuffle([a,...others]),answer:a,explain:`${MAJ12[i]}'s neighbors are ${MAJ12[(i+11)%12]} (IV) and ${MAJ12[(i+1)%12]} (V).`};
+  }});
+
+/* APPLY */
+function checkApply(){applyStatus('#aStat',[['fill the circle',!!X().fill],['neighbor chords 4/4',(X().nb||0)>=4,`${Math.min(X().nb||0,4)}/4`]])}
+(function(){let filled,sel,miss;const c=makeCircle($('#cF'),{maj:false,onTap(i){if(filled[i])return;if(sel!=null)c.mark(sel,null);sel=i;c.mark(i,'sel');$('#fStat').textContent='Which key goes in this slot?'}});
+  function reset(){filled=Array(12).fill(false);filled[0]=true;sel=null;miss=0;c.clear();for(let i=0;i<12;i++)c.label(i,i?'':'C');c.mark(0,'good');render()}
+  function render(){const left=filled.filter(x=>!x).length;
+    $('#fChoices').innerHTML=left?MAJ12.map((k,i)=>filled[i]?'':`<button class="cd-button small" data-i="${i}">${majLbl(i)}</button>`).join(''):'<button class="cd-button small" id="fAgain">Do it again</button>';
+    $$('#fChoices [data-i]').forEach(b=>b.addEventListener('click',()=>{if(sel==null){$('#fStat').textContent='Tap an empty slot on the circle first.';return}
+      const k=+b.dataset.i;if(k===sel){filled[sel]=true;c.label(sel,majLbl(sel));c.mark(sel,'good');tone(rootM(MAJ12[sel]),.6);sel=null;
+        if(filled.every(x=>x)){X().fill=true;checkApply();$('#fStat').innerHTML=`<span class="ok">✓ Circle complete</span> · ${miss} miss${miss===1?'':'es'}`}else $('#fStat').textContent=`${filled.filter(x=>x).length}/12 placed · tap the next slot`;render()}
+      else{miss++;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),450);c.mark(sel,'bad');setTimeout(()=>c.mark(sel,'sel'),450);$('#fStat').textContent=`Not ${majLbl(k)}. Hint: this slot is ${sel<=6?sel+' step'+(sel>1?'s':'')+' clockwise':12-sel+' step'+(12-sel>1?'s':'')+' counter-clockwise'} from C.`}}));
+    const ag=$('#fAgain');if(ag)ag.addEventListener('click',reset)}
+  reset();$('#fStat').textContent=X().fill?'✓ Done before · go again any time':'Tap a slot to start.';
+})();
+(function(){let cur=-1,found;const c=makeCircle($('#cN'),{onTap(i){if(cur<0||found.size>=2)return;const ok=i===(cur+11)%12||i===(cur+1)%12;
+    if(ok&&!found.has(i)){found.add(i);c.mark(i,'good');tone(rootM(MAJ12[i]),.5);if(found.size===2){X().nb=(X().nb||0)+1;checkApply();
+      $('#nbSub').textContent=`IV ${MAJ12[(cur+11)%12]} · V ${MAJ12[(cur+1)%12]} · listen…`;playChords(IVVI(cur),j=>{if(j<0){$('#nbStat').textContent=`${X().nb} done`;setTimeout(next,600)}})}}
+    else if(!ok){c.flash(i,'bad');$('#nbStat').textContent='Neighbors are the keys right next to it.'}}});
+  function next(){let n;do n=rand(0,11);while(n===cur);cur=n;found=new Set();c.clear();c.mark(cur,'on');$('#nbBig').textContent=`${majLbl(cur)} major`;$('#nbSub').textContent='tap its IV and V';$('#nbStat').textContent=`${X().nb||0} done`}
+  next();checkApply();
+})();
+
+/* NEXT */
+function renderNextStatus(){cdNextStatus('Lesson 2.5')}
+$('#nPen').addEventListener('click',()=>{playSeq([60,62,64,67,69,72].map(m=>({m,beats:1})),.32);$('#nMsg').textContent='C major pentatonic: C D E G A'});
+$('#nBlu').addEventListener('click',()=>{playSeq([57,60,62,63,64,67,69].map(m=>({m,beats:1})),.32);$('#nMsg').textContent='A blues: A C D E♭ E G A'});
+cdReset();goLesson(S.lesson||0);renderProgress();show(location.hash.slice(1)||'learn');
+
+</script>
+</body>
+</html>
