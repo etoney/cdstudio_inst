@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CDM Community (Castle Danger Music)
  * Description: Admin notes about each app, then members vote thumbs up or down on each app and plugin (is it worth developing further?), suggest improvements, and vote on each other's suggestions. Scores show on the app cards. Settings → Community.
- * Version: 1.1.1
+ * Version: 1.1.2
  * Author: Castle Danger Music Company
  * Requires at least: 5.8
  * Requires PHP: 7.2
@@ -10,7 +10,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CDMC_COM_VER', '1.1.1' );
+define( 'CDMC_COM_VER', '1.1.2' );
 define( 'CDMC_COM_DB', 2 );
 define( 'CDMC_COM_MAX_PER_DAY', 5 );
 
@@ -292,7 +292,7 @@ function render(st){
 	var err=el('p',{'class':'cdmcom-err',role:'status'});
 	/* Admin notes */
 	if(st.note||st.canNote){
-		var nb=el('div',{'class':'cdmcom-box cdmcom-notes'},[el('h3',{'class':'cdmcom-h3',text:'Notes from the workbench'})]);
+		var nb=el('div',{'class':'cdmcom-box cdmcom-notes'},[el('h3',{'class':'cdmcom-h3',text:'Notes from the Sanctum'})]);
 		var body=el('div');
 		if(st.note){st.note.split(/\n\s*\n/).forEach(function(par){var pp=el('p');par.split('\n').forEach(function(line,i){if(i){pp.appendChild(el('br'));}pp.appendChild(document.createTextNode(line));});body.appendChild(pp);});}
 		else{body.appendChild(el('p',{'class':'cdmcom-note',text:'No notes yet. Only you see this box until you add one.'}));}
