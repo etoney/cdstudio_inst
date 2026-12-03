@@ -1,8 +1,9 @@
 <?php
 /**
  * Plugin Name: Castle Danger Members
- * Description: Member accounts for castledangermusic.com: spam-protected sign-up, a branded login and register screen, an Account page ([cdm_account]) and no wp-admin for members.
- * Version: 1.7.8
+ * Description: Everything for members of castledangermusic.com: spam-protected sign-up, a branded login and register screen, the Account page ([cdm_account]) with quick links, no wp-admin for members, approval, pre-release access, member votes and suggestions on each app (Community), and thanks to Buy Me a Coffee supporters. Each part is a file in the includes folder.
+ * Version: 2.0.0
+ * Update URI: false
  * Author: Castle Danger Music Company
  * Requires at least: 5.8
  * Requires PHP: 7.2
@@ -282,6 +283,10 @@ foreach ( array( 'cdmm_profile', 'cdmm_password', 'cdmm_delete' ) as $a ) {
 require_once plugin_dir_path( __FILE__ ) . 'includes/approval.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/prerelease.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/stages.php';
+/* Formerly separate plugins: CDM Community and CDM Supporters. */
+require_once plugin_dir_path( __FILE__ ) . 'includes/community.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/supporters.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/quicklinks.php';
 
 /* ---------- privacy: add account data to the policy guide and the exporter ---------- */
 add_action( 'admin_init', function () {
