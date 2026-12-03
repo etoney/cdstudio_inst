@@ -108,6 +108,18 @@ add_action( 'admin_menu', function () {
 	}
 	/* Hidden entries so WordPress files the submission lists under Castle Danger (keeps the menu open there). */
 	global $submenu;
+	/* WordPress files a list screen under the first menu that holds it; drop the old menus' own copies so Castle Danger is found. */
+	foreach ( array_merge( array( 'cdm_report' ), array_keys( cdm_hub_submission_types() ) ) as $type ) {
+		$key = 'edit.php?post_type=' . $type;
+		if ( empty( $submenu[ $key ] ) ) {
+			continue;
+		}
+		foreach ( $submenu[ $key ] as $i => $item ) {
+			if ( isset( $item[2] ) && in_array( $item[2], array( $key, 'post-new.php?post_type=' . $type ), true ) ) {
+				unset( $submenu[ $key ][ $i ] ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+			}
+		}
+	}
 	foreach ( array_keys( cdm_hub_submission_types() ) as $type ) {
 		if ( post_type_exists( $type ) ) {
 			$submenu[ CDM_HUB ][] = array( 'Submissions', 'edit_posts', 'edit.php?post_type=' . $type, '', 'cdm-hub-hidden' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
