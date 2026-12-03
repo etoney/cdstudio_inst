@@ -1,5 +1,5 @@
 === Castle Danger Site ===
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 Requires at least: 6.0
 Requires PHP: 7.4
 
@@ -15,8 +15,11 @@ The core of castledangermusic.com.
 * modules/brand/: logo, site icon and emblem (with its images).
 * modules/mail-sender.php, redirects.php, search-tidy.php, seo-tidy.php, essentials.php, bug-link.php, platforms.php, dev-apps.php, discord.php, conjure-tidy.php: the former separate plugins of the same names, code unchanged.
 * modules/downloads.php: Simple Download Monitor files only where downloads appear.
+* modules/admin.php: the Castle Danger admin menu.
 
 == Changelog ==
+= 1.2.0 =
+* New Castle Danger admin menu (modules/admin.php): Dashboard with what needs attention and this week's activity, Bug reports, Members, Submissions (all preset and sound submissions in one place), Songbook, Settings (every Castle Danger settings page) and Status (every Castle Danger plugin and version, plus site checks). The old scattered menus are hidden; their pages still work.
 = 1.1.0 =
 * Merged in Castle Danger Brand, Mail Sender, Redirects, Search Tidy, SEO Tidy, Site Essentials, Report a Bug, Platforms, Dev Apps, Discord and Conjure Tidy. Their settings and data are unchanged.
 * Member quick links moved to Castle Danger Members.
