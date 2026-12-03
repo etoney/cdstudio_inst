@@ -133,8 +133,9 @@ add_action( 'deleted_user', function ( $uid ) {
 } );
 
 /* Formerly separate plugins: Studio Bridge and the Studio editions of Abyss, Heresy, Exhume and Glitch. */
-require_once __DIR__ . '/instruments/bridge/bridge.php';
+/* Same load order as when they were separate plugins (alphabetical), so the instrument list keeps its order. */
 require_once __DIR__ . '/instruments/abyss/abyss.php';
-require_once __DIR__ . '/instruments/heresy/heresy.php';
+require_once __DIR__ . '/instruments/bridge/bridge.php';
 require_once __DIR__ . '/instruments/exhume/exhume.php';
 require_once __DIR__ . '/instruments/glitch/glitch.php';
+require_once __DIR__ . '/instruments/heresy/heresy.php';
