@@ -2,7 +2,7 @@
 /**
  * Plugin Name: CDM Community (Castle Danger Music)
  * Description: Admin notes about each app, then members vote thumbs up or down on each app and plugin (is it worth developing further?), suggest improvements, and vote on each other's suggestions. Scores show on the app cards. Settings → Community.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: Castle Danger Music Company
  * Requires at least: 5.8
  * Requires PHP: 7.2
@@ -10,7 +10,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-define( 'CDMC_COM_VER', '1.1.0' );
+define( 'CDMC_COM_VER', '1.1.1' );
 define( 'CDMC_COM_DB', 2 );
 define( 'CDMC_COM_MAX_PER_DAY', 5 );
 
@@ -348,6 +348,24 @@ fetch(NONCE_URL,{credentials:'same-origin'}).then(function(r){return r.ok?r.text
 </script>
 	<?php
 }, 101 );
+
+/* When a member's account is deleted, remove their votes and suggestions too (Privacy Policy promise). */
+add_action( 'delete_user', function ( $uid ) {
+	global $wpdb;
+	$uid = (int) $uid;
+	$apps = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT app_id FROM " . cdmcom_t( 'votes' ) . " WHERE user_id=%d", $uid ) );
+	$wpdb->delete( cdmcom_t( 'votes' ), array( 'user_id' => $uid ) );
+	$touched = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT sugg_id FROM " . cdmcom_t( 'svotes' ) . " WHERE user_id=%d", $uid ) );
+	$wpdb->delete( cdmcom_t( 'svotes' ), array( 'user_id' => $uid ) );
+	foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT id FROM " . cdmcom_t( 'sugg' ) . " WHERE user_id=%d", $uid ) ) as $sid ) {
+		$wpdb->delete( cdmcom_t( 'svotes' ), array( 'sugg_id' => (int) $sid ) );
+	}
+	$wpdb->delete( cdmcom_t( 'sugg' ), array( 'user_id' => $uid ) );
+	foreach ( $touched as $sid ) {
+		$wpdb->query( $wpdb->prepare( "UPDATE " . cdmcom_t( 'sugg' ) . " SET score=(SELECT IFNULL(SUM(vote),0) FROM " . cdmcom_t( 'svotes' ) . " WHERE sugg_id=%d) WHERE id=%d", $sid, $sid ) );
+	}
+	if ( $apps ) { cdmcom_bust(); }
+} );
 
 /* ---------- Settings → Community ---------- */
 add_action( 'admin_menu', function () {
