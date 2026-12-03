@@ -17,4 +17,9 @@ The core of castledangermusic.com.
 
 == Changelog ==
 = 1.0.1 =
+* The CSS links are printed straight after Divi's critical style block, where Divi's Custom CSS used to be.
+= 1.0.0 =
 * First release. Replaces Divi's Custom CSS box and the WPCode snippets "Mail Look", "phone speed", "keep own plugins out of wordpress.org updates", "Members: point new members..." and "serve custom CSS as cached file".
+
+== Note ==
+The css and legacy folders were built on the site from Divi's Custom CSS and are not in this repository. When repackaging the plugin, fetch them from the live site (wp-content/plugins/cdm-site/css/*.css) first.
