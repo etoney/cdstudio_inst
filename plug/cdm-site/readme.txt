@@ -1,5 +1,5 @@
 === Castle Danger Site ===
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires at least: 6.0
 Requires PHP: 7.4
 
@@ -16,5 +16,5 @@ The core of castledangermusic.com.
 * modules/downloads.php: Simple Download Monitor files only where downloads appear.
 
 == Changelog ==
-= 1.0.0 =
+= 1.0.1 =
 * First release. Replaces Divi's Custom CSS box and the WPCode snippets "Mail Look", "phone speed", "keep own plugins out of wordpress.org updates", "Members: point new members..." and "serve custom CSS as cached file".

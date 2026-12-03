@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Castle Danger Site
  * Description:       The core of castledangermusic.com: the site's stylesheets (served as cached files, split by area), branded email, phone-speed tweaks, member quick links, Download Monitor loading, and keeping Castle Danger's own plugins out of wordpress.org updates. Each job is a file in the modules folder.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Castle Danger Music Company
@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CDM_SITE_VERSION', '1.0.0' );
+define( 'CDM_SITE_VERSION', '1.0.1' );
 define( 'CDM_SITE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CDM_SITE_URL', plugin_dir_url( __FILE__ ) );
 
