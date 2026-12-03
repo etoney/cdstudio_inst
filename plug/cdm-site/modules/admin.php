@@ -106,7 +106,17 @@ add_action( 'admin_menu', function () {
 	foreach ( array( 'cdm-community', 'cdm-supporters', 'cdm-discord', 'the-analyzer' ) as $slug ) {
 		remove_submenu_page( 'options-general.php', $slug );
 	}
+	/* Hidden entries so WordPress files the submission lists under Castle Danger (keeps the menu open there). */
+	global $submenu;
+	foreach ( array_keys( cdm_hub_submission_types() ) as $type ) {
+		if ( post_type_exists( $type ) ) {
+			$submenu[ CDM_HUB ][] = array( 'Submissions', 'edit_posts', 'edit.php?post_type=' . $type, '', 'cdm-hub-hidden' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+		}
+	}
 }, 9999 );
+add_action( 'admin_head', function () {
+	echo '<style>#toplevel_page_cdm-hub .wp-submenu li.cdm-hub-hidden{display:none}</style>';
+} );
 
 /* Keep "Castle Danger" open and highlighted on the pages it links to. */
 function cdm_hub_current() {
@@ -131,11 +141,11 @@ function cdm_hub_current() {
 }
 add_filter( 'parent_file', function ( $parent ) {
 	return cdm_hub_current() ? CDM_HUB : $parent;
-} );
+}, 9999 );
 add_filter( 'submenu_file', function ( $file ) {
 	$cur = cdm_hub_current();
 	return $cur ? $cur : $file;
-} );
+}, 9999 );
 
 /* ---------- shared bits ---------- */
 function cdm_hub_head( $title, $sub = '' ) {
