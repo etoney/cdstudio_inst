@@ -364,6 +364,8 @@
   /* On the Studio page the composer floats over the Studio: a Composer button, and a full-screen panel. */
   var AUTOSHOW = 'cdm-horror-composer-autoshow';
   var AUTOPLAY = 'cdm-horror-composer-autoplay';
+  var SHOWN = 'cdm-horror-composer-shown'; // sessionStorage: auto-opened this visit
+  var SENT = 'cdm-horror-composer-sent';   // sessionStorage: the next load follows Send to Studio
   function overlay(host, root) {
     // Live at the end of <body> like the Studio does, so no page container can trap it underneath.
     if (host.parentNode !== document.body) document.body.appendChild(host);
@@ -401,7 +403,15 @@
     launch.addEventListener('click', api.open);
     close.addEventListener('click', api.close);
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') api.close(); });
-    if (auto) api.open();
+    // Open by itself once per visit, and never on the reload that follows Send to Studio,
+    // so leaving and reopening the Studio goes straight to the Studio.
+    var skip = false;
+    try {
+      skip = sessionStorage.getItem(SENT) === '1' || sessionStorage.getItem(SHOWN) === '1';
+      sessionStorage.removeItem(SENT);
+      if (auto && !skip) sessionStorage.setItem(SHOWN, '1');
+    } catch (e) { /* private mode */ }
+    if (auto && !skip) api.open();
     return api;
   }
 
@@ -805,6 +815,7 @@
       }
       sendBox.textContent = 'Opening the Studio…';
       sendBox.hidden = false;
+      try { sessionStorage.setItem(SENT, '1'); } catch (e) { /* private mode */ }
       if (opts.overlay) location.reload();
       else location.href = opts.studioUrl;
     }
