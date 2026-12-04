@@ -63,6 +63,14 @@ function cdm_horror_composer_apps_url() {
 	return apply_filters('cdm_horror_composer_apps_url', home_url('/interactive-applications/'));
 }
 
+/* The raven emblem: the plugin's own copy, or the Media Library copy the Studio uses. */
+function cdm_horror_composer_raven_url() {
+	$url = file_exists(__DIR__ . '/raven-emblem.webp')
+		? plugins_url('raven-emblem.webp', __FILE__)
+		: home_url('/wp-content/uploads/2026/12/cd-raven-emblem.webp');
+	return apply_filters('cdm_horror_composer_raven_url', $url);
+}
+
 /* The composer floats over the Studio on the Studio's own page. */
 function cdm_horror_composer_is_studio_page() {
 	if (!cdm_horror_composer_visible()) {
@@ -110,7 +118,7 @@ function cdm_horror_composer_shortcode($atts) {
 function cdm_horror_composer_markup($title, $mode) {
 	ob_start();
 	?>
-<div class="cdm-horror-composer" data-cdm-app="horror-composer" data-mode="<?php echo esc_attr($mode); ?>" data-studio-url="<?php echo esc_url(cdm_horror_composer_studio_url()); ?>" data-apps-url="<?php echo esc_url(cdm_horror_composer_apps_url()); ?>" data-raven-url="<?php echo esc_url(plugins_url('raven-emblem.webp', __FILE__)); ?>" data-version="<?php echo esc_attr(CDM_HORROR_COMPOSER_VERSION); ?>" data-title="<?php echo esc_attr($title); ?>"><template>
+<div class="cdm-horror-composer" data-cdm-app="horror-composer" data-mode="<?php echo esc_attr($mode); ?>" data-studio-url="<?php echo esc_url(cdm_horror_composer_studio_url()); ?>" data-apps-url="<?php echo esc_url(cdm_horror_composer_apps_url()); ?>" data-raven-url="<?php echo esc_url(cdm_horror_composer_raven_url()); ?>" data-version="<?php echo esc_attr(CDM_HORROR_COMPOSER_VERSION); ?>" data-title="<?php echo esc_attr($title); ?>"><template>
 <main class="app hc">
 	<h1>Horror <span>Composer</span></h1>
 	<p class="lead">Build a horror soundtrack one step at a time, and learn why every choice is scary.</p>
