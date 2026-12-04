@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Castle Danger Horror Composer
  * Description: A guided horror song composer for Castle Danger Studio. Pick a mood, then build the key, harmony, bass, percussion, pedal points, motif, key change and arrangement step by step, with an explanation for every choice. Shortcode: [cdm_horror_composer].
- * Version: 0.3.4
+ * Version: 0.3.5
  * Author: Castle Danger Music Company
  * License: Proprietary
  * Text Domain: cdm-horror-composer
@@ -12,14 +12,14 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-define('CDM_HORROR_COMPOSER_VERSION', '0.3.4');
+define('CDM_HORROR_COMPOSER_VERSION', '0.3.5');
 
 /*
  * Stage: development (admins only), prerelease (logged-in members) or released (everyone).
  * Change it here when the app moves on, or with the cdm_horror_composer_stage filter.
  */
 if (!defined('CDM_HORROR_COMPOSER_STAGE')) {
-	define('CDM_HORROR_COMPOSER_STAGE', 'development');
+	define('CDM_HORROR_COMPOSER_STAGE', 'prerelease');
 }
 
 function cdm_horror_composer_visible() {
@@ -27,10 +27,12 @@ function cdm_horror_composer_visible() {
 	if ($stage === 'released') {
 		return true;
 	}
+	// Follow the site's own release stages (Castle Danger Members) when they are there, so the
+	// composer matches the Studio: approved members for pre-release, admins and dev access for development.
 	if ($stage === 'prerelease') {
-		return is_user_logged_in();
+		return function_exists('cdmm_can_use_stage') ? cdmm_can_use_stage('pre') : is_user_logged_in();
 	}
-	return current_user_can('manage_options');
+	return function_exists('cdmm_stage_dev_ok') ? cdmm_stage_dev_ok() : current_user_can('manage_options');
 }
 
 function cdm_horror_composer_asset_ver($file) {
