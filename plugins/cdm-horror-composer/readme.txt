@@ -1,5 +1,5 @@
 === Castle Danger Horror Composer ===
-Stable tag: 0.3.0
+Stable tag: 0.3.1
 Stage: Development
 
 A guided horror song composer for Castle Danger Studio.
@@ -21,6 +21,7 @@ Eleven steps, each with a short lesson, recommended choices and a "Why it works"
 11. Your song: summary, play from the top, download MIDI, links to the teaching apps
 
 "Hear this step" loops four bars of the song as it stands. "Play song" plays all five sections.
+"Play my choices" (on by default, remembered) starts that loop as soon as a choice is picked.
 Sound is synthesized in the browser with the Web Audio API, so nothing has to load.
 
 == Castle Danger Studio ==

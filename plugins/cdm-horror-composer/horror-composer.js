@@ -363,6 +363,7 @@
 
   /* On the Studio page the composer floats over the Studio: a Composer button, and a full-screen panel. */
   var AUTOSHOW = 'cdm-horror-composer-autoshow';
+  var AUTOPLAY = 'cdm-horror-composer-autoplay';
   function overlay(host, root) {
     // Live at the end of <body> like the Studio does, so no page container can trap it underneath.
     if (host.parentNode !== document.body) document.body.appendChild(host);
@@ -418,13 +419,22 @@
     var playSong = el('button', { cls: 'play hc-playsong', type: 'button' }, ['Play song']);
     var hearStep = el('button', { cls: 'hc-hear', type: 'button' }, ['Hear this step']);
     var readout = el('span', { cls: 'hc-readout', 'aria-live': 'polite' });
+    // Play each choice as soon as it is picked (on by default, remembered).
+    var autoplay = true;
+    try { autoplay = localStorage.getItem(AUTOPLAY) !== 'no'; } catch (e) { /* private mode */ }
+    var autoBox = el('input', { type: 'checkbox', checked: autoplay });
+    autoBox.addEventListener('change', function () {
+      autoplay = autoBox.checked;
+      try { localStorage.setItem(AUTOPLAY, autoplay ? 'yes' : 'no'); } catch (e) { /* private mode */ }
+    });
+    var autoLabel = el('label', { cls: 'hc-auto hc-autoplay' }, [autoBox, ' Play my choices']);
     var timeline = el('div', { cls: 'hc-timeline', 'aria-hidden': 'true' });
     var head = el('div', { cls: 'hc-head' });
     var body = el('div', { cls: 'hc-body' });
     var back = el('button', { type: 'button', cls: 'hc-back' }, ['← Back']);
     var next = el('button', { type: 'button', cls: 'play hc-next' }, ['Next →']);
     var transport = el('div', { cls: 'hc-transport panel' }, [
-      el('div', { cls: 'hc-tbtns' }, [playSong, hearStep]), readout, timeline
+      el('div', { cls: 'hc-tbtns' }, [playSong, hearStep, autoLabel]), readout, timeline
     ]);
     app.appendChild(stepBox);
     app.appendChild(transport);
@@ -484,7 +494,18 @@
 
     function change(key, value) {
       state.s[key] = value;
-      save(state); render(); refreshAudio();
+      save(state); render(); afterPick();
+    }
+
+    // With "Play my choices" on, a pick starts the step preview when nothing else is playing.
+    function afterPick() {
+      var id = STEPS[state.step].id;
+      if (autoplay && (mode === null || mode === 'scale') && id !== 'done' && id !== 'arrange') {
+        if (mode === 'scale') engine.stop(true);
+        mode = null; play('step');
+      } else {
+        refreshAudio();
+      }
     }
 
     function go(i) {
@@ -584,7 +605,7 @@
           var m = H.MOODS[id];
           return card({
             name: m.name, sub: m.bpm + ' BPM · ' + H.keyName(m.keys[0].tonic, m.keys[0].mode), text: m.blurb, on: s.mood === id,
-            onclick: function () { state.s = H.applyMood(state.s, id); save(state); render(); refreshAudio(); }
+            onclick: function () { state.s = H.applyMood(state.s, id); save(state); render(); afterPick(); }
           });
         })));
         body.appendChild(whyPanel('How this works', 'Choosing a mood fills in a recommendation at every step. Press Hear this step at any time to loop four bars of your song as it stands, or Play song to hear the whole thing. Nothing is locked: change anything you like as you go.', 'theory'));
@@ -597,7 +618,7 @@
           return card({
             name: H.keyName(k.tonic, k.mode), sub: H.MODES[k.mode].alt, text: k.why,
             on: s.tonic === k.tonic && s.mode === k.mode, rec: true,
-            onclick: function () { state.s.tonic = k.tonic; state.s.mode = k.mode; save(state); render(); refreshAudio(); }
+            onclick: function () { state.s.tonic = k.tonic; state.s.mode = k.mode; save(state); render(); afterPick(); }
           });
         })));
         var tonicSel = el('select', { 'aria-label': 'Home note', onchange: function () { change('tonic', +tonicSel.value); } },
