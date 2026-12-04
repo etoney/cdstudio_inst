@@ -760,7 +760,24 @@
         sendBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
         return;
       }
-      if (!writeStudio(H.toStudioProject(state.s))) {
+      var project = H.toStudioProject(state.s);
+      // With the Studio on this page and its openProject hook (studio.js 1.8.1+), hand the song over directly.
+      var studio = window.CDStudio;
+      if (opts.overlay && studio && typeof studio.openProject === 'function') {
+        try {
+          if (existing) localStorage.setItem(H.STUDIO_KEY + '.before-composer', existing);
+        } catch (e) { /* private mode: the Studio still opens the song */ }
+        Promise.resolve(studio.openProject(project, 'Opened from the Horror Composer: ' + project.name)).then(function () {
+          sendBox.hidden = true;
+          opts.overlay.close();
+        }, function () { fallback(project); });
+        return;
+      }
+      fallback(project);
+    }
+
+    function fallback(project) {
+      if (!writeStudio(project)) {
         sendBox.textContent = 'Your browser blocked saving here (private browsing can do this). Download the MIDI file instead.';
         sendBox.hidden = false;
         return;

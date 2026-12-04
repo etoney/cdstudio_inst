@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Castle Danger Horror Composer
  * Description: A guided horror song composer for Castle Danger Studio. Pick a mood, then build the key, harmony, bass, percussion, pedal points, motif, key change and arrangement step by step, with an explanation for every choice. Shortcode: [cdm_horror_composer].
- * Version: 0.2.0
+ * Version: 0.3.0
  * Author: Castle Danger Music Company
  * License: Proprietary
  * Text Domain: cdm-horror-composer
@@ -12,7 +12,26 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-define('CDM_HORROR_COMPOSER_VERSION', '0.2.0');
+define('CDM_HORROR_COMPOSER_VERSION', '0.3.0');
+
+/*
+ * Stage: development (admins only), prerelease (logged-in members) or released (everyone).
+ * Change it here when the app moves on, or with the cdm_horror_composer_stage filter.
+ */
+if (!defined('CDM_HORROR_COMPOSER_STAGE')) {
+	define('CDM_HORROR_COMPOSER_STAGE', 'development');
+}
+
+function cdm_horror_composer_visible() {
+	$stage = apply_filters('cdm_horror_composer_stage', CDM_HORROR_COMPOSER_STAGE);
+	if ($stage === 'released') {
+		return true;
+	}
+	if ($stage === 'prerelease') {
+		return is_user_logged_in();
+	}
+	return current_user_can('manage_options');
+}
 
 function cdm_horror_composer_asset_ver($file) {
 	$path = plugin_dir_path(__FILE__) . $file;
@@ -39,6 +58,9 @@ function cdm_horror_composer_studio_url() {
 
 /* The composer floats over the Studio on the Studio's own page. */
 function cdm_horror_composer_is_studio_page() {
+	if (!cdm_horror_composer_visible()) {
+		return false;
+	}
 	$is = is_singular() && get_post_field('post_name', get_queried_object_id()) === 'castle-danger-studio';
 	return (bool) apply_filters('cdm_horror_composer_overlay', $is);
 }
@@ -65,6 +87,9 @@ add_action('wp_footer', function () {
 function cdm_horror_composer_shortcode($atts) {
 	$atts = shortcode_atts(array('title' => 'yes'), $atts, 'cdm_horror_composer');
 	$title = strtolower($atts['title']) === 'no' ? 'no' : 'yes';
+	if (!cdm_horror_composer_visible()) {
+		return '';
+	}
 	cdm_horror_composer_enqueue();
 	return cdm_horror_composer_markup($title, 'page');
 }

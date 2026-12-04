@@ -1,5 +1,5 @@
 === Castle Danger Horror Composer ===
-Stable tag: 0.2.0
+Stable tag: 0.3.0
 Stage: Development
 
 A guided horror song composer for Castle Danger Studio.
@@ -40,6 +40,10 @@ The chords, key, tempo and 28 bars go with it, and the lessons appear under the 
 It writes the Studio's own saved song (localStorage "cdstudio.project") and reloads the Studio. If the Studio already
 holds a song, the composer asks first and keeps a copy in "cdstudio.project.before-composer".
 The player settings are copied from studio.js 1.8.0 (STUDIO_PLAYERS in the core file): update them if those presets change.
+
+Stage: CDM_HORROR_COMPOSER_STAGE in the PHP file. development = admins only (the overlay and the shortcode stay hidden from everyone else), prerelease = logged-in members, released = everyone. Filter: cdm_horror_composer_stage.
+
+With the Studio's openProject hook (studio.js 1.8.1 and later) the song opens without a reload; without it the composer falls back to the reload.
 
 Filters: cdm_horror_composer_overlay (bool, show the overlay on this page), cdm_horror_composer_studio_url.
 
