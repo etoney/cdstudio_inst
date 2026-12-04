@@ -112,8 +112,8 @@
     '.hc-links{margin:6px 0 0;padding-left:18px}',
     '.hc-nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0 8px}',
     /* Overlay on the Studio page */
-    '.hc-launch{position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483000;box-shadow:0 6px 18px rgba(0,0,0,.6)}',
-    '.hc-ov{display:none;position:fixed;inset:0;z-index:2147483001;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;',
+    '.hc-launch{position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483646;box-shadow:0 6px 18px rgba(0,0,0,.6)}',
+    '.hc-ov{display:none;position:fixed;inset:0;z-index:2147483647;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;',
     'background:radial-gradient(ellipse at 50% 0%,rgba(193,18,31,.12),transparent 60%) #0b0a09;',
     'padding:calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}',
     '.hc-ov.open{display:block}',
@@ -153,6 +153,12 @@
     '.hc-card .hc-cname{font-family:var(--font-head)}',
     '.hc-step{font-size:12px}',
     '.hc-edit{color:#1c1712;background:transparent;border-color:#1c1712;box-shadow:none}',
+    /* The skin turns everything inside a pressed or hovered button bone: keep paper-card text dark. */
+    '.hc-card .hc-cname,.hc-card[aria-pressed="true"] .hc-cname,.hc-card:hover .hc-cname{color:#1c1712}',
+    '.hc-card .hc-csub,.hc-card[aria-pressed="true"] .hc-csub,.hc-card:hover .hc-csub{color:#6b5f4c}',
+    '.hc-card .hc-ctext,.hc-card[aria-pressed="true"] .hc-ctext,.hc-card:hover .hc-ctext{color:#3a3128}',
+    '.hc-card .hc-rec,.hc-card[aria-pressed="true"] .hc-rec,.hc-card:hover .hc-rec{color:var(--accent)}',
+    '.hc-edit:hover,.hc-edit:hover *{color:var(--bone)}',
     /* The sticky transport must hide what scrolls under it. */
     '.hc-transport.panel{background:linear-gradient(160deg,#2a1a12,#120c09);background-color:#16130f}'
   ].join('\n');
