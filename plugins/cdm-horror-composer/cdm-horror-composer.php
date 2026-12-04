@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Castle Danger Horror Composer
  * Description: A guided horror song composer for Castle Danger Studio. Pick a mood, then build the key, harmony, bass, percussion, pedal points, motif, key change and arrangement step by step, with an explanation for every choice. Shortcode: [cdm_horror_composer].
- * Version: 0.3.6
+ * Version: 0.3.7
  * Author: Castle Danger Music Company
  * License: Proprietary
  * Text Domain: cdm-horror-composer
@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-define('CDM_HORROR_COMPOSER_VERSION', '0.3.6');
+define('CDM_HORROR_COMPOSER_VERSION', '0.3.7');
 
 /*
  * Stage: development (admins only), prerelease (logged-in members) or released (everyone).
@@ -43,7 +43,7 @@ function cdm_horror_composer_asset_ver($file) {
 add_action('wp_enqueue_scripts', function () {
 	wp_register_style(
 		'cdm-horror-composer-fonts',
-		'https://fonts.googleapis.com/css2?family=Anton&family=Black+Ops+One&family=Courier+Prime:wght@400;700&family=Oswald:wght@400;500;600;700&display=swap',
+		'https://fonts.googleapis.com/css2?family=Anton&family=Black+Ops+One&family=New+Rocker&family=Courier+Prime:wght@400;700&family=Oswald:wght@400;500;600;700&display=swap',
 		array(),
 		null
 	);
@@ -110,7 +110,7 @@ function cdm_horror_composer_shortcode($atts) {
 function cdm_horror_composer_markup($title, $mode) {
 	ob_start();
 	?>
-<div class="cdm-horror-composer" data-cdm-app="horror-composer" data-mode="<?php echo esc_attr($mode); ?>" data-studio-url="<?php echo esc_url(cdm_horror_composer_studio_url()); ?>" data-apps-url="<?php echo esc_url(cdm_horror_composer_apps_url()); ?>" data-version="<?php echo esc_attr(CDM_HORROR_COMPOSER_VERSION); ?>" data-title="<?php echo esc_attr($title); ?>"><template>
+<div class="cdm-horror-composer" data-cdm-app="horror-composer" data-mode="<?php echo esc_attr($mode); ?>" data-studio-url="<?php echo esc_url(cdm_horror_composer_studio_url()); ?>" data-apps-url="<?php echo esc_url(cdm_horror_composer_apps_url()); ?>" data-raven-url="<?php echo esc_url(plugins_url('raven-emblem.webp', __FILE__)); ?>" data-version="<?php echo esc_attr(CDM_HORROR_COMPOSER_VERSION); ?>" data-title="<?php echo esc_attr($title); ?>"><template>
 <main class="app hc">
 	<h1>Horror <span>Composer</span></h1>
 	<p class="lead">Build a horror soundtrack one step at a time, and learn why every choice is scary.</p>

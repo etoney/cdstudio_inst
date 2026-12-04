@@ -11,6 +11,8 @@
     '--card:rgba(11,10,9,.72);--bd:rgba(233,226,208,.16);--paper:#E9E2D0;--ink:#0b0a09;--char:#16130f;',
     '--font-head:"Anton",Impact,sans-serif;--font-sans:"Oswald","Arial Narrow",sans-serif;',
     '--font-mono:"Courier Prime","Courier New",monospace;--font-stencil:"Black Ops One","Anton",sans-serif;',
+    '--font-goth:"New Rocker","Pirata One",serif;--crimson:#8e1526;--silver-hi:#f2f2f0;--silver-lo:#6d6d6a;',
+    '--tex-rust:url(/wp-content/uploads/2026/11/cdr-rust-texture.jpg);--tex-grime:url(/wp-content/uploads/2026/11/cdr-grime-lite.webp);',
     'display:block;container-type:inline-size;color:var(--fg);font-family:var(--font-sans);font-size:17px;line-height:1.5}',
     '*{box-sizing:border-box}',
     '[hidden]{display:none}',
@@ -115,7 +117,7 @@
     /* Overlay on the Studio page */
     '.hc-launch{position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483646;box-shadow:0 6px 18px rgba(0,0,0,.6)}',
     '.hc-ov{display:none;position:fixed;inset:0;z-index:2147483647;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;',
-    'background:radial-gradient(ellipse at 50% 0%,rgba(193,18,31,.12),transparent 60%) #0b0a09;',
+    'background:radial-gradient(ellipse at 50% 0%,rgba(142,21,38,.22),transparent 60%),linear-gradient(rgba(8,6,5,.86),rgba(8,6,5,.93)),var(--tex-rust) center/520px,#0b0a09;',
     'padding:0 calc(16px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}',
     '.hc-ov.open{display:block}',
     /* Header bar in the Studio's own rusted-rack style, closed by a hazard stripe like the Studio header. */
@@ -123,10 +125,17 @@
     'margin:0 calc(-16px - env(safe-area-inset-right)) 18px calc(-16px - env(safe-area-inset-left));',
     'padding:calc(12px + env(safe-area-inset-top)) max(calc(16px + env(safe-area-inset-right)),calc(50% - 550px)) 17px max(calc(16px + env(safe-area-inset-left)),calc(50% - 550px));',
     'background:radial-gradient(circle at 10px 10px,#a59380 0 2px,#3b2c22 2.6px,transparent 3.6px),radial-gradient(circle at calc(100% - 10px) 10px,#a59380 0 2px,#3b2c22 2.6px,transparent 3.6px),',
-    'radial-gradient(ellipse at 12% 10%,rgba(160,70,20,.3),transparent 40%),radial-gradient(ellipse at 88% 85%,rgba(120,50,15,.38),transparent 45%),linear-gradient(165deg,#33241b,#1b130f 45%,#251912);',
+    'linear-gradient(165deg,rgba(20,12,8,.55),rgba(8,5,4,.78) 50%,rgba(20,10,6,.62)),var(--tex-rust) center/520px,#1b130f;',
     'border-bottom:2px solid #000;box-shadow:inset 0 0 60px rgba(0,0,0,.7),0 6px 18px rgba(0,0,0,.6)}',
-    '.hc-ovbar::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:5px;pointer-events:none;opacity:.85;background:repeating-linear-gradient(135deg,var(--rust) 0 10px,var(--ink) 10px 20px)}',
-    '.hc-ovtitle{font-family:var(--font-head);text-transform:uppercase;font-size:34px;line-height:1;letter-spacing:.02em;color:var(--bone);text-shadow:3px 3px 0 rgba(200,32,42,.6);margin-right:auto}',
+    /* Castle battlements over a crimson line, from the raven logo. */
+    '.hc-ovbar::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:12px;pointer-events:none;',
+    'background:linear-gradient(var(--crimson),var(--crimson)) bottom/100% 2px no-repeat,repeating-linear-gradient(90deg,#050302 0 22px,transparent 22px 36px) bottom 2px left 0/100% 10px no-repeat}',
+    '.hc-ovtitle{display:flex;align-items:center;gap:10px;margin-right:auto}',
+    '.hc-raven{width:55px;height:60px;object-fit:contain;margin:-8px 0 -10px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.8))}',
+    '.hc-ovtitle span{font-family:var(--font-goth);font-size:34px;line-height:1;letter-spacing:.01em;',
+    'background:linear-gradient(180deg,var(--silver-hi) 0%,#d7d7d4 42%,var(--silver-lo) 52%,#cfcfcc 70%,#8b8b88 100%);-webkit-background-clip:text;background-clip:text;color:transparent;',
+    'filter:drop-shadow(1px 0 0 var(--crimson)) drop-shadow(-1px 0 0 var(--crimson)) drop-shadow(0 1px 0 var(--crimson)) drop-shadow(0 -1px 0 var(--crimson)) drop-shadow(0 3px 5px #000)}',
+    '.hc-raven[src=""]{display:none}',
     '.hc-auto{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);cursor:pointer}',
     '.hc-auto input{width:20px;height:20px;accent-color:var(--accent)}',
     '.hc-ovleft{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}',
@@ -156,7 +165,8 @@
     '.hc-nav button{flex:1 1 0}',
     '.hc-final button{flex:1 1 100%}',
     '.hc-ovbar{gap:10px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:15px}',
-    '.hc-ovtitle{font-size:26px}',
+    '.hc-ovtitle span{font-size:26px}',
+    '.hc-raven{width:42px;height:46px}',
     '.hc-ovbar .hc-ovleft{flex:1 1 100%}',
     '.hc-ovbar .hc-close{flex:1 1 auto}',
     '.panel{padding:12px 14px}',
@@ -177,7 +187,10 @@
     '.hc-card .hc-rec,.hc-card[aria-pressed="true"] .hc-rec,.hc-card:hover .hc-rec{color:var(--accent)}',
     '.hc-edit:hover,.hc-edit:hover *{color:var(--bone)}',
     /* The sticky transport must hide what scrolls under it. */
-    '.hc-transport.panel{background:linear-gradient(160deg,#2a1a12,#120c09);background-color:#16130f}'
+    '.hc-transport.panel{background:linear-gradient(160deg,rgba(30,18,12,.82),rgba(10,7,5,.9)),var(--tex-rust) center/420px;background-color:#16130f}',
+    /* Gothic silver section headings to match the Studio; the skin keeps its torn red underline. */
+    'h2{font-family:var(--font-goth);text-transform:none;letter-spacing:.01em;color:var(--silver-hi);text-shadow:2px 2px 0 var(--crimson),0 4px 8px #000}',
+    '.panel .ttl{font-family:var(--font-goth);text-transform:none;letter-spacing:.01em}'
   ].join('\n');
 
   /* Copy every .cdm-app rule from the page's stylesheets, rewritten for a shadow root. */
