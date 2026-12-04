@@ -386,6 +386,7 @@
     var panel = el('div', { cls: 'hc-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Horror Composer' }, [
       el('div', { cls: 'hc-ovbar' }, [
         el('div', { cls: 'hc-ovleft' }, [close, apps]),
+        el('div', { cls: 'hc-ovtitle', 'aria-hidden': 'true' }, ['Horror Composer']),
         el('label', { cls: 'hc-auto' }, [box, ' Open the Composer with the Studio'])
       ])
     ]);
