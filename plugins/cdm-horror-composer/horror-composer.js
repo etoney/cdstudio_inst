@@ -823,7 +823,8 @@
       sendBox.textContent = 'Opening the Studio…';
       sendBox.hidden = false;
       try { sessionStorage.setItem(SENT, '1'); } catch (e) { /* private mode */ }
-      if (opts.overlay) location.reload();
+      // Reload only when the Studio is really on this page; otherwise go to the Studio.
+      if (opts.overlay && document.querySelector('.cdm-studio')) location.reload();
       else location.href = opts.studioUrl;
     }
 
