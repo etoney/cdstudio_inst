@@ -1,0 +1,241 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const H = require('../plugins/cdm-horror-composer/horror-composer-core.js');
+
+const pc = (n) => ((n % 12) + 12) % 12;
+
+test('every mode is seven or six ascending notes starting on the tonic', () => {
+  for (const [id, m] of Object.entries(H.MODES)) {
+    assert.equal(m.steps[0], 0, id);
+    assert.ok(m.steps.length === 7 || m.steps.length === 6, id);
+    for (let i = 1; i < m.steps.length; i++) assert.ok(m.steps[i] > m.steps[i - 1] && m.steps[i] < 12, id);
+  }
+  assert.deepEqual(H.MODES.harmonic.steps, [0, 2, 3, 5, 7, 8, 11]);
+  assert.deepEqual(H.MODES.phrygian.steps, [0, 1, 3, 5, 7, 8, 10]);
+  assert.deepEqual(H.MODES.locrian.steps, [0, 1, 3, 5, 6, 8, 10]);
+});
+
+test('scale degrees wrap into the next octave', () => {
+  assert.equal(H.degreeToSemis('aeolian', 7), 12);
+  assert.equal(H.degreeToSemis('aeolian', 9), 15);
+  assert.equal(H.degreeToSemis('aeolian', -1), -2);
+  assert.equal(H.degreeToSemis('wholetone', 6), 12);
+});
+
+test('key names spell sharps and flats sensibly', () => {
+  assert.equal(H.keyName(2, 'aeolian'), 'D natural minor');
+  assert.equal(H.keyName(1, 'harmonic'), 'C♯ harmonic minor');
+  assert.equal(H.keyName(10, 'aeolian'), 'B♭ natural minor');
+  assert.equal(H.keyName(6, 'phrygdom'), 'F♯ phrygian dominant');
+});
+
+test('every mood recommends three keys with real modes and a valid default for each step', () => {
+  for (const [id, m] of Object.entries(H.MOODS)) {
+    assert.equal(m.keys.length, 3, id);
+    m.keys.forEach((k) => { assert.ok(k.mode in H.MODES, id); assert.ok(k.tonic >= 0 && k.tonic < 12, id); assert.ok(k.why.length > 20); });
+    const d = m.defaults;
+    assert.ok(d.prog in H.PROGRESSIONS && d.bass in H.BASSES && d.perc in H.PERCS && d.pedal in H.PEDALS, id);
+    assert.ok(d.pad in H.PADS && d.motif in H.MOTIFS && d.change in H.CHANGES, id);
+    assert.ok(m.bpm >= 40 && m.bpm <= 180, id);
+  }
+});
+
+test('each default progression suits its mood’s first key', () => {
+  for (const [id, m] of Object.entries(H.MOODS)) {
+    const prog = H.PROGRESSIONS[m.defaults.prog];
+    assert.ok(prog.fits.includes(m.keys[0].mode), id + ' ' + m.defaults.prog);
+  }
+});
+
+test('progressions have four chords and four bass notes, each bass a chord tone', () => {
+  for (const [id, p] of Object.entries(H.PROGRESSIONS)) {
+    assert.equal(p.chords.length, 4, id);
+    assert.equal(p.bass.length, 4, id);
+    p.chords.forEach((c, i) => assert.ok(c.map(pc).includes(pc(p.bass[i])), id + ' bar ' + (i + 1)));
+  }
+});
+
+test('progression chords are spelled correctly', () => {
+  // C minor: Ab minor is the chromatic mediant and shares exactly one note with C minor.
+  const med = H.PROGRESSIONS.mediant.chords;
+  assert.deepEqual(med[1].map(pc).sort((a, b) => a - b), [3, 8, 11]);
+  const shared = med[0].map(pc).filter((n) => med[1].map(pc).includes(n));
+  assert.deepEqual(shared, [3]);
+  // Tritone chords share nothing.
+  const tri = H.PROGRESSIONS.tritone.chords;
+  assert.equal(tri[0].map(pc).filter((n) => tri[1].map(pc).includes(n)).length, 0);
+  // Lament ends on a major V chord: G B D.
+  assert.deepEqual(H.PROGRESSIONS.lament.chords[3].map(pc).sort((a, b) => a - b), [2, 7, 11]);
+  // Augmented chords stay inside the whole-tone scale.
+  H.PROGRESSIONS.augmented.chords.forEach((c) => assert.ok(H.chordFits(c, 'wholetone')));
+  // Phrygian bII fits the Phrygian mode.
+  H.PROGRESSIONS.phrygian.chords.forEach((c) => assert.ok(H.chordFits(c, 'phrygian')));
+});
+
+test('the full song has five sections and every event sits inside the song', () => {
+  for (const mood of Object.keys(H.MOODS)) {
+    const s = H.defaultSettings(mood);
+    const song = H.buildSong(s);
+    assert.deepEqual(song.sections.map((x) => x.id), ['intro', 'theme', 'build', 'climax', 'outro']);
+    assert.equal(song.beats, 28 * 4);
+    assert.ok(song.events.length > 50, mood);
+    for (const e of song.events) {
+      assert.ok(e.t >= 0 && e.t + e.dur <= song.beats + 1e-9, mood + ' ' + JSON.stringify(e));
+      assert.ok(e.midi >= 24 && e.midi <= 100, mood + ' ' + JSON.stringify(e));
+      assert.ok(e.vel > 0 && e.vel <= 1, mood);
+    }
+  }
+});
+
+test('the key change moves only the climax', () => {
+  const s = H.defaultSettings('dread');
+  s.change = 'up3';
+  const song = H.buildSong(s);
+  const by = Object.fromEntries(song.sections.map((x) => [x.id, x.tonic]));
+  assert.equal(by.theme, s.tonic);
+  assert.equal(by.climax, s.tonic + 3);
+  assert.equal(by.outro, s.tonic);
+  const climax = song.sections.find((x) => x.id === 'climax');
+  const bassIn = song.events.filter((e) => e.track === 'bass' && e.t >= climax.startBeat && e.t < climax.startBeat + climax.bars * 4);
+  assert.ok(bassIn.length);
+  bassIn.forEach((e) => assert.equal(pc(e.midi), pc(s.tonic + 3)));
+});
+
+test('a pedal-point bass holds the tonic under every chord', () => {
+  const s = H.defaultSettings('dread');
+  s.bass = 'pedal'; s.prog = 'tritone'; s.change = 'none';
+  const bass = H.buildSong(s).events.filter((e) => e.track === 'bass');
+  assert.ok(bass.length);
+  bass.forEach((e) => assert.equal(pc(e.midi), pc(s.tonic)));
+});
+
+test('turning a layer off in a section removes it there only', () => {
+  const s = H.defaultSettings('suspense');
+  s.layers.theme.motif = false;
+  const song = H.buildSong(s);
+  const theme = song.sections.find((x) => x.id === 'theme');
+  const climax = song.sections.find((x) => x.id === 'climax');
+  const inSec = (sec) => (e) => e.t >= sec.startBeat && e.t < sec.startBeat + sec.bars * 4;
+  assert.equal(song.events.filter((e) => e.track === 'motif').filter(inSec(theme)).length, 0);
+  assert.ok(song.events.filter((e) => e.track === 'motif').filter(inSec(climax)).length > 0);
+});
+
+test('the outro ends on the tonic chord', () => {
+  const s = H.defaultSettings('gothic');
+  const song = H.buildSong(s);
+  const last = song.beats - 4;
+  const pads = song.events.filter((e) => e.track === 'pad' && e.t === last);
+  assert.ok(pads.length >= 3);
+  assert.ok(pads.map((e) => pc(e.midi - s.tonic)).includes(0));
+  assert.ok(pads.map((e) => pc(e.midi - s.tonic)).includes(3));
+});
+
+test('every motif fills exactly four bars', () => {
+  for (const [id, m] of Object.entries(H.MOTIFS)) {
+    if (!m.notes) continue;
+    assert.equal(m.notes.reduce((a, n) => a + n[1], 0), 16, id);
+  }
+});
+
+test('previews loop four bars and the scale plays up and down', () => {
+  const s = H.defaultSettings('madness');
+  const p = H.buildPreview(s, 'prog');
+  assert.equal(p.beats, 16);
+  p.events.forEach((e) => assert.ok(e.t < 16));
+  const sc = H.buildScale(s);
+  const notes = sc.events.map((e) => e.midi);
+  assert.equal(notes.length, 6 * 2 + 1);
+  assert.equal(notes[0], notes[notes.length - 1]);
+});
+
+function parseMidi(bytes) {
+  let i = 0;
+  const rd = (n) => { let v = 0; for (let k = 0; k < n; k++) v = (v << 8) | bytes[i++]; return v >>> 0; };
+  const tag = () => String.fromCharCode(...bytes.slice(i, (i += 4)));
+  assert.equal(tag(), 'MThd');
+  assert.equal(rd(4), 6);
+  const format = rd(2), ntr = rd(2), ppq = rd(2);
+  const tracks = [];
+  for (let t = 0; t < ntr; t++) {
+    assert.equal(tag(), 'MTrk');
+    const len = rd(4), end = i + len;
+    const evs = []; let tick = 0, ended = false, name = '';
+    while (i < end) {
+      let d = 0, b; do { b = bytes[i++]; d = (d << 7) | (b & 0x7f); } while (b & 0x80);
+      tick += d;
+      const st = bytes[i++];
+      if (st === 0xff) {
+        const type = bytes[i++]; let l = 0; do { b = bytes[i++]; l = (l << 7) | (b & 0x7f); } while (b & 0x80);
+        if (type === 0x03) name = String.fromCharCode(...bytes.slice(i, i + l));
+        if (type === 0x2f) ended = true;
+        i += l;
+      } else if ((st & 0xf0) === 0xc0) { i += 1; }
+      else { evs.push({ tick, st, note: bytes[i++], vel: bytes[i++] }); }
+    }
+    assert.equal(i, end);
+    assert.ok(ended);
+    tracks.push({ name, evs });
+  }
+  assert.equal(i, bytes.length);
+  return { format, ppq, tracks };
+}
+
+test('MIDI export is a valid type 1 file with balanced notes', () => {
+  const s = H.defaultSettings('terror');
+  const song = H.buildSong(s);
+  const midi = parseMidi(H.toMidi(song, 'Test'));
+  assert.equal(midi.format, 1);
+  assert.equal(midi.ppq, 480);
+  assert.equal(midi.tracks[0].name, 'Test');
+  const names = midi.tracks.slice(1).map((t) => t.name);
+  assert.ok(names.includes('Bass') && names.includes('Percussion'));
+  let notes = 0;
+  for (const t of midi.tracks.slice(1)) {
+    const on = t.evs.filter((e) => (e.st & 0xf0) === 0x90).length;
+    const off = t.evs.filter((e) => (e.st & 0xf0) === 0x80).length;
+    assert.equal(on, off, t.name);
+    notes += on;
+    if (t.name === 'Percussion') t.evs.forEach((e) => assert.equal(e.st & 0x0f, 9));
+  }
+  assert.equal(notes, song.events.length);
+});
+
+test('sanitize keeps good values and drops bad ones', () => {
+  const d = H.sanitize({ mood: 'terror', tonic: 99, bpm: 500, prog: 'nope', bass: 'creep', layers: { intro: { perc: true, pad: 'x' } } });
+  assert.equal(d.mood, 'terror');
+  assert.equal(d.tonic, H.MOODS.terror.keys[0].tonic);
+  assert.equal(d.bpm, H.MOODS.terror.bpm);
+  assert.equal(d.prog, H.MOODS.terror.defaults.prog);
+  assert.equal(d.bass, 'creep');
+  assert.equal(d.layers.intro.perc, true);
+  assert.equal(d.layers.intro.pad, false);
+  assert.equal(H.sanitize(null).mood, 'dread');
+});
+
+test('summary lists every choice in plain words', () => {
+  const s = H.defaultSettings('dread');
+  const sum = H.summary(s);
+  assert.equal(sum.lines.length, 10);
+  assert.match(sum.climaxKey, /E♭|D♯/);
+  assert.match(sum.length, /^\d+:\d\d$/);
+});
+
+test('chords are named for the chosen key', () => {
+  assert.deepEqual(H.progressionNames('lament', 2), ['Dm', 'Am/C', 'Gm/B♭', 'A']);
+  assert.deepEqual(H.progressionNames('phrygian', 4), ['Em', 'F', 'Em', 'F']);
+  assert.deepEqual(H.progressionNames('cliche', 9), ['Am', 'Am(maj7)', 'Am7', 'Am6']);
+  assert.deepEqual(H.progressionNames('augmented', 0), ['C+', 'D+', 'C+', 'B♭+']);
+  assert.deepEqual(H.progressionNames('tritone', 0), ['Cm', 'G♭m', 'Cm', 'G♭m']);
+});
+
+test('harmony recommendations stay short and suit the scale', () => {
+  const s = H.defaultSettings('suspense');
+  assert.deepEqual(H.recommendedFor(s, 'prog'), ['phrygian']);
+  s.mode = 'wholetone';
+  assert.deepEqual(H.recommendedFor(s, 'prog'), ['augmented']);
+  s.mode = 'aeolian';
+  const r = H.recommendedFor(s, 'prog');
+  assert.ok(r.length >= 1 && r.length <= 2);
+  r.forEach((id) => assert.ok(H.PROGRESSIONS[id].fits.includes('aeolian')));
+});

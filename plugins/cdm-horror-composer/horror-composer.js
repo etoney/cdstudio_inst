@@ -1,0 +1,694 @@
+/*
+ * Horror Composer: a guided, step-by-step horror song builder that teaches as it goes.
+ * Mounts into every [data-cdm-app="horror-composer"] host as a shadow component.
+ * Needs horror-composer-core.js (window.CDMHorrorCore). Castle Danger Music Company.
+ */
+(function () {
+  'use strict';
+  var H = window.CDMHorrorCore;
+  if (!H) return;
+  var STORE = 'cdm-horror-composer-v1';
+  var SVGNS = 'http://www.w3.org/2000/svg';
+
+  /* ================= Audio ================= */
+  function Engine() {
+    this.ctx = null;
+    this.bus = null;
+    this.timer = null;
+    this.onTick = null;
+    this.onStop = null;
+    this.playing = false;
+  }
+
+  Engine.prototype.ensure = function () {
+    if (!this.ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      // Let iPhone play through the silent switch, like a music app.
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older Safari */ }
+      var ctx = this.ctx = new AC();
+      this.comp = ctx.createDynamicsCompressor();
+      this.comp.threshold.value = -14; this.comp.ratio.value = 4;
+      this.out = ctx.createGain(); this.out.gain.value = 0.8;
+      this.comp.connect(this.out); this.out.connect(ctx.destination);
+      this.verb = ctx.createConvolver();
+      this.verb.buffer = this.impulse(3.2);
+      this.verbGain = ctx.createGain(); this.verbGain.gain.value = 0.42;
+      this.verb.connect(this.verbGain); this.verbGain.connect(this.comp);
+      this.noise = this.noiseBuffer();
+      // Unlock on iOS with a silent buffer.
+      var b = ctx.createBufferSource(); b.buffer = ctx.createBuffer(1, 1, 22050); b.connect(ctx.destination); b.start(0);
+    }
+    if (this.ctx.state !== 'running') this.ctx.resume();
+    return this.ctx;
+  };
+
+  Engine.prototype.impulse = function (sec) {
+    var ctx = this.ctx, len = Math.floor(ctx.sampleRate * sec), buf = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (var c = 0; c < 2; c++) {
+      var d = buf.getChannelData(c);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+    }
+    return buf;
+  };
+
+  Engine.prototype.noiseBuffer = function () {
+    var ctx = this.ctx, len = ctx.sampleRate * 2, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+    return buf;
+  };
+
+  function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+  Engine.prototype.dest = function (wet) {
+    var g = this.ctx.createGain();
+    g.connect(this.bus);
+    var s = this.ctx.createGain(); s.gain.value = wet; g.connect(s); s.connect(this.busVerb);
+    return g;
+  };
+
+  Engine.prototype.env = function (gainNode, t, a, peak, hold, r) {
+    var g = gainNode.gain;
+    g.setValueAtTime(0.0001, t);
+    g.linearRampToValueAtTime(peak, t + a);
+    g.setValueAtTime(peak, t + Math.max(a, hold));
+    g.exponentialRampToValueAtTime(0.0001, t + Math.max(a, hold) + r);
+    return t + Math.max(a, hold) + r + 0.05;
+  };
+
+  Engine.prototype.osc = function (type, freq, t, end, outNode, detune) {
+    var o = this.ctx.createOscillator();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    if (detune) o.detune.value = detune;
+    o.connect(outNode); o.start(t); o.stop(end);
+    return o;
+  };
+
+  Engine.prototype.noiseSrc = function (t, end, outNode) {
+    var n = this.ctx.createBufferSource();
+    n.buffer = this.noise; n.loop = true;
+    n.connect(outNode); n.start(t, Math.random() * 1.5); n.stop(end);
+    return n;
+  };
+
+  Engine.prototype.voice = function (e, t, spb) {
+    var ctx = this.ctx, dur = e.dur * spb, f = mtof(e.midi), v = e.vel;
+    var g, end, lp;
+    switch (e.track) {
+      case 'pad': {
+        var sound = e.sound || 'strings';
+        g = ctx.createGain(); g.connect(this.dest(sound === 'organ' ? 0.5 : 0.7));
+        if (sound === 'organ') {
+          end = this.env(g, t, 0.06, 0.07 * v, dur, 0.5);
+          [[1, 1], [2, 0.5], [3, 0.25], [0.5, 0.6], [4, 0.12]].forEach(function (h) {
+            var hg = ctx.createGain(); hg.gain.value = h[1]; hg.connect(g);
+            this.osc('sine', f * h[0], t, end, hg);
+          }, this);
+        } else {
+          lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700 + 900 * v; lp.Q.value = 0.6;
+          lp.connect(g);
+          end = this.env(g, t, sound === 'tremolo' ? 0.15 : 0.7, 0.055 * v, dur, 0.9);
+          if (sound === 'tremolo') {
+            var trem = ctx.createGain(); trem.gain.value = 0.55; trem.connect(lp);
+            var lfo = ctx.createOscillator(), depth = ctx.createGain();
+            lfo.frequency.value = 7 + Math.random(); depth.gain.value = 0.45;
+            lfo.connect(depth); depth.connect(trem.gain); lfo.start(t); lfo.stop(end);
+            this.osc('sawtooth', f, t, end, trem, -6); this.osc('sawtooth', f, t, end, trem, 6);
+          } else {
+            this.osc('sawtooth', f, t, end, lp, -8); this.osc('sawtooth', f, t, end, lp, 8);
+            this.osc('triangle', f / 2, t, end, lp);
+          }
+        }
+        break;
+      }
+      case 'bass': {
+        g = ctx.createGain(); g.connect(this.dest(0.15));
+        lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 260 + 300 * v; lp.Q.value = 3; lp.connect(g);
+        end = this.env(g, t, 0.012, 0.26 * v, Math.max(0.02, dur - 0.08), 0.25);
+        this.osc('sawtooth', f, t, end, lp); this.osc('sine', f, t, end, g);
+        break;
+      }
+      case 'pedal': {
+        g = ctx.createGain(); g.connect(this.dest(0.8));
+        end = this.env(g, t, 1.2, 0.05 * v, dur, 1.2);
+        var vib = ctx.createOscillator(), vd = ctx.createGain();
+        vib.frequency.value = 4.5; vd.gain.value = 5; vib.connect(vd);
+        var o1 = this.osc('sine', f, t, end, g), o2 = this.osc('triangle', f * 1.002, t, end, g);
+        vd.connect(o1.detune); vd.connect(o2.detune); vib.start(t); vib.stop(end);
+        break;
+      }
+      case 'motif': {
+        g = ctx.createGain(); g.connect(this.dest(0.6));
+        if (e.sound === 'plain') {
+          end = this.env(g, t, 0.01, 0.16 * v, dur * 0.8, 0.2);
+          this.osc('triangle', f, t, end, g);
+        } else if (e.sound === 'musicbox' || e.sound === 'lullaby') {
+          g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.2 * v, t + 0.004);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2); end = t + 2.3;
+          this.osc('sine', f, t, end, g);
+          var hg = ctx.createGain(); hg.gain.value = 0.25; hg.connect(g); this.osc('sine', f * 4.01, t, end, hg);
+        } else {
+          end = this.env(g, t, 0.08, 0.12 * v, dur * 0.9, 0.5);
+          lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800; lp.connect(g);
+          this.osc('sawtooth', f, t, end, lp, -4); this.osc('square', f, t, end, lp, 4);
+        }
+        break;
+      }
+      case 'perc': this.drum(e, t); break;
+    }
+  };
+
+  Engine.prototype.drum = function (e, t) {
+    var ctx = this.ctx, D = H.DRUMS, v = e.vel, g, o, f;
+    g = ctx.createGain();
+    switch (e.midi) {
+      case D.kick:
+        g.connect(this.dest(0.1));
+        o = this.osc('sine', 110, t, t + 0.6, g); o.frequency.exponentialRampToValueAtTime(38, t + 0.16);
+        g.gain.setValueAtTime(0.9 * v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+        break;
+      case D.timp:
+        g.connect(this.dest(0.6));
+        o = this.osc('sine', 98, t, t + 1.8, g); o.frequency.exponentialRampToValueAtTime(82, t + 0.4);
+        f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500; f.connect(g);
+        this.noiseSrc(t, t + 0.25, f);
+        g.gain.setValueAtTime(0.75 * v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (v > 0.5 ? 1.7 : 0.5));
+        break;
+      case D.tom:
+        g.connect(this.dest(0.35));
+        o = this.osc('sine', 150, t, t + 0.5, g); o.frequency.exponentialRampToValueAtTime(85, t + 0.25);
+        g.gain.setValueAtTime(0.6 * v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+        break;
+      case D.snare:
+        g.connect(this.dest(0.3));
+        f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 1900; f.Q.value = 0.8; f.connect(g);
+        this.noiseSrc(t, t + 0.3, f); this.osc('triangle', 185, t, t + 0.1, g);
+        g.gain.setValueAtTime(0.55 * v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+        break;
+      case D.tick:
+        g.connect(this.dest(0.25));
+        o = this.osc('square', 2400, t, t + 0.05, g);
+        f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 3000; f.connect(g);
+        this.noiseSrc(t, t + 0.03, f);
+        g.gain.setValueAtTime(0.12 * v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+        break;
+      case D.crash:
+        g.connect(this.dest(0.6));
+        f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 4500; f.connect(g);
+        this.noiseSrc(t, t + 2.2, f);
+        g.gain.setValueAtTime(0.3 * v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 2);
+        break;
+    }
+  };
+
+  /* Play a built song. opts.loop repeats it. onTick(beat) drives the playhead. */
+  Engine.prototype.play = function (song, opts) {
+    var ctx = this.ensure();
+    if (!ctx) return false;
+    this.stop(true);
+    opts = opts || {};
+    var self = this, spb = 60 / song.bpm, idx = 0, start = ctx.currentTime + 0.08, events = song.events;
+    this.bus = ctx.createGain(); this.bus.connect(this.comp);
+    this.busVerb = ctx.createGain(); this.busVerb.connect(this.verb);
+    this.playing = true;
+    this.song = song; this.start = start; this.spb = spb; this.loop = !!opts.loop;
+
+    function pump() {
+      if (!self.playing) return;
+      var horizon = ctx.currentTime + 0.25;
+      while (true) {
+        if (idx >= events.length) {
+          if (self.loop) { idx = 0; start += song.beats * spb; self.start = start; continue; }
+          break;
+        }
+        var e = events[idx], t = start + e.t * spb;
+        if (t > horizon) break;
+        if (t >= ctx.currentTime - 0.02) self.voice(e, Math.max(t, ctx.currentTime), spb);
+        idx++;
+      }
+      if (!self.loop && idx >= events.length && ctx.currentTime > start + song.beats * spb + 0.5) { self.stop(); return; }
+      self.timer = setTimeout(pump, 40);
+    }
+    pump();
+    (function frame() {
+      if (!self.playing) return;
+      var beat = (ctx.currentTime - self.start) / spb;
+      if (self.onTick) self.onTick(Math.max(0, beat), song);
+      requestAnimationFrame(frame);
+    })();
+    return true;
+  };
+
+  Engine.prototype.stop = function (quiet) {
+    var wasPlaying = this.playing;
+    this.playing = false;
+    clearTimeout(this.timer);
+    if (this.bus && this.ctx) {
+      var bus = this.bus, bv = this.busVerb, t = this.ctx.currentTime;
+      bus.gain.setTargetAtTime(0, t, 0.06); bv.gain.setTargetAtTime(0, t, 0.06);
+      setTimeout(function () { try { bus.disconnect(); bv.disconnect(); } catch (e) { /* gone */ } }, 600);
+      this.bus = null;
+    }
+    if (wasPlaying && !quiet && this.onStop) this.onStop();
+  };
+
+  /* ================= Steps ================= */
+  var STEPS = [
+    { id: 'mood', label: 'Mood', title: 'Pick a fear',
+      lesson: 'Every horror cue starts with one question: what should the listener feel? Choose a mood. The composer will recommend keys, a tempo and every part to match it, and you can change any of them along the way.' },
+    { id: 'key', label: 'Key', title: 'Choose a key',
+      lesson: 'A key is the home note (the tonic) plus the scale built on it. In modern tuning every key has the same intervals, so the big differences come from the scale you pick and how low or high the music sits. Start with a recommended key, or choose your own below.' },
+    { id: 'tempo', label: 'Tempo', title: 'Set the pulse',
+      lesson: 'Tempo is how many beats there are in a minute (BPM). Your listener’s body follows it: slower than a resting heartbeat feels heavy and dreadful, walking pace feels like stalking, and anything past 130 feels like running for your life.' },
+    { id: 'prog', label: 'Harmony', title: 'Build the harmony',
+      lesson: 'A chord progression is the order of chords under the music. Each choice below is four bars long and repeats. Horror harmony often uses chords from outside the key: they sound wrong in exactly the right way.' },
+    { id: 'bass', label: 'Bass', title: 'Lay the bass',
+      lesson: 'The bass is the floor of the music. The same chords feel very different over a still bass, a pulsing bass or a bass that creeps. Try each one with Hear this step.' },
+    { id: 'perc', label: 'Drums', title: 'Add percussion',
+      lesson: 'Percussion controls energy. In horror, drums are often used sparingly: a single deep hit can be scarier than a full beat.' },
+    { id: 'pedal', label: 'Pedal', title: 'Pedal points and color',
+      lesson: 'A pedal point is a note held still while the harmony moves around it. A high one stretches tension like a wire. Choose a pedal point, then the sound that plays your chords.' },
+    { id: 'motif', label: 'Motif', title: 'Give it a motif',
+      lesson: 'A motif is a short musical idea the listener can remember. Horror motifs are usually tiny: two or three notes. The best ones are easy to recognize when they come back.' },
+    { id: 'change', label: 'Key change', title: 'Plan a key change',
+      lesson: 'A modulation moves the music to a new key. Here it happens at the climax and the song returns home for the outro. How far you move decides how big the shock is.' },
+    { id: 'arrange', label: 'Arrange', title: 'Arrange the song',
+      lesson: 'Arranging is deciding which parts play in each section. Building up by adding layers, then taking them away, gives the song its shape. Tap a square to switch a part on or off.' },
+    { id: 'done', label: 'Your song', title: 'Your horror song',
+      lesson: 'Here is everything you chose, with the reasons. Play it from the top, download it as MIDI to keep working in your DAW, or go back to any step and try something else.' }
+  ];
+
+  var CHOICE_TABLE = {
+    prog: function () { return H.PROGRESSIONS; }, bass: function () { return H.BASSES; }, perc: function () { return H.PERCS; },
+    pedal: function () { return H.PEDALS; }, motif: function () { return H.MOTIFS; }, change: function () { return H.CHANGES; }
+  };
+
+  /* ================= UI ================= */
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) for (var k in attrs) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'cls') n.className = attrs[k];
+      else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), attrs[k]);
+      else if (attrs[k] !== false && attrs[k] != null) n.setAttribute(k, attrs[k] === true ? '' : attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c != null) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+
+  function load() {
+    try { var raw = JSON.parse(localStorage.getItem(STORE) || 'null'); if (raw) return { s: H.sanitize(raw.s), step: raw.step | 0 }; } catch (e) { /* private mode */ }
+    return null;
+  }
+  function save(state) {
+    try { localStorage.setItem(STORE, JSON.stringify({ s: state.s, step: state.step })); } catch (e) { /* private mode */ }
+  }
+
+  function keyboard(tonic, mode, highlightNotes) {
+    var W = 24, Hh = 92, whites = [0, 2, 4, 5, 7, 9, 11], blacks = { 1: 0, 3: 1, 6: 3, 8: 4, 10: 5 };
+    var steps = {}, inScale = {};
+    H.MODES[mode].steps.forEach(function (s, i) { steps[(tonic + s) % 12] = i + 1; inScale[(tonic + s) % 12] = true; });
+    var svg = document.createElementNS(SVGNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + (W * 14 + 2) + ' ' + (Hh + 30));
+    svg.setAttribute('class', 'hc-kb'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', H.keyName(tonic, mode) + ': ' + H.MODES[mode].steps.map(function (s) { return H.noteName(tonic + s, true); }).join(', '));
+    function rect(x, y, w, h, cls) {
+      var r = document.createElementNS(SVGNS, 'rect');
+      r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h); r.setAttribute('class', cls);
+      svg.appendChild(r);
+    }
+    function label(x, y, t, cls) {
+      var tx = document.createElementNS(SVGNS, 'text');
+      tx.setAttribute('x', x); tx.setAttribute('y', y); tx.setAttribute('class', cls); tx.textContent = t;
+      svg.appendChild(tx);
+    }
+    var sharp = { 1: 1, 4: 1, 6: 1, 9: 1, 11: 1 }[tonic];
+    for (var o = 0; o < 2; o++) {
+      whites.forEach(function (pc, i) {
+        var x = 1 + (o * 7 + i) * W, cls = 'w' + (inScale[pc] ? ' on' : '') + (pc === tonic ? ' root' : '');
+        rect(x, 1, W, Hh, cls);
+        if (inScale[pc]) label(x + W / 2, Hh + 18, H.noteName(pc, sharp), 'nm' + (pc === tonic ? ' root' : ''));
+      });
+      Object.keys(blacks).forEach(function (k) {
+        var pc = +k, x = 1 + (o * 7 + blacks[k]) * W + W * 0.66;
+        rect(x, 1, W * 0.68, Hh * 0.6, 'b' + (inScale[pc] ? ' on' : '') + (pc === tonic ? ' root' : ''));
+        if (inScale[pc]) label(x + W * 0.34, Hh + 18, H.noteName(pc, sharp), 'nm' + (pc === tonic ? ' root' : ''));
+      });
+    }
+    return svg;
+  }
+
+  function mount(host) {
+    if (host.shadowRoot) return;
+    var root = host.attachShadow({ mode: 'open' });
+    var tpl = host.querySelector('template');
+    if (tpl) root.appendChild(tpl.content.cloneNode(true));
+    else root.appendChild(el('main', { cls: 'app hc' }, [
+      el('h1', null, ['Horror ', el('span', { text: 'Composer' })]),
+      el('p', { cls: 'lead', text: 'Build a horror soundtrack one step at a time, and learn why every choice is scary.' }),
+      el('div', { id: 'hc-app' })
+    ]));
+    if (host.getAttribute('data-title') === 'no') {
+      var h1 = root.querySelector('h1'), lead = root.querySelector('.lead');
+      if (h1) h1.hidden = true; if (lead) lead.hidden = true;
+    }
+    var app = root.getElementById ? root.getElementById('hc-app') : root.querySelector('#hc-app');
+    if (!app) { app = el('div', { id: 'hc-app' }); (root.querySelector('main') || root).appendChild(app); }
+    start(root, app);
+  }
+
+  function start(root, app) {
+    var saved = load();
+    var state = saved || { s: H.defaultSettings('dread'), step: 0 };
+    state.step = Math.max(0, Math.min(STEPS.length - 1, state.step));
+    var engine = new Engine();
+    var mode = null; // 'song' | 'step' | 'scale'
+
+    /* --- static frame --- */
+    var stepNav = el('nav', { cls: 'hc-steps', 'aria-label': 'Steps' });
+    var stepBox = el('div', { cls: 'hc-stepsbox scroll-x' }, [stepNav]);
+    var playSong = el('button', { cls: 'play hc-playsong', type: 'button' }, ['Play song']);
+    var hearStep = el('button', { cls: 'hc-hear', type: 'button' }, ['Hear this step']);
+    var readout = el('span', { cls: 'hc-readout', 'aria-live': 'polite' });
+    var timeline = el('div', { cls: 'hc-timeline', 'aria-hidden': 'true' });
+    var head = el('div', { cls: 'hc-head' });
+    var body = el('div', { cls: 'hc-body' });
+    var back = el('button', { type: 'button', cls: 'hc-back' }, ['← Back']);
+    var next = el('button', { type: 'button', cls: 'play hc-next' }, ['Next →']);
+    var transport = el('div', { cls: 'hc-transport panel' }, [
+      el('div', { cls: 'hc-tbtns' }, [playSong, hearStep]), readout, timeline
+    ]);
+    app.appendChild(stepBox);
+    app.appendChild(transport);
+    app.appendChild(head);
+    app.appendChild(body);
+    app.appendChild(el('div', { cls: 'hc-nav' }, [back, next]));
+
+    var segs = [];
+    var playhead = el('i', { cls: 'hc-ph' });
+    (function buildTimeline() {
+      var total = H.SECTIONS.reduce(function (a, x) { return a + x.bars; }, 0);
+      H.SECTIONS.forEach(function (sec) {
+        var seg = el('span', { cls: 'hc-seg', style: 'flex:' + sec.bars + ' 1 0' }, [sec.name]);
+        segs.push(seg); timeline.appendChild(seg);
+      });
+      timeline.appendChild(playhead);
+      timeline.dataset.total = total;
+    })();
+
+    function setPlayingUi() {
+      playSong.textContent = mode === 'song' ? 'Stop' : 'Play song';
+      playSong.setAttribute('aria-pressed', mode === 'song' ? 'true' : 'false');
+      hearStep.textContent = mode === 'step' ? 'Stop' : 'Hear this step';
+      hearStep.setAttribute('aria-pressed', mode === 'step' ? 'true' : 'false');
+      timeline.classList.toggle('live', mode === 'song');
+      if (mode !== 'song') { playhead.style.left = '0%'; segs.forEach(function (x) { x.classList.remove('now'); }); }
+      var sb = body.querySelector('.hc-scalebtn');
+      if (sb) { sb.textContent = mode === 'scale' ? 'Stop' : 'Hear the scale'; sb.setAttribute('aria-pressed', mode === 'scale' ? 'true' : 'false'); }
+    }
+    engine.onStop = function () { mode = null; setPlayingUi(); };
+    engine.onTick = function (beat, song) {
+      if (mode !== 'song') return;
+      var pct = Math.min(100, beat / song.beats * 100);
+      playhead.style.left = pct + '%';
+      song.sections.forEach(function (sec, i) {
+        var on = beat >= sec.startBeat && beat < sec.startBeat + sec.bars * 4;
+        segs[i].classList.toggle('now', on);
+      });
+    };
+
+    function play(kind) {
+      if (mode === kind) { engine.stop(); return; }
+      var song = kind === 'song' ? H.buildSong(state.s) : kind === 'scale' ? H.buildScale(state.s) : H.buildPreview(state.s, STEPS[state.step].id);
+      if (!engine.play(song, { loop: kind === 'step' })) { readout.textContent = 'Your browser can’t play audio here.'; return; }
+      mode = kind; setPlayingUi();
+    }
+    // Restart a running preview so a new choice is heard right away.
+    function refreshAudio() {
+      if (mode === 'step') { mode = null; play('step'); }
+      else if (mode === 'song') { mode = null; play('song'); }
+      else if (mode === 'scale') { engine.stop(true); mode = null; setPlayingUi(); }
+    }
+    playSong.addEventListener('click', function () { play('song'); });
+    hearStep.addEventListener('click', function () { play('step'); });
+    back.addEventListener('click', function () { go(state.step - 1); });
+    next.addEventListener('click', function () { go(state.step + 1); });
+
+    function change(key, value) {
+      state.s[key] = value;
+      save(state); render(); refreshAudio();
+    }
+
+    function go(i) {
+      if (i < 0 || i >= STEPS.length) return;
+      state.step = i; save(state); render();
+      if (mode === 'step' || mode === 'scale') { engine.stop(true); mode = null; setPlayingUi(); }
+      // Bring the top of the step into view on small screens.
+      var top = head.getBoundingClientRect().top + window.scrollY - 90;
+      if (head.getBoundingClientRect().top < 0) window.scrollTo({ top: top, behavior: 'smooth' });
+      var cur = stepNav.querySelector('[aria-current="step"]');
+      if (cur) {
+        var left = cur.offsetLeft - stepBox.clientWidth / 2 + cur.offsetWidth / 2;
+        var move = function () { stepBox.scrollTo({ left: Math.max(0, left), behavior: 'smooth' }); };
+        move(); requestAnimationFrame(move);
+      }
+    }
+
+    function learnLink(id) {
+      var L = H.LEARN[id];
+      if (!L) return null;
+      return el('p', { cls: 'hc-learn' }, ['Learn more: ', el('a', { href: L.href, target: '_top' }, [L.label + ' ↗'])]);
+    }
+
+    function card(opts) {
+      var b = el('button', {
+        type: 'button', cls: 'cc hc-card' + (opts.rec ? ' rec' : ''),
+        'aria-pressed': opts.on ? 'true' : 'false', onclick: opts.onclick
+      }, [
+        opts.rec ? el('span', { cls: 'hc-rec', text: 'Recommended' }) : null,
+        el('span', { cls: 'hc-cname', text: opts.name }),
+        opts.sub ? el('span', { cls: 'hc-csub', text: opts.sub }) : null,
+        opts.text ? el('span', { cls: 'hc-ctext', text: opts.text }) : null
+      ]);
+      return b;
+    }
+
+    function whyPanel(title, text, learn, extra) {
+      return el('section', { cls: 'panel hc-why' }, [
+        el('div', { cls: 'ttl', text: title }),
+        el('p', { text: text }),
+        extra || null,
+        learnLink(learn)
+      ]);
+    }
+
+    function render() {
+      var step = STEPS[state.step], s = state.s;
+      // Step strip
+      stepNav.textContent = '';
+      STEPS.forEach(function (st, i) {
+        stepNav.appendChild(el('button', {
+          type: 'button', cls: 'hc-step' + (i < state.step ? ' past' : ''),
+          'aria-current': i === state.step ? 'step' : false,
+          onclick: function () { go(i); }
+        }, [el('b', { text: String(i + 1) }), ' ' + st.label]));
+      });
+      readout.textContent = H.keyName(s.tonic, s.mode) + ' · ' + s.bpm + ' BPM · ' + H.MOODS[s.mood].short;
+      head.textContent = '';
+      head.appendChild(el('h2', { text: step.title }));
+      head.appendChild(el('p', { cls: 'hint hc-lesson', text: step.lesson }));
+      hearStep.hidden = step.id === 'done' || step.id === 'arrange';
+      back.disabled = state.step === 0;
+      next.hidden = state.step === STEPS.length - 1;
+      next.textContent = state.step === STEPS.length - 2 ? 'See my song →' : 'Next →';
+      body.textContent = '';
+      (renderers[step.id] || function () {})(s);
+      setPlayingUi();
+    }
+
+    function grid(items) { return el('div', { cls: 'hc-cards' }, items); }
+
+    function choiceStep(kind, extraTop, extraWhy) {
+      var s = state.s, table = CHOICE_TABLE[kind](), rec = H.recommendedFor(s, kind);
+      if (extraTop) body.appendChild(extraTop);
+      var cards = Object.keys(table).map(function (id) {
+        var it = table[id];
+        return card({
+          name: it.name, sub: it.roman || null, text: firstSentence(it.why), on: s[kind] === id,
+          rec: rec.indexOf(id) >= 0, onclick: function () { change(kind, id); }
+        });
+      });
+      body.appendChild(grid(cards));
+      var cur = table[s[kind]];
+      body.appendChild(whyPanel('Why it works: ' + cur.name, cur.why, cur.learn || 'theory', extraWhy ? extraWhy(cur) : null));
+    }
+
+    function firstSentence(t) { var m = /^[^.!?]+[.!?]/.exec(t); return m ? m[0] : t; }
+
+    var renderers = {
+      mood: function (s) {
+        body.appendChild(grid(Object.keys(H.MOODS).map(function (id) {
+          var m = H.MOODS[id];
+          return card({
+            name: m.name, sub: m.bpm + ' BPM · ' + H.keyName(m.keys[0].tonic, m.keys[0].mode), text: m.blurb, on: s.mood === id,
+            onclick: function () { state.s = H.applyMood(state.s, id); save(state); render(); refreshAudio(); }
+          });
+        })));
+        body.appendChild(whyPanel('How this works', 'Choosing a mood fills in a recommendation at every step. Press Hear this step at any time to loop four bars of your song as it stands, or Play song to hear the whole thing. Nothing is locked: change anything you like as you go.', 'theory'));
+      },
+
+      key: function (s) {
+        var m = H.MOODS[s.mood];
+        body.appendChild(el('h3', { cls: 'hc-sub', text: 'Recommended for ' + m.short.toLowerCase() }));
+        body.appendChild(grid(m.keys.map(function (k) {
+          return card({
+            name: H.keyName(k.tonic, k.mode), sub: H.MODES[k.mode].alt, text: k.why,
+            on: s.tonic === k.tonic && s.mode === k.mode, rec: true,
+            onclick: function () { state.s.tonic = k.tonic; state.s.mode = k.mode; save(state); render(); refreshAudio(); }
+          });
+        })));
+        var tonicSel = el('select', { 'aria-label': 'Home note', onchange: function () { change('tonic', +tonicSel.value); } },
+          H.NOTE_NAMES.map(function (n, i) { return el('option', { value: i, selected: i === s.tonic }, [H.noteName(i, { 1: 1, 4: 1, 6: 1, 9: 1, 11: 1 }[i])]); }));
+        var modeSel = el('select', { 'aria-label': 'Scale', onchange: function () { change('mode', modeSel.value); } },
+          Object.keys(H.MODES).map(function (id) { return el('option', { value: id, selected: id === s.mode }, [H.MODES[id].name]); }));
+        body.appendChild(el('div', { cls: 'hc-ctls' }, [
+          el('div', { cls: 'ctl' }, [el('label', { text: 'Home note' }), tonicSel]),
+          el('div', { cls: 'ctl' }, [el('label', { text: 'Scale' }), modeSel]),
+          el('div', { cls: 'ctl hc-ctlbtn' }, [el('label', { text: 'Listen' }),
+            el('button', { type: 'button', cls: 'hc-scalebtn', onclick: function () { play('scale'); } }, ['Hear the scale'])])
+        ]));
+        var md = H.MODES[s.mode];
+        body.appendChild(el('div', { cls: 'cd-paper hc-paper' }, [
+          el('div', { cls: 'hc-papertitle', text: H.keyName(s.tonic, s.mode) }),
+          el('div', { cls: 'scroll-x' }, [keyboard(s.tonic, s.mode)]),
+          el('p', { cls: 'hc-papernote', text: 'Red keys are in the scale. The darkest one is the tonic, the note that feels like home.' })
+        ]));
+        body.appendChild(whyPanel(md.name + ': ' + md.feel, md.why, md.learn));
+      },
+
+      tempo: function (s) {
+        var m = H.MOODS[s.mood];
+        var out = el('output', { cls: 'hc-bpm', text: s.bpm + ' BPM' });
+        var slider = el('input', { type: 'range', min: 40, max: 180, step: 1, value: s.bpm, 'aria-label': 'Tempo in beats per minute' });
+        slider.addEventListener('input', function () { out.textContent = slider.value + ' BPM'; out.nextSibling.textContent = tempoWord(+slider.value); });
+        slider.addEventListener('change', function () { change('bpm', +slider.value); });
+        body.appendChild(el('div', { cls: 'panel hc-tempo' }, [
+          el('div', { cls: 'ctl' }, [el('label', { text: 'Tempo' }), slider]),
+          out, el('span', { cls: 'hc-tword', text: tempoWord(s.bpm) }),
+          el('button', { type: 'button', onclick: function () { change('bpm', m.bpm); } }, ['Use the recommended ' + m.bpm + ' BPM'])
+        ]));
+        body.appendChild(whyPanel('Tempo and the body', 'Most people’s resting heart rate is 60 to 100 beats per minute. Music just below it feels heavy and slow-motion. Music just above it raises the listener’s pulse without them noticing. For ' + m.short.toLowerCase() + ', ' + m.bpm + ' BPM is a good place to start.', 'reading'));
+      },
+
+      prog: function () {
+        choiceStep('prog', null, function (cur) {
+          var names = H.progressionNames(state.s.prog, state.s.tonic);
+          return el('div', { cls: 'cd-paper hc-paper hc-chords' }, [
+            el('div', { cls: 'hc-papertitle', text: 'In ' + H.keyName(state.s.tonic, state.s.mode) }),
+            el('div', { cls: 'hc-chordrow' }, names.map(function (n, i) {
+              return el('span', { cls: 'hc-chord' }, [el('b', { text: n }), el('small', { text: 'Bar ' + (i + 1) })]);
+            })),
+            el('p', { cls: 'hc-papernote', text: cur.roman + '. Roman numerals name each chord by its place in the key, so the same progression works in any key.' })
+          ]);
+        });
+      },
+      bass: function () { choiceStep('bass'); },
+      perc: function () { choiceStep('perc'); },
+      pedal: function (s) {
+        choiceStep('pedal');
+        body.appendChild(el('h3', { cls: 'hc-sub', text: 'Chord sound' }));
+        body.appendChild(grid(Object.keys(H.PADS).map(function (id) {
+          var p = H.PADS[id];
+          return card({ name: p.name, text: p.why, on: s.pad === id, rec: H.MOODS[s.mood].defaults.pad === id, onclick: function () { change('pad', id); } });
+        })));
+      },
+      motif: function () { choiceStep('motif'); },
+      change: function (s) {
+        choiceStep('change', null, function (cur) {
+          if (!cur.shift) return null;
+          return el('p', { cls: 'hc-papernote', text: 'Your climax will be in ' + H.keyName(s.tonic + cur.shift, s.mode) + ', then the outro returns to ' + H.keyName(s.tonic, s.mode) + '.' });
+        });
+      },
+
+      arrange: function (s) {
+        var table = el('table', { cls: 'hc-grid' });
+        var hr = el('tr', null, [el('th', { scope: 'col', text: 'Part' })].concat(H.SECTIONS.map(function (sec) { return el('th', { scope: 'col', text: sec.name }); })));
+        table.appendChild(el('thead', null, [hr]));
+        var tb = el('tbody');
+        H.LAYERS.forEach(function (l) {
+          var tr = el('tr', null, [el('th', { scope: 'row', text: H.LAYER_NAMES[l] })]);
+          H.SECTIONS.forEach(function (sec) {
+            var on = s.layers[sec.id][l];
+            tr.appendChild(el('td', null, [el('button', {
+              type: 'button', cls: 'hc-cell', 'aria-pressed': on ? 'true' : 'false',
+              'aria-label': H.LAYER_NAMES[l] + ' in ' + sec.name,
+              onclick: function () { state.s.layers[sec.id][l] = !on; save(state); render(); refreshAudio(); }
+            }, [on ? '■' : '□'])]));
+          });
+          tb.appendChild(tr);
+        });
+        table.appendChild(tb);
+        body.appendChild(el('div', { cls: 'scroll-x hc-gridbox' }, [table]));
+        body.appendChild(el('section', { cls: 'panel hc-why' }, [
+          el('div', { cls: 'ttl', text: 'The shape of a horror cue' }),
+          el('div', { cls: 'hc-secs' }, H.SECTIONS.map(function (sec) {
+            return el('p', null, [el('b', { text: sec.name + ' (' + sec.bars + ' bars). ' }), sec.why]);
+          })),
+          el('button', { type: 'button', onclick: function () { state.s.layers = H.defaultSettings(state.s.mood).layers; save(state); render(); refreshAudio(); } }, ['Reset to the suggested arrangement']),
+          learnLink('theory')
+        ]));
+      },
+
+      done: function (s) {
+        var sum = H.summary(s);
+        var dl = el('button', { type: 'button', cls: 'play', onclick: function () { downloadMidi(); } }, ['Download MIDI']);
+        body.appendChild(el('div', { cls: 'cd-paper hc-paper hc-score' }, [
+          el('div', { cls: 'hc-papertitle', text: sum.mood + ' in ' + sum.key }),
+          el('p', { cls: 'hc-papernote', text: sum.length + ' long at ' + sum.bpm + ' BPM · five sections · climax in ' + sum.climaxKey }),
+          el('dl', null, [].concat.apply([], sum.lines.map(function (l, i) {
+            return [el('dt', { text: l[0] }), el('dd', null, [l[1], ' ', el('button', { type: 'button', cls: 'hc-edit', onclick: function () { go([0, 1, 2, 3, 4, 5, 6, 6, 7, 8][i]); } }, ['Change'])])];
+          })))
+        ]));
+        body.appendChild(el('div', { cls: 'hc-final' }, [
+          el('button', { type: 'button', cls: 'play', onclick: function () { play('song'); } }, ['Play from the top']),
+          dl,
+          el('button', { type: 'button', onclick: function () { if (mode) engine.stop(); state = { s: H.defaultSettings(state.s.mood), step: 0 }; save(state); render(); } }, ['Start over'])
+        ]));
+        body.appendChild(el('section', { cls: 'panel hc-why' }, [
+          el('div', { cls: 'ttl', text: 'Keep learning' }),
+          el('p', { text: 'The MIDI file has one track per part (chords, bass, pedal point, motif and percussion on the drum channel). Load it into any DAW and swap in real instruments.' }),
+          el('ul', { cls: 'hc-links' }, Object.keys(H.LEARN).map(function (k) {
+            return el('li', null, [el('a', { href: H.LEARN[k].href, target: '_top' }, [H.LEARN[k].label + ' ↗'])]);
+          }))
+        ]));
+      }
+    };
+
+    function tempoWord(b) {
+      return b < 60 ? 'Funeral slow' : b < 76 ? 'Slower than a resting heartbeat' : b < 100 ? 'Walking, stalking' : b < 130 ? 'Pulse racing' : 'Running for your life';
+    }
+
+    function downloadMidi() {
+      var song = H.buildSong(state.s);
+      var bytes = H.toMidi(song, 'Horror Composer: ' + H.MOODS[state.s.mood].short + ' in ' + H.keyName(state.s.tonic, state.s.mode));
+      var blob = new Blob([bytes], { type: 'audio/midi' });
+      var url = URL.createObjectURL(blob);
+      var a = el('a', { href: url, download: 'horror-' + state.s.mood + '.mid' });
+      root.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }
+
+    // Stop sound when the page is hidden (phone lock, tab switch).
+    document.addEventListener('visibilitychange', function () { if (document.hidden && mode) engine.stop(); });
+
+    render();
+  }
+
+  function boot() {
+    var hosts = document.querySelectorAll('[data-cdm-app="horror-composer"]');
+    for (var i = 0; i < hosts.length; i++) mount(hosts[i]);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  window.CDMHorrorComposer = { boot: boot };
+})();
