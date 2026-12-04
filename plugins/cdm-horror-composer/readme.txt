@@ -1,5 +1,5 @@
 === Castle Danger Horror Composer ===
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 Stage: Development
 
 A guided horror song composer for Castle Danger Studio.
@@ -23,6 +23,26 @@ Eleven steps, each with a short lesson, recommended choices and a "Why it works"
 "Hear this step" loops four bars of the song as it stands. "Play song" plays all five sections.
 Sound is synthesized in the browser with the Web Audio API, so nothing has to load.
 
+== Castle Danger Studio ==
+
+On the Studio's page (the project post with the slug castle-danger-studio) the composer floats over the Studio:
+it opens when the Studio starts (there's a checkbox to turn that off) and a "Composer" button reopens it.
+On its own page, "Send to Studio" opens the Studio with the song.
+
+"Send to Studio" turns each part into a Studio track played by the Studio's players:
+- Motif -> Melody lane (Lullaby: Cursed Music Box or Broken Nursery; Shriek for the stalker and tritone motifs)
+- Chords -> Harmony lane (Shriek: Bleeding Strings or Stalker Tremolo; Lullaby: Hand-Me-Down Organ)
+- Bass -> Bass lane (Shriek: Bleeding Strings for held bass, Haunted Quartet pizzicato for rhythmic bass)
+- Percussion -> Pulse lane (Ossuary, its real rows: Heartbeat, Clock tick, Deep drum, Funeral bell, Marching snare...)
+- Pedal point -> Texture lane (Limbo: Frozen Chapel, Ghosts in the Walls or Bowed Graves)
+The chords, key, tempo and 28 bars go with it, and the lessons appear under the Studio's theory notes.
+
+It writes the Studio's own saved song (localStorage "cdstudio.project") and reloads the Studio. If the Studio already
+holds a song, the composer asks first and keeps a copy in "cdstudio.project.before-composer".
+The player settings are copied from studio.js 1.8.0 (STUDIO_PLAYERS in the core file): update them if those presets change.
+
+Filters: cdm_horror_composer_overlay (bool, show the overlay on this page), cdm_horror_composer_studio_url.
+
 == Shortcode ==
 
 [cdm_horror_composer] or [horror_composer]
@@ -34,7 +54,7 @@ Options: title="no" hides the app's own title (use it on project pages).
 - horror-composer-core.js: music theory, song building and MIDI export (no DOM; tested in Node)
 - horror-composer.js: the app and its audio engine, mounted in a shadow root
 - horror-composer-theme.js: the design layer and the bridge that copies the site's .cdm-app skin
-- preview.html: a standalone preview for development. Leave it out of the uploaded zip.
+- preview.html, preview-overlay.html: standalone previews for development (the second fakes the Studio page). Leave them out of the uploaded zip.
 
 == Learn-more links ==
 

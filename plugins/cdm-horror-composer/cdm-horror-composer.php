@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Castle Danger Horror Composer
  * Description: A guided horror song composer for Castle Danger Studio. Pick a mood, then build the key, harmony, bass, percussion, pedal points, motif, key change and arrangement step by step, with an explanation for every choice. Shortcode: [cdm_horror_composer].
- * Version: 0.1.0
+ * Version: 0.2.0
  * Author: Castle Danger Music Company
  * License: Proprietary
  * Text Domain: cdm-horror-composer
@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-define('CDM_HORROR_COMPOSER_VERSION', '0.1.0');
+define('CDM_HORROR_COMPOSER_VERSION', '0.2.0');
 
 function cdm_horror_composer_asset_ver($file) {
 	$path = plugin_dir_path(__FILE__) . $file;
@@ -32,18 +32,47 @@ add_action('wp_enqueue_scripts', function () {
 	wp_register_script('cdm-horror-composer-theme', $base . 'horror-composer-theme.js', array('cdm-horror-composer'), cdm_horror_composer_asset_ver('horror-composer-theme.js'), true);
 });
 
-function cdm_horror_composer_shortcode($atts) {
-	$atts = shortcode_atts(array('title' => 'yes'), $atts, 'cdm_horror_composer');
-	$title = strtolower($atts['title']) === 'no' ? 'no' : 'yes';
+/* Where "Send to Studio" goes when the composer is on its own page. */
+function cdm_horror_composer_studio_url() {
+	return apply_filters('cdm_horror_composer_studio_url', home_url('/project/castle-danger-studio/'));
+}
 
+/* The composer floats over the Studio on the Studio's own page. */
+function cdm_horror_composer_is_studio_page() {
+	$is = is_singular() && get_post_field('post_name', get_queried_object_id()) === 'castle-danger-studio';
+	return (bool) apply_filters('cdm_horror_composer_overlay', $is);
+}
+
+function cdm_horror_composer_enqueue() {
 	wp_enqueue_style('cdm-horror-composer-fonts');
 	wp_enqueue_script('cdm-horror-composer-core');
 	wp_enqueue_script('cdm-horror-composer');
 	wp_enqueue_script('cdm-horror-composer-theme');
+}
 
+add_action('wp_enqueue_scripts', function () {
+	if (cdm_horror_composer_is_studio_page()) {
+		cdm_horror_composer_enqueue();
+	}
+}, 20);
+
+add_action('wp_footer', function () {
+	if (cdm_horror_composer_is_studio_page()) {
+		echo cdm_horror_composer_markup('no', 'overlay'); // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts
+	}
+}, 5);
+
+function cdm_horror_composer_shortcode($atts) {
+	$atts = shortcode_atts(array('title' => 'yes'), $atts, 'cdm_horror_composer');
+	$title = strtolower($atts['title']) === 'no' ? 'no' : 'yes';
+	cdm_horror_composer_enqueue();
+	return cdm_horror_composer_markup($title, 'page');
+}
+
+function cdm_horror_composer_markup($title, $mode) {
 	ob_start();
 	?>
-<div class="cdm-horror-composer" data-cdm-app="horror-composer" data-version="<?php echo esc_attr(CDM_HORROR_COMPOSER_VERSION); ?>" data-title="<?php echo esc_attr($title); ?>"><template>
+<div class="cdm-horror-composer" data-cdm-app="horror-composer" data-mode="<?php echo esc_attr($mode); ?>" data-studio-url="<?php echo esc_url(cdm_horror_composer_studio_url()); ?>" data-version="<?php echo esc_attr(CDM_HORROR_COMPOSER_VERSION); ?>" data-title="<?php echo esc_attr($title); ?>"><template>
 <main class="app hc">
 	<h1>Horror <span>Composer</span></h1>
 	<p class="lead">Build a horror soundtrack one step at a time, and learn why every choice is scary.</p>
@@ -53,5 +82,6 @@ function cdm_horror_composer_shortcode($atts) {
 	<?php
 	return ob_get_clean();
 }
+
 add_shortcode('cdm_horror_composer', 'cdm_horror_composer_shortcode');
 add_shortcode('horror_composer', 'cdm_horror_composer_shortcode');

@@ -239,3 +239,80 @@ test('harmony recommendations stay short and suit the scale', () => {
   assert.ok(r.length >= 1 && r.length <= 2);
   r.forEach((id) => assert.ok(H.PROGRESSIONS[id].fits.includes('aeolian')));
 });
+
+test('studio export makes one track per part on the right players', () => {
+  const s = H.defaultSettings('suspense');
+  const p = H.toStudioProject(s);
+  assert.equal(p.v, 1);
+  assert.equal(p.meter, '4/4');
+  assert.equal(p.bars, 28);
+  assert.equal(p.chords.length, 28);
+  assert.equal(p.key, s.tonic);
+  assert.equal(p.mode, 'phrygian');
+  assert.ok(p.lanes[0] === 'melody');
+  const by = Object.fromEntries(p.tracks.map((t) => [t.role, t]));
+  assert.equal(by.melody.moduleId, 'shriek');           // two-note stalker on strings
+  assert.equal(by.harmony.moduleId, 'shriek');          // tremolo strings
+  assert.equal(by.harmony.composer.preset, 'Stalker Tremolo');
+  assert.equal(by.bass.moduleId, 'shriek');
+  assert.equal(by.pulse.moduleId, 'ossuary');
+  assert.equal(by.pulse.composer.preset, 'Clockwork');
+  assert.equal(by.texture.moduleId, 'limbo');
+  assert.equal(new Set(p.tracks.map((t) => t.role)).size, p.tracks.length);
+  p.tracks.forEach((t) => p.lanes.includes(t.role) || assert.fail(t.role + ' has no lane'));
+});
+
+test('studio notes are in steps (16 per bar) and stay inside the song and each lane range', () => {
+  for (const mood of Object.keys(H.MOODS)) {
+    const p = H.toStudioProject(H.defaultSettings(mood));
+    const ranges = { melody: [48, 84], harmony: [40, 79], bass: [24, 55], texture: [24, 84] };
+    for (const t of p.tracks) {
+      assert.ok(t.notes.length, mood + ' ' + t.role);
+      for (const n of t.notes) {
+        assert.ok(Number.isInteger(n.s) && Number.isInteger(n.l) && n.l >= 1, mood + ' ' + JSON.stringify(n));
+        assert.ok(n.s >= 0 && n.s < p.bars * 16, mood);
+        assert.ok(n.v > 0 && n.v <= 1);
+        const r = ranges[t.role];
+        if (r) assert.ok(n.m >= r[0] && n.m <= r[1], mood + ' ' + t.role + ' ' + n.m);
+      }
+      for (const k of Object.keys(t.params)) assert.equal(typeof t.params[k], 'number', k);
+    }
+  }
+});
+
+test('ossuary rows are real Ossuary sounds', () => {
+  const rows = [52, 51, 50, 49, 47, 46, 44, 41, 53, 54, 55, 56, 48, 45, 57, 58, 59, 60, 63, 64, 62, 61, 42, 39, 38, 37, 36, 35];
+  for (const perc of Object.keys(H.PERCS)) {
+    if (perc === 'none') continue;
+    const s = H.defaultSettings('terror');
+    s.perc = perc;
+    const pulse = H.toStudioProject(s).tracks.find((t) => t.role === 'pulse');
+    assert.ok(pulse, perc);
+    pulse.notes.forEach((n) => assert.ok(rows.includes(n.m), perc + ' row ' + n.m));
+  }
+});
+
+test('studio chords follow the key change and list the root first', () => {
+  const s = H.defaultSettings('dread');
+  s.prog = 'lament'; s.change = 'up3';
+  const p = H.toStudioProject(s);
+  assert.deepEqual(p.chords[1].o, [-2, 2, 7]);         // theme bar 2: v6, bass first
+  assert.deepEqual(p.chords[16].o, [3, 6, 10]);        // climax bar 1: i, up a minor third
+  assert.equal(p.chords[27].o[0], 0);                  // outro ends on the tonic
+  assert.ok(p.lessons.some((l) => /Key change/.test(l)));
+});
+
+test('choosing none leaves that part out, and lessons are escaped HTML', () => {
+  const s = H.defaultSettings('gothic');
+  s.perc = 'none'; s.pedal = 'none'; s.motif = 'none';
+  const p = H.toStudioProject(s);
+  assert.deepEqual(p.tracks.map((t) => t.role).sort(), ['bass', 'harmony']);
+  p.lessons.forEach((l) => assert.ok(!/<(?!\/?b>)/.test(l), l));
+});
+
+test('studioHasWork spots an existing song', () => {
+  assert.equal(H.studioHasWork(null), false);
+  assert.equal(H.studioHasWork('{"tracks":[]}'), false);
+  assert.equal(H.studioHasWork('{"tracks":[{"notes":[{"s":0}]}]}'), true);
+  assert.equal(H.studioHasWork('not json'), false);
+});

@@ -111,6 +111,20 @@
     '.hc-final{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}',
     '.hc-links{margin:6px 0 0;padding-left:18px}',
     '.hc-nav{display:flex;justify-content:space-between;gap:10px;margin:18px 0 8px}',
+    /* Overlay on the Studio page */
+    '.hc-launch{position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483000;box-shadow:0 6px 18px rgba(0,0,0,.6)}',
+    '.hc-ov{display:none;position:fixed;inset:0;z-index:2147483001;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;',
+    'background:radial-gradient(ellipse at 50% 0%,rgba(193,18,31,.12),transparent 60%) #0b0a09;',
+    'padding:calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}',
+    '.hc-ov.open{display:block}',
+    '.hc-ovbar{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1100px;margin:0 auto 8px;flex-wrap:wrap}',
+    '.hc-auto{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);cursor:pointer}',
+    '.hc-auto input{width:20px;height:20px;accent-color:var(--accent)}',
+    '.hc-confirm{background:var(--card);border:1px solid var(--accent);padding:12px 16px;margin:12px 0}',
+    '.hc-confirm p{margin:0 0 6px}',
+    '.hc-map{margin:6px 0 8px;padding-left:18px}',
+    '.hc-map li{margin:4px 0}',
+    '.hc-map b{font-family:var(--font-head);font-weight:400;text-transform:uppercase;letter-spacing:.02em}',
     /* Phone layout */
     '@container (max-width:600px){',
     'h1{font-size:40px}h2{font-size:32px}',
@@ -127,6 +141,7 @@
     '.hc-score dt{padding-top:8px}',
     '.hc-nav button{flex:1 1 0}',
     '.hc-final button{flex:1 1 100%}',
+    '.hc-ovbar .hc-close{flex:1 1 auto}',
     '.panel{padding:12px 14px}',
     '}',
     '@media (prefers-reduced-motion:reduce){*{transition:none}}'
@@ -137,7 +152,9 @@
     '.hc-card,.hc-card[aria-pressed="true"]{color:#1c1712;text-transform:none;letter-spacing:0;font-family:var(--font-sans);font-size:15px;text-align:left;transform:none}',
     '.hc-card .hc-cname{font-family:var(--font-head)}',
     '.hc-step{font-size:12px}',
-    '.hc-edit{color:#1c1712;background:transparent;border-color:#1c1712;box-shadow:none}'
+    '.hc-edit{color:#1c1712;background:transparent;border-color:#1c1712;box-shadow:none}',
+    /* The sticky transport must hide what scrolls under it. */
+    '.hc-transport.panel{background:linear-gradient(160deg,#2a1a12,#120c09);background-color:#16130f}'
   ].join('\n');
 
   /* Copy every .cdm-app rule from the page's stylesheets, rewritten for a shadow root. */

@@ -354,10 +354,58 @@
     }
     var app = root.getElementById ? root.getElementById('hc-app') : root.querySelector('#hc-app');
     if (!app) { app = el('div', { id: 'hc-app' }); (root.querySelector('main') || root).appendChild(app); }
-    start(root, app);
+    var opts = {
+      studioUrl: host.getAttribute('data-studio-url') || '/project/castle-danger-studio/',
+      overlay: host.getAttribute('data-mode') === 'overlay' ? overlay(host, root) : null
+    };
+    start(root, app, opts);
   }
 
-  function start(root, app) {
+  /* On the Studio page the composer floats over the Studio: a Composer button, and a full-screen panel. */
+  var AUTOSHOW = 'cdm-horror-composer-autoshow';
+  function overlay(host, root) {
+    // Live at the end of <body> like the Studio does, so no page container can trap it underneath.
+    if (host.parentNode !== document.body) document.body.appendChild(host);
+    var main = root.querySelector('main');
+    var auto = true;
+    try { auto = localStorage.getItem(AUTOSHOW) !== 'no'; } catch (e) { /* private mode */ }
+    var box = el('input', { type: 'checkbox', checked: auto });
+    box.addEventListener('change', function () { try { localStorage.setItem(AUTOSHOW, box.checked ? 'yes' : 'no'); } catch (e) { /* private mode */ } });
+    var close = el('button', { type: 'button', cls: 'hc-close', 'aria-label': 'Close the Composer and go to the Studio' }, ['Back to Studio ✕']);
+    var panel = el('div', { cls: 'hc-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Horror Composer' }, [
+      el('div', { cls: 'hc-ovbar' }, [
+        el('label', { cls: 'hc-auto' }, [box, ' Open the Composer when the Studio starts']),
+        close
+      ])
+    ]);
+    if (main) panel.appendChild(main);
+    var launch = el('button', { type: 'button', cls: 'play hc-launch', 'aria-haspopup': 'dialog' }, ['☠ Composer']);
+    root.appendChild(launch);
+    root.appendChild(panel);
+    var api = {
+      panel: panel,
+      onClose: null,
+      open: function () {
+        panel.classList.add('open'); launch.hidden = true;
+        document.documentElement.classList.add('hc-ov-open');
+        setTimeout(function () { close.focus(); }, 30);
+      },
+      close: function () {
+        panel.classList.remove('open'); launch.hidden = false;
+        document.documentElement.classList.remove('hc-ov-open');
+        if (api.onClose) api.onClose();
+        launch.focus();
+      }
+    };
+    launch.addEventListener('click', api.open);
+    close.addEventListener('click', api.close);
+    panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') api.close(); });
+    if (auto) api.open();
+    return api;
+  }
+
+  function start(root, app, opts) {
+    opts = opts || {};
     var saved = load();
     var state = saved || { s: H.defaultSettings('dread'), step: 0 };
     state.step = Math.max(0, Math.min(STEPS.length - 1, state.step));
@@ -444,8 +492,13 @@
       state.step = i; save(state); render();
       if (mode === 'step' || mode === 'scale') { engine.stop(true); mode = null; setPlayingUi(); }
       // Bring the top of the step into view on small screens.
-      var top = head.getBoundingClientRect().top + window.scrollY - 90;
-      if (head.getBoundingClientRect().top < 0) window.scrollTo({ top: top, behavior: 'smooth' });
+      if (opts.overlay) {
+        var pn = opts.overlay.panel, rel = head.getBoundingClientRect().top - pn.getBoundingClientRect().top;
+        if (rel < 0) pn.scrollTo({ top: pn.scrollTop + rel - 110, behavior: 'smooth' });
+      } else {
+        var top = head.getBoundingClientRect().top + window.scrollY - 90;
+        if (head.getBoundingClientRect().top < 0) window.scrollTo({ top: top, behavior: 'smooth' });
+      }
       var cur = stepNav.querySelector('[aria-current="step"]');
       if (cur) {
         var left = cur.offsetLeft - stepBox.clientWidth / 2 + cur.offsetWidth / 2;
@@ -641,7 +694,7 @@
 
       done: function (s) {
         var sum = H.summary(s);
-        var dl = el('button', { type: 'button', cls: 'play', onclick: function () { downloadMidi(); } }, ['Download MIDI']);
+        var dl = el('button', { type: 'button', onclick: function () { downloadMidi(); } }, ['Download MIDI']);
         body.appendChild(el('div', { cls: 'cd-paper hc-paper hc-score' }, [
           el('div', { cls: 'hc-papertitle', text: sum.mood + ' in ' + sum.key }),
           el('p', { cls: 'hc-papernote', text: sum.length + ' long at ' + sum.bpm + ' BPM · five sections · climax in ' + sum.climaxKey }),
@@ -650,9 +703,20 @@
           })))
         ]));
         body.appendChild(el('div', { cls: 'hc-final' }, [
-          el('button', { type: 'button', cls: 'play', onclick: function () { play('song'); } }, ['Play from the top']),
+          el('button', { type: 'button', cls: 'play hc-send', onclick: function () { sendToStudio(); } }, ['Send to Studio →']),
+          el('button', { type: 'button', onclick: function () { play('song'); } }, ['Play from the top']),
           dl,
           el('button', { type: 'button', onclick: function () { if (mode) engine.stop(); state = { s: H.defaultSettings(state.s.mood), step: 0 }; save(state); render(); } }, ['Start over'])
+        ]));
+        body.appendChild(sendBox);
+        var proj = H.toStudioProject(s);
+        body.appendChild(el('section', { cls: 'panel hc-why' }, [
+          el('div', { cls: 'ttl', text: 'In the Studio' }),
+          el('p', { text: 'Send to Studio turns each part into its own Studio track, played by the Studio’s players. You can then change sounds, edit notes, mix and save it like any Studio song.' }),
+          el('ul', { cls: 'hc-map' }, proj.tracks.map(function (t) {
+            return el('li', null, [el('b', { text: H.LAYER_NAMES[t.composer.part] }), ' → ' + t.role.charAt(0).toUpperCase() + t.role.slice(1) + ' lane, ' + H.STUDIO_PLAYER_NAMES[t.moduleId] + ' · ' + t.composer.preset]);
+          })),
+          el('p', { cls: 'hint', text: 'The song’s lessons (why each part works) go with it, under the Studio’s theory notes.' })
         ]));
         body.appendChild(el('section', { cls: 'panel hc-why' }, [
           el('div', { cls: 'ttl', text: 'Keep learning' }),
@@ -668,6 +732,45 @@
       return b < 60 ? 'Funeral slow' : b < 76 ? 'Slower than a resting heartbeat' : b < 100 ? 'Walking, stalking' : b < 130 ? 'Pulse racing' : 'Running for your life';
     }
 
+    var sendBox = el('div', { cls: 'hc-confirm', role: 'alert', hidden: true });
+
+    function writeStudio(project) {
+      try {
+        var old = localStorage.getItem(H.STUDIO_KEY);
+        if (old) localStorage.setItem(H.STUDIO_KEY + '.before-composer', old);
+        localStorage.setItem(H.STUDIO_KEY, JSON.stringify(project));
+        // The new song is not one of the account's cloud saves yet.
+        localStorage.removeItem('cdstudio.cloud');
+        return true;
+      } catch (e) { return false; }
+    }
+
+    function sendToStudio(confirmed) {
+      if (mode) engine.stop();
+      var existing = null;
+      try { existing = localStorage.getItem(H.STUDIO_KEY); } catch (e) { /* private mode */ }
+      if (!confirmed && H.studioHasWork(existing)) {
+        sendBox.textContent = '';
+        sendBox.appendChild(el('p', null, [el('b', { text: 'Replace the song in the Studio? ' }), 'Your composer song takes its place. If you want to keep the Studio’s current song, cancel and save it from Saves in the Studio first.']));
+        sendBox.appendChild(el('div', { cls: 'hc-final' }, [
+          el('button', { type: 'button', cls: 'play', onclick: function () { sendToStudio(true); } }, ['Replace it']),
+          el('button', { type: 'button', onclick: function () { sendBox.hidden = true; } }, ['Cancel'])
+        ]));
+        sendBox.hidden = false;
+        sendBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        return;
+      }
+      if (!writeStudio(H.toStudioProject(state.s))) {
+        sendBox.textContent = 'Your browser blocked saving here (private browsing can do this). Download the MIDI file instead.';
+        sendBox.hidden = false;
+        return;
+      }
+      sendBox.textContent = 'Opening the Studio…';
+      sendBox.hidden = false;
+      if (opts.overlay) location.reload();
+      else location.href = opts.studioUrl;
+    }
+
     function downloadMidi() {
       var song = H.buildSong(state.s);
       var bytes = H.toMidi(song, 'Horror Composer: ' + H.MOODS[state.s.mood].short + ' in ' + H.keyName(state.s.tonic, state.s.mode));
@@ -678,6 +781,7 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
     }
 
+    if (opts.overlay) opts.overlay.onClose = function () { if (mode) engine.stop(); };
     // Stop sound when the page is hidden (phone lock, tab switch).
     document.addEventListener('visibilitychange', function () { if (document.hidden && mode) engine.stop(); });
 

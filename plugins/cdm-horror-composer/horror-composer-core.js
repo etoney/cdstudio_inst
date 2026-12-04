@@ -587,6 +587,179 @@
     return new Uint8Array(all);
   }
 
+  /* ---------- Export to Castle Danger Studio ----------
+   * Builds a Studio project (the same JSON the Studio keeps in localStorage as "cdstudio.project").
+   * Each composer part becomes one Studio track, played by one of the Studio's players.
+   * The player settings below mirror the Studio's own defaults and presets (studio.js 1.8.0). */
+  var STUDIO_KEY = 'cdstudio.project';
+  var STUDIO_PLAYERS = {
+    lullaby: {
+      defaults: { kind: 0, decay: 1.6, bright: 0.5, wow: 8, wowRate: 0.8, warp: 6, rust: 0.1, swell: 0, slow: 0, twin: 0, age: 0, horn: 0 },
+      presets: {
+        'Cursed Music Box': { kind: 0, decay: 1.6, bright: 0.5, wow: 8, wowRate: 0.5, warp: 6, rust: 0.1, drift: 0.2 },
+        'Broken Nursery': { kind: 0, decay: 2.4, bright: 0.7, wow: 28, wowRate: 0.35, warp: 26, rust: 0.3, clash: 0.25, clashIv: 0, drift: 0.4 },
+        'Hand-Me-Down Organ': { kind: 7, decay: 1.5, bright: 0.4, wow: 6, wowRate: 1.6, warp: 8, rust: 0.5, age: 0.55, air: 0.1, horn: 0.3 }
+      }
+    },
+    shriek: {
+      defaults: { art: 0, spread: 3, speed: 0.4, swell: 0.15, dark: 9000, grit: 0.1, release: 0.6 },
+      presets: {
+        'Bleeding Strings': { art: 0, spread: 3, speed: 0.3, swell: 0.45, dark: 6000, grit: 0.05, release: 1.4 },
+        'Stalker Tremolo': { art: 1, spread: 3, speed: 0.4, swell: 0.1, dark: 9000, grit: 0.1, release: 0.5 },
+        'Cluster Dread': { art: 2, spread: 4, speed: 0.3, swell: 0.6, dark: 7000, grit: 0.1, release: 1.6 },
+        'Psycho Stabs': { art: 3, spread: 2, speed: 0.2, swell: 0, dark: 14000, grit: 0.25, release: 0.15 },
+        'Haunted Quartet': { art: 6, spread: 1, speed: 0.2, swell: 0, dark: 9000, grit: 0, release: 0.4 }
+      }
+    },
+    limbo: {
+      defaults: { type: 0, motion: 0.4, dark: 3500, swell: 0.6, release: 3, grit: 0.1 },
+      presets: {
+        'Ghosts in the Walls': { type: 1, motion: 0.5, dark: 2600, swell: 0.6, release: 4, grit: 0.05 },
+        'Frozen Chapel': { type: 2, motion: 0.35, dark: 7000, swell: 0.4, release: 5, grit: 0 },
+        'Bowed Graves': { type: 6, motion: 0.4, dark: 6000, swell: 0.6, release: 4, grit: 0.05 }
+      }
+    },
+    requiem: {
+      defaults: { vowel: 0, section: 0, swell: 0.35, divisi: 0, ens: 0.4, dark: 7000, breath: 0.1, release: 1.6, punch: 0 },
+      presets: {
+        'Requiem': { vowel: 0, section: 0, swell: 0.45, divisi: 0, ens: 0.4, dark: 6000, breath: 0.1, release: 1.8 }
+      }
+    },
+    ossuary: {
+      defaults: { tune: 0, decay: 1, grit: 0.2, tone: 8000 },
+      presets: {
+        'Bone Yard': { tune: 0, decay: 1, grit: 0.2, tone: 8000 },
+        'Deep Crypt': { tune: -7, decay: 1.6, grit: 0.35, tone: 3000 },
+        'Clockwork': { tune: 4, decay: 0.6, grit: 0.05, tone: 12000 },
+        'War Ritual': { tune: -3, decay: 1.3, grit: 0.3, tone: 6000 },
+        'Rust Factory': { tune: 2, decay: 0.9, grit: 0.55, tone: 11000 },
+        'Catacomb Echo': { tune: -5, decay: 2.2, grit: 0.1, tone: 4500 }
+      }
+    }
+  };
+
+  /* Which Studio lane and player each composer part goes to. */
+  var STUDIO_ROLES = {
+    motif: { role: 'melody', range: [48, 84], vol: 0.8, rev: 0.35 },
+    pad: { role: 'harmony', range: [40, 79], vol: 0.5, rev: 0.5 },
+    bass: { role: 'bass', range: [24, 55], vol: 0.7, rev: 0.08 },
+    perc: { role: 'pulse', vol: 0.8, rev: 0.2 },
+    pedal: { role: 'texture', range: [24, 84], vol: 0.45, rev: 0.6 }
+  };
+  var STUDIO_SOUNDS = {
+    motif: { musicbox: ['lullaby', 'Cursed Music Box'], lullaby: ['lullaby', 'Broken Nursery'], stalker: ['shriek', 'Haunted Quartet'], tritone: ['shriek', 'Psycho Stabs'] },
+    pad: { strings: ['shriek', 'Bleeding Strings'], tremolo: ['shriek', 'Stalker Tremolo'], organ: ['lullaby', 'Hand-Me-Down Organ'] },
+    bass: { pedal: ['shriek', 'Bleeding Strings'], lament: ['shriek', 'Bleeding Strings'], heartbeat: ['shriek', 'Haunted Quartet'], pulse: ['shriek', 'Haunted Quartet'], octaves: ['shriek', 'Haunted Quartet'], creep: ['shriek', 'Haunted Quartet'] },
+    perc: { toll: ['ossuary', 'Deep Crypt'], heartbeat: ['ossuary', 'Bone Yard'], clock: ['ossuary', 'Clockwork'], march: ['ossuary', 'War Ritual'], chase: ['ossuary', 'Rust Factory'], swell: ['ossuary', 'Catacomb Echo'] },
+    pedal: { high: ['limbo', 'Frozen Chapel'], tritone: ['limbo', 'Ghosts in the Walls'], cluster: ['limbo', 'Bowed Graves'] }
+  };
+  var STUDIO_PLAYER_NAMES = { lullaby: 'Lullaby', shriek: 'Shriek', limbo: 'Limbo', requiem: 'Requiem', ossuary: 'Ossuary' };
+  /* Composer drums to Ossuary rows. */
+  var OSSUARY = { 36: 36, 38: 57, 41: 55, 76: 42, 45: 45, 49: 63 };
+  var OSSUARY_NAMES = { 36: 'Heartbeat', 35: 'Grave kick', 42: 'Clock tick', 45: 'Tomb tom', 49: 'Funeral bell', 55: 'Deep drum', 57: 'Marching snare', 63: 'Crash' };
+  var STUDIO_MODES = { aeolian: 'aeolian', harmonic: 'harmonic', phrygian: 'phrygian', phrygdom: 'phrygdom', locrian: 'locrian', wholetone: 'chromatic' };
+
+  function studioParams(player, preset) {
+    var P = STUDIO_PLAYERS[player], out = {}, k;
+    for (k in P.defaults) out[k] = P.defaults[k];
+    var pr = P.presets[preset] || {};
+    for (k in pr) out[k] = pr[k];
+    return out;
+  }
+
+  function fitRange(m, r) {
+    if (!r) return m;
+    while (m > r[1]) m -= 12;
+    while (m < r[0]) m += 12;
+    return m;
+  }
+
+  function esc(t) {
+    return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+
+  var trackSeq = 0;
+  function studioId() { trackSeq = (trackSeq + 1) % 1e6; return 'hc' + Date.now().toString(36).slice(-4) + trackSeq.toString(36); }
+
+  /* Returns the Studio project for these settings. */
+  function toStudioProject(s) {
+    var song = buildSong(s), SPB = 16;
+    var bars = song.beats / 4;
+    var tracks = [], lanes = ['melody'];
+    var parts = { motif: s.motif, pad: s.pad, bass: s.bass, perc: s.perc, pedal: s.pedal };
+    ['motif', 'pad', 'bass', 'perc', 'pedal'].forEach(function (part) {
+      var choice = parts[part], sound = STUDIO_SOUNDS[part][choice];
+      if (!sound) return; // "none"
+      var R = STUDIO_ROLES[part];
+      var notes = [];
+      song.events.forEach(function (e) {
+        if (e.track !== part) return;
+        var m = part === 'perc' ? (s.perc === 'toll' && e.midi === DRUMS.timp ? 49 : s.perc === 'chase' && e.midi === DRUMS.kick ? 35 : OSSUARY[e.midi]) : fitRange(e.midi, R.range);
+        if (m == null) return;
+        notes.push({
+          s: Math.round(e.t * 4),
+          l: part === 'perc' ? 1 : Math.max(1, Math.round(e.dur * 4)),
+          m: m,
+          v: Math.round(Math.max(0.05, Math.min(1, e.vel)) * 100) / 100
+        });
+      });
+      if (!notes.length) return;
+      if (lanes.indexOf(R.role) < 0) lanes.push(R.role);
+      tracks.push({
+        id: studioId(), role: R.role, moduleId: sound[0], params: studioParams(sound[0], sound[1]), patch: null,
+        notes: notes, events: [], vol: R.vol, pan: 0, rev: R.rev, mute: false, solo: false, auto: false, player: null,
+        composer: { part: part, choice: choice, preset: sound[1] }
+      });
+    });
+
+    // One chord per bar, so the Studio can show and reuse the harmony.
+    var prog = PROGRESSIONS[s.prog], chords = [], roman = prog.roman.split(' – ');
+    song.sections.forEach(function (sec) {
+      var shift = ((sec.tonic - s.tonic) % 12 + 12) % 12;
+      for (var b = 0; b < sec.bars; b++) {
+        var ci = b % 4;
+        if (sec.id === 'outro' && b === sec.bars - 1) ci = 0;
+        var o = prog.chords[ci].slice();
+        var bass = prog.bass[ci];
+        // Root first (the Studio reads o[0] as the chord's root), and shifted into the climax key.
+        var ordered = [bass].concat(o.filter(function (x) { return ((x - bass) % 12 + 12) % 12 !== 0; }));
+        chords.push({
+          o: ordered.map(function (x) { return x + shift; }),
+          roman: roman[ci] + (shift ? ' (in ' + noteName(s.tonic + shift, !!SHARP_TONICS[(s.tonic + shift) % 12]) + ')' : ''),
+          deg: null, chrom: shift || !chordFits(prog.chords[ci], s.mode) ? 'composer' : null
+        });
+      }
+    });
+
+    var sum = summary(s), lessons = [];
+    lessons.push('<b>Built in the Horror Composer:</b> ' + esc(sum.mood) + ' in ' + esc(sum.key) + ', ' + s.bpm + ' BPM.');
+    var bar = 1;
+    SECTIONS.forEach(function (sec) {
+      lessons.push('<b>Bars ' + bar + '–' + (bar + sec.bars - 1) + ', ' + esc(sec.name) + ':</b> ' + esc(sec.why));
+      bar += sec.bars;
+    });
+    lessons.push('<b>Harmony, ' + esc(prog.name) + ' (' + esc(prog.roman) + '):</b> ' + esc(prog.why));
+    if (CHANGES[s.change].shift) lessons.push('<b>Key change, ' + esc(CHANGES[s.change].name.toLowerCase()) + ':</b> the climax (bars 17–24) moves to ' + esc(sum.climaxKey) + '. ' + esc(CHANGES[s.change].why));
+    tracks.forEach(function (t) {
+      var c = t.composer, table = { motif: MOTIFS, pad: PADS, bass: BASSES, perc: PERCS, pedal: PEDALS }[c.part];
+      lessons.push('<b>' + esc(LAYER_NAMES[c.part]) + ', ' + esc(table[c.choice].name) + '</b> on ' + STUDIO_PLAYER_NAMES[t.moduleId] + ' (' + esc(c.preset) + '): ' + esc(table[c.choice].why));
+    });
+
+    return {
+      v: 1, lanes: lanes, name: sum.mood + ' in ' + sum.key, key: s.tonic, mode: STUDIO_MODES[s.mode] || 'aeolian',
+      meter: '4/4', bpm: s.bpm, bars: bars, seed: 1, tracks: tracks, chords: chords, lessons: lessons, stale: false,
+      composer: { version: 1, settings: JSON.parse(JSON.stringify(s)) }
+    };
+  }
+
+  /* Does the Studio already hold a song with notes in it? */
+  function studioHasWork(raw) {
+    try {
+      var p = typeof raw === 'string' ? JSON.parse(raw) : raw;
+      return !!(p && p.tracks && p.tracks.some(function (t) { return (t.notes && t.notes.length) || (t.events && t.events.length); }));
+    } catch (e) { return false; }
+  }
+
   /* ---------- Plain-language summary of the choices ---------- */
   function summary(s) {
     var song = buildSong(s);
@@ -637,6 +810,7 @@
     noteName: noteName, keyName: keyName, degreeToSemis: degreeToSemis, scaleNotes: scaleNotes,
     chordFits: chordFits, chordName: chordName, progressionNames: progressionNames, defaultSettings: defaultSettings, applyMood: applyMood, recommendedFor: recommendedFor,
     bassRoot: bassRoot, buildSong: buildSong, buildPreview: buildPreview, buildScale: buildScale,
-    toMidi: toMidi, summary: summary, sanitize: sanitize
+    toMidi: toMidi, summary: summary, sanitize: sanitize,
+    STUDIO_KEY: STUDIO_KEY, STUDIO_PLAYER_NAMES: STUDIO_PLAYER_NAMES, toStudioProject: toStudioProject, studioHasWork: studioHasWork
   };
 });
