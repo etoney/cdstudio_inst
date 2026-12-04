@@ -41,7 +41,8 @@
     'a{color:var(--hl)}',
     /* Step strip */
     '.hc-stepsbox{margin:0 0 10px;padding-bottom:4px;scrollbar-width:thin}',
-    '.hc-steps{display:flex;gap:6px;width:max-content}',
+    /* All eleven steps show on wide screens (they wrap); phones scroll the strip sideways. */
+    '.hc-steps{display:flex;flex-wrap:wrap;gap:6px}',
     '.hc-step{min-height:40px;padding:8px 10px;font-size:12px;white-space:nowrap;background:rgba(11,10,9,.5);border-color:var(--bd)}',
     '.hc-step b{font-family:var(--font-mono);color:var(--hl);margin-right:2px}',
     '.hc-step.past{border-color:var(--mut)}',
@@ -164,6 +165,7 @@
     '.hc-score dt{padding-top:8px}',
     '.hc-nav button{flex:1 1 0}',
     '.hc-final button{flex:1 1 100%}',
+    '.hc-steps{flex-wrap:nowrap;width:max-content}',
     '.hc-ovbar{gap:10px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:15px}',
     '.hc-ovtitle span{font-size:26px}',
     '.hc-raven{width:42px;height:46px}',
