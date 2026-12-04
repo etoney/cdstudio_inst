@@ -120,7 +120,7 @@
     'background:radial-gradient(ellipse at 50% 0%,rgba(142,21,38,.22),transparent 60%),linear-gradient(rgba(8,6,5,.86),rgba(8,6,5,.93)),var(--tex-rust) center/520px,#0b0a09;',
     'padding:0 calc(16px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}',
     '.hc-ov.open{display:block}',
-    /* Header bar in the Studio's own rusted-rack style, closed by a hazard stripe like the Studio header. */
+    /* Header bar in the Studio's own rusted-rack style, closed by battlements like the Studio header. */
     '.hc-ovbar{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;position:relative;',
     'margin:0 calc(-16px - env(safe-area-inset-right)) 18px calc(-16px - env(safe-area-inset-left));',
     'padding:calc(12px + env(safe-area-inset-top)) max(calc(16px + env(safe-area-inset-right)),calc(50% - 550px)) 17px max(calc(16px + env(safe-area-inset-left)),calc(50% - 550px));',
