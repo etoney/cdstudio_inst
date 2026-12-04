@@ -1,5 +1,5 @@
 === Castle Danger Horror Composer ===
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 Stage: Development
 
 A guided horror song composer for Castle Danger Studio.
@@ -27,7 +27,7 @@ Sound is synthesized in the browser with the Web Audio API, so nothing has to lo
 == Castle Danger Studio ==
 
 On the Studio's page (the project post with the slug castle-danger-studio) the composer floats over the Studio:
-it opens by itself the first time the Studio loads in a visit (there's a checkbox to turn that off), never on the reload after Send to Studio, and a "Composer" button reopens it.
+it opens by itself whenever the Studio opens (there's a checkbox to turn that off), except on the reload after Send to Studio, and a "Composer" button reopens it. "Back to Studio" sits top left, away from the Studio's Exit button, next to "All apps".
 On its own page, "Send to Studio" opens the Studio with the song.
 
 "Send to Studio" turns each part into a Studio track played by the Studio's players:
@@ -46,7 +46,7 @@ Stage: CDM_HORROR_COMPOSER_STAGE in the PHP file. development = admins only (the
 
 With the Studio's openProject hook (studio.js 1.8.1 and later) the song opens without a reload; without it the composer falls back to the reload.
 
-Filters: cdm_horror_composer_overlay (bool, show the overlay on this page), cdm_horror_composer_studio_url.
+Filters: cdm_horror_composer_overlay (bool, show the overlay on this page), cdm_horror_composer_studio_url, cdm_horror_composer_apps_url (default /interactive-applications/).
 
 == Shortcode ==
 

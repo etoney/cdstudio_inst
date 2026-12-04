@@ -354,9 +354,15 @@
     }
     var app = root.getElementById ? root.getElementById('hc-app') : root.querySelector('#hc-app');
     if (!app) { app = el('div', { id: 'hc-app' }); (root.querySelector('main') || root).appendChild(app); }
+    var appsUrl = host.getAttribute('data-apps-url') || '/interactive-applications/';
+    var isOverlay = host.getAttribute('data-mode') === 'overlay';
+    if (!isOverlay) {
+      var mainEl = root.querySelector('main');
+      if (mainEl) mainEl.insertBefore(el('p', { cls: 'hc-appslink' }, [el('a', { href: appsUrl, target: '_top' }, ['← All apps'])]), mainEl.firstChild);
+    }
     var opts = {
       studioUrl: host.getAttribute('data-studio-url') || '/project/castle-danger-studio/',
-      overlay: host.getAttribute('data-mode') === 'overlay' ? overlay(host, root) : null
+      overlay: isOverlay ? overlay(host, root, appsUrl) : null
     };
     start(root, app, opts);
   }
@@ -364,9 +370,8 @@
   /* On the Studio page the composer floats over the Studio: a Composer button, and a full-screen panel. */
   var AUTOSHOW = 'cdm-horror-composer-autoshow';
   var AUTOPLAY = 'cdm-horror-composer-autoplay';
-  var SHOWN = 'cdm-horror-composer-shown'; // sessionStorage: auto-opened this visit
   var SENT = 'cdm-horror-composer-sent';   // sessionStorage: the next load follows Send to Studio
-  function overlay(host, root) {
+  function overlay(host, root, appsUrl) {
     // Live at the end of <body> like the Studio does, so no page container can trap it underneath.
     if (host.parentNode !== document.body) document.body.appendChild(host);
     var main = root.querySelector('main');
@@ -374,11 +379,14 @@
     try { auto = localStorage.getItem(AUTOSHOW) !== 'no'; } catch (e) { /* private mode */ }
     var box = el('input', { type: 'checkbox', checked: auto });
     box.addEventListener('change', function () { try { localStorage.setItem(AUTOSHOW, box.checked ? 'yes' : 'no'); } catch (e) { /* private mode */ } });
-    var close = el('button', { type: 'button', cls: 'hc-close', 'aria-label': 'Close the Composer and go to the Studio' }, ['Back to Studio ✕']);
+    // Back to Studio sits on the left: the Studio's own Exit button is under the top-right corner,
+    // so a quick second click there would leave the Studio.
+    var close = el('button', { type: 'button', cls: 'hc-close', 'aria-label': 'Close the Composer and go to the Studio' }, ['✕ Back to Studio']);
+    var apps = el('a', { cls: 'hc-apps', href: appsUrl || '/interactive-applications/', target: '_top' }, ['← All apps']);
     var panel = el('div', { cls: 'hc-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Horror Composer' }, [
       el('div', { cls: 'hc-ovbar' }, [
-        el('label', { cls: 'hc-auto' }, [box, ' Open the Composer when the Studio starts']),
-        close
+        el('div', { cls: 'hc-ovleft' }, [close, apps]),
+        el('label', { cls: 'hc-auto' }, [box, ' Open the Composer with the Studio'])
       ])
     ]);
     if (main) panel.appendChild(main);
@@ -403,13 +411,12 @@
     launch.addEventListener('click', api.open);
     close.addEventListener('click', api.close);
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') api.close(); });
-    // Open by itself once per visit, and never on the reload that follows Send to Studio,
-    // so leaving and reopening the Studio goes straight to the Studio.
+    // Open by itself whenever the Studio opens, except on the reload that follows Send to Studio,
+    // which should land in the Studio with the new song.
     var skip = false;
     try {
-      skip = sessionStorage.getItem(SENT) === '1' || sessionStorage.getItem(SHOWN) === '1';
+      skip = sessionStorage.getItem(SENT) === '1';
       sessionStorage.removeItem(SENT);
-      if (auto && !skip) sessionStorage.setItem(SHOWN, '1');
     } catch (e) { /* private mode */ }
     if (auto && !skip) api.open();
     return api;
