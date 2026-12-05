@@ -296,7 +296,7 @@
     '.hc-ovtitle{display:block;flex:1 1 auto;min-width:0;align-self:stretch;height:clamp(120px,15vw,220px);margin:-6px 0;background:url(/wp-content/uploads/2026/12/cd-composer-banner.webp) center/contain no-repeat;filter:drop-shadow(0 6px 14px rgba(0,0,0,.8))}',
     '.hc-ovtitle::after{display:none !important}',
     '.hc-ovtitle>*{position:absolute !important;width:1px !important;height:1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}',
-    '@container (max-width:600px){.hc-ovtitle{height:auto;aspect-ratio:2109/746;margin:4px 0 0}}'
+    '@container (max-width:600px){.hc-ovtitle{order:3;flex:1 1 100%;width:100%;height:auto;aspect-ratio:2109/746;margin:6px 0 0}}'
   ].join('\n');
 
   /* Copy every .cdm-app rule from the page's stylesheets, rewritten for a shadow root. */
