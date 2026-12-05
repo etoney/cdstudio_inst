@@ -283,8 +283,8 @@
       why: 'Back home, fading out. Leaving one note hanging makes the ending feel unfinished, in a good way.' }
   };
   var DEFAULT_FORM = ['intro', 'theme', 'build', 'climax', 'outro'];
-  // The Studio holds at most 32 bars, so the whole song has to fit in that.
-  var MAX_BARS = 32, MAX_SECTIONS = 12, BAR_CHOICES = [2, 4, 8];
+  // The Studio holds at most 128 bars, so the whole song has to fit in that.
+  var MAX_BARS = 128, MAX_SECTIONS = 32, BAR_CHOICES = [2, 4, 8];
 
   /* How the music gets from one key to the next. */
   var METHODS = {

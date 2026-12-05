@@ -212,9 +212,13 @@ test('sanitize keeps good values and drops bad ones', () => {
   assert.equal(d.form[0].layers.perc, true);
   assert.equal(d.form[0].layers.pad, false);
   assert.equal(d.form.find((x) => x.type === 'climax').change, 'tritone');
-  // New saves: unknown types dropped, bars kept within the Studio's 32.
-  const f = H.sanitize({ form: [{ type: 'theme', bars: 8, change: 'up1', method: 'pivot' }, { type: 'nope' }, { type: 'climax', bars: 8 }, { type: 'climax', bars: 8 }, { type: 'climax', bars: 8 }, { type: 'outro', bars: 8 }] }).form;
-  assert.deepEqual(f.map((x) => x.type), ['theme', 'climax', 'climax', 'climax']);
+  // New saves: unknown types dropped, bars kept within the Studio's limit (H.MAX_BARS).
+  const many = [{ type: 'theme', bars: 8, change: 'up1', method: 'pivot' }, { type: 'nope' }];
+  for (let i = 0; i < H.MAX_BARS / 8 + 2; i++) many.push({ type: 'climax', bars: 8 });
+  const f = H.sanitize({ form: many }).form;
+  assert.equal(f[0].type, 'theme');
+  assert.ok(f.every((x) => x.type !== 'nope'));
+  assert.ok(H.totalBars(f) <= H.MAX_BARS && f.length <= H.MAX_SECTIONS);
   assert.equal(f[0].method, 'pivot');
   assert.equal(new Set(f.map((x) => x.id)).size, f.length);
   assert.equal(H.sanitize(null).mood, 'dread');
@@ -331,9 +335,15 @@ test('sections can be added, duplicated, moved and removed within the Studio lim
   assert.equal(s.form[s.form.length - 1].type, 'outro');            // added before the outro
   assert.equal(s.form[s.form.length - 2].id, b.id);
   assert.equal(H.totalBars(s.form), 32);
+  while (H.addSection(s, 'lull')) { /* fill to the Studio's limit */ }
+  assert.ok(H.totalBars(s.form) <= H.MAX_BARS && s.form.length <= H.MAX_SECTIONS);
   assert.equal(H.addSection(s, 'lull'), null);                      // full
+  assert.ok(H.totalBars(s.form) > H.MAX_BARS - 8 || s.form.length === H.MAX_SECTIONS);
+  while (H.duplicateSection(s, 1)) { /* fill any room left */ }
   assert.equal(H.duplicateSection(s, 1), null);
-  assert.ok(H.setBars(s, 1, 4));                                      // theme to 4 bars frees room
+  while (s.form.length > 6) H.removeSection(s, 4);                   // back to a short song
+  assert.ok(H.setBars(s, 1, 4));
+  assert.ok(H.setBars(s, 1, 8));
   const d = H.duplicateSection(s, 1);
   assert.ok(d && d.id !== s.form[1].id && s.form[2] === d);
   assert.ok(H.moveSection(s, 2, -1));
