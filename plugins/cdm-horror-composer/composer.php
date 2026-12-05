@@ -13,7 +13,7 @@ if (defined('CDM_HORROR_COMPOSER_VERSION')) {
 	return;
 }
 
-define('CDM_HORROR_COMPOSER_VERSION', '0.3.18');
+define('CDM_HORROR_COMPOSER_VERSION', '0.3.19');
 
 /*
  * Stage: development (admins only), prerelease (logged-in members) or released (everyone).
@@ -44,7 +44,7 @@ function cdm_horror_composer_asset_ver($file) {
 add_action('wp_enqueue_scripts', function () {
 	wp_register_style(
 		'cdm-horror-composer-fonts',
-		'https://fonts.googleapis.com/css2?family=Anton&family=Black+Ops+One&family=New+Rocker&family=Courier+Prime:wght@400;700&family=Oswald:wght@400;500;600;700&display=swap',
+		'https://fonts.googleapis.com/css2?family=Anton&family=Black+Ops+One&family=New+Rocker&family=Courier+Prime:wght@400;700&family=Oswald:wght@400;500;600;700&family=Pirata+One&family=Cinzel:wght@700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Share+Tech+Mono&display=swap',
 		array(),
 		null
 	);
