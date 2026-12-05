@@ -293,10 +293,10 @@
     '@container (max-width:600px){.hc-raven{width:84px;height:62px;margin:-4px 0}.hc-ovtitle span{font-size:32px}.hc-ovtitle::after{display:none}.hc-ovbar::after{width:70%;opacity:.55}h2{font-size:30px}.hc-step{font-size:15px}}',
     /* 0.3.20: Emil's banner, with COMPOSER in place of STUDIO (Media 4823), is the header title. The title text stays for screen readers. */
     '.hc-ovbar::after{display:none}',
-    '.hc-ovtitle{display:block;flex:1 1 auto;min-width:0;align-self:stretch;height:clamp(120px,15vw,220px);margin:-6px 0;background:url(/wp-content/uploads/2026/12/cd-composer-banner.webp) center/contain no-repeat;filter:drop-shadow(0 6px 14px rgba(0,0,0,.8))}',
+    '.hc-ovbar{row-gap:8px}.hc-ovtitle{display:block;order:-1;flex:0 0 calc(100% + 48px);min-width:0;height:min(calc(100vw / 2.83),max(32vh,170px));margin:-10px -24px 0;background:#0b0807 url(/wp-content/uploads/2026/12/cd-composer-banner.webp) center 38%/cover no-repeat;box-shadow:0 6px 16px rgba(0,0,0,.75)}',
     '.hc-ovtitle::after{display:none !important}',
     '.hc-ovtitle>*{position:absolute !important;width:1px !important;height:1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}',
-    '@container (max-width:600px){.hc-ovtitle{order:3;flex:1 1 100%;width:100%;height:auto;aspect-ratio:2109/746;margin:6px 0 0}}'
+    '@container (max-width:600px){.hc-ovtitle{order:-1;flex:0 0 calc(100% + 48px);width:auto;height:calc(100cqw / 2.83);aspect-ratio:auto;margin:-10px -24px 0}}'
   ].join('\n');
 
   /* Copy every .cdm-app rule from the page's stylesheets, rewritten for a shadow root. */
