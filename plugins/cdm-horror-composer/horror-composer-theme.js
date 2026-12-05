@@ -289,6 +289,7 @@
     '.hc-apps{font-family:"IM Fell English SC",Georgia,serif;font-size:14px;letter-spacing:.04em;background:var(--g-noise),linear-gradient(#3a2b22,#1b130f);border:2px solid #050302;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(201,180,138,.22),0 2px 0 #000}',
     '.hc-secpick{background:var(--g-parch) !important;color:#140b04 !important;border:2px solid #3a2a1a !important;box-shadow:inset 0 0 10px rgba(70,40,10,.6),0 2px 0 #000 !important;font-family:"IM Fell English SC",Georgia,serif !important;text-shadow:none !important}.hc-secpick *{color:#2a1a0c;text-shadow:none}.hc-secpick b,.hc-secpick strong{color:#140b04;font-family:"IM Fell English SC",Georgia,serif}',
     '.lead,.hint,.hc-lesson p{font-family:"IM Fell English",Georgia,serif;font-size:17px}',
+    'button,.hc-apps,.panel,.hc-confirm,.hc-step,.hc-secpick{background-blend-mode:normal !important}',
     '@container (max-width:600px){.hc-raven{width:84px;height:62px;margin:-4px 0}.hc-ovtitle span{font-size:32px}.hc-ovtitle::after{display:none}.hc-ovbar::after{width:70%;opacity:.55}h2{font-size:30px}.hc-step{font-size:15px}}'
   ].join('\n');
 
