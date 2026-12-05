@@ -192,7 +192,12 @@
     '.hc-transport.panel{background:linear-gradient(160deg,rgba(30,18,12,.82),rgba(10,7,5,.9)),var(--tex-rust) center/420px;background-color:#16130f}',
     /* Gothic silver section headings to match the Studio; the skin keeps its torn red underline. */
     'h2{font-family:var(--font-goth);text-transform:none;letter-spacing:.01em;color:var(--silver-hi);text-shadow:2px 2px 0 var(--crimson),0 4px 8px #000}',
-    '.panel .ttl{font-family:var(--font-goth);text-transform:none;letter-spacing:.01em}'
+    '.panel .ttl{font-family:var(--font-goth);text-transform:none;letter-spacing:.01em}',
+    /* Dropdowns: one silver arrow (the site skin adds an orange one on top of the native arrow), same height and frame as the buttons beside them. */
+    'select{-webkit-appearance:none;-moz-appearance:none;appearance:none;box-sizing:border-box;height:44px;min-height:44px;padding:0 38px 0 12px;font-size:16px;line-height:42px;color:var(--bone);border:1px solid rgba(233,226,208,.55);border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27 viewBox=%270 0 12 8%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 fill=%27none%27 stroke=%27%23d9d9d6%27 stroke-width=%272%27/%3E%3C/svg%3E") right 14px center/12px 8px no-repeat,rgba(11,10,9,.45)}',
+    'select::-ms-expand{display:none}',
+    '@media (hover:hover){select:hover{border-color:var(--crimson)}}',
+    '.hc-ctls .hc-scalebtn{height:44px;min-height:44px}'
   ].join('\n');
 
   /* Copy every .cdm-app rule from the page's stylesheets, rewritten for a shadow root. */
