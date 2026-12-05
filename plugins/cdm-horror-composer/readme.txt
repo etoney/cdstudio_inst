@@ -1,5 +1,5 @@
 === Castle Danger Horror Composer ===
-Stable tag: 0.3.13
+Stable tag: 0.3.14
 Stage: Pre-release
 
 A guided horror song composer for Castle Danger Studio.
@@ -16,11 +16,15 @@ Eleven steps, each with a short lesson, recommended choices and a "Why it works"
 6. Drums
 7. Pedal points (high tonic, tritone, half-step cluster) and the chord sound
 8. Motif
-9. Key change at the climax
-10. Arrange: switch each part on or off in Intro, Theme, Build, Climax and Outro
+9. Sections: add Intro, Theme, Build, Climax, Bridge, False calm or Outro sections (2, 4 or 8 bars), copy, move
+   and remove them. Adding or picking a section asks whether to change key (recommended changes per section type)
+   and how to get there: direct jump, dominant setup (V7 of the new key), pivot chord, chromatic slide, or stinger
+   and silence. The song is capped at 32 bars, the most the Studio holds.
+10. Arrange: switch each part on or off per section; move, copy and remove sections here too
 11. Your song: summary, play from the top, download MIDI, links to the teaching apps
 
-"Hear this step" loops four bars of the song as it stands. "Play song" plays all five sections.
+"Hear this step" loops four bars of the song as it stands. "Play song" plays the whole song. On the Sections step, "Hear this step" plays the two bars before the
+picked section and four bars of it, so you hear the key change.
 "Play my choices" (on by default, remembered) starts that loop as soon as a choice is picked.
 Sound is synthesized in the browser with the Web Audio API, so nothing has to load.
 

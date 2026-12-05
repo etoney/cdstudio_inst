@@ -270,17 +270,17 @@
       lesson: 'A pedal point is a note held still while the harmony moves around it. A high one stretches tension like a wire. Choose a pedal point, then the sound that plays your chords.' },
     { id: 'motif', label: 'Motif', title: 'Give it a motif',
       lesson: 'A motif is a short musical idea the listener can remember. Horror motifs are usually tiny: two or three notes. The best ones are easy to recognize when they come back.' },
-    { id: 'change', label: 'Key change', title: 'Plan a key change',
-      lesson: 'A modulation moves the music to a new key. Here it happens at the climax and the song returns home for the outro. How far you move decides how big the shock is.' },
+    { id: 'form', label: 'Sections', title: 'Build the sections',
+      lesson: 'A song is made of sections: an intro, a theme, a build, a climax and so on. Add, repeat and reorder them here. Each section can move to a new key. How far it moves, and how the music gets there, decides how big the shock is.' },
     { id: 'arrange', label: 'Arrange', title: 'Arrange the song',
-      lesson: 'Arranging is deciding which parts play in each section. Building up by adding layers, then taking them away, gives the song its shape. Tap a square to switch a part on or off.' },
+      lesson: 'Arranging is deciding which parts play in each section. Building up by adding layers, then taking them away, gives the song its shape. Tap a square to switch a part on or off, and use the arrows to move, copy or remove a section.' },
     { id: 'done', label: 'Your song', title: 'Your horror song',
       lesson: 'Here is everything you chose, with the reasons. Play it from the top, download it as MIDI to keep working in your DAW, or go back to any step and try something else.' }
   ];
 
   var CHOICE_TABLE = {
     prog: function () { return H.PROGRESSIONS; }, bass: function () { return H.BASSES; }, perc: function () { return H.PERCS; },
-    pedal: function () { return H.PEDALS; }, motif: function () { return H.MOTIFS; }, change: function () { return H.CHANGES; }
+    pedal: function () { return H.PEDALS; }, motif: function () { return H.MOTIFS; }
   };
 
   /* ================= UI ================= */
@@ -495,15 +495,20 @@
 
     var segs = [];
     var playhead = el('i', { cls: 'hc-ph' });
-    (function buildTimeline() {
-      var total = H.SECTIONS.reduce(function (a, x) { return a + x.bars; }, 0);
-      H.SECTIONS.forEach(function (sec) {
-        var seg = el('span', { cls: 'hc-seg', style: 'flex:' + sec.bars + ' 1 0' }, [sec.name]);
+    var sel = null; // the section picked on the Sections step
+    var tlKey = '';
+    function buildTimeline() {
+      var form = state.s.form, names = H.sectionNames(form);
+      var key = form.map(function (x, i) { return names[i] + x.bars; }).join('|');
+      if (key === tlKey) return;
+      tlKey = key; segs = []; timeline.textContent = '';
+      form.forEach(function (sec, i) {
+        var seg = el('span', { cls: 'hc-seg', style: 'flex:' + sec.bars + ' 1 0', title: names[i] }, [names[i]]);
         segs.push(seg); timeline.appendChild(seg);
       });
       timeline.appendChild(playhead);
-      timeline.dataset.total = total;
-    })();
+      timeline.dataset.total = H.totalBars(form);
+    }
 
     function setPlayingUi() {
       playSong.textContent = mode === 'song' ? 'Stop' : 'Play song';
@@ -522,13 +527,13 @@
       playhead.style.left = pct + '%';
       song.sections.forEach(function (sec, i) {
         var on = beat >= sec.startBeat && beat < sec.startBeat + sec.bars * 4;
-        segs[i].classList.toggle('now', on);
+        if (segs[i]) segs[i].classList.toggle('now', on);
       });
     };
 
     function play(kind) {
       if (mode === kind) { engine.stop(); return; }
-      var song = kind === 'song' ? H.buildSong(state.s) : kind === 'scale' ? H.buildScale(state.s) : H.buildPreview(state.s, STEPS[state.step].id);
+      var song = kind === 'song' ? H.buildSong(state.s) : kind === 'scale' ? H.buildScale(state.s) : H.buildPreview(state.s, STEPS[state.step].id, sel);
       if (!engine.play(song, { loop: kind === 'step' })) { readout.textContent = 'Your browser can’t play audio here.'; return; }
       mode = kind; setPlayingUi();
     }
@@ -618,6 +623,7 @@
           onclick: function () { go(i); }
         }, [el('b', { text: String(i + 1) }), ' ' + st.label]));
       });
+      buildTimeline();
       readout.textContent = H.keyName(s.tonic, s.mode) + ' · ' + s.bpm + ' BPM · ' + H.MOODS[s.mood].short;
       head.textContent = '';
       head.appendChild(el('h2', { text: step.title }));
@@ -646,6 +652,57 @@
       body.appendChild(grid(cards));
       var cur = table[s[kind]];
       body.appendChild(whyPanel('Why it works: ' + cur.name, cur.why, cur.learn || 'theory', extraWhy ? extraWhy(cur) : null));
+    }
+
+    /* Move, copy and remove buttons for one section. */
+    function secTools(i) {
+      var form = state.s.form, names = H.sectionNames(form), name = names[i];
+      function act(fn) { return function () { if (fn()) { save(state); render(); refreshAudio(); } }; }
+      function tool(label, aria, fn, off) {
+        return el('button', { type: 'button', cls: 'hc-tool', 'aria-label': aria, title: aria, disabled: !!off, onclick: act(fn) }, [label]);
+      }
+      return el('span', { cls: 'hc-tools' }, [
+        tool('↑', 'Move ' + name + ' earlier', function () { return H.moveSection(state.s, i, -1); }, i === 0),
+        tool('↓', 'Move ' + name + ' later', function () { return H.moveSection(state.s, i, 1); }, i === form.length - 1),
+        tool('⧉', 'Duplicate ' + name, function () { var d = H.duplicateSection(state.s, i); if (d && STEPS[state.step].id === 'form') sel = d.id; return !!d; }, !H.canAdd(form, form[i].bars)),
+        tool('✕', 'Remove ' + name, function () { return H.removeSection(state.s, i); }, form.length < 2)
+      ]);
+    }
+
+    /* The key question for one section: change key here, and how to get there. */
+    function secEditor(s, i) {
+      var sec = s.form[i], T = H.SECTION_TYPES[sec.type];
+      var prev = i ? H.sectionTonic(s, s.form[i - 1]) : s.tonic, tonic = H.sectionTonic(s, sec);
+      var box = el('div', { cls: 'hc-editbox' });
+      function set(k, v) { sec[k] = v; save(state); render(); afterPick(); }
+      var used = H.totalBars(s.form) - sec.bars;
+      box.appendChild(el('div', { cls: 'hc-barpick' }, [el('span', { cls: 'hc-barlbl', text: 'Length' })].concat(H.BAR_CHOICES.map(function (b) {
+        return el('button', { type: 'button', 'aria-pressed': sec.bars === b ? 'true' : 'false', disabled: used + b > H.MAX_BARS,
+          onclick: function () { if (H.setBars(state.s, i, b)) { save(state); render(); afterPick(); } } }, [b + ' bars']);
+      }))));
+      box.appendChild(el('h3', { cls: 'hc-sub', text: 'Change key here?' }));
+      var recC = H.recommendedChanges(s, sec.type);
+      box.appendChild(grid(Object.keys(H.CHANGES).map(function (id) {
+        var c = H.CHANGES[id];
+        return card({ name: c.name, sub: 'In ' + H.keyName(s.tonic + c.shift, s.mode), text: firstSentence(c.why),
+          on: sec.change === id, rec: recC.indexOf(id) >= 0, onclick: function () { set('change', id); } });
+      })));
+      if (i > 0 && prev !== tonic) {
+        box.appendChild(el('h3', { cls: 'hc-sub', text: 'How should the music get there?' }));
+        var recM = H.recommendedMethods(s, sec.type, tonic === s.tonic);
+        box.appendChild(grid(Object.keys(H.METHODS).map(function (id) {
+          var m = H.METHODS[id];
+          return card({ name: m.name, text: m.short, on: sec.method === id, rec: recM.indexOf(id) >= 0, onclick: function () { set('method', id); } });
+        })));
+        var M = H.METHODS[sec.method];
+        box.appendChild(whyPanel('Why it works: ' + M.name, M.why, 'scales', el('p', { cls: 'hc-papernote',
+          text: 'From ' + H.keyName(prev, s.mode) + ' to ' + H.keyName(tonic, s.mode) + '. Press Hear this step to hear the way in.' })));
+      } else {
+        var why = H.CHANGES[sec.change].why;
+        box.appendChild(whyPanel(T.name + ': ' + (i === 0 ? 'the first section' : 'same key as before'),
+          T.why + ' ' + (sec.change === 'none' ? 'It stays in ' + H.keyName(tonic, s.mode) + '.' : why), 'scales'));
+      }
+      return box;
     }
 
     function firstSentence(t) { var m = /^[^.!?]+[.!?]/.exec(t); return m ? m[0] : t; }
@@ -728,26 +785,68 @@
         })));
       },
       motif: function () { choiceStep('motif'); },
-      change: function (s) {
-        choiceStep('change', null, function (cur) {
-          if (!cur.shift) return null;
-          return el('p', { cls: 'hc-papernote', text: 'Your climax will be in ' + H.keyName(s.tonic + cur.shift, s.mode) + ', then the outro returns to ' + H.keyName(s.tonic, s.mode) + '.' });
+      form: function (s) {
+        var form = s.form, names = H.sectionNames(form), used = H.totalBars(form);
+        if (!form.some(function (x) { return x.id === sel; })) sel = null;
+        body.appendChild(el('p', { cls: 'hc-meter' }, [
+          el('b', { text: used + ' of ' + H.MAX_BARS + ' bars' }),
+          ' used. ' + H.MAX_BARS + ' bars is the most the Studio can hold, so make room before adding more.'
+        ]));
+        var list = el('ol', { cls: 'hc-seclist' });
+        form.forEach(function (sec, i) {
+          var tonic = H.sectionTonic(s, sec), prev = i ? H.sectionTonic(s, form[i - 1]) : s.tonic;
+          var moves = i > 0 && prev !== tonic;
+          var keyLine = H.keyName(tonic, s.mode) + (moves ? ' · ' + H.METHODS[sec.method].name.toLowerCase() : '');
+          var row = el('li', { cls: 'hc-secrow' + (sec.id === sel ? ' on' : '') }, [
+            el('button', { type: 'button', cls: 'hc-secpick', 'aria-expanded': sec.id === sel ? 'true' : 'false',
+              onclick: function () { sel = sel === sec.id ? null : sec.id; render(); if (sel) afterPick(); } }, [
+              el('b', { text: (i + 1) + '. ' + names[i] }),
+              el('span', { text: sec.bars + ' bars · ' + keyLine })
+            ]),
+            secTools(i)
+          ]);
+          list.appendChild(row);
+          if (sec.id === sel) list.appendChild(el('li', { cls: 'hc-secedit' }, [secEditor(s, i)]));
         });
+        body.appendChild(list);
+
+        body.appendChild(el('h3', { cls: 'hc-sub', text: 'Add a section' }));
+        var room = H.MAX_BARS - used;
+        body.appendChild(grid(Object.keys(H.SECTION_TYPES).map(function (t) {
+          var T = H.SECTION_TYPES[t], fits = H.canAdd(form, 2);
+          var b = card({ name: T.name, sub: Math.min(T.bars, Math.max(2, room)) + ' bars', text: firstSentence(T.why),
+            onclick: function () {
+              var sec = H.addSection(state.s, t);
+              if (!sec) return;
+              sel = sec.id; save(state); render(); afterPick();
+              var r = body.querySelector('.hc-secedit');
+              if (r && r.scrollIntoView) r.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+            } });
+          if (!fits) { b.disabled = true; b.title = 'The song already has ' + used + ' bars. Shorten or remove a section first.'; }
+          return b;
+        })));
+        body.appendChild(whyPanel('Changing key', 'A key change (modulation) is one of the strongest tools in horror. Moving up a little raises the pressure, moving far away throws the listener off balance, and coming back home at the end feels like a door closing. Pick a section above to choose its key and how the music gets there.', 'scales'));
       },
 
       arrange: function (s) {
-        var table = el('table', { cls: 'hc-grid' });
-        var hr = el('tr', null, [el('th', { scope: 'col', text: 'Part' })].concat(H.SECTIONS.map(function (sec) { return el('th', { scope: 'col', text: sec.name }); })));
-        table.appendChild(el('thead', null, [hr]));
+        var form = s.form, names = H.sectionNames(form);
+        var table = el('table', { cls: 'hc-grid hc-grid2' });
+        table.appendChild(el('thead', null, [el('tr', null, [el('th', { scope: 'col', text: 'Section' })].concat(H.LAYERS.map(function (l) {
+          return el('th', { scope: 'col', text: H.LAYER_NAMES[l] });
+        })))]));
         var tb = el('tbody');
-        H.LAYERS.forEach(function (l) {
-          var tr = el('tr', null, [el('th', { scope: 'row', text: H.LAYER_NAMES[l] })]);
-          H.SECTIONS.forEach(function (sec) {
-            var on = s.layers[sec.id][l];
+        form.forEach(function (sec, i) {
+          var tr = el('tr', null, [el('th', { scope: 'row' }, [
+            el('b', { text: names[i] }),
+            el('small', { text: sec.bars + ' bars · ' + H.keyName(H.sectionTonic(s, sec), s.mode) }),
+            secTools(i)
+          ])]);
+          H.LAYERS.forEach(function (l) {
+            var on = sec.layers[l];
             tr.appendChild(el('td', null, [el('button', {
               type: 'button', cls: 'hc-cell', 'aria-pressed': on ? 'true' : 'false',
-              'aria-label': H.LAYER_NAMES[l] + ' in ' + sec.name,
-              onclick: function () { state.s.layers[sec.id][l] = !on; save(state); render(); refreshAudio(); }
+              'aria-label': H.LAYER_NAMES[l] + ' in ' + names[i],
+              onclick: function () { sec.layers[l] = !on; save(state); render(); refreshAudio(); }
             }, [on ? '■' : '□'])]));
           });
           tb.appendChild(tr);
@@ -756,10 +855,15 @@
         body.appendChild(el('div', { cls: 'scroll-x hc-gridbox' }, [table]));
         body.appendChild(el('section', { cls: 'panel hc-why' }, [
           el('div', { cls: 'ttl', text: 'The shape of a horror cue' }),
-          el('div', { cls: 'hc-secs' }, H.SECTIONS.map(function (sec) {
-            return el('p', null, [el('b', { text: sec.name + ' (' + sec.bars + ' bars). ' }), sec.why]);
+          el('div', { cls: 'hc-secs' }, Object.keys(H.SECTION_TYPES).filter(function (t) {
+            return form.some(function (x) { return x.type === t; });
+          }).map(function (t) {
+            return el('p', null, [el('b', { text: H.SECTION_TYPES[t].name + '. ' }), H.SECTION_TYPES[t].why]);
           })),
-          el('button', { type: 'button', onclick: function () { state.s.layers = H.defaultSettings(state.s.mood).layers; save(state); render(); refreshAudio(); } }, ['Reset to the suggested arrangement']),
+          el('button', { type: 'button', onclick: function () {
+            state.s.form.forEach(function (x) { var L = H.SECTION_TYPES[x.type].layers; H.LAYERS.forEach(function (l) { x.layers[l] = L[l]; }); });
+            save(state); render(); refreshAudio();
+          } }, ['Reset which parts play']),
           learnLink('theory')
         ]));
       },
@@ -769,9 +873,9 @@
         var dl = el('button', { type: 'button', onclick: function () { downloadMidi(); } }, ['Download MIDI']);
         body.appendChild(el('div', { cls: 'cd-paper hc-paper hc-score' }, [
           el('div', { cls: 'hc-papertitle', text: sum.mood + ' in ' + sum.key }),
-          el('p', { cls: 'hc-papernote', text: sum.length + ' long at ' + sum.bpm + ' BPM · five sections · climax in ' + sum.climaxKey }),
+          el('p', { cls: 'hc-papernote', text: sum.length + ' long at ' + sum.bpm + ' BPM · ' + sum.sections + ' sections · ' + sum.bars + ' bars' }),
           el('dl', null, [].concat.apply([], sum.lines.map(function (l, i) {
-            return [el('dt', { text: l[0] }), el('dd', null, [l[1], ' ', el('button', { type: 'button', cls: 'hc-edit', onclick: function () { go([0, 1, 2, 3, 4, 5, 6, 6, 7, 8][i]); } }, ['Change'])])];
+            return [el('dt', { text: l[0] }), el('dd', null, [l[1], ' ', el('button', { type: 'button', cls: 'hc-edit', onclick: function () { go([0, 1, 2, 3, 4, 5, 6, 6, 7, 8, 8][i]); } }, ['Change'])])];
           })))
         ]));
         body.appendChild(el('div', { cls: 'hc-final' }, [
