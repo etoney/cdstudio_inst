@@ -578,12 +578,16 @@
       var m = MOTIFS[s.motif], t = t0, end = t0 + (lead && lead.method === 'stinger' ? bars - 1 : bars) * 4;
       var mBase = 60 + (((tonic % 12) + 12) % 12) + (s.motif === 'musicbox' || s.motif === 'lullaby' ? 12 : 0);
       if (mBase > 76) mBase -= 12;
-      var guard = 0;
+      var guard = 0, rep = 0;
+      // The motif comes back varied, not copied (a sequence): the 1st and 3rd times as written, the 2nd a step higher and the 4th a third higher
+      // (half steps for the chromatic motifs, so the stalker creeps closer). The line climbs instead of circling.
+      var SHIFT = [0, 1, 0, 2];
       while (t < end && guard++ < 64) {
+        var shift = SHIFT[rep++ % SHIFT.length];
         for (var i = 0; i < m.notes.length && t < end; i++) {
           var deg = m.notes[i][0], len = m.notes[i][1];
           if (deg !== null) {
-            var semis = m.chromatic ? deg : degreeToSemis(s.mode, deg);
+            var semis = m.chromatic ? deg + shift : degreeToSemis(s.mode, deg + shift);
             ev(out, 'motif', t, Math.min(len, end - t), mBase + semis, 0.6, { sound: s.motif });
           }
           t += len;

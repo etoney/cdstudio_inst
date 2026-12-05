@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Castle Danger Horror Composer
  * Description: A guided horror song composer for Castle Danger Studio. Pick a mood, then build the key, harmony, bass, percussion, pedal points, motif, key change and arrangement step by step, with an explanation for every choice. Shortcode: [cdm_horror_composer].
- * Version: 0.3.16
+ * Version: 0.3.17
  * Author: Castle Danger Music Company
  * License: Proprietary
  * Text Domain: cdm-horror-composer

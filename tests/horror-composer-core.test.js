@@ -430,3 +430,16 @@ test('sections can change the tempo, and playback, MIDI and the Studio follow it
   const prev = H.buildPreview(s, 'form', s.form[climax].id);
   assert.deepEqual(prev.tempo, [{ beat: 0, bpm: 80 }, { beat: 8, bpm: 100 }]);
 });
+
+test('the motif comes back as a sequence, not an exact copy', () => {
+  const s = H.defaultSettings('dread');
+  s.motif = 'musicbox';
+  const song = H.buildSong(s);
+  const theme = song.sections.find((x) => x.type === 'theme');
+  const m = song.events.filter((e) => e.track === 'motif' && e.t >= theme.startBeat && e.t < theme.startBeat + theme.bars * 4);
+  const n = H.MOTIFS.musicbox.notes.filter((x) => x[0] !== null).length;
+  const first = m.slice(0, n).map((e) => e.midi), second = m.slice(n, 2 * n).map((e) => e.midi);
+  assert.equal(second.length, n);
+  assert.notDeepEqual(first, second);
+  assert.ok(second.reduce((a, b) => a + b, 0) > first.reduce((a, b) => a + b, 0));
+});
