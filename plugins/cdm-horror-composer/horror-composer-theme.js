@@ -229,7 +229,14 @@
     '.hc-timeline{background:rgba(0,0,0,.55);border-color:#000;box-shadow:inset 0 0 0 1px rgba(233,226,208,.12)}',
     '.ctl label,h3.hc-sub,.hc-grid th{font-size:10.5px;letter-spacing:.2em;color:var(--mut)}',
     '.hc-ov .app{max-width:1280px}',
-    '@container (max-width:600px){.hc-ovtitle span{font-size:26px}.hc-raven{width:46px;height:50px;margin:-6px 0 -8px}.hc-ovtitle::after{display:none}h2{font-size:28px}.hc-readout{justify-self:stretch}}'
+    /* 0.3.13: Studio header order. All apps left, raven and title, then the autoplay switch and Back to Studio on the right where the Studio's Exit is; header buttons at the Studio's size. */
+    '.hc-ovright{display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px;margin-left:auto}',
+    '.hc-ovbar .hc-ovleft{flex:0 0 auto}',
+    '.hc-ovtitle{margin-right:0}',
+    '.hc-apps{display:inline-flex;align-items:center;min-height:30px;padding:6px 12px;font-family:var(--font-stencil);font-weight:400;font-size:11px;letter-spacing:.08em;color:var(--bone);background:linear-gradient(rgba(10,7,6,.74),rgba(5,3,2,.84)),var(--rust-field);background-blend-mode:normal,overlay,normal;border:1px solid rgba(185,185,182,.55);box-shadow:0 2px 0 #000}',
+    '@media (hover:hover){.hc-apps:hover{color:var(--bone);background:var(--blood);border-color:var(--blood)}}',
+    '.hc-ovbar .hc-ovright button.hc-close:not(.hc-card){min-height:30px;padding:6px 12px;font-size:11px}',
+    '@container (max-width:600px){.hc-ovbar .hc-ovleft{flex:0 0 auto;order:1}.hc-ovright{display:contents}.hc-ovbar .hc-ovright button.hc-close:not(.hc-card){order:2;margin-left:auto;flex:0 0 auto;min-height:44px}.hc-apps{min-height:44px}.hc-ovtitle{order:3;flex:1 1 100%}.hc-ovbar .hc-auto{order:4}.hc-ovtitle span{font-size:22px}.hc-raven{width:46px;height:50px;margin:-6px 0 -8px}.hc-ovtitle::after{display:none}h2{font-size:28px}.hc-readout{justify-self:stretch}}'
   ].join('\n');
 
   /* Copy every .cdm-app rule from the page's stylesheets, rewritten for a shadow root. */

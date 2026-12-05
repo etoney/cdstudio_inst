@@ -379,18 +379,21 @@
     try { auto = localStorage.getItem(AUTOSHOW) !== 'no'; } catch (e) { /* private mode */ }
     var box = el('input', { type: 'checkbox', checked: auto });
     box.addEventListener('change', function () { try { localStorage.setItem(AUTOSHOW, box.checked ? 'yes' : 'no'); } catch (e) { /* private mode */ } });
-    // Back to Studio sits on the left: the Studio's own Exit button is under the top-right corner,
-    // so a quick second click there would leave the Studio.
+    // Back to Studio sits top right, where the Studio's own Exit is. A click that lands on the Studio
+    // right after closing is swallowed (see api.close), so a quick double click can't leave the Studio.
     var close = el('button', { type: 'button', cls: 'hc-close', 'aria-label': 'Close the Composer and go to the Studio' }, ['✕ Back to Studio']);
     var apps = el('a', { cls: 'hc-apps', href: appsUrl || '/interactive-applications/', target: '_top' }, ['← All apps']);
-    var panel = el('div', { cls: 'hc-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Horror Composer' }, [
+    var panel = el('div', { cls: 'hc-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Castle Danger Studio Composer' }, [
       el('div', { cls: 'hc-ovbar' }, [
-        el('div', { cls: 'hc-ovleft' }, [close, apps]),
+        el('div', { cls: 'hc-ovleft' }, [apps]),
         el('div', { cls: 'hc-ovtitle', 'aria-hidden': 'true' }, [
           el('img', { cls: 'hc-raven', src: host.getAttribute('data-raven-url') || '', alt: '', width: '55', height: '60' }),
-          el('span', {}, ['Horror Composer'])
+          el('span', {}, ['CASTLE DANGER STUDIO COMPOSER'])
         ]),
-        el('label', { cls: 'hc-auto' }, [box, ' Open the Composer with the Studio'])
+        el('div', { cls: 'hc-ovright' }, [
+          el('label', { cls: 'hc-auto' }, [box, ' Open the Composer with the Studio']),
+          close
+        ])
       ])
     ]);
     if (main) panel.appendChild(main);
@@ -409,7 +412,7 @@
       docked = document.createElement('button');
       docked.type = 'button'; docked.className = 'btn'; docked.id = 'bComposer';
       docked.setAttribute('aria-haspopup', 'dialog');
-      docked.title = 'Open the Horror Composer';
+      docked.title = 'Open the Castle Danger Studio Composer';
       docked.textContent = '☠ Composer';
       docked.addEventListener('click', function () { api.open(); });
       bar.insertBefore(docked, bar.firstChild);
@@ -428,12 +431,17 @@
         setTimeout(function () { close.focus(); }, 30);
       },
       close: function () {
+        closedAt = Date.now();
         panel.classList.remove('open'); launch.hidden = !!docked;
         document.documentElement.classList.remove('hc-ov-open');
         if (api.onClose) api.onClose();
         (docked || launch).focus();
       }
     };
+    var closedAt = 0;
+    document.addEventListener('click', function (e) {
+      if (Date.now() - closedAt < 600 && !panel.classList.contains('open')) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
     launch.addEventListener('click', api.open);
     close.addEventListener('click', api.close);
     panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') api.close(); });
