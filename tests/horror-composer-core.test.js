@@ -189,14 +189,14 @@ test('MIDI export is a valid type 1 file with balanced notes', () => {
   assert.equal(midi.ppq, 480);
   assert.equal(midi.tracks[0].name, 'Test');
   const names = midi.tracks.slice(1).map((t) => t.name);
-  assert.ok(names.includes('Bass') && names.includes('Percussion'));
+  assert.ok(names.includes('Bass') && names.includes('Drums'));
   let notes = 0;
   for (const t of midi.tracks.slice(1)) {
     const on = t.evs.filter((e) => (e.st & 0xf0) === 0x90).length;
     const off = t.evs.filter((e) => (e.st & 0xf0) === 0x80).length;
     assert.equal(on, off, t.name);
     notes += on;
-    if (t.name === 'Percussion') t.evs.forEach((e) => assert.equal(e.st & 0x0f, 9));
+    if (t.name === 'Drums') t.evs.forEach((e) => assert.equal(e.st & 0x0f, 9));
   }
   assert.equal(notes, song.events.length);
 });

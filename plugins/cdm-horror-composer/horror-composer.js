@@ -264,7 +264,7 @@
       lesson: 'A chord progression is the order of chords under the music. Each choice below is four bars long and repeats. Horror harmony often uses chords from outside the key: they sound wrong in exactly the right way.' },
     { id: 'bass', label: 'Bass', title: 'Lay the bass',
       lesson: 'The bass is the floor of the music. The same chords feel very different over a still bass, a pulsing bass or a bass that creeps. Try each one with Hear this step.' },
-    { id: 'perc', label: 'Drums', title: 'Add percussion',
+    { id: 'perc', label: 'Drums', title: 'Add the drums',
       lesson: 'Percussion controls energy. In horror, drums are often used sparingly: a single deep hit can be scarier than a full beat.' },
     { id: 'pedal', label: 'Pedal', title: 'Pedal points and color',
       lesson: 'A pedal point is a note held still while the harmony moves around it. A high one stretches tension like a wire. Choose a pedal point, then the sound that plays your chords.' },

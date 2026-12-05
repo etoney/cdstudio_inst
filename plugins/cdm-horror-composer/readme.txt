@@ -1,5 +1,5 @@
 === Castle Danger Horror Composer ===
-Stable tag: 0.3.9
+Stable tag: 0.3.10
 Stage: Pre-release
 
 A guided horror song composer for Castle Danger Studio.
@@ -13,7 +13,7 @@ Eleven steps, each with a short lesson, recommended choices and a "Why it works"
 3. Tempo
 4. Harmony: seven horror progressions, shown as chord names in your key
 5. Bass: pedal point, heartbeat, driving eighths, octave stomp, follow the chords, chromatic creep
-6. Percussion
+6. Drums
 7. Pedal points (high tonic, tritone, half-step cluster) and the chord sound
 8. Motif
 9. Key change at the climax
@@ -32,9 +32,9 @@ On its own page, "Send to Studio" opens the Studio with the song.
 
 "Send to Studio" turns each part into a Studio track played by the Studio's players:
 - Motif -> Melody lane (Lullaby: Cursed Music Box or Broken Nursery; Shriek for the stalker and tritone motifs)
-- Chords -> Harmony lane (Shriek: Bleeding Strings or Stalker Tremolo; Lullaby: Hand-Me-Down Organ)
+- Harmony -> Harmony lane (Shriek: Bleeding Strings or Stalker Tremolo; Lullaby: Hand-Me-Down Organ)
 - Bass -> Bass lane (Shriek: Bleeding Strings for held bass, Haunted Quartet pizzicato for rhythmic bass)
-- Percussion -> Pulse lane (Ossuary, its real rows: Heartbeat, Clock tick, Deep drum, Funeral bell, Marching snare...)
+- Drums -> Pulse lane (Ossuary, its real rows: Heartbeat, Clock tick, Deep drum, Funeral bell, Marching snare...)
 - Pedal point -> Texture lane (Limbo: Frozen Chapel, Ghosts in the Walls or Bowed Graves)
 The chords, key, tempo and 28 bars go with it, and the lessons appear under the Studio's theory notes.
 

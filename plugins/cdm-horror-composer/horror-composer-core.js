@@ -262,8 +262,9 @@
   };
 
   /* ---------- Song form ---------- */
-  var LAYERS = ['pad', 'bass', 'pedal', 'motif', 'perc'];
-  var LAYER_NAMES = { pad: 'Chords', bass: 'Bass', pedal: 'Pedal point', motif: 'Motif', perc: 'Percussion' };
+  var LAYERS = ['pad', 'bass', 'perc', 'pedal', 'motif']; // same order as the steps
+  // Same names as the step strip, so a part is called the same thing everywhere.
+  var LAYER_NAMES = { pad: 'Harmony', bass: 'Bass', perc: 'Drums', pedal: 'Pedal point', motif: 'Motif' };
   var SECTIONS = [
     { id: 'intro', name: 'Intro', bars: 4, layers: { pad: false, bass: true, pedal: true, motif: false, perc: false },
       why: 'Start with almost nothing. A low bass and a thin high note set the mood before anything happens.' },
@@ -534,11 +535,11 @@
 
   /* ---------- MIDI export (Standard MIDI File, type 1) ---------- */
   var MIDI_TRACKS = [
-    { id: 'pad', name: 'Chords', ch: 0, program: 48 },
+    { id: 'pad', name: 'Harmony', ch: 0, program: 48 },
     { id: 'bass', name: 'Bass', ch: 1, program: 43 },
     { id: 'pedal', name: 'Pedal point', ch: 2, program: 44 },
     { id: 'motif', name: 'Motif', ch: 3, program: 10 },
-    { id: 'perc', name: 'Percussion', ch: 9, program: 0 }
+    { id: 'perc', name: 'Drums', ch: 9, program: 0 }
   ];
   var PPQ = 480;
 
@@ -777,7 +778,7 @@
         ['Tempo', s.bpm + ' BPM'],
         ['Harmony', PROGRESSIONS[s.prog].name + ' (' + PROGRESSIONS[s.prog].roman + ')'],
         ['Bass', BASSES[s.bass].name],
-        ['Percussion', PERCS[s.perc].name],
+        ['Drums', PERCS[s.perc].name],
         ['Pedal point', PEDALS[s.pedal].name],
         ['Chord sound', PADS[s.pad].name],
         ['Motif', MOTIFS[s.motif].name],
