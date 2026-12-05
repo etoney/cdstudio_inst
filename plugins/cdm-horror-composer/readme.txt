@@ -1,5 +1,5 @@
 === Castle Danger Horror Composer ===
-Stable tag: 0.3.11
+Stable tag: 0.3.12
 Stage: Pre-release
 
 A guided horror song composer for Castle Danger Studio.
