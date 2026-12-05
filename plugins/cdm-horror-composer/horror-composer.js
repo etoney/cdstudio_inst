@@ -713,7 +713,7 @@
           on: (sec.tempo || 'same') === id, rec: recT.indexOf(id) >= 0, onclick: function () { set('tempo', id); } });
       })));
       var nowBpm = H.sectionBpm(s, sec);
-      box.appendChild(el('p', { cls: 'hc-papernote', text: nowBpm === prevBpm
+      box.appendChild(el('p', { cls: 'hc-meter', text: nowBpm === prevBpm
         ? (i ? 'Same tempo as the section before (' + nowBpm + ' BPM).' : 'The song starts at ' + nowBpm + ' BPM.')
         : 'The tempo moves from ' + prevBpm + ' to ' + nowBpm + ' BPM where this section starts. The Studio plays the change too.' }));
       return box;
