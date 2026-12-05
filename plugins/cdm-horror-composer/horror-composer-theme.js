@@ -290,7 +290,13 @@
     '.hc-secpick{background:var(--g-parch) !important;color:#140b04 !important;border:2px solid #3a2a1a !important;box-shadow:inset 0 0 10px rgba(70,40,10,.6),0 2px 0 #000 !important;font-family:"IM Fell English SC",Georgia,serif !important;text-shadow:none !important}.hc-secpick *{color:#2a1a0c;text-shadow:none}.hc-secpick b,.hc-secpick strong{color:#140b04;font-family:"IM Fell English SC",Georgia,serif}',
     '.lead,.hint,.hc-lesson p{font-family:"IM Fell English",Georgia,serif;font-size:17px}',
     'button,.hc-apps,.panel,.hc-confirm,.hc-step,.hc-secpick{background-blend-mode:normal !important}',
-    '@container (max-width:600px){.hc-raven{width:84px;height:62px;margin:-4px 0}.hc-ovtitle span{font-size:32px}.hc-ovtitle::after{display:none}.hc-ovbar::after{width:70%;opacity:.55}h2{font-size:30px}.hc-step{font-size:15px}}'
+    '@container (max-width:600px){.hc-raven{width:84px;height:62px;margin:-4px 0}.hc-ovtitle span{font-size:32px}.hc-ovtitle::after{display:none}.hc-ovbar::after{width:70%;opacity:.55}h2{font-size:30px}.hc-step{font-size:15px}}',
+    /* 0.3.20: Emil's banner, with COMPOSER in place of STUDIO (Media 4823), is the header title. The title text stays for screen readers. */
+    '.hc-ovbar::after{display:none}',
+    '.hc-ovtitle{display:block;flex:1 1 auto;min-width:0;align-self:stretch;height:clamp(120px,15vw,220px);margin:-6px 0;background:url(/wp-content/uploads/2026/12/cd-composer-banner.webp) center/contain no-repeat;filter:drop-shadow(0 6px 14px rgba(0,0,0,.8))}',
+    '.hc-ovtitle::after{display:none !important}',
+    '.hc-ovtitle>*{position:absolute !important;width:1px !important;height:1px !important;overflow:hidden !important;clip:rect(0 0 0 0) !important;white-space:nowrap !important}',
+    '@container (max-width:600px){.hc-ovtitle{height:auto;aspect-ratio:2109/746;margin:4px 0 0}}'
   ].join('\n');
 
   /* Copy every .cdm-app rule from the page's stylesheets, rewritten for a shadow root. */
