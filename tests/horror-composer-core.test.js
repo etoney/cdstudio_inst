@@ -77,7 +77,7 @@ test('the full song has five sections and every event sits inside the song', () 
   for (const mood of Object.keys(H.MOODS)) {
     const s = H.defaultSettings(mood);
     const song = H.buildSong(s);
-    assert.deepEqual(song.sections.map((x) => x.id), ['intro', 'theme', 'build', 'climax', 'outro']);
+    assert.deepEqual(song.sections.map((x) => x.type), ['intro', 'theme', 'build', 'climax', 'outro']);
     assert.equal(song.beats, 28 * 4);
     assert.ok(song.events.length > 50, mood);
     for (const e of song.events) {
@@ -90,13 +90,13 @@ test('the full song has five sections and every event sits inside the song', () 
 
 test('the key change moves only the climax', () => {
   const s = H.defaultSettings('dread');
-  s.change = 'up3';
+  s.form.find((x) => x.type === 'climax').change = 'up3';
   const song = H.buildSong(s);
-  const by = Object.fromEntries(song.sections.map((x) => [x.id, x.tonic]));
+  const by = Object.fromEntries(song.sections.map((x) => [x.type, x.tonic]));
   assert.equal(by.theme, s.tonic);
   assert.equal(by.climax, s.tonic + 3);
   assert.equal(by.outro, s.tonic);
-  const climax = song.sections.find((x) => x.id === 'climax');
+  const climax = song.sections.find((x) => x.type === 'climax');
   const bassIn = song.events.filter((e) => e.track === 'bass' && e.t >= climax.startBeat && e.t < climax.startBeat + climax.bars * 4);
   assert.ok(bassIn.length);
   bassIn.forEach((e) => assert.equal(pc(e.midi), pc(s.tonic + 3)));
@@ -104,7 +104,7 @@ test('the key change moves only the climax', () => {
 
 test('a pedal-point bass holds the tonic under every chord', () => {
   const s = H.defaultSettings('dread');
-  s.bass = 'pedal'; s.prog = 'tritone'; s.change = 'none';
+  s.bass = 'pedal'; s.prog = 'tritone'; s.form.forEach((x) => { x.change = 'none'; });
   const bass = H.buildSong(s).events.filter((e) => e.track === 'bass');
   assert.ok(bass.length);
   bass.forEach((e) => assert.equal(pc(e.midi), pc(s.tonic)));
@@ -112,10 +112,10 @@ test('a pedal-point bass holds the tonic under every chord', () => {
 
 test('turning a layer off in a section removes it there only', () => {
   const s = H.defaultSettings('suspense');
-  s.layers.theme.motif = false;
+  s.form.find((x) => x.type === 'theme').layers.motif = false;
   const song = H.buildSong(s);
-  const theme = song.sections.find((x) => x.id === 'theme');
-  const climax = song.sections.find((x) => x.id === 'climax');
+  const theme = song.sections.find((x) => x.type === 'theme');
+  const climax = song.sections.find((x) => x.type === 'climax');
   const inSec = (sec) => (e) => e.t >= sec.startBeat && e.t < sec.startBeat + sec.bars * 4;
   assert.equal(song.events.filter((e) => e.track === 'motif').filter(inSec(theme)).length, 0);
   assert.ok(song.events.filter((e) => e.track === 'motif').filter(inSec(climax)).length > 0);
@@ -189,34 +189,45 @@ test('MIDI export is a valid type 1 file with balanced notes', () => {
   assert.equal(midi.ppq, 480);
   assert.equal(midi.tracks[0].name, 'Test');
   const names = midi.tracks.slice(1).map((t) => t.name);
-  assert.ok(names.includes('Bass') && names.includes('Percussion'));
+  assert.ok(names.includes('Bass') && names.includes('Drums'));
   let notes = 0;
   for (const t of midi.tracks.slice(1)) {
     const on = t.evs.filter((e) => (e.st & 0xf0) === 0x90).length;
     const off = t.evs.filter((e) => (e.st & 0xf0) === 0x80).length;
     assert.equal(on, off, t.name);
     notes += on;
-    if (t.name === 'Percussion') t.evs.forEach((e) => assert.equal(e.st & 0x0f, 9));
+    if (t.name === 'Drums') t.evs.forEach((e) => assert.equal(e.st & 0x0f, 9));
   }
   assert.equal(notes, song.events.length);
 });
 
 test('sanitize keeps good values and drops bad ones', () => {
-  const d = H.sanitize({ mood: 'terror', tonic: 99, bpm: 500, prog: 'nope', bass: 'creep', layers: { intro: { perc: true, pad: 'x' } } });
+  // Old saves (fixed sections) still load.
+  const d = H.sanitize({ mood: 'terror', tonic: 99, bpm: 500, prog: 'nope', bass: 'creep', change: 'tritone', layers: { intro: { perc: true, pad: 'x' } } });
   assert.equal(d.mood, 'terror');
   assert.equal(d.tonic, H.MOODS.terror.keys[0].tonic);
   assert.equal(d.bpm, H.MOODS.terror.bpm);
   assert.equal(d.prog, H.MOODS.terror.defaults.prog);
   assert.equal(d.bass, 'creep');
-  assert.equal(d.layers.intro.perc, true);
-  assert.equal(d.layers.intro.pad, false);
+  assert.equal(d.form[0].layers.perc, true);
+  assert.equal(d.form[0].layers.pad, false);
+  assert.equal(d.form.find((x) => x.type === 'climax').change, 'tritone');
+  // New saves: unknown types dropped, bars kept within the Studio's limit (H.MAX_BARS).
+  const many = [{ type: 'theme', bars: 8, change: 'up1', method: 'pivot' }, { type: 'nope' }];
+  for (let i = 0; i < H.MAX_BARS / 8 + 2; i++) many.push({ type: 'climax', bars: 8 });
+  const f = H.sanitize({ form: many }).form;
+  assert.equal(f[0].type, 'theme');
+  assert.ok(f.every((x) => x.type !== 'nope'));
+  assert.ok(H.totalBars(f) <= H.MAX_BARS && f.length <= H.MAX_SECTIONS);
+  assert.equal(f[0].method, 'pivot');
+  assert.equal(new Set(f.map((x) => x.id)).size, f.length);
   assert.equal(H.sanitize(null).mood, 'dread');
 });
 
 test('summary lists every choice in plain words', () => {
   const s = H.defaultSettings('dread');
   const sum = H.summary(s);
-  assert.equal(sum.lines.length, 10);
+  assert.equal(sum.lines.length, 11);
   assert.match(sum.climaxKey, /E♭|D♯/);
   assert.match(sum.length, /^\d+:\d\d$/);
 });
@@ -294,12 +305,12 @@ test('ossuary rows are real Ossuary sounds', () => {
 
 test('studio chords follow the key change and list the root first', () => {
   const s = H.defaultSettings('dread');
-  s.prog = 'lament'; s.change = 'up3';
+  s.prog = 'lament'; s.form.find((x) => x.type === 'climax').change = 'up3';
   const p = H.toStudioProject(s);
   assert.deepEqual(p.chords[1].o, [-2, 2, 7]);         // theme bar 2: v6, bass first
   assert.deepEqual(p.chords[16].o, [3, 6, 10]);        // climax bar 1: i, up a minor third
   assert.equal(p.chords[27].o[0], 0);                  // outro ends on the tonic
-  assert.ok(p.lessons.some((l) => /Key change/.test(l)));
+  assert.ok(p.lessons.some((l) => /moves to/.test(l)));
 });
 
 test('choosing none leaves that part out, and lessons are escaped HTML', () => {
@@ -315,4 +326,120 @@ test('studioHasWork spots an existing song', () => {
   assert.equal(H.studioHasWork('{"tracks":[]}'), false);
   assert.equal(H.studioHasWork('{"tracks":[{"notes":[{"s":0}]}]}'), true);
   assert.equal(H.studioHasWork('not json'), false);
+});
+
+test('sections can be added, duplicated, moved and removed within the Studio limit', () => {
+  const s = H.defaultSettings('dread');
+  const b = H.addSection(s, 'bridge');
+  assert.ok(b);
+  assert.equal(s.form[s.form.length - 1].type, 'outro');            // added before the outro
+  assert.equal(s.form[s.form.length - 2].id, b.id);
+  assert.equal(H.totalBars(s.form), 32);
+  while (H.addSection(s, 'lull')) { /* fill to the Studio's limit */ }
+  assert.ok(H.totalBars(s.form) <= H.MAX_BARS && s.form.length <= H.MAX_SECTIONS);
+  assert.equal(H.addSection(s, 'lull'), null);                      // full
+  assert.ok(H.totalBars(s.form) > H.MAX_BARS - 8 || s.form.length === H.MAX_SECTIONS);
+  while (H.duplicateSection(s, 1)) { /* fill any room left */ }
+  assert.equal(H.duplicateSection(s, 1), null);
+  while (s.form.length > 6) H.removeSection(s, 4);                   // back to a short song
+  assert.ok(H.setBars(s, 1, 4));
+  assert.ok(H.setBars(s, 1, 8));
+  const d = H.duplicateSection(s, 1);
+  assert.ok(d && d.id !== s.form[1].id && s.form[2] === d);
+  assert.ok(H.moveSection(s, 2, -1));
+  assert.equal(s.form[1].id, d.id);
+  assert.equal(H.moveSection(s, 0, -1), false);
+  assert.ok(H.removeSection(s, 1));
+  assert.deepEqual(H.sectionNames(s.form).slice(0, 2), ['Intro', 'Theme']);
+  assert.ok(H.buildSong(s).beats / 4 <= H.MAX_BARS);
+});
+
+test('each key change method leads into the new key in the bar before it', () => {
+  for (const method of Object.keys(H.METHODS)) {
+    const s = H.defaultSettings('dread');
+    s.form.forEach((x) => { x.change = 'none'; x.method = 'direct'; });
+    const climax = s.form.find((x) => x.type === 'climax');
+    climax.change = 'up3'; climax.method = method;
+    const song = H.buildSong(s);
+    const sec = song.sections.find((x) => x.type === 'climax');
+    assert.equal(sec.method, method);
+    const lead = song.events.filter((e) => e.t >= sec.startBeat - 4 && e.t < sec.startBeat);
+    if (method === 'dominant') assert.ok(lead.some((e) => e.track === 'bass' && pc(e.midi) === pc(s.tonic + 3 + 7)), method);
+    if (method === 'slide') assert.ok(lead.some((e) => e.track === 'bass' && pc(e.midi) === pc(s.tonic + 3 - 1) || pc(e.midi) === pc(s.tonic + 3 + 1)), method);
+    if (method === 'stinger') assert.ok(lead.filter((e) => e.t > sec.startBeat - 3).length === 0, method);
+    assert.equal(song.chords.length, song.beats / 4);
+    for (const e of song.events) assert.ok(e.t >= 0 && e.t + e.dur <= song.beats + 1e-9, method);
+    const p = H.toStudioProject(s);
+    assert.equal(p.chords.length, p.bars);
+  }
+});
+
+test('key change suggestions fit the section', () => {
+  const s = H.defaultSettings('terror');
+  assert.deepEqual(H.recommendedChanges(s, 'climax'), [H.MOODS.terror.defaults.change === 'none' ? 'up1' : H.MOODS.terror.defaults.change]);
+  assert.deepEqual(H.recommendedChanges(s, 'outro'), ['none']);
+  assert.ok(H.recommendedMethods(s, 'climax', false).includes('stinger'));
+  assert.ok(H.recommendedMethods(s, 'outro', true).includes('dominant'));
+  const prev = H.buildPreview(s, 'form', s.form[3].id);
+  assert.equal(prev.beats, 24);
+  prev.events.forEach((e) => assert.ok(e.t >= 0 && e.t < 24));
+});
+
+test('sections can change the tempo, and playback, MIDI and the Studio follow it', () => {
+  const s = H.defaultSettings('dread');
+  s.bpm = 80;
+  // Old settings have no tempo per section: one tempo for the whole song, as before.
+  let song = H.buildSong(s);
+  assert.deepEqual(song.tempo, [{ beat: 0, bpm: 80 }]);
+  assert.equal(H.beatTime(song, song.beats), song.beats * 60 / 80);
+  let p = H.toStudioProject(s);
+  assert.deepEqual(p.tempo, []);
+  assert.equal(p.sections.length, s.form.length);
+  assert.equal(p.sections[0].bar, 0);
+
+  const climax = s.form.findIndex((x) => x.type === 'climax');
+  s.form[climax].tempo = 'much_faster';
+  song = H.buildSong(s);
+  const start = song.sections[climax].startBeat;
+  assert.deepEqual(song.tempo, [{ beat: 0, bpm: 80 }, { beat: start, bpm: 100 }, { beat: start + s.form[climax].bars * 4, bpm: 80 }]);
+  assert.equal(H.bpmAt(song, start - 0.01), 80);
+  assert.equal(H.bpmAt(song, start), 100);
+  const t = H.beatTime(song, start + 4);
+  assert.ok(Math.abs(t - (start * 0.75 + 4 * 0.6)) < 1e-9);
+  assert.ok(Math.abs(H.timeBeat(song, t) - (start + 4)) < 1e-9);
+
+  p = H.toStudioProject(s);
+  assert.equal(p.bpm, 80);
+  assert.deepEqual(p.tempo, [{ bar: start / 4, bpm: 100 }, { bar: start / 4 + s.form[climax].bars, bpm: 80 }]);
+  assert.equal(p.sections[climax].name, song.sections[climax].name);
+
+  // The MIDI file carries three tempo events (FF 51 03).
+  const midi = Array.from(H.toMidi(song, 'x'));
+  let n = 0;
+  for (let i = 0; i < midi.length - 2; i++) if (midi[i] === 0xff && midi[i + 1] === 0x51 && midi[i + 2] === 3) n++;
+  assert.equal(n, 3);
+
+  // Saved and reloaded, copied, and checked by sanitize.
+  const back = H.sanitize(JSON.parse(JSON.stringify(s)));
+  assert.equal(back.form[climax].tempo, 'much_faster');
+  assert.equal(H.sanitize({ mood: 'dread', form: [{ type: 'intro', bars: 4, tempo: 'warp9' }] }).form[0].tempo, 'same');
+  const c = H.duplicateSection(s, climax);
+  assert.equal(c.tempo, 'much_faster');
+
+  // Hearing the way into a section keeps its tempo change.
+  const prev = H.buildPreview(s, 'form', s.form[climax].id);
+  assert.deepEqual(prev.tempo, [{ beat: 0, bpm: 80 }, { beat: 8, bpm: 100 }]);
+});
+
+test('the motif comes back as a sequence, not an exact copy', () => {
+  const s = H.defaultSettings('dread');
+  s.motif = 'musicbox';
+  const song = H.buildSong(s);
+  const theme = song.sections.find((x) => x.type === 'theme');
+  const m = song.events.filter((e) => e.track === 'motif' && e.t >= theme.startBeat && e.t < theme.startBeat + theme.bars * 4);
+  const n = H.MOTIFS.musicbox.notes.filter((x) => x[0] !== null).length;
+  const first = m.slice(0, n).map((e) => e.midi), second = m.slice(n, 2 * n).map((e) => e.midi);
+  assert.equal(second.length, n);
+  assert.notDeepEqual(first, second);
+  assert.ok(second.reduce((a, b) => a + b, 0) > first.reduce((a, b) => a + b, 0));
 });

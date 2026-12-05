@@ -1,5 +1,5 @@
 === Castle Danger Horror Composer ===
-Stable tag: 0.3.5
+Stable tag: 0.3.20
 Stage: Pre-release
 
 A guided horror song composer for Castle Danger Studio.
@@ -13,28 +13,32 @@ Eleven steps, each with a short lesson, recommended choices and a "Why it works"
 3. Tempo
 4. Harmony: seven horror progressions, shown as chord names in your key
 5. Bass: pedal point, heartbeat, driving eighths, octave stomp, follow the chords, chromatic creep
-6. Percussion
+6. Drums
 7. Pedal points (high tonic, tritone, half-step cluster) and the chord sound
 8. Motif
-9. Key change at the climax
-10. Arrange: switch each part on or off in Intro, Theme, Build, Climax and Outro
+9. Sections: add Intro, Theme, Build, Climax, Bridge, False calm or Outro sections (2, 4 or 8 bars), copy, move
+   and remove them. Adding or picking a section asks whether to change key (recommended changes per section type)
+   and how to get there: direct jump, dominant setup (V7 of the new key), pivot chord, chromatic slide, or stinger
+   and silence. The song is capped at 128 bars, the most the Studio holds.
+10. Arrange: switch each part on or off per section; move, copy and remove sections here too
 11. Your song: summary, play from the top, download MIDI, links to the teaching apps
 
-"Hear this step" loops four bars of the song as it stands. "Play song" plays all five sections.
+"Hear this step" loops four bars of the song as it stands. "Play song" plays the whole song. On the Sections step, "Hear this step" plays the two bars before the
+picked section and four bars of it, so you hear the key change.
 "Play my choices" (on by default, remembered) starts that loop as soon as a choice is picked.
 Sound is synthesized in the browser with the Web Audio API, so nothing has to load.
 
 == Castle Danger Studio ==
 
 On the Studio's page (the project post with the slug castle-danger-studio) the composer floats over the Studio:
-it opens by itself whenever the Studio opens (there's a checkbox to turn that off), except on the reload after Send to Studio, and a "Composer" button reopens it. "Back to Studio" sits top left, away from the Studio's Exit button, next to "All apps".
+it opens by itself whenever the Studio opens (there's a checkbox to turn that off), except on the reload after Send to Studio, and a "☠ Composer" button in the Studio's header (beside Full screen) reopens it. "Back to Studio" sits top left, away from the Studio's Exit button, next to "All apps".
 On its own page, "Send to Studio" opens the Studio with the song.
 
 "Send to Studio" turns each part into a Studio track played by the Studio's players:
 - Motif -> Melody lane (Lullaby: Cursed Music Box or Broken Nursery; Shriek for the stalker and tritone motifs)
-- Chords -> Harmony lane (Shriek: Bleeding Strings or Stalker Tremolo; Lullaby: Hand-Me-Down Organ)
+- Harmony -> Harmony lane (Shriek: Bleeding Strings or Stalker Tremolo; Lullaby: Hand-Me-Down Organ)
 - Bass -> Bass lane (Shriek: Bleeding Strings for held bass, Haunted Quartet pizzicato for rhythmic bass)
-- Percussion -> Pulse lane (Ossuary, its real rows: Heartbeat, Clock tick, Deep drum, Funeral bell, Marching snare...)
+- Drums -> Pulse lane (Ossuary, its real rows: Heartbeat, Clock tick, Deep drum, Funeral bell, Marching snare...)
 - Pedal point -> Texture lane (Limbo: Frozen Chapel, Ghosts in the Walls or Bowed Graves)
 The chords, key, tempo and 28 bars go with it, and the lessons appear under the Studio's theory notes.
 

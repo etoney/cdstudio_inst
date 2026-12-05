@@ -254,28 +254,76 @@
 
   /* ---------- Key changes ---------- */
   var CHANGES = {
-    none: { name: 'No key change', shift: 0, why: 'Stay put. Good for dread, where nothing ever gets better.' },
-    up1: { name: 'Up a half step', shift: 1, why: 'The whole song shifts up one half step for the climax. The screw turns one notch tighter, and the ear feels the pressure rise.' },
+    none: { name: 'Home key', shift: 0, why: 'Stay in (or come back to) the home key. Good for dread, where nothing ever gets better, and for endings that feel like a door closing.' },
+    up1: { name: 'Up a half step', shift: 1, why: 'Everything moves up one half step. The screw turns one notch tighter, and the ear feels the pressure rise.' },
     up3: { name: 'Up a minor third', shift: 3, why: 'A bigger lift that changes the color of the key. It feels like stepping into a different room of the house.' },
     downmed: { name: 'Down a major third', shift: -4, why: 'A chromatic mediant shift: the floor drops away. Film composers use it for grand, doomed reveals.' },
     tritone: { name: 'Up a tritone', shift: 6, why: 'The most distant key there is. Every familiar note is gone: total disorientation.' }
   };
 
   /* ---------- Song form ---------- */
-  var LAYERS = ['pad', 'bass', 'pedal', 'motif', 'perc'];
-  var LAYER_NAMES = { pad: 'Chords', bass: 'Bass', pedal: 'Pedal point', motif: 'Motif', perc: 'Percussion' };
-  var SECTIONS = [
-    { id: 'intro', name: 'Intro', bars: 4, layers: { pad: false, bass: true, pedal: true, motif: false, perc: false },
+  var LAYERS = ['pad', 'bass', 'perc', 'pedal', 'motif']; // same order as the steps
+  // Same names as the step strip, so a part is called the same thing everywhere.
+  var LAYER_NAMES = { pad: 'Harmony', bass: 'Bass', perc: 'Drums', pedal: 'Pedal point', motif: 'Motif' };
+  /* Section types the song can be built from. */
+  var SECTION_TYPES = {
+    intro: { name: 'Intro', bars: 4, layers: { pad: false, bass: true, pedal: true, motif: false, perc: false },
       why: 'Start with almost nothing. A low bass and a thin high note set the mood before anything happens.' },
-    { id: 'theme', name: 'Theme', bars: 8, layers: { pad: true, bass: true, pedal: true, motif: true, perc: false },
+    theme: { name: 'Theme', bars: 8, layers: { pad: true, bass: true, pedal: true, motif: true, perc: false },
       why: 'Bring in the chords and the motif so the listener learns the song’s “face”.' },
-    { id: 'build', name: 'Build', bars: 4, layers: { pad: true, bass: true, pedal: false, motif: false, perc: true },
+    build: { name: 'Build', bars: 4, layers: { pad: true, bass: true, pedal: false, motif: false, perc: true },
       why: 'Add the drums and take the melody away. Tension rises when the ear loses its anchor.' },
-    { id: 'climax', name: 'Climax', bars: 8, layers: { pad: true, bass: true, pedal: true, motif: true, perc: true }, change: true,
-      why: 'Everything at once, in the new key. This is the scare.' },
-    { id: 'outro', name: 'Outro', bars: 4, layers: { pad: true, bass: false, pedal: true, motif: false, perc: false }, outro: true,
+    climax: { name: 'Climax', bars: 8, layers: { pad: true, bass: true, pedal: true, motif: true, perc: true },
+      why: 'Everything at once, usually in a new key. This is the scare.' },
+    bridge: { name: 'Bridge', bars: 4, layers: { pad: true, bass: true, pedal: true, motif: false, perc: false },
+      why: 'A detour that sounds different from the theme, often in another key, so the theme hits harder when it comes back.' },
+    lull: { name: 'False calm', bars: 4, layers: { pad: false, bass: false, pedal: true, motif: true, perc: false },
+      why: 'Strip it down to one or two parts. The audience relaxes, and that is exactly when the next scare lands.' },
+    outro: { name: 'Outro', bars: 4, layers: { pad: true, bass: false, pedal: true, motif: false, perc: false },
       why: 'Back home, fading out. Leaving one note hanging makes the ending feel unfinished, in a good way.' }
-  ];
+  };
+  var DEFAULT_FORM = ['intro', 'theme', 'build', 'climax', 'outro'];
+  // The Studio holds at most 128 bars, so the whole song has to fit in that.
+  var MAX_BARS = 128, MAX_SECTIONS = 32, BAR_CHOICES = [2, 4, 8];
+
+  /* Tempo of a section, as a share of the song tempo, so it follows when the song tempo changes. */
+  var TEMPOS = {
+    much_slower: { name: 'Much slower', f: 0.75, why: 'A quarter slower. Time seems to drag, like a nightmare in slow motion.' },
+    slower: { name: 'Slower', f: 0.88, why: 'A little slower. The ground shifts under the listener without them quite knowing why.' },
+    same: { name: 'Song tempo', f: 1, why: 'Same tempo as the rest of the song.' },
+    faster: { name: 'Faster', f: 1.12, why: 'A little faster. The pulse quickens, like a heartbeat when something is near.' },
+    much_faster: { name: 'Much faster', f: 1.25, why: 'A quarter faster. Panic: the chase is on.' }
+  };
+  var TEMPO_ORDER = ['much_slower', 'slower', 'same', 'faster', 'much_faster'];
+  function sectionBpm(s, sec) {
+    var T = TEMPOS[sec && sec.tempo] || TEMPOS.same;
+    return Math.max(40, Math.min(200, Math.round(s.bpm * T.f)));
+  }
+  /* Tempo changes worth suggesting for a section of this type. */
+  function recommendedTempos(type) {
+    return { climax: ['faster', 'much_faster'], build: ['same', 'faster'], lull: ['slower'], bridge: ['slower', 'same'], outro: ['slower', 'much_slower'] }[type] || ['same'];
+  }
+
+  /* How the music gets from one key to the next. */
+  var METHODS = {
+    direct: { name: 'Direct jump', short: 'Just start in the new key.',
+      why: 'No warning: the new section simply starts in the new key. Pop songs call it the “truck driver” change. In horror it works like a jump cut.' },
+    dominant: { name: 'Dominant setup', short: 'Play the new key’s V7 chord first.',
+      why: 'The bar before the change plays the dominant seventh (V7) of the new key. That chord pulls hard toward its home, so the ear expects the new key just before it arrives.' },
+    pivot: { name: 'Pivot chord', short: 'Slip through a chord both keys share.',
+      why: 'The bar before the change plays a chord that belongs to both keys. The music slides into the new key without a seam, and the listener only notices once they are already there.' },
+    slide: { name: 'Chromatic slide', short: 'The bass crawls up or down by half steps.',
+      why: 'The bass walks by half steps into the new key’s home note. It sounds like something creeping closer, one step at a time.' },
+    stinger: { name: 'Stinger and silence', short: 'A crash, a sour stab, then nothing.',
+      why: 'A crash and a dissonant chord stab, then silence before the new key. The silence does the work: the ear has nothing to hold on to.' }
+  };
+  var MOOD_METHOD = { dread: 'slide', suspense: 'dominant', terror: 'stinger', gothic: 'pivot', madness: 'slide' };
+
+  /* Back-compat: the old fixed five sections, as a list. */
+  var SECTIONS = DEFAULT_FORM.map(function (t) {
+    var T = SECTION_TYPES[t];
+    return { id: t, name: T.name, bars: T.bars, layers: T.layers, why: T.why, change: t === 'climax', outro: t === 'outro' };
+  });
 
   var DRUMS = { kick: 36, snare: 38, timp: 41, tick: 76, tom: 45, crash: 49 };
 
@@ -310,22 +358,112 @@
   function defaultSettings(mood) {
     var m = MOODS[mood] || MOODS.dread;
     var d = m.defaults, k = m.keys[0];
-    var layers = {};
-    SECTIONS.forEach(function (s) {
-      layers[s.id] = {};
-      LAYERS.forEach(function (l) { layers[s.id][l] = s.layers[l]; });
-    });
     return {
       mood: mood in MOODS ? mood : 'dread', tonic: k.tonic, mode: k.mode, bpm: m.bpm,
-      prog: d.prog, bass: d.bass, perc: d.perc, pedal: d.pedal, pad: d.pad, motif: d.motif, change: d.change,
-      layers: layers
+      prog: d.prog, bass: d.bass, perc: d.perc, pedal: d.pedal, pad: d.pad, motif: d.motif,
+      form: defaultForm(mood in MOODS ? mood : 'dread')
     };
+  }
+
+  /* ---------- The song's sections ---------- */
+  function copyLayers(L) { var o = {}; LAYERS.forEach(function (l) { o[l] = !!L[l]; }); return o; }
+  function makeSection(type, id, opts) {
+    var T = SECTION_TYPES[type] || SECTION_TYPES.theme;
+    opts = opts || {};
+    return { id: id, type: type in SECTION_TYPES ? type : 'theme', bars: opts.bars || T.bars,
+      change: opts.change || 'none', method: opts.method || 'direct', tempo: opts.tempo in TEMPOS ? opts.tempo : 'same',
+      layers: copyLayers(opts.layers || T.layers) };
+  }
+  function defaultForm(mood) {
+    var m = MOODS[mood] || MOODS.dread;
+    return DEFAULT_FORM.map(function (t, i) {
+      return makeSection(t, 's' + (i + 1), t === 'climax' ? { change: m.defaults.change } : null);
+    });
+  }
+  function nextId(form) {
+    var n = 0;
+    form.forEach(function (x) { var k = parseInt(String(x.id).slice(1), 10); if (k > n) n = k; });
+    return 's' + (n + 1);
+  }
+  function totalBars(form) { return form.reduce(function (a, x) { return a + x.bars; }, 0); }
+  function sectionTonic(s, sec) { return s.tonic + ((CHANGES[sec.change] || CHANGES.none).shift); }
+
+  /* Display names: a type used twice becomes "Theme 1", "Theme 2". */
+  function sectionNames(form) {
+    var count = {}, seen = {};
+    form.forEach(function (x) { count[x.type] = (count[x.type] || 0) + 1; });
+    return form.map(function (x) {
+      var n = SECTION_TYPES[x.type].name;
+      if (count[x.type] < 2) return n;
+      seen[x.type] = (seen[x.type] || 0) + 1;
+      return n + ' ' + seen[x.type];
+    });
+  }
+
+  /* Key changes worth suggesting for a section of this type. */
+  function recommendedChanges(s, type) {
+    var m = MOODS[s.mood] || MOODS.dread;
+    if (type === 'climax') return [m.defaults.change !== 'none' ? m.defaults.change : 'up1'];
+    if (type === 'bridge') return ['downmed', 'up3'];
+    if (type === 'build') return ['none', 'up1'];
+    return ['none'];
+  }
+  /* Ways in worth suggesting, given the mood, the section and where the key goes. */
+  function recommendedMethods(s, type, toHome) {
+    var out = [MOOD_METHOD[s.mood] || 'direct'];
+    if (type === 'climax' && out.indexOf('direct') < 0) out.push('direct');
+    if (type === 'bridge' && out.indexOf('pivot') < 0) out.push('pivot');
+    if (toHome && out.indexOf('dominant') < 0) out.push('dominant');
+    return out;
+  }
+
+  /* Form edits. Each returns true if it changed the form. */
+  function canAdd(form, bars) { return form.length < MAX_SECTIONS && totalBars(form) + (bars || 2) <= MAX_BARS; }
+  function addSection(s, type, at) {
+    var T = SECTION_TYPES[type], room = MAX_BARS - totalBars(s.form);
+    if (!T || !canAdd(s.form, 2)) return null;
+    var bars = BAR_CHOICES.filter(function (b) { return b <= Math.min(T.bars, room); }).pop();
+    var sec = makeSection(type, nextId(s.form), { bars: bars, change: recommendedChanges(s, type)[0] });
+    if (at == null) {
+      // New sections go before a closing outro.
+      at = s.form.length;
+      if (at && s.form[at - 1].type === 'outro' && type !== 'outro') at--;
+    }
+    var prevTonic = at > 0 ? sectionTonic(s, s.form[at - 1]) : s.tonic;
+    sec.method = recommendedMethods(s, type, sectionTonic(s, sec) === s.tonic)[0];
+    if (sectionTonic(s, sec) === prevTonic) sec.method = 'direct';
+    s.form.splice(at, 0, sec);
+    return sec;
+  }
+  function duplicateSection(s, i) {
+    var x = s.form[i];
+    if (!x || !canAdd(s.form, x.bars)) return null;
+    var c = makeSection(x.type, nextId(s.form), x);
+    s.form.splice(i + 1, 0, c);
+    return c;
+  }
+  function moveSection(s, i, dir) {
+    var j = i + dir;
+    if (i < 0 || j < 0 || i >= s.form.length || j >= s.form.length) return false;
+    var t = s.form[i]; s.form[i] = s.form[j]; s.form[j] = t;
+    return true;
+  }
+  function removeSection(s, i) {
+    if (s.form.length < 2 || !s.form[i]) return false;
+    s.form.splice(i, 1);
+    return true;
+  }
+  function setBars(s, i, bars) {
+    var x = s.form[i];
+    if (!x || BAR_CHOICES.indexOf(bars) < 0 || totalBars(s.form) - x.bars + bars > MAX_BARS) return false;
+    x.bars = bars;
+    return true;
   }
 
   /* Apply a mood: sets key, tempo and every recommendation. */
   function applyMood(settings, mood) {
     var d = defaultSettings(mood);
-    d.layers = settings && settings.layers ? settings.layers : d.layers;
+    if (settings && settings.form) d.form = settings.form;
     return d;
   }
 
@@ -375,15 +513,26 @@
     var prog = PROGRESSIONS[s.prog] || PROGRESSIONS.drone;
     var t0 = sec.beatOffset || 0;
     var root = bassRoot(tonic);
+    var roman = prog.roman.split(' – ');
+    var lead = sec.lead && sec.lead.method !== 'direct' ? sec.lead : null;
 
     for (var b = 0; b < bars; b++) {
       var ci = b % 4, chord = prog.chords[ci], bt = t0 + b * 4;
       var lastBar = b === bars - 1;
       var fade = sec.outro ? 1 - b / bars * 0.7 : 1;
       // In the outro the last bar always returns to the tonic chord.
-      if (sec.outro && lastBar) chord = prog.chords[0];
+      if (sec.outro && lastBar) { chord = prog.chords[0]; ci = 0; }
       var chordBass = root + (sec.outro && lastBar ? 0 : prog.bass[ci]);
       if (chordBass < 28) chordBass += 12;
+      var rec = { rel: chord, bass: sec.outro && lastBar ? 0 : prog.bass[ci], tonic: tonic, roman: roman[ci] };
+
+      // The bar that leads into a new key.
+      if (lead && lastBar) {
+        var x = leadBar(s, sec, lead, out, bt, chord, chordBass, fade, L);
+        if (sec.chords) sec.chords.push(x || rec);
+        continue;
+      }
+      if (sec.chords) sec.chords.push(rec);
 
       if (L.pad && s.pad !== 'none') {
         voiceChord(chord, tonic).forEach(function (n) { ev(out, 'pad', bt, 4, n, 0.55 * fade, { sound: s.pad }); });
@@ -426,15 +575,19 @@
     }
 
     if (L.motif && s.motif !== 'none' && MOTIFS[s.motif]) {
-      var m = MOTIFS[s.motif], t = t0, end = t0 + bars * 4;
+      var m = MOTIFS[s.motif], t = t0, end = t0 + (lead && lead.method === 'stinger' ? bars - 1 : bars) * 4;
       var mBase = 60 + (((tonic % 12) + 12) % 12) + (s.motif === 'musicbox' || s.motif === 'lullaby' ? 12 : 0);
       if (mBase > 76) mBase -= 12;
-      var guard = 0;
+      var guard = 0, rep = 0;
+      // The motif comes back varied, not copied (a sequence): the 1st and 3rd times as written, the 2nd a step higher and the 4th a third higher
+      // (half steps for the chromatic motifs, so the stalker creeps closer). The line climbs instead of circling.
+      var SHIFT = [0, 1, 0, 2];
       while (t < end && guard++ < 64) {
+        var shift = SHIFT[rep++ % SHIFT.length];
         for (var i = 0; i < m.notes.length && t < end; i++) {
           var deg = m.notes[i][0], len = m.notes[i][1];
           if (deg !== null) {
-            var semis = m.chromatic ? deg : degreeToSemis(s.mode, deg);
+            var semis = m.chromatic ? deg + shift : degreeToSemis(s.mode, deg + shift);
             ev(out, 'motif', t, Math.min(len, end - t), mBase + semis, 0.6, { sound: s.motif });
           }
           t += len;
@@ -442,6 +595,63 @@
       }
     }
     return out;
+  }
+
+  /* One bar that walks the music into the next key. Returns the bar's chord record, or null to keep the normal one. */
+  function leadBar(s, sec, lead, out, bt, chord, chordBass, fade, L) {
+    var tonic = sec.tonic, to = lead.to;
+    function padChord(rel, t, dur, v) { voiceChord(rel, t).forEach(function (n) { ev(out, 'pad', bt, dur, n, v * fade, { sound: s.pad === 'none' ? 'strings' : s.pad }); }); }
+    function nearBass(pc) { var n = bassRoot(pc); while (n < chordBass - 6) n += 12; while (n > chordBass + 6) n -= 12; if (n < 28) n += 12; return n; }
+    switch (lead.method) {
+      case 'dominant': {
+        var v7 = [7, 11, 14, 17];
+        padChord(v7, to, 4, 0.6);
+        var vb = nearBass(to + 7);
+        ev(out, 'bass', bt, 2, vb, 0.85 * fade); ev(out, 'bass', bt + 2, 2, vb, 0.75 * fade);
+        if (L.pedal && s.pedal !== 'none') ev(out, 'pedal', bt, 4, 72 + (((to + 7) % 12) + 12) % 12, 0.25 * fade);
+        if (L.perc && s.perc !== 'none') percBar(out, s.perc, bt, 3, 4, fade);
+        return { rel: v7.map(function (n) { return n + to - tonic; }), bass: 7 + to - tonic, tonic: tonic, roman: 'V7 of the new key' };
+      }
+      case 'pivot': {
+        var pv = pivotChord(s.mode, tonic, to);
+        if (!pv) return leadBar(s, sec, { method: 'dominant', to: to }, out, bt, chord, chordBass, fade, L);
+        padChord(pv, tonic, 4, 0.6);
+        ev(out, 'bass', bt, 4, nearBass(tonic + pv[0]), 0.8 * fade);
+        if (L.pedal && s.pedal !== 'none') ev(out, 'pedal', bt, 4, 72 + (((tonic + pv[2]) % 12) + 12) % 12, 0.25 * fade);
+        if (L.perc && s.perc !== 'none') percBar(out, s.perc, bt, 3, 4, fade);
+        return { rel: pv, bass: pv[0], tonic: tonic, roman: 'pivot chord' };
+      }
+      case 'slide': {
+        if (L.pad && s.pad !== 'none') padChord(chord, tonic, 4, 0.5);
+        var target = nearBass(to), d = target >= chordBass ? 1 : -1;
+        if (target === chordBass) d = 1;
+        ev(out, 'bass', bt, 1, chordBass, 0.8 * fade);
+        for (var k = 3; k >= 1; k--) ev(out, 'bass', bt + 4 - k, 1, target - k * d, (0.6 + (3 - k) * 0.1) * fade);
+        if (L.perc && s.perc !== 'none') percBar(out, s.perc, bt, 3, 4, fade);
+        return null;
+      }
+      case 'stinger': {
+        ev(out, 'perc', bt, 0.25, DRUMS.crash, 0.9, { drum: true });
+        ev(out, 'perc', bt, 0.25, DRUMS.timp, 1, { drum: true });
+        var stab = [0, 1, 6];
+        padChord(stab, tonic, 0.5, 0.75);
+        ev(out, 'bass', bt, 0.5, chordBass, 0.9);
+        return { rel: stab, bass: 0, tonic: tonic, roman: 'stinger' };
+      }
+    }
+    return null;
+  }
+
+  /* A triad from the old key whose notes also fit the new key (not the old tonic chord if avoidable). */
+  function pivotChord(mode, from, to) {
+    var steps = MODES[mode].steps, n = steps.length, found = null;
+    for (var d = 1; d <= n && !found; d++) {
+      var dd = d % n;
+      var tri = [degreeToSemis(mode, dd), degreeToSemis(mode, dd + 2), degreeToSemis(mode, dd + 4)];
+      var inNew = tri.map(function (x) { return x + from - to; });
+      if (chordFits(inNew, mode)) found = tri;
+    }
+    return found;
   }
 
   function percBar(out, kind, bt, b, bars, fade) {
@@ -499,24 +709,71 @@
   }
 
   /* Build the whole song. Returns { bpm, beats, sections, events }. */
-  function buildSong(s, onlySection) {
-    var shift = (CHANGES[s.change] || CHANGES.none).shift;
-    var events = [], sections = [], beat = 0;
-    SECTIONS.forEach(function (sec) {
-      if (onlySection && sec.id !== onlySection) return;
-      var layers = (s.layers && s.layers[sec.id]) || sec.layers;
-      var tonic = s.tonic + (sec.change ? shift : 0);
-      var evs = sectionEvents(s, { tonic: tonic, bars: sec.bars, layers: layers, outro: sec.outro, beatOffset: beat });
-      sections.push({ id: sec.id, name: sec.name, startBeat: beat, bars: sec.bars, tonic: tonic, key: keyName(tonic, s.mode) });
+  function buildSong(s) {
+    var form = s.form && s.form.length ? s.form : defaultForm(s.mood);
+    var names = sectionNames(form);
+    var tonics = form.map(function (x) { return sectionTonic(s, x); });
+    var events = [], sections = [], chords = [], tempo = [], beat = 0;
+    form.forEach(function (sec, i) {
+      var bpm = sectionBpm(s, sec);
+      if (!tempo.length || tempo[tempo.length - 1].bpm !== bpm) tempo.push({ beat: beat, bpm: bpm });
+      var tonic = tonics[i];
+      var lead = i + 1 < form.length && tonics[i + 1] !== tonic ? { method: form[i + 1].method, to: tonics[i + 1] } : null;
+      var secChords = [];
+      var evs = sectionEvents(s, { tonic: tonic, bars: sec.bars, layers: sec.layers, outro: sec.type === 'outro', beatOffset: beat, lead: lead, chords: secChords });
+      sections.push({ id: sec.id, type: sec.type, name: names[i], startBeat: beat, bars: sec.bars, tonic: tonic, key: keyName(tonic, s.mode),
+        change: sec.change, method: i > 0 && tonics[i - 1] !== tonic ? sec.method : null, bpm: bpm });
+      chords = chords.concat(secChords);
       events = events.concat(evs);
       beat += sec.bars * 4;
     });
     events.sort(function (a, b) { return a.t - b.t || a.midi - b.midi; });
-    return { bpm: s.bpm, beats: beat, sections: sections, events: events };
+    return { bpm: tempo[0].bpm, tempo: tempo, beats: beat, sections: sections, events: events, chords: chords };
+  }
+
+  /* ---------- Tempo map: song.tempo = [{ beat, bpm }], starting at beat 0 ---------- */
+  function tempoList(song) { return song.tempo && song.tempo.length ? song.tempo : [{ beat: 0, bpm: song.bpm }]; }
+  function bpmAt(song, beat) {
+    var L = tempoList(song), r = L[0].bpm;
+    for (var i = 1; i < L.length && L[i].beat <= beat; i++) r = L[i].bpm;
+    return r;
+  }
+  /* Seconds from the start of the song to a beat. */
+  function beatTime(song, beat) {
+    var L = tempoList(song), t = 0;
+    for (var i = 0; i < L.length; i++) {
+      var a = i ? L[i].beat : 0, b = i + 1 < L.length ? L[i + 1].beat : Infinity;
+      if (beat <= a) break;
+      t += (Math.min(beat, b) - a) * 60 / L[i].bpm;
+    }
+    return t;
+  }
+  /* The beat heard at a number of seconds into the song. */
+  function timeBeat(song, sec) {
+    var L = tempoList(song), t = 0;
+    for (var i = 0; i < L.length; i++) {
+      var a = i ? L[i].beat : 0, d = i + 1 < L.length ? (L[i + 1].beat - a) * 60 / L[i].bpm : Infinity;
+      if (sec < t + d) return a + (sec - t) * L[i].bpm / 60;
+      t += d;
+    }
+    return 0;
   }
 
   /* Build a short loop for previewing one step: theme section, all layers on, 4 bars. */
-  function buildPreview(s, focus) {
+  function buildPreview(s, focus, sel) {
+    // On the Sections step, hear the way into the chosen section: two bars before it and four bars of it.
+    if (focus === 'form' && s.form) {
+      var song = buildSong(s), sec = song.sections.filter(function (x) { return x.id === sel; })[0] || song.sections[song.sections.length - 1];
+      var from = Math.max(0, sec.startBeat - 8), to = Math.min(song.beats, sec.startBeat + 16);
+      var evs2 = song.events.filter(function (e) { return e.t >= from && e.t < to; }).map(function (e) {
+        var c = {}; for (var k in e) c[k] = e[k];
+        c.t = e.t - from; c.dur = Math.min(e.dur, to - e.t);
+        return c;
+      });
+      var tm = [{ beat: 0, bpm: bpmAt(song, from) }];
+      song.tempo.forEach(function (x) { if (x.beat > from && x.beat < to) tm.push({ beat: x.beat - from, bpm: x.bpm }); });
+      return { bpm: tm[0].bpm, tempo: tm, beats: to - from, sections: [], events: evs2 };
+    }
     var layers = { pad: true, bass: true, pedal: true, motif: true, perc: true };
     if (focus === 'key') layers = { pad: true, bass: true, pedal: false, motif: false, perc: false };
     var evs = sectionEvents(s, { tonic: s.tonic, bars: 4, layers: layers, beatOffset: 0 });
@@ -534,11 +791,11 @@
 
   /* ---------- MIDI export (Standard MIDI File, type 1) ---------- */
   var MIDI_TRACKS = [
-    { id: 'pad', name: 'Chords', ch: 0, program: 48 },
+    { id: 'pad', name: 'Harmony', ch: 0, program: 48 },
     { id: 'bass', name: 'Bass', ch: 1, program: 43 },
     { id: 'pedal', name: 'Pedal point', ch: 2, program: 44 },
     { id: 'motif', name: 'Motif', ch: 3, program: 10 },
-    { id: 'perc', name: 'Percussion', ch: 9, program: 0 }
+    { id: 'perc', name: 'Drums', ch: 9, program: 0 }
   ];
   var PPQ = 480;
 
@@ -554,9 +811,14 @@
 
   function toMidi(song, title) {
     var tracks = [];
-    var usPerBeat = Math.round(60000000 / song.bpm);
-    var tempo = [0, 0xff, 0x51, 3, (usPerBeat >> 16) & 255, (usPerBeat >> 8) & 255, usPerBeat & 255,
-      0, 0xff, 0x58, 4, 4, 2, 24, 8];
+    // One tempo event at the start and one wherever a section changes the tempo.
+    var tempo = [], lastTick = 0;
+    tempoList(song).forEach(function (x, i) {
+      var tick = i ? Math.round(x.beat * PPQ) : 0, us = Math.round(60000000 / x.bpm);
+      tempo = tempo.concat(vlq(tick - lastTick), [0xff, 0x51, 3, (us >> 16) & 255, (us >> 8) & 255, us & 255]);
+      if (!i) tempo = tempo.concat([0, 0xff, 0x58, 4, 4, 2, 24, 8]);
+      lastTick = tick;
+    });
     var name = str(title || 'Horror Composer');
     tempo = [0, 0xff, 0x03].concat(vlq(name.length), name, tempo, [0, 0xff, 0x2f, 0]);
     tracks.push(chunk('MTrk', tempo));
@@ -713,33 +975,31 @@
     });
 
     // One chord per bar, so the Studio can show and reuse the harmony.
-    var prog = PROGRESSIONS[s.prog], chords = [], roman = prog.roman.split(' – ');
-    song.sections.forEach(function (sec) {
-      var shift = ((sec.tonic - s.tonic) % 12 + 12) % 12;
-      for (var b = 0; b < sec.bars; b++) {
-        var ci = b % 4;
-        if (sec.id === 'outro' && b === sec.bars - 1) ci = 0;
-        var o = prog.chords[ci].slice();
-        var bass = prog.bass[ci];
-        // Root first (the Studio reads o[0] as the chord's root), and shifted into the climax key.
-        var ordered = [bass].concat(o.filter(function (x) { return ((x - bass) % 12 + 12) % 12 !== 0; }));
-        chords.push({
-          o: ordered.map(function (x) { return x + shift; }),
-          roman: roman[ci] + (shift ? ' (in ' + noteName(s.tonic + shift, !!SHARP_TONICS[(s.tonic + shift) % 12]) + ')' : ''),
-          deg: null, chrom: shift || !chordFits(prog.chords[ci], s.mode) ? 'composer' : null
-        });
-      }
+    var prog = PROGRESSIONS[s.prog], chords = [];
+    song.chords.forEach(function (c) {
+      var shift = ((c.tonic - s.tonic) % 12 + 12) % 12;
+      var bass = c.bass;
+      // Root first (the Studio reads o[0] as the chord's root), then relative to the song's home key.
+      var ordered = [bass].concat(c.rel.filter(function (x) { return ((x - bass) % 12 + 12) % 12 !== 0; }));
+      chords.push({
+        o: ordered.map(function (x) { return x + shift; }),
+        roman: c.roman + (shift ? ' (in ' + noteName(c.tonic, !!SHARP_TONICS[((c.tonic % 12) + 12) % 12]) + ')' : ''),
+        deg: null, chrom: shift || !chordFits(c.rel, s.mode) ? 'composer' : null
+      });
     });
 
     var sum = summary(s), lessons = [];
     lessons.push('<b>Built in the Horror Composer:</b> ' + esc(sum.mood) + ' in ' + esc(sum.key) + ', ' + s.bpm + ' BPM.');
-    var bar = 1;
-    SECTIONS.forEach(function (sec) {
-      lessons.push('<b>Bars ' + bar + '–' + (bar + sec.bars - 1) + ', ' + esc(sec.name) + ':</b> ' + esc(sec.why));
+    var bar = 1, studioSections = [], studioTempo = [];
+    song.sections.forEach(function (sec) {
+      studioSections.push({ bar: sec.startBeat / 4, name: sec.name });
+      if (sec.startBeat > 0 && sec.bpm !== bpmAt(song, sec.startBeat - 1)) studioTempo.push({ bar: sec.startBeat / 4, bpm: sec.bpm });
+      var line = '<b>Bars ' + bar + '–' + (bar + sec.bars - 1) + ', ' + esc(sec.name) + (sec.bpm !== s.bpm ? ' at ' + sec.bpm + ' BPM' : '') + ':</b> ' + esc(SECTION_TYPES[sec.type].why);
+      if (sec.method) line += ' It moves to ' + esc(sec.key) + ' with ' + esc(METHODS[sec.method].name.toLowerCase()) + ': ' + esc(METHODS[sec.method].why);
+      lessons.push(line);
       bar += sec.bars;
     });
     lessons.push('<b>Harmony, ' + esc(prog.name) + ' (' + esc(prog.roman) + '):</b> ' + esc(prog.why));
-    if (CHANGES[s.change].shift) lessons.push('<b>Key change, ' + esc(CHANGES[s.change].name.toLowerCase()) + ':</b> the climax (bars 17–24) moves to ' + esc(sum.climaxKey) + '. ' + esc(CHANGES[s.change].why));
     tracks.forEach(function (t) {
       var c = t.composer, table = { motif: MOTIFS, pad: PADS, bass: BASSES, perc: PERCS, pedal: PEDALS }[c.part];
       lessons.push('<b>' + esc(LAYER_NAMES[c.part]) + ', ' + esc(table[c.choice].name) + '</b> on ' + STUDIO_PLAYER_NAMES[t.moduleId] + ' (' + esc(c.preset) + '): ' + esc(table[c.choice].why));
@@ -747,7 +1007,8 @@
 
     return {
       v: 1, lanes: lanes, name: sum.mood + ' in ' + sum.key, key: s.tonic, mode: STUDIO_MODES[s.mode] || 'aeolian',
-      meter: '4/4', bpm: s.bpm, bars: bars, seed: 1, tracks: tracks, chords: chords, lessons: lessons, stale: false,
+      meter: '4/4', bpm: song.bpm, bars: bars, seed: 1, tracks: tracks, chords: chords, lessons: lessons, stale: false,
+      sections: studioSections, tempo: studioTempo,
       composer: { version: 1, settings: JSON.parse(JSON.stringify(s)) }
     };
   }
@@ -763,25 +1024,31 @@
   /* ---------- Plain-language summary of the choices ---------- */
   function summary(s) {
     var song = buildSong(s);
-    var climax = song.sections.filter(function (x) { return x.id === 'climax'; })[0];
-    var minutes = song.beats / s.bpm;
+    var climax = song.sections.filter(function (x) { return x.type === 'climax'; })[0];
+    var minutes = beatTime(song, song.beats) / 60;
+    var tempoMoves = song.sections.filter(function (x, i) { return i && x.bpm !== song.sections[i - 1].bpm; }).map(function (x) { return x.name + ' ' + x.bpm; });
+    var moves = song.sections.filter(function (x) { return x.method; }).map(function (x) {
+      return x.name + ' in ' + x.key + ' (' + METHODS[x.method].name.toLowerCase() + ')';
+    });
     return {
       key: keyName(s.tonic, s.mode),
       climaxKey: climax ? climax.key : keyName(s.tonic, s.mode),
+      sections: song.sections.length, bars: song.beats / 4,
       mood: MOODS[s.mood].name,
       bpm: s.bpm,
       length: Math.floor(minutes) + ':' + ('0' + Math.round((minutes % 1) * 60)).slice(-2),
       lines: [
         ['Mood', MOODS[s.mood].name],
         ['Key', keyName(s.tonic, s.mode)],
-        ['Tempo', s.bpm + ' BPM'],
+        ['Tempo', s.bpm + ' BPM' + (song.bpm !== s.bpm ? ' (starts at ' + song.bpm + ')' : '') + (tempoMoves.length ? '; changes: ' + tempoMoves.join(', ') : '')],
         ['Harmony', PROGRESSIONS[s.prog].name + ' (' + PROGRESSIONS[s.prog].roman + ')'],
         ['Bass', BASSES[s.bass].name],
-        ['Percussion', PERCS[s.perc].name],
+        ['Drums', PERCS[s.perc].name],
         ['Pedal point', PEDALS[s.pedal].name],
         ['Chord sound', PADS[s.pad].name],
         ['Motif', MOTIFS[s.motif].name],
-        ['Key change', CHANGES[s.change].name + (CHANGES[s.change].shift ? ' (climax in ' + (climax ? climax.key : '') + ')' : '')]
+        ['Sections', song.sections.map(function (x) { return x.name; }).join(' · ') + ' (' + song.beats / 4 + ' bars)'],
+        ['Key changes', moves.length ? moves.join('; ') : 'None: the whole song stays in ' + keyName(s.tonic, s.mode)]
       ]
     };
   }
@@ -793,20 +1060,42 @@
     if (!raw) return d;
     function pick(key, table) { if (raw[key] in table) d[key] = raw[key]; }
     pick('mode', MODES); pick('prog', PROGRESSIONS); pick('bass', BASSES); pick('perc', PERCS);
-    pick('pedal', PEDALS); pick('pad', PADS); pick('motif', MOTIFS); pick('change', CHANGES);
+    pick('pedal', PEDALS); pick('pad', PADS); pick('motif', MOTIFS);
     if (typeof raw.tonic === 'number' && raw.tonic >= 0 && raw.tonic < 12) d.tonic = Math.floor(raw.tonic);
     if (typeof raw.bpm === 'number' && raw.bpm >= 40 && raw.bpm <= 180) d.bpm = Math.round(raw.bpm);
-    if (raw.layers) SECTIONS.forEach(function (sec) {
-      var r = raw.layers[sec.id];
-      if (r) LAYERS.forEach(function (l) { if (typeof r[l] === 'boolean') d.layers[sec.id][l] = r[l]; });
-    });
+    if (Array.isArray(raw.form) && raw.form.length) {
+      var form = [], used = {};
+      raw.form.forEach(function (x) {
+        if (!x || !(x.type in SECTION_TYPES) || form.length >= MAX_SECTIONS) return;
+        var bars = BAR_CHOICES.indexOf(x.bars) >= 0 ? x.bars : SECTION_TYPES[x.type].bars;
+        if (totalBars(form) + bars > MAX_BARS) return;
+        var id = typeof x.id === 'string' && /^s\d+$/.test(x.id) && !used[x.id] ? x.id : nextId(form.concat(raw.form.filter(function (y) { return y && /^s\d+$/.test(y.id); })));
+        used[id] = true;
+        var L = {};
+        LAYERS.forEach(function (l) { L[l] = x.layers && typeof x.layers[l] === 'boolean' ? x.layers[l] : SECTION_TYPES[x.type].layers[l]; });
+        form.push(makeSection(x.type, id, { bars: bars, change: x.change in CHANGES ? x.change : 'none', method: x.method in METHODS ? x.method : 'direct', tempo: x.tempo, layers: L }));
+      });
+      if (form.length) d.form = form;
+    } else if (raw.layers || raw.change) {
+      // Settings saved before sections could be edited: five fixed sections, one key change at the climax.
+      d.form.forEach(function (sec) {
+        var r = raw.layers && raw.layers[sec.type];
+        if (r) LAYERS.forEach(function (l) { if (typeof r[l] === 'boolean') sec.layers[l] = r[l]; });
+        if (sec.type === 'climax') { sec.change = raw.change in CHANGES ? raw.change : sec.change; sec.method = 'direct'; }
+      });
+    }
     return d;
   }
 
   return {
     NOTE_NAMES: NOTE_NAMES, LEARN: LEARN, MODES: MODES, MOODS: MOODS, PROGRESSIONS: PROGRESSIONS,
     BASSES: BASSES, PERCS: PERCS, PEDALS: PEDALS, PADS: PADS, MOTIFS: MOTIFS, CHANGES: CHANGES,
-    SECTIONS: SECTIONS, LAYERS: LAYERS, LAYER_NAMES: LAYER_NAMES, DRUMS: DRUMS,
+    SECTIONS: SECTIONS, SECTION_TYPES: SECTION_TYPES, METHODS: METHODS, TEMPOS: TEMPOS, TEMPO_ORDER: TEMPO_ORDER,
+    sectionBpm: sectionBpm, recommendedTempos: recommendedTempos, bpmAt: bpmAt, beatTime: beatTime, timeBeat: timeBeat, MAX_BARS: MAX_BARS, MAX_SECTIONS: MAX_SECTIONS, BAR_CHOICES: BAR_CHOICES,
+    sectionNames: sectionNames, sectionTonic: sectionTonic, totalBars: totalBars, canAdd: canAdd,
+    recommendedChanges: recommendedChanges, recommendedMethods: recommendedMethods,
+    addSection: addSection, duplicateSection: duplicateSection, moveSection: moveSection, removeSection: removeSection, setBars: setBars,
+    LAYERS: LAYERS, LAYER_NAMES: LAYER_NAMES, DRUMS: DRUMS,
     noteName: noteName, keyName: keyName, degreeToSemis: degreeToSemis, scaleNotes: scaleNotes,
     chordFits: chordFits, chordName: chordName, progressionNames: progressionNames, defaultSettings: defaultSettings, applyMood: applyMood, recommendedFor: recommendedFor,
     bassRoot: bassRoot, buildSong: buildSong, buildPreview: buildPreview, buildScale: buildScale,
