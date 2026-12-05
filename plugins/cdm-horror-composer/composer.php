@@ -2,7 +2,8 @@
 /*
  * Castle Danger Horror Composer: the whole app, loaded either by the standalone
  * cdm-horror-composer plugin or from the Studio plugin's composer/ folder.
- * Whichever loads first wins; the other copy stands down.
+ * Whichever loads first wins. Loaders must check CDM_HORROR_COMPOSER_VERSION before require:
+ * the guard below cannot stop PHP declaring this file's functions a second time.
  */
 
 if (!defined('ABSPATH')) {

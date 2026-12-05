@@ -12,4 +12,6 @@ if (!defined('ABSPATH')) {
 	exit;
 }
 
-require_once __DIR__ . '/composer.php';
+if (!defined('CDM_HORROR_COMPOSER_VERSION')) {
+	require_once __DIR__ . '/composer.php';
+}
