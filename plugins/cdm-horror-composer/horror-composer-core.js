@@ -286,6 +286,24 @@
   // The Studio holds at most 128 bars, so the whole song has to fit in that.
   var MAX_BARS = 128, MAX_SECTIONS = 32, BAR_CHOICES = [2, 4, 8];
 
+  /* Tempo of a section, as a share of the song tempo, so it follows when the song tempo changes. */
+  var TEMPOS = {
+    much_slower: { name: 'Much slower', f: 0.75, why: 'A quarter slower. Time seems to drag, like a nightmare in slow motion.' },
+    slower: { name: 'Slower', f: 0.88, why: 'A little slower. The ground shifts under the listener without them quite knowing why.' },
+    same: { name: 'Song tempo', f: 1, why: 'Same tempo as the rest of the song.' },
+    faster: { name: 'Faster', f: 1.12, why: 'A little faster. The pulse quickens, like a heartbeat when something is near.' },
+    much_faster: { name: 'Much faster', f: 1.25, why: 'A quarter faster. Panic: the chase is on.' }
+  };
+  var TEMPO_ORDER = ['much_slower', 'slower', 'same', 'faster', 'much_faster'];
+  function sectionBpm(s, sec) {
+    var T = TEMPOS[sec && sec.tempo] || TEMPOS.same;
+    return Math.max(40, Math.min(200, Math.round(s.bpm * T.f)));
+  }
+  /* Tempo changes worth suggesting for a section of this type. */
+  function recommendedTempos(type) {
+    return { climax: ['faster', 'much_faster'], build: ['same', 'faster'], lull: ['slower'], bridge: ['slower', 'same'], outro: ['slower', 'much_slower'] }[type] || ['same'];
+  }
+
   /* How the music gets from one key to the next. */
   var METHODS = {
     direct: { name: 'Direct jump', short: 'Just start in the new key.',
@@ -353,7 +371,8 @@
     var T = SECTION_TYPES[type] || SECTION_TYPES.theme;
     opts = opts || {};
     return { id: id, type: type in SECTION_TYPES ? type : 'theme', bars: opts.bars || T.bars,
-      change: opts.change || 'none', method: opts.method || 'direct', layers: copyLayers(opts.layers || T.layers) };
+      change: opts.change || 'none', method: opts.method || 'direct', tempo: opts.tempo in TEMPOS ? opts.tempo : 'same',
+      layers: copyLayers(opts.layers || T.layers) };
   }
   function defaultForm(mood) {
     var m = MOODS[mood] || MOODS.dread;
@@ -690,20 +709,50 @@
     var form = s.form && s.form.length ? s.form : defaultForm(s.mood);
     var names = sectionNames(form);
     var tonics = form.map(function (x) { return sectionTonic(s, x); });
-    var events = [], sections = [], chords = [], beat = 0;
+    var events = [], sections = [], chords = [], tempo = [], beat = 0;
     form.forEach(function (sec, i) {
+      var bpm = sectionBpm(s, sec);
+      if (!tempo.length || tempo[tempo.length - 1].bpm !== bpm) tempo.push({ beat: beat, bpm: bpm });
       var tonic = tonics[i];
       var lead = i + 1 < form.length && tonics[i + 1] !== tonic ? { method: form[i + 1].method, to: tonics[i + 1] } : null;
       var secChords = [];
       var evs = sectionEvents(s, { tonic: tonic, bars: sec.bars, layers: sec.layers, outro: sec.type === 'outro', beatOffset: beat, lead: lead, chords: secChords });
       sections.push({ id: sec.id, type: sec.type, name: names[i], startBeat: beat, bars: sec.bars, tonic: tonic, key: keyName(tonic, s.mode),
-        change: sec.change, method: i > 0 && tonics[i - 1] !== tonic ? sec.method : null });
+        change: sec.change, method: i > 0 && tonics[i - 1] !== tonic ? sec.method : null, bpm: bpm });
       chords = chords.concat(secChords);
       events = events.concat(evs);
       beat += sec.bars * 4;
     });
     events.sort(function (a, b) { return a.t - b.t || a.midi - b.midi; });
-    return { bpm: s.bpm, beats: beat, sections: sections, events: events, chords: chords };
+    return { bpm: tempo[0].bpm, tempo: tempo, beats: beat, sections: sections, events: events, chords: chords };
+  }
+
+  /* ---------- Tempo map: song.tempo = [{ beat, bpm }], starting at beat 0 ---------- */
+  function tempoList(song) { return song.tempo && song.tempo.length ? song.tempo : [{ beat: 0, bpm: song.bpm }]; }
+  function bpmAt(song, beat) {
+    var L = tempoList(song), r = L[0].bpm;
+    for (var i = 1; i < L.length && L[i].beat <= beat; i++) r = L[i].bpm;
+    return r;
+  }
+  /* Seconds from the start of the song to a beat. */
+  function beatTime(song, beat) {
+    var L = tempoList(song), t = 0;
+    for (var i = 0; i < L.length; i++) {
+      var a = i ? L[i].beat : 0, b = i + 1 < L.length ? L[i + 1].beat : Infinity;
+      if (beat <= a) break;
+      t += (Math.min(beat, b) - a) * 60 / L[i].bpm;
+    }
+    return t;
+  }
+  /* The beat heard at a number of seconds into the song. */
+  function timeBeat(song, sec) {
+    var L = tempoList(song), t = 0;
+    for (var i = 0; i < L.length; i++) {
+      var a = i ? L[i].beat : 0, d = i + 1 < L.length ? (L[i + 1].beat - a) * 60 / L[i].bpm : Infinity;
+      if (sec < t + d) return a + (sec - t) * L[i].bpm / 60;
+      t += d;
+    }
+    return 0;
   }
 
   /* Build a short loop for previewing one step: theme section, all layers on, 4 bars. */
@@ -717,7 +766,9 @@
         c.t = e.t - from; c.dur = Math.min(e.dur, to - e.t);
         return c;
       });
-      return { bpm: s.bpm, beats: to - from, sections: [], events: evs2 };
+      var tm = [{ beat: 0, bpm: bpmAt(song, from) }];
+      song.tempo.forEach(function (x) { if (x.beat > from && x.beat < to) tm.push({ beat: x.beat - from, bpm: x.bpm }); });
+      return { bpm: tm[0].bpm, tempo: tm, beats: to - from, sections: [], events: evs2 };
     }
     var layers = { pad: true, bass: true, pedal: true, motif: true, perc: true };
     if (focus === 'key') layers = { pad: true, bass: true, pedal: false, motif: false, perc: false };
@@ -756,9 +807,14 @@
 
   function toMidi(song, title) {
     var tracks = [];
-    var usPerBeat = Math.round(60000000 / song.bpm);
-    var tempo = [0, 0xff, 0x51, 3, (usPerBeat >> 16) & 255, (usPerBeat >> 8) & 255, usPerBeat & 255,
-      0, 0xff, 0x58, 4, 4, 2, 24, 8];
+    // One tempo event at the start and one wherever a section changes the tempo.
+    var tempo = [], lastTick = 0;
+    tempoList(song).forEach(function (x, i) {
+      var tick = i ? Math.round(x.beat * PPQ) : 0, us = Math.round(60000000 / x.bpm);
+      tempo = tempo.concat(vlq(tick - lastTick), [0xff, 0x51, 3, (us >> 16) & 255, (us >> 8) & 255, us & 255]);
+      if (!i) tempo = tempo.concat([0, 0xff, 0x58, 4, 4, 2, 24, 8]);
+      lastTick = tick;
+    });
     var name = str(title || 'Horror Composer');
     tempo = [0, 0xff, 0x03].concat(vlq(name.length), name, tempo, [0, 0xff, 0x2f, 0]);
     tracks.push(chunk('MTrk', tempo));
@@ -930,9 +986,11 @@
 
     var sum = summary(s), lessons = [];
     lessons.push('<b>Built in the Horror Composer:</b> ' + esc(sum.mood) + ' in ' + esc(sum.key) + ', ' + s.bpm + ' BPM.');
-    var bar = 1;
+    var bar = 1, studioSections = [], studioTempo = [];
     song.sections.forEach(function (sec) {
-      var line = '<b>Bars ' + bar + '–' + (bar + sec.bars - 1) + ', ' + esc(sec.name) + ':</b> ' + esc(SECTION_TYPES[sec.type].why);
+      studioSections.push({ bar: sec.startBeat / 4, name: sec.name });
+      if (sec.startBeat > 0 && sec.bpm !== bpmAt(song, sec.startBeat - 1)) studioTempo.push({ bar: sec.startBeat / 4, bpm: sec.bpm });
+      var line = '<b>Bars ' + bar + '–' + (bar + sec.bars - 1) + ', ' + esc(sec.name) + (sec.bpm !== s.bpm ? ' at ' + sec.bpm + ' BPM' : '') + ':</b> ' + esc(SECTION_TYPES[sec.type].why);
       if (sec.method) line += ' It moves to ' + esc(sec.key) + ' with ' + esc(METHODS[sec.method].name.toLowerCase()) + ': ' + esc(METHODS[sec.method].why);
       lessons.push(line);
       bar += sec.bars;
@@ -945,7 +1003,8 @@
 
     return {
       v: 1, lanes: lanes, name: sum.mood + ' in ' + sum.key, key: s.tonic, mode: STUDIO_MODES[s.mode] || 'aeolian',
-      meter: '4/4', bpm: s.bpm, bars: bars, seed: 1, tracks: tracks, chords: chords, lessons: lessons, stale: false,
+      meter: '4/4', bpm: song.bpm, bars: bars, seed: 1, tracks: tracks, chords: chords, lessons: lessons, stale: false,
+      sections: studioSections, tempo: studioTempo,
       composer: { version: 1, settings: JSON.parse(JSON.stringify(s)) }
     };
   }
@@ -962,7 +1021,8 @@
   function summary(s) {
     var song = buildSong(s);
     var climax = song.sections.filter(function (x) { return x.type === 'climax'; })[0];
-    var minutes = song.beats / s.bpm;
+    var minutes = beatTime(song, song.beats) / 60;
+    var tempoMoves = song.sections.filter(function (x, i) { return i && x.bpm !== song.sections[i - 1].bpm; }).map(function (x) { return x.name + ' ' + x.bpm; });
     var moves = song.sections.filter(function (x) { return x.method; }).map(function (x) {
       return x.name + ' in ' + x.key + ' (' + METHODS[x.method].name.toLowerCase() + ')';
     });
@@ -976,7 +1036,7 @@
       lines: [
         ['Mood', MOODS[s.mood].name],
         ['Key', keyName(s.tonic, s.mode)],
-        ['Tempo', s.bpm + ' BPM'],
+        ['Tempo', s.bpm + ' BPM' + (song.bpm !== s.bpm ? ' (starts at ' + song.bpm + ')' : '') + (tempoMoves.length ? '; changes: ' + tempoMoves.join(', ') : '')],
         ['Harmony', PROGRESSIONS[s.prog].name + ' (' + PROGRESSIONS[s.prog].roman + ')'],
         ['Bass', BASSES[s.bass].name],
         ['Drums', PERCS[s.perc].name],
@@ -1009,7 +1069,7 @@
         used[id] = true;
         var L = {};
         LAYERS.forEach(function (l) { L[l] = x.layers && typeof x.layers[l] === 'boolean' ? x.layers[l] : SECTION_TYPES[x.type].layers[l]; });
-        form.push(makeSection(x.type, id, { bars: bars, change: x.change in CHANGES ? x.change : 'none', method: x.method in METHODS ? x.method : 'direct', layers: L }));
+        form.push(makeSection(x.type, id, { bars: bars, change: x.change in CHANGES ? x.change : 'none', method: x.method in METHODS ? x.method : 'direct', tempo: x.tempo, layers: L }));
       });
       if (form.length) d.form = form;
     } else if (raw.layers || raw.change) {
@@ -1026,7 +1086,8 @@
   return {
     NOTE_NAMES: NOTE_NAMES, LEARN: LEARN, MODES: MODES, MOODS: MOODS, PROGRESSIONS: PROGRESSIONS,
     BASSES: BASSES, PERCS: PERCS, PEDALS: PEDALS, PADS: PADS, MOTIFS: MOTIFS, CHANGES: CHANGES,
-    SECTIONS: SECTIONS, SECTION_TYPES: SECTION_TYPES, METHODS: METHODS, MAX_BARS: MAX_BARS, MAX_SECTIONS: MAX_SECTIONS, BAR_CHOICES: BAR_CHOICES,
+    SECTIONS: SECTIONS, SECTION_TYPES: SECTION_TYPES, METHODS: METHODS, TEMPOS: TEMPOS, TEMPO_ORDER: TEMPO_ORDER,
+    sectionBpm: sectionBpm, recommendedTempos: recommendedTempos, bpmAt: bpmAt, beatTime: beatTime, timeBeat: timeBeat, MAX_BARS: MAX_BARS, MAX_SECTIONS: MAX_SECTIONS, BAR_CHOICES: BAR_CHOICES,
     sectionNames: sectionNames, sectionTonic: sectionTonic, totalBars: totalBars, canAdd: canAdd,
     recommendedChanges: recommendedChanges, recommendedMethods: recommendedMethods,
     addSection: addSection, duplicateSection: duplicateSection, moveSection: moveSection, removeSection: removeSection, setBars: setBars,

@@ -384,3 +384,49 @@ test('key change suggestions fit the section', () => {
   assert.equal(prev.beats, 24);
   prev.events.forEach((e) => assert.ok(e.t >= 0 && e.t < 24));
 });
+
+test('sections can change the tempo, and playback, MIDI and the Studio follow it', () => {
+  const s = H.defaultSettings('dread');
+  s.bpm = 80;
+  // Old settings have no tempo per section: one tempo for the whole song, as before.
+  let song = H.buildSong(s);
+  assert.deepEqual(song.tempo, [{ beat: 0, bpm: 80 }]);
+  assert.equal(H.beatTime(song, song.beats), song.beats * 60 / 80);
+  let p = H.toStudioProject(s);
+  assert.deepEqual(p.tempo, []);
+  assert.equal(p.sections.length, s.form.length);
+  assert.equal(p.sections[0].bar, 0);
+
+  const climax = s.form.findIndex((x) => x.type === 'climax');
+  s.form[climax].tempo = 'much_faster';
+  song = H.buildSong(s);
+  const start = song.sections[climax].startBeat;
+  assert.deepEqual(song.tempo, [{ beat: 0, bpm: 80 }, { beat: start, bpm: 100 }, { beat: start + s.form[climax].bars * 4, bpm: 80 }]);
+  assert.equal(H.bpmAt(song, start - 0.01), 80);
+  assert.equal(H.bpmAt(song, start), 100);
+  const t = H.beatTime(song, start + 4);
+  assert.ok(Math.abs(t - (start * 0.75 + 4 * 0.6)) < 1e-9);
+  assert.ok(Math.abs(H.timeBeat(song, t) - (start + 4)) < 1e-9);
+
+  p = H.toStudioProject(s);
+  assert.equal(p.bpm, 80);
+  assert.deepEqual(p.tempo, [{ bar: start / 4, bpm: 100 }, { bar: start / 4 + s.form[climax].bars, bpm: 80 }]);
+  assert.equal(p.sections[climax].name, song.sections[climax].name);
+
+  // The MIDI file carries three tempo events (FF 51 03).
+  const midi = Array.from(H.toMidi(song, 'x'));
+  let n = 0;
+  for (let i = 0; i < midi.length - 2; i++) if (midi[i] === 0xff && midi[i + 1] === 0x51 && midi[i + 2] === 3) n++;
+  assert.equal(n, 3);
+
+  // Saved and reloaded, copied, and checked by sanitize.
+  const back = H.sanitize(JSON.parse(JSON.stringify(s)));
+  assert.equal(back.form[climax].tempo, 'much_faster');
+  assert.equal(H.sanitize({ mood: 'dread', form: [{ type: 'intro', bars: 4, tempo: 'warp9' }] }).form[0].tempo, 'same');
+  const c = H.duplicateSection(s, climax);
+  assert.equal(c.tempo, 'much_faster');
+
+  // Hearing the way into a section keeps its tempo change.
+  const prev = H.buildPreview(s, 'form', s.form[climax].id);
+  assert.deepEqual(prev.tempo, [{ beat: 0, bpm: 80 }, { beat: 8, bpm: 100 }]);
+});

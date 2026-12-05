@@ -207,7 +207,9 @@
     if (!ctx) return false;
     this.stop(true);
     opts = opts || {};
+    // Sections can have their own tempo, so beats turn into seconds through the song's tempo map.
     var self = this, spb = 60 / song.bpm, idx = 0, start = ctx.currentTime + 0.08, events = song.events;
+    var songLen = H.beatTime(song, song.beats);
     this.bus = ctx.createGain(); this.bus.connect(this.comp);
     this.busVerb = ctx.createGain(); this.busVerb.connect(this.verb);
     this.playing = true;
@@ -218,21 +220,21 @@
       var horizon = ctx.currentTime + 0.25;
       while (true) {
         if (idx >= events.length) {
-          if (self.loop) { idx = 0; start += song.beats * spb; self.start = start; continue; }
+          if (self.loop) { idx = 0; start += songLen; self.start = start; continue; }
           break;
         }
-        var e = events[idx], t = start + e.t * spb;
+        var e = events[idx], t = start + H.beatTime(song, e.t);
         if (t > horizon) break;
-        if (t >= ctx.currentTime - 0.02) self.voice(e, Math.max(t, ctx.currentTime), spb);
+        if (t >= ctx.currentTime - 0.02) self.voice(e, Math.max(t, ctx.currentTime), 60 / H.bpmAt(song, e.t));
         idx++;
       }
-      if (!self.loop && idx >= events.length && ctx.currentTime > start + song.beats * spb + 0.5) { self.stop(); return; }
+      if (!self.loop && idx >= events.length && ctx.currentTime > start + songLen + 0.5) { self.stop(); return; }
       self.timer = setTimeout(pump, 40);
     }
     pump();
     (function frame() {
       if (!self.playing) return;
-      var beat = (ctx.currentTime - self.start) / spb;
+      var beat = H.timeBeat(song, ctx.currentTime - self.start);
       if (self.onTick) self.onTick(Math.max(0, beat), song);
       requestAnimationFrame(frame);
     })();
@@ -702,6 +704,18 @@
         box.appendChild(whyPanel(T.name + ': ' + (i === 0 ? 'the first section' : 'same key as before'),
           T.why + ' ' + (sec.change === 'none' ? 'It stays in ' + H.keyName(tonic, s.mode) + '.' : why), 'scales'));
       }
+      // Each section can speed up or slow down. Stored as a share of the song tempo, so it follows the Tempo step.
+      box.appendChild(el('h3', { cls: 'hc-sub', text: 'Change tempo here?' }));
+      var recT = H.recommendedTempos(sec.type), prevBpm = i ? H.sectionBpm(s, s.form[i - 1]) : s.bpm;
+      box.appendChild(grid(H.TEMPO_ORDER.map(function (id) {
+        var t = H.TEMPOS[id], bpm = H.sectionBpm(s, { tempo: id });
+        return card({ name: t.name, sub: bpm + ' BPM', text: t.why,
+          on: (sec.tempo || 'same') === id, rec: recT.indexOf(id) >= 0, onclick: function () { set('tempo', id); } });
+      })));
+      var nowBpm = H.sectionBpm(s, sec);
+      box.appendChild(el('p', { cls: 'hc-papernote', text: nowBpm === prevBpm
+        ? (i ? 'Same tempo as the section before (' + nowBpm + ' BPM).' : 'The song starts at ' + nowBpm + ' BPM.')
+        : 'The tempo moves from ' + prevBpm + ' to ' + nowBpm + ' BPM where this section starts. The Studio plays the change too.' }));
       return box;
     }
 
@@ -796,7 +810,8 @@
         form.forEach(function (sec, i) {
           var tonic = H.sectionTonic(s, sec), prev = i ? H.sectionTonic(s, form[i - 1]) : s.tonic;
           var moves = i > 0 && prev !== tonic;
-          var keyLine = H.keyName(tonic, s.mode) + (moves ? ' · ' + H.METHODS[sec.method].name.toLowerCase() : '');
+          var keyLine = H.keyName(tonic, s.mode) + (moves ? ' · ' + H.METHODS[sec.method].name.toLowerCase() : '') +
+            ((sec.tempo || 'same') !== 'same' ? ' · ' + H.sectionBpm(s, sec) + ' BPM' : '');
           var row = el('li', { cls: 'hc-secrow' + (sec.id === sel ? ' on' : '') }, [
             el('button', { type: 'button', cls: 'hc-secpick', 'aria-expanded': sec.id === sel ? 'true' : 'false',
               onclick: function () { sel = sel === sec.id ? null : sec.id; render(); if (sel) afterPick(); } }, [
