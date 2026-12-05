@@ -1,5 +1,5 @@
 === Castle Danger Horror Composer ===
-Stable tag: 0.3.10
+Stable tag: 0.3.11
 Stage: Pre-release
 
 A guided horror song composer for Castle Danger Studio.
@@ -27,7 +27,7 @@ Sound is synthesized in the browser with the Web Audio API, so nothing has to lo
 == Castle Danger Studio ==
 
 On the Studio's page (the project post with the slug castle-danger-studio) the composer floats over the Studio:
-it opens by itself whenever the Studio opens (there's a checkbox to turn that off), except on the reload after Send to Studio, and a "Composer" button reopens it. "Back to Studio" sits top left, away from the Studio's Exit button, next to "All apps".
+it opens by itself whenever the Studio opens (there's a checkbox to turn that off), except on the reload after Send to Studio, and a "☠ Composer" button in the Studio's header (beside Full screen) reopens it. "Back to Studio" sits top left, away from the Studio's Exit button, next to "All apps".
 On its own page, "Send to Studio" opens the Studio with the song.
 
 "Send to Studio" turns each part into a Studio track played by the Studio's players:

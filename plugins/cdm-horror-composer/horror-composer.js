@@ -397,6 +397,28 @@
     var launch = el('button', { type: 'button', cls: 'play hc-launch', 'aria-haspopup': 'dialog' }, ['☠ Composer']);
     root.appendChild(launch);
     root.appendChild(panel);
+    // Dock the Composer button in the Studio's header, beside Full screen, so it never covers
+    // the Studio itself. The floating button stays only until the Studio's header is there.
+    var docked = null;
+    function dock() {
+      if (docked) return true;
+      var studio = document.querySelector('.cdm-studio');
+      var sr = studio && studio.shadowRoot;
+      var bar = sr && sr.querySelector('.winbtns');
+      if (!bar) return false;
+      docked = document.createElement('button');
+      docked.type = 'button'; docked.className = 'btn'; docked.id = 'bComposer';
+      docked.setAttribute('aria-haspopup', 'dialog');
+      docked.title = 'Open the Horror Composer';
+      docked.textContent = '☠ Composer';
+      docked.addEventListener('click', function () { api.open(); });
+      bar.insertBefore(docked, bar.firstChild);
+      launch.hidden = true; launch.classList.add('hc-docked');
+      return true;
+    }
+    if (!dock()) {
+      var tries = 0, timer = setInterval(function () { if (dock() || ++tries > 60) clearInterval(timer); }, 250);
+    }
     var api = {
       panel: panel,
       onClose: null,
@@ -406,10 +428,10 @@
         setTimeout(function () { close.focus(); }, 30);
       },
       close: function () {
-        panel.classList.remove('open'); launch.hidden = false;
+        panel.classList.remove('open'); launch.hidden = !!docked;
         document.documentElement.classList.remove('hc-ov-open');
         if (api.onClose) api.onClose();
-        launch.focus();
+        (docked || launch).focus();
       }
     };
     launch.addEventListener('click', api.open);
