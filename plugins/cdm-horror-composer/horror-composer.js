@@ -20,13 +20,15 @@
     this.playing = false;
   }
 
-  Engine.prototype.ensure = function () {
+  Engine.prototype.ensure = function (shared) {
+    // On the Studio page the composer shares the Studio's audio context, so both run on one clock.
+    if (shared && this.ctx !== shared) this.ctx = null;
     if (!this.ctx) {
       var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
+      if (!AC && !shared) return null;
       // Let iPhone play through the silent switch, like a music app.
       try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older Safari */ }
-      var ctx = this.ctx = new AC();
+      var ctx = this.ctx = shared || new AC();
       this.comp = ctx.createDynamicsCompressor();
       this.comp.threshold.value = -14; this.comp.ratio.value = 4;
       this.out = ctx.createGain(); this.out.gain.value = 0.8;
@@ -201,12 +203,42 @@
     }
   };
 
-  /* Play a built song. opts.loop repeats it. onTick(beat) drives the playhead. */
+  /* Can the Studio on this page play our parts on its own players? (studio.js 1.8.3 and later) */
+  function studioVoices() {
+    var S = window.CDStudio;
+    return S && typeof S.voices === 'function' ? S : null;
+  }
+
+  /* Play a built song. opts.loop repeats it. onTick(beat) drives the playhead.
+   * opts.studio: the Studio tracks for the parts (H.studioTracks) and opts.settings, to play them on the Studio's players. */
   Engine.prototype.play = function (song, opts) {
-    var ctx = this.ensure();
-    if (!ctx) return false;
-    this.stop(true);
     opts = opts || {};
+    var S = studioVoices(), self = this;
+    if (S && opts.studio && opts.studio.length) {
+      this.stop(true);
+      var gen = this.gen = (this.gen || 0) + 1;
+      this.playing = true;
+      // Ask the Studio for its players; fall back to the built-in sounds if that fails.
+      Promise.resolve().then(function () { return S.voices({ tracks: opts.studio }); }).then(function (player) {
+        if (gen !== self.gen || !self.playing) { if (player) player.stop(); return; }
+        self.player = player; self.parts = {}; self.settings = opts.settings;
+        opts.studio.forEach(function (t, i) { self.parts[t.composer.part] = i; });
+        self.run(song, opts, player.ctx);
+      }).catch(function (e) {
+        if (window.console) console.warn('Horror Composer: Studio players unavailable, using built-in sounds', e);
+        if (gen === self.gen && self.playing) { self.player = null; self.run(song, opts); }
+      });
+      return true;
+    }
+    this.stop(true);
+    return this.run(song, opts);
+  };
+
+  Engine.prototype.run = function (song, opts, shared) {
+    var ctx = this.ensure(shared);
+    if (!ctx) return false;
+    this.halt();
+    this.playing = true;
     // Sections can have their own tempo, so beats turn into seconds through the song's tempo map.
     var self = this, spb = 60 / song.bpm, idx = 0, start = ctx.currentTime + 0.08, events = song.events;
     var songLen = H.beatTime(song, song.beats);
@@ -225,7 +257,14 @@
         }
         var e = events[idx], t = start + H.beatTime(song, e.t);
         if (t > horizon) break;
-        if (t >= ctx.currentTime - 0.02) self.voice(e, Math.max(t, ctx.currentTime), 60 / H.bpmAt(song, e.t));
+        if (t >= ctx.currentTime - 0.02) {
+          var at = Math.max(t, ctx.currentTime), pi = self.player ? self.parts[e.track] : null;
+          if (pi != null) {
+            var m = H.studioNote(self.settings, e.track, e);
+            var dur = e.track === 'perc' ? 15 / H.bpmAt(song, e.t) : H.beatTime(song, e.t + e.dur) - H.beatTime(song, e.t);
+            if (m != null) self.player.note(pi, at, m, dur, Math.max(0.05, Math.min(1, e.vel)));
+          } else self.voice(e, at, 60 / H.bpmAt(song, e.t));
+        }
         idx++;
       }
       if (!self.loop && idx >= events.length && ctx.currentTime > start + songLen + 0.5) { self.stop(); return; }
@@ -244,6 +283,14 @@
   Engine.prototype.stop = function (quiet) {
     var wasPlaying = this.playing;
     this.playing = false;
+    this.gen = (this.gen || 0) + 1;
+    if (this.player) { try { this.player.stop(); } catch (e) { /* gone */ } this.player = null; }
+    this.halt();
+    if (wasPlaying && !quiet && this.onStop) this.onStop();
+  };
+
+  /* Stop scheduling and fade out the built-in sounds. */
+  Engine.prototype.halt = function () {
     clearTimeout(this.timer);
     if (this.bus && this.ctx) {
       var bus = this.bus, bv = this.busVerb, t = this.ctx.currentTime;
@@ -251,7 +298,6 @@
       setTimeout(function () { try { bus.disconnect(); bv.disconnect(); } catch (e) { /* gone */ } }, 600);
       this.bus = null;
     }
-    if (wasPlaying && !quiet && this.onStop) this.onStop();
   };
 
   /* ================= Steps ================= */
@@ -536,7 +582,8 @@
     function play(kind) {
       if (mode === kind) { engine.stop(); return; }
       var song = kind === 'song' ? H.buildSong(state.s) : kind === 'scale' ? H.buildScale(state.s) : H.buildPreview(state.s, STEPS[state.step].id, sel);
-      if (!engine.play(song, { loop: kind === 'step' })) { readout.textContent = 'Your browser can’t play audio here.'; return; }
+      var studio = kind === 'scale' ? null : H.studioTracks(state.s);
+      if (!engine.play(song, { loop: kind === 'step', studio: studio, settings: JSON.parse(JSON.stringify(state.s)) })) { readout.textContent = 'Your browser can’t play audio here.'; return; }
       mode = kind; setPlayingUi();
     }
     // Restart a running preview so a new choice is heard right away.

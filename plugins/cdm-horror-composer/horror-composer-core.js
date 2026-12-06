@@ -943,6 +943,26 @@
   var trackSeq = 0;
   function studioId() { trackSeq = (trackSeq + 1) % 1e6; return 'hc' + Date.now().toString(36).slice(-4) + trackSeq.toString(36); }
 
+  /* The Studio note for one composer event, or null when the Studio has no matching sound. */
+  function studioNote(s, part, e) {
+    if (part === 'perc') return s.perc === 'toll' && e.midi === DRUMS.timp ? 49 : s.perc === 'chase' && e.midi === DRUMS.kick ? 35 : (OSSUARY[e.midi] == null ? null : OSSUARY[e.midi]);
+    return fitRange(e.midi, STUDIO_ROLES[part].range);
+  }
+
+  /* One Studio track per part that has a sound (no notes): what the Studio needs to play the part live. */
+  function studioTracks(s) {
+    var parts = { motif: s.motif, pad: s.pad, bass: s.bass, perc: s.perc, pedal: s.pedal }, out = [];
+    ['motif', 'pad', 'bass', 'perc', 'pedal'].forEach(function (part) {
+      var sound = STUDIO_SOUNDS[part][parts[part]];
+      if (!sound) return;
+      var R = STUDIO_ROLES[part];
+      out.push({ id: 'hc-' + part, role: R.role, moduleId: sound[0], params: studioParams(sound[0], sound[1]), patch: null,
+        notes: [], events: [], vol: R.vol, pan: 0, rev: R.rev, mute: false, solo: false, auto: false, player: null,
+        composer: { part: part, choice: parts[part], preset: sound[1] } });
+    });
+    return out;
+  }
+
   /* Returns the Studio project for these settings. */
   function toStudioProject(s) {
     var song = buildSong(s), SPB = 16;
@@ -956,7 +976,7 @@
       var notes = [];
       song.events.forEach(function (e) {
         if (e.track !== part) return;
-        var m = part === 'perc' ? (s.perc === 'toll' && e.midi === DRUMS.timp ? 49 : s.perc === 'chase' && e.midi === DRUMS.kick ? 35 : OSSUARY[e.midi]) : fitRange(e.midi, R.range);
+        var m = studioNote(s, part, e);
         if (m == null) return;
         notes.push({
           s: Math.round(e.t * 4),
@@ -1100,6 +1120,6 @@
     chordFits: chordFits, chordName: chordName, progressionNames: progressionNames, defaultSettings: defaultSettings, applyMood: applyMood, recommendedFor: recommendedFor,
     bassRoot: bassRoot, buildSong: buildSong, buildPreview: buildPreview, buildScale: buildScale,
     toMidi: toMidi, summary: summary, sanitize: sanitize,
-    STUDIO_KEY: STUDIO_KEY, STUDIO_PLAYER_NAMES: STUDIO_PLAYER_NAMES, toStudioProject: toStudioProject, studioHasWork: studioHasWork
+    STUDIO_KEY: STUDIO_KEY, STUDIO_PLAYER_NAMES: STUDIO_PLAYER_NAMES, toStudioProject: toStudioProject, studioTracks: studioTracks, studioNote: studioNote, studioHasWork: studioHasWork
   };
 });
