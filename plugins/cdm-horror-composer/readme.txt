@@ -1,5 +1,5 @@
 === Castle Danger Horror Composer ===
-Stable tag: 0.3.20
+Stable tag: 0.3.21
 Stage: Pre-release
 
 A guided horror song composer for Castle Danger Studio.
@@ -27,6 +27,8 @@ Eleven steps, each with a short lesson, recommended choices and a "Why it works"
 picked section and four bars of it, so you hear the key change.
 "Play my choices" (on by default, remembered) starts that loop as soon as a choice is picked.
 Sound is synthesized in the browser with the Web Audio API, so nothing has to load.
+On the Studio page (studio.js 1.8.3+, CDStudio.voices) previews play on the Studio's own players instead,
+with the same players and presets that Send to Studio uses. The hook is in studio-hook/voices-hook.js.
 
 == Castle Danger Studio ==
 
