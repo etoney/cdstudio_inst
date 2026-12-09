@@ -78,7 +78,8 @@ test('the full song has five sections and every event sits inside the song', () 
     const s = H.defaultSettings(mood);
     const song = H.buildSong(s);
     assert.deepEqual(song.sections.map((x) => x.type), ['intro', 'theme', 'build', 'climax', 'outro']);
-    assert.equal(song.beats, 28 * 4);
+    assert.equal(song.beats, H.totalBars(s.form) * 4);
+    assert.equal(song.beats, (mood === 'terror' ? 26 : 28) * 4, mood);
     assert.ok(song.events.length > 50, mood);
     for (const e of song.events) {
       assert.ok(e.t >= 0 && e.t + e.dur <= song.beats + 1e-9, mood + ' ' + JSON.stringify(e));
@@ -442,4 +443,44 @@ test('the motif comes back as a sequence, not an exact copy', () => {
   assert.equal(second.length, n);
   assert.notDeepEqual(first, second);
   assert.ok(second.reduce((a, b) => a + b, 0) > first.reduce((a, b) => a + b, 0));
+});
+
+test('full terror attacks from the first bar: drums, ostinato and choir everywhere, dense and loud', () => {
+  const s = H.defaultSettings('terror');
+  assert.equal(s.pad, 'stabs'); assert.equal(s.bass, 'ostinato'); assert.equal(s.perc, 'war'); assert.equal(s.pedal, 'choir'); assert.equal(s.motif, 'scream');
+  assert.ok(s.form.every((x) => x.layers.perc && x.layers.bass && x.layers.pedal), 'every section has drums, bass and choir');
+  assert.equal(s.form.find((x) => x.type === 'climax').tempo, 'faster');
+  const song = H.buildSong(s);
+  const climax = song.sections.find((x) => x.type === 'climax');
+  const inClimax = song.events.filter((e) => e.t >= climax.startBeat && e.t < climax.startBeat + climax.bars * 4);
+  // At least 16 bass notes and 8 drum hits a bar in the climax.
+  assert.ok(inClimax.filter((e) => e.track === 'bass').length >= climax.bars * 16);
+  assert.ok(inClimax.filter((e) => e.track === 'perc').length >= climax.bars * 8 * 2);
+  // The choir sings a half-step cluster.
+  const ch = song.events.filter((e) => e.track === 'pedal' && e.t === 0).map((e) => e.midi).sort((a, b) => a - b);
+  assert.equal(ch[1] - ch[0], 1);
+  // The song ends on one hit, not a fade: nothing starts after the first beat of the last bar.
+  const last = song.beats - 4;
+  assert.ok(song.events.every((e) => e.t <= last));
+  assert.ok(song.events.some((e) => e.t === last && e.midi === H.DRUMS.gong));
+  // The scream motif never repeats a note back to back.
+  const sc = H.MOTIFS.scream.notes.map((n) => n[0]).filter((d) => d !== null);
+  for (let i = 1; i < sc.length; i++) assert.notEqual(sc[i], sc[i - 1]);
+});
+
+test('full terror sends the choir to the Studio choir lane and the new drums to Ossuary rows', () => {
+  const p = H.toStudioProject(H.defaultSettings('terror'));
+  const choir = p.tracks.find((t) => t.composer.part === 'pedal');
+  assert.equal(choir.role, 'choir'); assert.equal(choir.moduleId, 'requiem'); assert.ok(p.lanes.includes('choir'));
+  const drums = p.tracks.find((t) => t.composer.part === 'perc');
+  const rows = new Set(drums.notes.map((n) => n.m));
+  [53, 54, 56, 50, 52, 58].forEach((r) => assert.ok(rows.has(r), 'row ' + r));
+  assert.equal(H.studioTracks(H.defaultSettings('terror')).find((t) => t.composer.part === 'pedal').role, 'choir');
+});
+
+test('choosing a new mood replaces an untouched arrangement but keeps an edited one', () => {
+  const s = H.defaultSettings('dread');
+  assert.equal(H.applyMood(s, 'terror').form.find((x) => x.type === 'outro').bars, 2);
+  s.form[0].bars = 8;
+  assert.equal(H.applyMood(s, 'terror').form[0].bars, 8);
 });

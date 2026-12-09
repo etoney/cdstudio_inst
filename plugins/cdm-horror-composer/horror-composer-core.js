@@ -95,14 +95,14 @@
     },
     terror: {
       name: 'Full terror', short: 'Terror',
-      blurb: 'The chase. Running, screaming, no way out.',
-      bpm: 138,
+      blurb: 'The chase. Running, screaming, no way out. Every part attacks at once: war drums, stabbing strings, a screaming choir.',
+      bpm: 150,
       keys: [
         { tonic: 1, mode: 'harmonic', why: 'C♯ harmonic minor: the raised 7th (B♯) shrieks against the tonic at chase speed.' },
         { tonic: 7, mode: 'phrygian', why: 'G Phrygian gives the brass and low strings a punchy, aggressive root.' },
         { tonic: 4, mode: 'locrian', why: 'E Locrian: the diminished tonic chord never lets the ear rest.' }
       ],
-      defaults: { prog: 'tritone', bass: 'pulse', perc: 'chase', pedal: 'tritone', pad: 'tremolo', motif: 'tritone', change: 'tritone' }
+      defaults: { prog: 'onslaught', bass: 'ostinato', perc: 'war', pedal: 'choir', pad: 'stabs', motif: 'scream', change: 'tritone' }
     },
     gothic: {
       name: 'Gothic tragedy', short: 'Gothic',
@@ -162,6 +162,12 @@
       why: 'Roots a tritone apart: the interval exactly halfway across the octave, once nicknamed “the devil in music”. The two chords share no notes, so every change is a jolt.',
       fits: ['phrygian', 'locrian', 'harmonic', 'aeolian'], learn: 'theory'
     },
+    onslaught: {
+      name: 'The onslaught', roman: 'i(♭2) – ♭II – ♯iv° – V(♭9)',
+      chords: [[0, 1, 3, 7], [1, 5, 8, 12], [6, 9, 12, 15], [7, 11, 14, 20]], bass: [0, 1, 6, 7],
+      why: 'The bass climbs 1, ♭2, ♯4, 5: every bar is a step closer and nothing ever resolves. The home chord has a ♭2 jammed into it, the ♯iv° is a diminished chord a tritone away, and the last chord is a dominant with a ♭9 that screams to go home before the loop slams back to the start.',
+      fits: ['harmonic', 'phrygian', 'aeolian', 'locrian'], learn: 'theory'
+    },
     lament: {
       name: 'The lament', roman: 'i – v⁶ – iv⁶ – V',
       chords: [[0, 3, 7], [-2, 2, 7], [-4, 0, 5], [-5, -1, 2]], bass: [0, -2, -4, -5],
@@ -198,6 +204,10 @@
       name: 'Follow the chords', why: 'Long bass notes that follow each chord’s own bass. Best with the lament, so you hear its stepwise fall.',
       learn: 'theory'
     },
+    ostinato: {
+      name: 'Slasher ostinato', why: 'Sixteenth notes that never stop, digging at the root and the ♭2 above it with an octave slam on every beat. Low strings sawing like this are the engine of every chase scene.',
+      learn: 'reading'
+    },
     creep: {
       name: 'Chromatic creep', why: 'The bass sneaks toward the next chord by half steps. Chromatic movement sounds like something slithering closer.',
       learn: 'scales'
@@ -212,6 +222,7 @@
     clock: { name: 'Ticking clock', why: 'Dry clicks on every eighth note. Time is running out, and the listener can hear it.' },
     march: { name: 'Death march', why: 'A military snare pattern with a low drum on each beat. Order and doom: an army, or a procession to the gallows.' },
     chase: { name: 'Chase', why: 'Kick, snare and fast hits building to a roll. Full speed panic.' },
+    war: { name: 'War drums', why: 'Taiko and battle drums pound every beat, an anvil rings on the off-beats, and a snare roll throws each phrase into a crash and a gong. It gets heavier with each section until the climax is a stampede.' },
     swell: { name: 'Timpani swell', why: 'A timpani roll that grows from nothing to a crash on the next downbeat. The classic jump-scare setup.' }
   };
 
@@ -220,13 +231,15 @@
     none: { name: 'None', why: 'Leave the top open and let the chords speak.' },
     high: { name: 'High tonic pedal', why: 'A thin, high note held above everything (an inverted pedal). It sounds like a nerve stretched too tight.' },
     tritone: { name: 'Tritone whine', why: 'The note a tritone above the tonic held high and quiet. It never fits any chord, so it nags at the ear.' },
-    cluster: { name: 'Half-step cluster', why: 'Two high notes a half step apart, held together. They beat against each other, which sounds like a shiver.' }
+    cluster: { name: 'Half-step cluster', why: 'Two high notes a half step apart, held together. They beat against each other, which sounds like a shiver.' },
+    choir: { name: 'Screaming choir', why: 'A choir holds the tonic and the note a half step above it, high and loud, with a tritone sung against them. Human voices in a cluster sound like people screaming, and the ear cannot shut them out.' }
   };
 
   var PADS = {
     strings: { name: 'Dark strings', why: 'Slow-swelling strings: the default horror bed.' },
     tremolo: { name: 'Tremolo strings', why: 'The bows shake fast on each note. It sounds nervous and keeps tension high.' },
     organ: { name: 'Church organ', why: 'Steady and huge. Organ brings churches, funerals and vampires.' },
+    stabs: { name: 'Slasher stabs', why: 'Short, distorted string chords hacked out in an uneven 3+3+2 rhythm, like a knife coming down. The off-balance accents keep the listener from ever settling into the beat.' },
     none: { name: 'No chords', why: 'Only bass, pedals and melody. Thin and exposed.' }
   };
 
@@ -245,6 +258,11 @@
     tritone: {
       name: 'Tritone call', why: 'A leap of a tritone and a fall back. Like a scream that never resolves.',
       chromatic: true, notes: [[0, 1.5], [6, 2.5], [null, 1], [5, 1], [6, 2], [0, 2], [null, 6]]
+    },
+    scream: {
+      name: 'Rising screams', why: 'Violins screech high, clawing up by half steps and leaping a tritone, and each time the figure comes back it starts higher. No long rests: the scream never lets go.',
+      chromatic: true, notes: [[0, 0.5], [1, 0.5], [6, 1], [7, 0.5], [6, 0.5], [1, 1], [12, 1.5], [11, 0.5], [6, 1], [7, 1],
+        [1, 0.5], [2, 0.5], [7, 1], [8, 0.5], [7, 0.5], [2, 1], [13, 1], [12, 1], [13, 2]]
     },
     lullaby: {
       name: 'Sour lullaby', why: 'A gentle, falling lullaby in a minor scale. Something meant to comfort a child now sounds like a warning.',
@@ -325,7 +343,7 @@
     return { id: t, name: T.name, bars: T.bars, layers: T.layers, why: T.why, change: t === 'climax', outro: t === 'outro' };
   });
 
-  var DRUMS = { kick: 36, snare: 38, timp: 41, tick: 76, tom: 45, crash: 49 };
+  var DRUMS = { kick: 36, snare: 38, timp: 41, tick: 76, tom: 45, crash: 49, taiko: 53, taikoHi: 54, battle: 56, anvil: 50, gong: 52, roll: 58 };
 
   function noteName(pc, preferSharp) {
     pc = ((pc % 12) + 12) % 12;
@@ -374,10 +392,35 @@
       change: opts.change || 'none', method: opts.method || 'direct', tempo: opts.tempo in TEMPOS ? opts.tempo : 'same',
       layers: copyLayers(opts.layers || T.layers) };
   }
+  /* Moods that want a different arrangement of the default sections: per type, the bars, layers and tempo. */
+  var MOOD_FORMS = {
+    // Terror never starts quietly: drums and the ostinato from bar one, the choir already screaming,
+    // the build keeps everything but the motif, the climax speeds up and stays fast to a short, hard ending.
+    terror: {
+      intro: { bars: 4, layers: { pad: false, bass: true, pedal: true, motif: false, perc: true } },
+      theme: { bars: 8, layers: { pad: true, bass: true, pedal: true, motif: true, perc: true } },
+      build: { bars: 4, layers: { pad: true, bass: true, pedal: true, motif: false, perc: true } },
+      climax: { bars: 8, tempo: 'faster', layers: { pad: true, bass: true, pedal: true, motif: true, perc: true } },
+      outro: { bars: 2, tempo: 'faster', layers: { pad: true, bass: true, pedal: true, motif: false, perc: true } }
+    }
+  };
   function defaultForm(mood) {
-    var m = MOODS[mood] || MOODS.dread;
+    var m = MOODS[mood] || MOODS.dread, F = MOOD_FORMS[mood] || {};
     return DEFAULT_FORM.map(function (t, i) {
-      return makeSection(t, 's' + (i + 1), t === 'climax' ? { change: m.defaults.change } : null);
+      var o = {}, f = F[t] || {};
+      for (var k in f) o[k] = f[k];
+      if (t === 'climax') o.change = m.defaults.change;
+      return makeSection(t, 's' + (i + 1), o);
+    });
+  }
+  /* Is this form still exactly a mood's default arrangement (so a new mood may replace it)? */
+  function isDefaultForm(form, mood) {
+    var d = defaultForm(mood);
+    if (!form || form.length !== d.length) return false;
+    return form.every(function (x, i) {
+      var y = d[i];
+      return x.type === y.type && x.bars === y.bars && x.change === y.change && x.tempo === y.tempo &&
+        LAYERS.every(function (l) { return !!(x.layers && x.layers[l]) === y.layers[l]; });
     });
   }
   function nextId(form) {
@@ -463,7 +506,8 @@
   /* Apply a mood: sets key, tempo and every recommendation. */
   function applyMood(settings, mood) {
     var d = defaultSettings(mood);
-    if (settings && settings.form) d.form = settings.form;
+    // Keep the user's own sections; an untouched default arrangement follows the new mood.
+    if (settings && settings.form && !(settings.mood in MOODS && isDefaultForm(settings.form, settings.mood))) d.form = settings.form;
     return d;
   }
 
@@ -515,6 +559,7 @@
     var root = bassRoot(tonic);
     var roman = prog.roman.split(' – ');
     var lead = sec.lead && sec.lead.method !== 'direct' ? sec.lead : null;
+    var kind = sec.type || 'theme';
 
     for (var b = 0; b < bars; b++) {
       var ci = b % 4, chord = prog.chords[ci], bt = t0 + b * 4;
@@ -534,7 +579,17 @@
       }
       if (sec.chords) sec.chords.push(rec);
 
-      if (L.pad && s.pad !== 'none') {
+      if (L.pad && s.pad === 'stabs') {
+        // 3+3+2 eighths, the downbeat hardest; a sixteenth pickup into the next bar in the loud sections.
+        // The outro's last bar is one final stab and silence.
+        var sv = voiceChord(chord, tonic), hits = sec.outro && lastBar ? [[0, 1]] : [[0, 1], [1.5, 0.8], [3, 0.85]];
+        if (!sec.outro && (kind === 'climax' || kind === 'build')) hits.push([3.75, 0.7]);
+        hits.forEach(function (x) {
+          sv.forEach(function (n) { ev(out, 'pad', bt + x[0], sec.outro && lastBar ? 1.5 : 0.35, n, x[1] * fade, { sound: s.pad }); });
+          // The top note doubled an octave up, so the stab cuts through the drums.
+          ev(out, 'pad', bt + x[0], 0.35, sv[sv.length - 1] + 12, 0.75 * x[1] * fade, { sound: s.pad });
+        });
+      } else if (L.pad && s.pad !== 'none') {
         voiceChord(chord, tonic).forEach(function (n) { ev(out, 'pad', bt, 4, n, 0.55 * fade, { sound: s.pad }); });
       }
 
@@ -559,6 +614,17 @@
             if (nextBass === chordBass) { ev(out, 'bass', bt + 2, 1, chordBass + 1, 0.6 * fade); ev(out, 'bass', bt + 3, 1, chordBass, 0.6 * fade); }
             else { ev(out, 'bass', bt + 2, 1, nextBass - 2 * dir, 0.65 * fade); ev(out, 'bass', bt + 3, 1, nextBass - dir, 0.7 * fade); }
             break;
+          case 'ostinato':
+            if (sec.outro && lastBar) { ev(out, 'bass', bt, 1.5, chordBass, 1); ev(out, 'bass', bt, 1.5, chordBass + 12, 0.8); break; }
+            // Root, root, ♭2, root on every beat, each beat doubled at the octave; the last beat climbs to the next bass note.
+            for (var q16 = 0; q16 < 16; q16++) {
+              var pos = q16 % 4, lastBeat = q16 >= 12;
+              var bn = pos === 2 ? chordBass + 1 : chordBass;
+              if (lastBeat && pos) bn = nextBass === chordBass ? chordBass + [0, 1, 3, 6][pos] : nextBass - (4 - pos) * (nextBass > chordBass ? 1 : -1);
+              ev(out, 'bass', bt + q16 * 0.25, 0.22, bn, (pos === 0 ? 0.95 : 0.6 + (lastBeat ? pos * 0.08 : 0)) * fade);
+              if (pos === 0) ev(out, 'bass', bt + q16 * 0.25, 0.22, chordBass - 12 >= 24 ? chordBass - 12 : chordBass + 12, 0.7 * fade);
+            }
+            break;
           default: ev(out, 'bass', bt, 4, chordBass, 0.8 * fade);
         }
       }
@@ -569,15 +635,26 @@
         if (s.pedal === 'high') ev(out, 'pedal', bt, 4, top + 12, 0.3 * fade);
         if (s.pedal === 'tritone') ev(out, 'pedal', bt, 4, top + 6, 0.28 * fade);
         if (s.pedal === 'cluster') { ev(out, 'pedal', bt, 4, top + 7, 0.25 * fade); ev(out, 'pedal', bt, 4, top + 8, 0.25 * fade); }
+        if (s.pedal === 'choir') {
+          // Tonic and ♭2 held high, re-sung every two bars and louder as the song goes; one held scream at the end.
+          var cv = { intro: 0.55, theme: 0.7, build: 0.8, climax: 0.95 }[kind] || 0.7;
+          if (b % 2 === 0 || (sec.outro && lastBar)) {
+            var cl = sec.outro && lastBar ? 3 : Math.min(8, (bars - b) * 4);
+            ev(out, 'pedal', bt, cl, top, cv * fade, { sound: 'choir' }); ev(out, 'pedal', bt, cl, top + 1, cv * 0.9 * fade, { sound: 'choir' });
+          }
+        }
       }
 
-      if (L.perc && s.perc !== 'none') percBar(out, s.perc, bt, b, bars, fade);
+      if (L.perc && s.perc !== 'none') percBar(out, s.perc, bt, b, bars, fade, sec.outro ? 'outro' : kind);
     }
 
     if (L.motif && s.motif !== 'none' && MOTIFS[s.motif]) {
       var m = MOTIFS[s.motif], t = t0, end = t0 + (lead && lead.method === 'stinger' ? bars - 1 : bars) * 4;
       var mBase = 60 + (((tonic % 12) + 12) % 12) + (s.motif === 'musicbox' || s.motif === 'lullaby' ? 12 : 0);
       if (mBase > 76) mBase -= 12;
+      // The screams climb an octave and more, so they start lower (the Studio's screech plays them an octave up).
+      if (s.motif === 'scream' && mBase > 67) mBase -= 12;
+      var mVel = s.motif === 'scream' ? (kind === 'climax' ? 0.95 : 0.8) : 0.6;
       var guard = 0, rep = 0;
       // The motif comes back varied, not copied (a sequence): the 1st and 3rd times as written, the 2nd a step higher and the 4th a third higher
       // (half steps for the chromatic motifs, so the stalker creeps closer). The line climbs instead of circling.
@@ -588,7 +665,7 @@
           var deg = m.notes[i][0], len = m.notes[i][1];
           if (deg !== null) {
             var semis = m.chromatic ? deg + shift : degreeToSemis(s.mode, deg + shift);
-            ev(out, 'motif', t, Math.min(len, end - t), mBase + semis, 0.6, { sound: s.motif });
+            ev(out, 'motif', t, Math.min(len, end - t), mBase + semis, mVel, { sound: s.motif });
           }
           t += len;
         }
@@ -654,7 +731,7 @@
     return found;
   }
 
-  function percBar(out, kind, bt, b, bars, fade) {
+  function percBar(out, kind, bt, b, bars, fade, part) {
     var D = DRUMS;
     function hit(t, n, v) { ev(out, 'perc', t, 0.25, n, v * fade, { drum: true }); }
     switch (kind) {
@@ -672,6 +749,24 @@
         if (b % 4 === 3) for (var r = 0; r < 8; r++) hit(bt + 2 + r * 0.25, D.tom, 0.4 + r * 0.07);
         if (b % 4 === 0) hit(bt, D.crash, 0.7);
         break;
+      case 'war': {
+        part = part || 'theme';
+        // The outro ends on one huge hit.
+        if (part === 'outro' && b === bars - 1) { hit(bt, D.taiko, 1); hit(bt, D.gong, 1); hit(bt, D.crash, 0.9); break; }
+        var big = part === 'climax' || part === 'build', phraseEnd = b % 4 === 3 || b === bars - 1;
+        // Taiko on every beat, battle drum on the off-beats.
+        for (var w = 0; w < 4; w++) hit(bt + w, D.taiko, w === 0 ? 1 : 0.8);
+        if (part !== 'intro') {
+          [0.5, 1.5, 2.75, 3.5].forEach(function (x) { hit(bt + x, D.battle, 0.6); });
+          hit(bt + 1, D.snare, 0.85); hit(bt + 3, D.snare, 0.9);
+          hit(bt + 1.5, D.anvil, 0.55); hit(bt + 3.5, D.anvil, 0.6);
+        } else hit(bt + 3.5, D.taikoHi, 0.6);
+        if (big) for (var k16 = 0; k16 < 16; k16++) if (k16 % 4) hit(bt + k16 * 0.25, D.taikoHi, 0.3 + (k16 % 4 === 2 ? 0.15 : 0));
+        if (b % 4 === 0) { hit(bt, D.crash, part === 'intro' ? 0.6 : 0.85); if (big || b === 0) hit(bt, D.gong, 0.8); }
+        // A snare roll into the next phrase, building from soft to loud.
+        if (phraseEnd && part !== 'intro') for (var rr = 0; rr < 8; rr++) hit(bt + 2 + rr * 0.25, D.roll, 0.35 + rr * 0.08);
+        break;
+      }
       case 'swell':
         if (b % 4 === 0) hit(bt, D.crash, 0.8);
         if (b % 4 === 3 || b === bars - 1) for (var s = 0; s < 16; s++) hit(bt + s * 0.25, D.timp, 0.15 + s * 0.05);
@@ -720,7 +815,7 @@
       var tonic = tonics[i];
       var lead = i + 1 < form.length && tonics[i + 1] !== tonic ? { method: form[i + 1].method, to: tonics[i + 1] } : null;
       var secChords = [];
-      var evs = sectionEvents(s, { tonic: tonic, bars: sec.bars, layers: sec.layers, outro: sec.type === 'outro', beatOffset: beat, lead: lead, chords: secChords });
+      var evs = sectionEvents(s, { tonic: tonic, bars: sec.bars, layers: sec.layers, outro: sec.type === 'outro', type: sec.type, beatOffset: beat, lead: lead, chords: secChords });
       sections.push({ id: sec.id, type: sec.type, name: names[i], startBeat: beat, bars: sec.bars, tonic: tonic, key: keyName(tonic, s.mode),
         change: sec.change, method: i > 0 && tonics[i - 1] !== tonic ? sec.method : null, bpm: bpm });
       chords = chords.concat(secChords);
@@ -870,7 +965,12 @@
         'Stalker Tremolo': { art: 1, spread: 3, speed: 0.4, swell: 0.1, dark: 9000, grit: 0.1, release: 0.5 },
         'Cluster Dread': { art: 2, spread: 4, speed: 0.3, swell: 0.6, dark: 7000, grit: 0.1, release: 1.6 },
         'Psycho Stabs': { art: 3, spread: 2, speed: 0.2, swell: 0, dark: 14000, grit: 0.25, release: 0.15 },
-        'Haunted Quartet': { art: 6, spread: 1, speed: 0.2, swell: 0, dark: 9000, grit: 0, release: 0.4 }
+        'Haunted Quartet': { art: 6, spread: 1, speed: 0.2, swell: 0, dark: 9000, grit: 0, release: 0.4 },
+        'Swarm of Souls': { art: 5, spread: 6, speed: 0.6, swell: 0.5, dark: 7000, grit: 0.15, release: 1.5 },
+        // Composer-only settings for Full terror: hard, distorted attacks with almost no tail.
+        'Slasher Stabs': { art: 0, spread: 3, speed: 0.3, swell: 0, dark: 12000, grit: 0.55, release: 0.12, clash: 0.3, clashIv: 0 },
+        'Chase Ostinato': { art: 0, spread: 3, speed: 0.3, swell: 0, dark: 4200, grit: 0.45, release: 0.07 },
+        'Screaming Violins': { art: 3, spread: 3, speed: 0.5, swell: 0, dark: 14000, grit: 0.35, release: 0.25, clash: 0.4, clashIv: 2 }
       }
     },
     limbo: {
@@ -884,7 +984,10 @@
     requiem: {
       defaults: { vowel: 0, section: 0, swell: 0.35, divisi: 0, ens: 0.4, dark: 7000, breath: 0.1, release: 1.6, punch: 0 },
       presets: {
-        'Requiem': { vowel: 0, section: 0, swell: 0.45, divisi: 0, ens: 0.4, dark: 6000, breath: 0.1, release: 1.8 }
+        'Requiem': { vowel: 0, section: 0, swell: 0.45, divisi: 0, ens: 0.4, dark: 6000, breath: 0.1, release: 1.8 },
+        'Choir of the Damned': { vowel: 0, section: 0, swell: 0.7, divisi: 3, ens: 0.8, dark: 5000, breath: 0.3, release: 3 },
+        // Composer-only: a full choir on "ah" that hits hard (punch) and sings a tritone against every note.
+        'Screaming Choir': { vowel: 0, section: 0, swell: 0.08, divisi: 3, ens: 0.9, dark: 12000, breath: 0.15, release: 1.2, punch: 0.6 }
       }
     },
     ossuary: {
@@ -909,16 +1012,18 @@
     pedal: { role: 'texture', range: [24, 84], vol: 0.45, rev: 0.6 }
   };
   var STUDIO_SOUNDS = {
-    motif: { musicbox: ['lullaby', 'Cursed Music Box'], lullaby: ['lullaby', 'Broken Nursery'], stalker: ['shriek', 'Haunted Quartet'], tritone: ['shriek', 'Psycho Stabs'] },
-    pad: { strings: ['shriek', 'Bleeding Strings'], tremolo: ['shriek', 'Stalker Tremolo'], organ: ['lullaby', 'Hand-Me-Down Organ'] },
-    bass: { pedal: ['shriek', 'Bleeding Strings'], lament: ['shriek', 'Bleeding Strings'], heartbeat: ['shriek', 'Haunted Quartet'], pulse: ['shriek', 'Haunted Quartet'], octaves: ['shriek', 'Haunted Quartet'], creep: ['shriek', 'Haunted Quartet'] },
-    perc: { toll: ['ossuary', 'Deep Crypt'], heartbeat: ['ossuary', 'Bone Yard'], clock: ['ossuary', 'Clockwork'], march: ['ossuary', 'War Ritual'], chase: ['ossuary', 'Rust Factory'], swell: ['ossuary', 'Catacomb Echo'] },
-    pedal: { high: ['limbo', 'Frozen Chapel'], tritone: ['limbo', 'Ghosts in the Walls'], cluster: ['limbo', 'Bowed Graves'] }
+    motif: { musicbox: ['lullaby', 'Cursed Music Box'], lullaby: ['lullaby', 'Broken Nursery'], stalker: ['shriek', 'Haunted Quartet'], tritone: ['shriek', 'Psycho Stabs'], scream: ['shriek', 'Screaming Violins'] },
+    pad: { strings: ['shriek', 'Bleeding Strings'], tremolo: ['shriek', 'Stalker Tremolo'], organ: ['lullaby', 'Hand-Me-Down Organ'], stabs: ['shriek', 'Slasher Stabs'] },
+    bass: { pedal: ['shriek', 'Bleeding Strings'], lament: ['shriek', 'Bleeding Strings'], heartbeat: ['shriek', 'Haunted Quartet'], pulse: ['shriek', 'Haunted Quartet'], octaves: ['shriek', 'Haunted Quartet'], creep: ['shriek', 'Haunted Quartet'], ostinato: ['shriek', 'Chase Ostinato'] },
+    perc: { toll: ['ossuary', 'Deep Crypt'], heartbeat: ['ossuary', 'Bone Yard'], clock: ['ossuary', 'Clockwork'], march: ['ossuary', 'War Ritual'], chase: ['ossuary', 'Rust Factory'], swell: ['ossuary', 'Catacomb Echo'], war: ['ossuary', 'War Ritual'] },
+    // A third entry moves the part to another Studio lane (the choir sings on the Choir lane).
+    pedal: { high: ['limbo', 'Frozen Chapel'], tritone: ['limbo', 'Ghosts in the Walls'], cluster: ['limbo', 'Bowed Graves'], choir: ['requiem', 'Screaming Choir', 'choir'] }
   };
   var STUDIO_PLAYER_NAMES = { lullaby: 'Lullaby', shriek: 'Shriek', limbo: 'Limbo', requiem: 'Requiem', ossuary: 'Ossuary' };
   /* Composer drums to Ossuary rows. */
-  var OSSUARY = { 36: 36, 38: 57, 41: 55, 76: 42, 45: 45, 49: 63 };
-  var OSSUARY_NAMES = { 36: 'Heartbeat', 35: 'Grave kick', 42: 'Clock tick', 45: 'Tomb tom', 49: 'Funeral bell', 55: 'Deep drum', 57: 'Marching snare', 63: 'Crash' };
+  var OSSUARY = { 36: 36, 38: 57, 41: 55, 76: 42, 45: 45, 49: 63, 53: 53, 54: 54, 56: 56, 50: 50, 52: 52, 58: 58 };
+  var OSSUARY_NAMES = { 36: 'Heartbeat', 35: 'Grave kick', 42: 'Clock tick', 45: 'Tomb tom', 49: 'Funeral bell', 55: 'Deep drum', 57: 'Marching snare', 63: 'Crash',
+    53: 'Taiko war drum', 54: 'Taiko high', 56: 'Battle tom', 50: 'Anvil', 52: 'Gong of the dead', 58: 'Snare roll' };
   var STUDIO_MODES = { aeolian: 'aeolian', harmonic: 'harmonic', phrygian: 'phrygian', phrygdom: 'phrygdom', locrian: 'locrian', wholetone: 'chromatic' };
 
   function studioParams(player, preset) {
@@ -956,7 +1061,7 @@
       var sound = STUDIO_SOUNDS[part][parts[part]];
       if (!sound) return;
       var R = STUDIO_ROLES[part];
-      out.push({ id: 'hc-' + part, role: R.role, moduleId: sound[0], params: studioParams(sound[0], sound[1]), patch: null,
+      out.push({ id: 'hc-' + part, role: sound[2] || R.role, moduleId: sound[0], params: studioParams(sound[0], sound[1]), patch: null,
         notes: [], events: [], vol: R.vol, pan: 0, rev: R.rev, mute: false, solo: false, auto: false, player: null,
         composer: { part: part, choice: parts[part], preset: sound[1] } });
     });
@@ -986,9 +1091,10 @@
         });
       });
       if (!notes.length) return;
-      if (lanes.indexOf(R.role) < 0) lanes.push(R.role);
+      var role = sound[2] || R.role;
+      if (lanes.indexOf(role) < 0) lanes.push(role);
       tracks.push({
-        id: studioId(), role: R.role, moduleId: sound[0], params: studioParams(sound[0], sound[1]), patch: null,
+        id: studioId(), role: role, moduleId: sound[0], params: studioParams(sound[0], sound[1]), patch: null,
         notes: notes, events: [], vol: R.vol, pan: 0, rev: R.rev, mute: false, solo: false, auto: false, player: null,
         composer: { part: part, choice: choice, preset: sound[1] }
       });

@@ -60,6 +60,15 @@
     return buf;
   };
 
+  Engine.prototype.drive = function () {
+    if (!this._drive) {
+      var c = new Float32Array(1024);
+      for (var i = 0; i < 1024; i++) { var x = i / 511.5 - 1; c[i] = Math.tanh(x * 6) / Math.tanh(6); }
+      this._drive = c;
+    }
+    return this._drive;
+  };
+
   function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
 
   Engine.prototype.dest = function (wet) {
@@ -99,8 +108,15 @@
     switch (e.track) {
       case 'pad': {
         var sound = e.sound || 'strings';
-        g = ctx.createGain(); g.connect(this.dest(sound === 'organ' ? 0.5 : 0.7));
-        if (sound === 'organ') {
+        g = ctx.createGain(); g.connect(this.dest(sound === 'organ' ? 0.5 : sound === 'stabs' ? 0.35 : 0.7));
+        if (sound === 'stabs') {
+          // Hard, distorted string stab: three detuned saws through a clipper, bright and short.
+          var sh = ctx.createWaveShaper(); sh.curve = this.drive(); sh.connect(g);
+          lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(5200, t); lp.frequency.exponentialRampToValueAtTime(900, t + 0.3); lp.connect(sh);
+          g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.11 * v, t + 0.006);
+          g.gain.setTargetAtTime(0.0001, t + Math.max(0.08, dur), 0.05); end = t + Math.max(0.08, dur) + 0.35;
+          this.osc('sawtooth', f, t, end, lp, -12); this.osc('sawtooth', f, t, end, lp, 0); this.osc('sawtooth', f, t, end, lp, 13);
+        } else if (sound === 'organ') {
           end = this.env(g, t, 0.06, 0.07 * v, dur, 0.5);
           [[1, 1], [2, 0.5], [3, 0.25], [0.5, 0.6], [4, 0.12]].forEach(function (h) {
             var hg = ctx.createGain(); hg.gain.value = h[1]; hg.connect(g);
@@ -131,6 +147,18 @@
         break;
       }
       case 'pedal': {
+        if (e.sound === 'choir') {
+          // A screaming "ah": detuned saws through vowel formants, with a tritone sung against each note.
+          g = ctx.createGain(); g.connect(this.dest(0.7));
+          end = this.env(g, t, 0.12, 0.05 * v, dur, 0.8);
+          [[730, 6, 1], [1090, 7, 0.6], [2440, 9, 0.35]].forEach(function (fm) {
+            var bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = fm[0]; bp.Q.value = fm[1];
+            var fg = ctx.createGain(); fg.gain.value = fm[2] * 3; bp.connect(fg); fg.connect(g);
+            [-14, 0, 15].forEach(function (c) { this.osc('sawtooth', f, t, end, bp, c); }, this);
+            this.osc('sawtooth', f * Math.pow(2, 6 / 12), t, end, bp, 7);
+          }, this);
+          break;
+        }
         g = ctx.createGain(); g.connect(this.dest(0.8));
         end = this.env(g, t, 1.2, 0.05 * v, dur, 1.2);
         var vib = ctx.createOscillator(), vd = ctx.createGain();
@@ -149,6 +177,14 @@
           g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2); end = t + 2.3;
           this.osc('sine', f, t, end, g);
           var hg = ctx.createGain(); hg.gain.value = 0.25; hg.connect(g); this.osc('sine', f * 4.01, t, end, hg);
+        } else if (e.sound === 'scream') {
+          // A violin screech that bends up as it is held.
+          end = this.env(g, t, 0.02, 0.1 * v, dur * 0.95, 0.25);
+          lp = ctx.createBiquadFilter(); lp.type = 'bandpass'; lp.frequency.value = 2400; lp.Q.value = 0.9; lp.connect(g);
+          [-9, 9].forEach(function (c) {
+            var o = this.osc('sawtooth', f, t, end, lp, c);
+            o.frequency.setValueAtTime(f, t + 0.05); o.frequency.exponentialRampToValueAtTime(f * Math.pow(2, 1.5 / 12), end);
+          }, this);
         } else {
           end = this.env(g, t, 0.08, 0.12 * v, dur * 0.9, 0.5);
           lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800; lp.connect(g);
@@ -193,6 +229,33 @@
         f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 3000; f.connect(g);
         this.noiseSrc(t, t + 0.03, f);
         g.gain.setValueAtTime(0.12 * v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.04);
+        break;
+      case D.taiko: case D.taikoHi: case D.battle: {
+        var hi = e.midi === D.taikoHi, bt = e.midi === D.battle;
+        g.connect(this.dest(0.3));
+        o = this.osc('sine', hi ? 180 : bt ? 120 : 75, t, t + 0.9, g); o.frequency.exponentialRampToValueAtTime(hi ? 120 : bt ? 70 : 42, t + 0.2);
+        f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = hi ? 2200 : 900; f.connect(g);
+        this.noiseSrc(t, t + 0.08, f);
+        g.gain.setValueAtTime((hi ? 0.5 : 1) * v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + (hi ? 0.25 : bt ? 0.4 : 0.8));
+        break;
+      }
+      case D.anvil:
+        g.connect(this.dest(0.35));
+        [1, 2.76, 5.4].forEach(function (k, i) { var hg = ctx.createGain(); hg.gain.value = [0.5, 0.3, 0.2][i]; hg.connect(g); this.osc('square', 1180 * k, t, t + 0.7, hg); }, this);
+        g.gain.setValueAtTime(0.12 * v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+        break;
+      case D.gong:
+        g.connect(this.dest(0.8));
+        [1, 1.48, 2.13, 2.9].forEach(function (k) { this.osc('sine', 62 * k, t, t + 4, g); }, this);
+        f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 600; f.Q.value = 0.7; f.connect(g);
+        this.noiseSrc(t, t + 1.5, f);
+        g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.4 * v, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 3.8);
+        break;
+      case D.roll:
+        g.connect(this.dest(0.3));
+        f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2100; f.Q.value = 0.8; f.connect(g);
+        this.noiseSrc(t, t + 0.15, f);
+        g.gain.setValueAtTime(0.4 * v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
         break;
       case D.crash:
         g.connect(this.dest(0.6));
