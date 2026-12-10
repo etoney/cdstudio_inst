@@ -1113,15 +1113,25 @@
     return fitRange(e.midi, STUDIO_ROLES[part].range);
   }
 
-  /* One Studio track per part that has a sound (no notes): what the Studio needs to play the part live. */
-  function studioTracks(s) {
+  /* One Studio track per part that has a sound: what the Studio needs to play the part live.
+   * With a song, each track also lists the pitches it will play (one note per pitch), so the Studio can
+   * load those string and choir samples before the preview starts instead of falling back to a plain synth. */
+  function studioTracks(s, song) {
     var parts = { motif: s.motif, pad: s.pad, bass: s.bass, perc: s.perc, pedal: s.pedal }, out = [];
+    var pitches = {};
+    if (song && song.events) song.events.forEach(function (e) {
+      var m = studioNote(s, e.track, e);
+      if (m == null) return;
+      var P = pitches[e.track] = pitches[e.track] || {};
+      P[m] = true;
+    });
     ['motif', 'pad', 'bass', 'perc', 'pedal'].forEach(function (part) {
       var sound = STUDIO_SOUNDS[part][parts[part]];
       if (!sound) return;
       var R = STUDIO_ROLES[part];
       out.push({ id: 'hc-' + part, role: sound[2] || R.role, moduleId: sound[0], params: studioParams(sound[0], sound[1]), patch: null,
-        notes: [], events: [], vol: R.vol, pan: 0, rev: R.rev, mute: false, solo: false, auto: false, player: null,
+        notes: Object.keys(pitches[part] || {}).map(function (m) { return { s: 0, l: 1, m: +m, v: 0.5 }; }),
+        events: [], vol: R.vol, pan: 0, rev: R.rev, mute: false, solo: false, auto: false, player: null,
         composer: { part: part, choice: parts[part], preset: sound[1] } });
     });
     return out;
