@@ -80,7 +80,7 @@
         { tonic: 0, mode: 'aeolian', why: 'C minor gives a cello section and church organ their lowest open C: dark and full.' },
         { tonic: 5, mode: 'phrygian', why: 'F Phrygian keeps the scraping flat 2nd low in the bass, where it sounds like a growl.' }
       ],
-      defaults: { prog: 'drone', bass: 'pedal', perc: 'toll', pedal: 'high', pad: 'strings', motif: 'none', change: 'up1' }
+      defaults: { prog: 'drone', bass: 'abyss', perc: 'toll', pedal: 'high', pad: 'hum', motif: 'dirge', change: 'up1' }
     },
     suspense: {
       name: 'Stalking suspense', short: 'Suspense',
@@ -91,7 +91,7 @@
         { tonic: 9, mode: 'aeolian', why: 'A minor is the plain, cold minor key: no sharps or flats, nowhere to hide.' },
         { tonic: 11, mode: 'phrygian', why: 'B Phrygian sits in the middle of the strings, so tremolo parts stay bright and nervous.' }
       ],
-      defaults: { prog: 'phrygian', bass: 'heartbeat', perc: 'clock', pedal: 'high', pad: 'tremolo', motif: 'stalker', change: 'up1' }
+      defaults: { prog: 'phrygian', bass: 'heartbeat', perc: 'stalk', pedal: 'tritone', pad: 'tremolo', motif: 'stalker', change: 'up1' }
     },
     terror: {
       name: 'Full terror', short: 'Terror',
@@ -113,7 +113,7 @@
         { tonic: 7, mode: 'aeolian', why: 'G minor is warm on strings and piano; it lets the sadness sing.' },
         { tonic: 5, mode: 'harmonic', why: 'F harmonic minor sits low and velvety, with a raised 7th (E) that aches.' }
       ],
-      defaults: { prog: 'lament', bass: 'lament', perc: 'none', pedal: 'none', pad: 'organ', motif: 'musicbox', change: 'downmed' }
+      defaults: { prog: 'lament', bass: 'lament', perc: 'bell', pedal: 'none', pad: 'choir', motif: 'lament', change: 'downmed' }
     },
     madness: {
       name: 'Madness', short: 'Madness',
@@ -124,7 +124,7 @@
         { tonic: 11, mode: 'locrian', why: 'B Locrian uses only the white keys, yet nothing sounds settled.' },
         { tonic: 6, mode: 'phrygdom', why: 'F♯ Phrygian dominant: a twisted, ritual sound.' }
       ],
-      defaults: { prog: 'augmented', bass: 'creep', perc: 'none', pedal: 'cluster', pad: 'strings', motif: 'musicbox', change: 'up3' }
+      defaults: { prog: 'augmented', bass: 'creep', perc: 'clockwork', pedal: 'children', pad: 'swarm', motif: 'musicbox', change: 'up3' }
     }
   };
 
@@ -204,6 +204,10 @@
       name: 'Follow the chords', why: 'Long bass notes that follow each chord’s own bass. Best with the lament, so you hear its stepwise fall.',
       learn: 'theory'
     },
+    abyss: {
+      name: 'Abyss drone', why: 'A low, rumbling drone that swells up from below the floor and holds the tonic under everything. You feel it more than hear it, like something huge breathing underneath the house.',
+      learn: 'theory'
+    },
     ostinato: {
       name: 'Slasher ostinato', why: 'Sixteenth notes that never stop, digging at the root and the ♭2 above it with an octave slam on every beat. Low strings sawing like this are the engine of every chase scene.',
       learn: 'reading'
@@ -222,6 +226,9 @@
     clock: { name: 'Ticking clock', why: 'Dry clicks on every eighth note. Time is running out, and the listener can hear it.' },
     march: { name: 'Death march', why: 'A military snare pattern with a low drum on each beat. Order and doom: an army, or a procession to the gallows.' },
     chase: { name: 'Chase', why: 'Kick, snare and fast hits building to a roll. Full speed panic.' },
+    stalk: { name: 'Clock and heartbeat', why: 'A clock ticking on every eighth note over a heartbeat kick. Two kinds of time at once: the time left, and the body counting it.' },
+    bell: { name: 'Funeral bell', why: 'A deep church bell tolls every other bar and a gong closes each phrase. It is the sound of a burial, slow and ceremonial.' },
+    clockwork: { name: 'Broken clockwork', why: 'Ticks, skull blocks and rattling chains that almost keep time, then stutter, skip and race ahead. The beat itself has gone mad.' },
     war: { name: 'War drums', why: 'Taiko and battle drums pound every beat, an anvil rings on the off-beats, and a snare roll throws each phrase into a crash and a gong. It gets heavier with each section until the climax is a stampede.' },
     swell: { name: 'Timpani swell', why: 'A timpani roll that grows from nothing to a crash on the next downbeat. The classic jump-scare setup.' }
   };
@@ -232,6 +239,7 @@
     high: { name: 'High tonic pedal', why: 'A thin, high note held above everything (an inverted pedal). It sounds like a nerve stretched too tight.' },
     tritone: { name: 'Tritone whine', why: 'The note a tritone above the tonic held high and quiet. It never fits any chord, so it nags at the ear.' },
     cluster: { name: 'Half-step cluster', why: 'Two high notes a half step apart, held together. They beat against each other, which sounds like a shiver.' },
+    children: { name: 'Possessed children', why: 'A children’s choir hums two high notes a whole step apart, slowly and out of tune. Children’s voices where no children should be is one of horror’s oldest tricks.' },
     choir: { name: 'Screaming choir', why: 'A choir holds the tonic and the note a half step above it, high and loud, with a tritone sung against them. Human voices in a cluster sound like people screaming, and the ear cannot shut them out.' }
   };
 
@@ -239,6 +247,9 @@
     strings: { name: 'Dark strings', why: 'Slow-swelling strings: the default horror bed.' },
     tremolo: { name: 'Tremolo strings', why: 'The bows shake fast on each note. It sounds nervous and keeps tension high.' },
     organ: { name: 'Church organ', why: 'Steady and huge. Organ brings churches, funerals and vampires.' },
+    choir: { name: 'Cathedral choir', why: 'A full choir sings the chords on “ah”. Choirs bring churches, requiems and funerals: grief that is bigger than one person.' },
+    hum: { name: 'Humming nuns', why: 'Women hum the chords with their mouths closed. It is soft, close and wrong, like prayers heard through a wall.' },
+    swarm: { name: 'Swarm of souls', why: 'Every string player bends their note on their own, so the chords wobble and smear. Harmony that will not hold still sounds like a mind coming apart.' },
     stabs: { name: 'Slasher stabs', why: 'Short, distorted string chords hacked out in an uneven 3+3+2 rhythm, like a knife coming down. The off-balance accents keep the listener from ever settling into the beat.' },
     none: { name: 'No chords', why: 'Only bass, pedals and melody. Thin and exposed.' }
   };
@@ -258,6 +269,14 @@
     tritone: {
       name: 'Tritone call', why: 'A leap of a tritone and a fall back. Like a scream that never resolves.',
       chromatic: true, notes: [[0, 1.5], [6, 2.5], [null, 1], [5, 1], [6, 2], [0, 2], [null, 6]]
+    },
+    dirge: {
+      name: 'Low dirge', why: 'A slow cello line that creeps up by half steps, reaches up a minor sixth as if for help, and sinks back to the tonic. Low, lonely and heavy.',
+      chromatic: true, notes: [[0, 3], [1, 1], [3, 2], [2, 1], [1, 1], [8, 3], [7, 1], [3, 1], [1, 1], [0, 2]]
+    },
+    lament: {
+      name: 'Soprano lament', why: 'A sung line that falls from the high tonic, sighs down through the chords and ends by climbing from ♭6 to the 7th (in harmonic minor a gap of three half steps), which aches to go home. Grief, sung in a cathedral.',
+      notes: [[7, 1.5], [6, 0.5], [4, 1], [2, 1], [1, 1.5], [0, 0.5], [1, 1], [4, 1], [5, 2], [4, 0.5], [3, 1.5], [4, 1], [5, 1], [6, 2]]
     },
     scream: {
       name: 'Rising screams', why: 'Violins screech high, clawing up by half steps and leaping a tritone, and each time the figure comes back it starts higher. No long rests: the scream never lets go.',
@@ -343,7 +362,7 @@
     return { id: t, name: T.name, bars: T.bars, layers: T.layers, why: T.why, change: t === 'climax', outro: t === 'outro' };
   });
 
-  var DRUMS = { kick: 36, snare: 38, timp: 41, tick: 76, tom: 45, crash: 49, taiko: 53, taikoHi: 54, battle: 56, anvil: 50, gong: 52, roll: 58 };
+  var DRUMS = { kick: 36, snare: 38, timp: 41, tick: 76, tom: 45, crash: 49, taiko: 53, taikoHi: 54, battle: 56, anvil: 50, gong: 52, roll: 58, block: 47, chains: 46, rattle: 44, bell: 81 };
 
   function noteName(pc, preferSharp) {
     pc = ((pc % 12) + 12) % 12;
@@ -614,6 +633,7 @@
             if (nextBass === chordBass) { ev(out, 'bass', bt + 2, 1, chordBass + 1, 0.6 * fade); ev(out, 'bass', bt + 3, 1, chordBass, 0.6 * fade); }
             else { ev(out, 'bass', bt + 2, 1, nextBass - 2 * dir, 0.65 * fade); ev(out, 'bass', bt + 3, 1, nextBass - dir, 0.7 * fade); }
             break;
+          case 'abyss': ev(out, 'bass', bt, 4, root, 0.85 * fade); break;
           case 'ostinato':
             if (sec.outro && lastBar) { ev(out, 'bass', bt, 1.5, chordBass, 1); ev(out, 'bass', bt, 1.5, chordBass + 12, 0.8); break; }
             // Root, root, ♭2, root on every beat, each beat doubled at the octave; the last beat climbs to the next bass note.
@@ -635,6 +655,11 @@
         if (s.pedal === 'high') ev(out, 'pedal', bt, 4, top + 12, 0.3 * fade);
         if (s.pedal === 'tritone') ev(out, 'pedal', bt, 4, top + 6, 0.28 * fade);
         if (s.pedal === 'cluster') { ev(out, 'pedal', bt, 4, top + 7, 0.25 * fade); ev(out, 'pedal', bt, 4, top + 8, 0.25 * fade); }
+        if (s.pedal === 'children' && b % 2 === 0) {
+          // Two high notes a whole step apart, re-sung every two bars.
+          var chl = Math.min(8, (bars - b) * 4);
+          ev(out, 'pedal', bt, chl, top, 0.4 * fade, { sound: 'children' }); ev(out, 'pedal', bt, chl, top + 2, 0.35 * fade, { sound: 'children' });
+        }
         if (s.pedal === 'choir') {
           // Tonic and ♭2 held high, re-sung every two bars and louder as the song goes; one held scream at the end.
           var cv = { intro: 0.55, theme: 0.7, build: 0.8, climax: 0.95 }[kind] || 0.7;
@@ -654,7 +679,9 @@
       if (mBase > 76) mBase -= 12;
       // The screams climb an octave and more, so they start lower (the Studio's screech plays them an octave up).
       if (s.motif === 'scream' && mBase > 67) mBase -= 12;
-      var mVel = s.motif === 'scream' ? (kind === 'climax' ? 0.95 : 0.8) : 0.6;
+      // The dirge is a cello: an octave lower.
+      if (s.motif === 'dirge') mBase -= 12;
+      var mVel = s.motif === 'scream' ? (kind === 'climax' ? 0.95 : 0.8) : s.motif === 'lament' || s.motif === 'dirge' ? 0.75 : 0.6;
       var guard = 0, rep = 0;
       // The motif comes back varied, not copied (a sequence): the 1st and 3rd times as written, the 2nd a step higher and the 4th a third higher
       // (half steps for the chromatic motifs, so the stalker creeps closer). The line climbs instead of circling.
@@ -738,6 +765,27 @@
       case 'toll': hit(bt, D.timp, 0.9); break;
       case 'heartbeat': for (var i = 0; i < 4; i++) { hit(bt + i, D.kick, 0.95); hit(bt + i + 0.25, D.kick, 0.6); } break;
       case 'clock': for (var c = 0; c < 8; c++) hit(bt + c * 0.5, D.tick, c % 2 ? 0.45 : 0.7); break;
+      case 'stalk':
+        for (var c2 = 0; c2 < 8; c2++) hit(bt + c2 * 0.5, D.tick, c2 % 2 ? 0.4 : 0.65);
+        // Lub-dub on beats 1 and 3, a little louder in the climax.
+        [0, 2].forEach(function (x) { hit(bt + x, D.kick, part === 'climax' ? 1 : 0.85); hit(bt + x + 0.25, D.kick, 0.55); });
+        break;
+      case 'bell':
+        if (b % 2 === 0) hit(bt, D.bell, 0.9);
+        if (b % 4 === 3 || b === bars - 1) hit(bt + 2, D.gong, 0.6);
+        hit(bt, D.timp, 0.5);
+        break;
+      case 'clockwork': {
+        // Eighth-note ticks that stutter (bar 2 of 3), race ahead (bar 3 of 3) or keep time (bar 1).
+        var ticks = [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5], v3 = b % 3;
+        if (v3 === 1) ticks = [0, 0.5, 1, 1.25, 1.5, 2, 3, 3.5];
+        if (v3 === 2) ticks = [0, 0.5, 1, 1.5, 2, 2.25, 2.5, 2.75, 3, 3.25, 3.5, 3.75];
+        ticks.forEach(function (x, i) { hit(bt + x, D.tick, i % 2 ? 0.4 : 0.6); });
+        hit(bt + 1.75, D.block, 0.6); hit(bt + 3.25, D.block, 0.45);
+        if (b % 2 === 0) hit(bt, D.chains, 0.55);
+        if (b % 4 === 3) hit(bt + 3.5, D.rattle, 0.6);
+        break;
+      }
       case 'march':
         for (var q = 0; q < 4; q++) hit(bt + q, D.tom, 0.7);
         [0, 0.75, 1, 2, 2.5, 2.75, 3].forEach(function (x) { hit(bt + x, D.snare, x % 1 ? 0.55 : 0.8); });
@@ -955,6 +1003,7 @@
       presets: {
         'Cursed Music Box': { kind: 0, decay: 1.6, bright: 0.5, wow: 8, wowRate: 0.5, warp: 6, rust: 0.1, drift: 0.2 },
         'Broken Nursery': { kind: 0, decay: 2.4, bright: 0.7, wow: 28, wowRate: 0.35, warp: 26, rust: 0.3, clash: 0.25, clashIv: 0, drift: 0.4 },
+        'Melted Music Box': { kind: 0, decay: 2.8, bright: 0.45, wow: 38, wowRate: 0.06, warp: 30, rust: 0.1, slow: 0.3, twin: 20, age: 0.4, drift: 0.6 },
         'Hand-Me-Down Organ': { kind: 7, decay: 1.5, bright: 0.4, wow: 6, wowRate: 1.6, warp: 8, rust: 0.5, age: 0.55, air: 0.1, horn: 0.3 }
       }
     },
@@ -970,12 +1019,18 @@
         // Composer-only settings for Full terror: hard, distorted attacks with almost no tail.
         'Slasher Stabs': { art: 0, spread: 3, speed: 0.3, swell: 0, dark: 12000, grit: 0.55, release: 0.12, clash: 0.3, clashIv: 0 },
         'Chase Ostinato': { art: 0, spread: 3, speed: 0.3, swell: 0, dark: 4200, grit: 0.45, release: 0.07 },
+        'Spider Legs': { art: 7, spread: 1, speed: 0.5, swell: 0, dark: 12000, grit: 0.2, release: 0.2 },
+        // Composer-only: a mournful solo line, a low cello, and a thudding low pulse.
+        'Weeping Violin': { art: 0, spread: 3, speed: 0.3, swell: 0.18, dark: 8000, grit: 0, release: 0.9, drift: 0.25 },
+        'Low Cello': { art: 0, spread: 3, speed: 0.3, swell: 0.25, dark: 2600, grit: 0.08, release: 1.2 },
+        'Low Pulse': { art: 0, spread: 3, speed: 0.3, swell: 0, dark: 2400, grit: 0.25, release: 0.15 },
         'Screaming Violins': { art: 3, spread: 3, speed: 0.5, swell: 0, dark: 14000, grit: 0.35, release: 0.25, clash: 0.4, clashIv: 2 }
       }
     },
     limbo: {
       defaults: { type: 0, motion: 0.4, dark: 3500, swell: 0.6, release: 3, grit: 0.1 },
       presets: {
+        'Abyss Below': { type: 3, motion: 0.3, dark: 900, swell: 0.7, release: 4, grit: 0.2 },
         'Ghosts in the Walls': { type: 1, motion: 0.5, dark: 2600, swell: 0.6, release: 4, grit: 0.05 },
         'Frozen Chapel': { type: 2, motion: 0.35, dark: 7000, swell: 0.4, release: 5, grit: 0 },
         'Bowed Graves': { type: 6, motion: 0.4, dark: 6000, swell: 0.6, release: 4, grit: 0.05 }
@@ -985,6 +1040,9 @@
       defaults: { vowel: 0, section: 0, swell: 0.35, divisi: 0, ens: 0.4, dark: 7000, breath: 0.1, release: 1.6, punch: 0 },
       presets: {
         'Requiem': { vowel: 0, section: 0, swell: 0.45, divisi: 0, ens: 0.4, dark: 6000, breath: 0.1, release: 1.8 },
+        'Humming Nuns': { vowel: 2, section: 1, swell: 0.6, divisi: 0, ens: 0.3, dark: 2500, breath: 0.05, release: 2 },
+        'Cathedral Ghosts': { vowel: 1, section: 1, swell: 0.8, divisi: 1, ens: 0.6, dark: 7000, breath: 0.35, release: 3.5 },
+        'Possessed Children': { vowel: 1, section: 3, swell: 0.5, divisi: 1, ens: 0.7, dark: 9000, breath: 0.2, release: 2 },
         'Choir of the Damned': { vowel: 0, section: 0, swell: 0.7, divisi: 3, ens: 0.8, dark: 5000, breath: 0.3, release: 3 },
         // Composer-only: a full choir on "ah" that hits hard (punch) and sings a tritone against every note.
         'Screaming Choir': { vowel: 0, section: 0, swell: 0.08, divisi: 3, ens: 0.9, dark: 12000, breath: 0.15, release: 1.2, punch: 0.6 }
@@ -1012,18 +1070,18 @@
     pedal: { role: 'texture', range: [24, 84], vol: 0.45, rev: 0.6 }
   };
   var STUDIO_SOUNDS = {
-    motif: { musicbox: ['lullaby', 'Cursed Music Box'], lullaby: ['lullaby', 'Broken Nursery'], stalker: ['shriek', 'Haunted Quartet'], tritone: ['shriek', 'Psycho Stabs'], scream: ['shriek', 'Screaming Violins'] },
-    pad: { strings: ['shriek', 'Bleeding Strings'], tremolo: ['shriek', 'Stalker Tremolo'], organ: ['lullaby', 'Hand-Me-Down Organ'], stabs: ['shriek', 'Slasher Stabs'] },
-    bass: { pedal: ['shriek', 'Bleeding Strings'], lament: ['shriek', 'Bleeding Strings'], heartbeat: ['shriek', 'Haunted Quartet'], pulse: ['shriek', 'Haunted Quartet'], octaves: ['shriek', 'Haunted Quartet'], creep: ['shriek', 'Haunted Quartet'], ostinato: ['shriek', 'Chase Ostinato'] },
-    perc: { toll: ['ossuary', 'Deep Crypt'], heartbeat: ['ossuary', 'Bone Yard'], clock: ['ossuary', 'Clockwork'], march: ['ossuary', 'War Ritual'], chase: ['ossuary', 'Rust Factory'], swell: ['ossuary', 'Catacomb Echo'], war: ['ossuary', 'War Ritual'] },
+    motif: { musicbox: ['lullaby', 'Melted Music Box'], lullaby: ['lullaby', 'Broken Nursery'], stalker: ['shriek', 'Spider Legs'], tritone: ['shriek', 'Psycho Stabs'], dirge: ['shriek', 'Low Cello'], lament: ['shriek', 'Weeping Violin'], scream: ['shriek', 'Screaming Violins'] },
+    pad: { strings: ['shriek', 'Bleeding Strings'], tremolo: ['shriek', 'Stalker Tremolo'], organ: ['lullaby', 'Hand-Me-Down Organ'], choir: ['requiem', 'Requiem'], hum: ['requiem', 'Humming Nuns'], swarm: ['shriek', 'Swarm of Souls'], stabs: ['shriek', 'Slasher Stabs'] },
+    bass: { pedal: ['shriek', 'Bleeding Strings'], lament: ['shriek', 'Bleeding Strings'], heartbeat: ['shriek', 'Low Pulse'], pulse: ['shriek', 'Haunted Quartet'], octaves: ['shriek', 'Haunted Quartet'], creep: ['shriek', 'Haunted Quartet'], ostinato: ['shriek', 'Chase Ostinato'], abyss: ['limbo', 'Abyss Below'] },
+    perc: { toll: ['ossuary', 'Deep Crypt'], heartbeat: ['ossuary', 'Bone Yard'], clock: ['ossuary', 'Clockwork'], march: ['ossuary', 'War Ritual'], chase: ['ossuary', 'Rust Factory'], swell: ['ossuary', 'Catacomb Echo'], war: ['ossuary', 'War Ritual'], stalk: ['ossuary', 'Bone Yard'], bell: ['ossuary', 'Catacomb Echo'], clockwork: ['ossuary', 'Clockwork'] },
     // A third entry moves the part to another Studio lane (the choir sings on the Choir lane).
-    pedal: { high: ['limbo', 'Frozen Chapel'], tritone: ['limbo', 'Ghosts in the Walls'], cluster: ['limbo', 'Bowed Graves'], choir: ['requiem', 'Screaming Choir', 'choir'] }
+    pedal: { high: ['limbo', 'Frozen Chapel'], tritone: ['limbo', 'Ghosts in the Walls'], cluster: ['limbo', 'Bowed Graves'], choir: ['requiem', 'Screaming Choir', 'choir'], children: ['requiem', 'Possessed Children', 'choir'] }
   };
   var STUDIO_PLAYER_NAMES = { lullaby: 'Lullaby', shriek: 'Shriek', limbo: 'Limbo', requiem: 'Requiem', ossuary: 'Ossuary' };
   /* Composer drums to Ossuary rows. */
-  var OSSUARY = { 36: 36, 38: 57, 41: 55, 76: 42, 45: 45, 49: 63, 53: 53, 54: 54, 56: 56, 50: 50, 52: 52, 58: 58 };
+  var OSSUARY = { 36: 36, 38: 57, 41: 55, 76: 42, 45: 45, 49: 63, 53: 53, 54: 54, 56: 56, 50: 50, 52: 52, 58: 58, 47: 47, 46: 46, 44: 44, 81: 49 };
   var OSSUARY_NAMES = { 36: 'Heartbeat', 35: 'Grave kick', 42: 'Clock tick', 45: 'Tomb tom', 49: 'Funeral bell', 55: 'Deep drum', 57: 'Marching snare', 63: 'Crash',
-    53: 'Taiko war drum', 54: 'Taiko high', 56: 'Battle tom', 50: 'Anvil', 52: 'Gong of the dead', 58: 'Snare roll' };
+    53: 'Taiko war drum', 54: 'Taiko high', 56: 'Battle tom', 50: 'Anvil', 52: 'Gong of the dead', 58: 'Snare roll', 47: 'Skull block', 46: 'Chains', 44: 'Teeth rattle' };
   var STUDIO_MODES = { aeolian: 'aeolian', harmonic: 'harmonic', phrygian: 'phrygian', phrygdom: 'phrygdom', locrian: 'locrian', wholetone: 'chromatic' };
 
   function studioParams(player, preset) {
