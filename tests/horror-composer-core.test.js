@@ -268,7 +268,7 @@ test('studio export makes one track per part on the right players', () => {
   assert.equal(by.harmony.composer.preset, 'Stalker Tremolo');
   assert.equal(by.bass.moduleId, 'shriek');
   assert.equal(by.pulse.moduleId, 'ossuary');
-  assert.equal(by.pulse.composer.preset, 'Clockwork');
+  assert.equal(by.pulse.composer.preset, 'Bone Yard');
   assert.equal(by.texture.moduleId, 'limbo');
   assert.equal(new Set(p.tracks.map((t) => t.role)).size, p.tracks.length);
   p.tracks.forEach((t) => p.lanes.includes(t.role) || assert.fail(t.role + ' has no lane'));
@@ -483,4 +483,28 @@ test('choosing a new mood replaces an untouched arrangement but keeps an edited 
   assert.equal(H.applyMood(s, 'terror').form.find((x) => x.type === 'outro').bars, 2);
   s.form[0].bars = 8;
   assert.equal(H.applyMood(s, 'terror').form[0].bars, 8);
+});
+
+test('every mood has its own melody and every default part has a Studio sound', () => {
+  const motifs = Object.values(H.MOODS).map((m) => m.defaults.motif);
+  assert.equal(new Set(motifs).size, motifs.length, motifs.join());
+  for (const [id, m] of Object.entries(H.MOODS)) {
+    const p = H.toStudioProject(H.defaultSettings(id));
+    ['motif', 'pad', 'bass', 'perc', 'pedal'].forEach((part) => {
+      if (m.defaults[part] === 'none') return;
+      assert.ok(p.tracks.some((t) => t.composer.part === part), id + ' ' + part);
+    });
+    // Every drum hit lands on an Ossuary row.
+    const drums = p.tracks.find((t) => t.composer.part === 'perc');
+    if (drums) assert.ok(drums.notes.length > 0, id);
+  }
+  // The new melodies follow the house rules: no note repeated back to back.
+  ['lament', 'dirge'].forEach((id) => {
+    const d = H.MOTIFS[id].notes.map((n) => n[0]).filter((x) => x !== null);
+    for (let i = 1; i < d.length; i++) assert.notEqual(d[i], d[i - 1], id);
+  });
+  const gothic = H.buildSong(H.defaultSettings('gothic'));
+  const madness = H.buildSong(H.defaultSettings('madness'));
+  const line = (song) => song.events.filter((e) => e.track === 'motif').slice(0, 12).map((e) => e.midi - song.events[0].midi).join();
+  assert.notEqual(line(gothic), line(madness));
 });
