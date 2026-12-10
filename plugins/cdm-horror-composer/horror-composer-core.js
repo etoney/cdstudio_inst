@@ -229,7 +229,7 @@
     stalk: { name: 'Clock and heartbeat', why: 'A clock ticking on every eighth note over a heartbeat kick. Two kinds of time at once: the time left, and the body counting it.' },
     bell: { name: 'Funeral bell', why: 'A deep church bell tolls every other bar and a gong closes each phrase. It is the sound of a burial, slow and ceremonial.' },
     clockwork: { name: 'Broken clockwork', why: 'Ticks, skull blocks and rattling chains that almost keep time, then stutter, skip and race ahead. The beat itself has gone mad.' },
-    war: { name: 'War drums', why: 'Taiko and battle drums pound every beat, an anvil rings on the off-beats, and a snare roll throws each phrase into a crash and a gong. It gets heavier with each section until the climax is a stampede.' },
+    war: { name: 'War drums', why: 'Huge taiko and battle drums pound every beat over a deep bass drum, a snare cracks on beats 2 and 4, and a snare roll throws each phrase into a crash and a gong. It gets heavier with each section until the climax is a stampede.' },
     swell: { name: 'Timpani swell', why: 'A timpani roll that grows from nothing to a crash on the next downbeat. The classic jump-scare setup.' }
   };
 
@@ -800,14 +800,15 @@
       case 'war': {
         part = part || 'theme';
         // The outro ends on one huge hit.
-        if (part === 'outro' && b === bars - 1) { hit(bt, D.taiko, 1); hit(bt, D.gong, 1); hit(bt, D.crash, 0.9); break; }
+        if (part === 'outro' && b === bars - 1) { hit(bt, D.taiko, 1); hit(bt, D.timp, 1); hit(bt, D.gong, 1); hit(bt, D.crash, 0.9); break; }
         var big = part === 'climax' || part === 'build', phraseEnd = b % 4 === 3 || b === bars - 1;
-        // Taiko on every beat, battle drum on the off-beats.
+        // Taiko on every beat, a deep bass drum on the downbeat, battle drums on the off-beats, snare on 2 and 4 (no anvil: drums and snare only).
         for (var w = 0; w < 4; w++) hit(bt + w, D.taiko, w === 0 ? 1 : 0.8);
         if (part !== 'intro') {
-          [0.5, 1.5, 2.75, 3.5].forEach(function (x) { hit(bt + x, D.battle, 0.6); });
-          hit(bt + 1, D.snare, 0.85); hit(bt + 3, D.snare, 0.9);
-          hit(bt + 1.5, D.anvil, 0.55); hit(bt + 3.5, D.anvil, 0.6);
+          hit(bt, D.timp, 0.9);
+          [0.5, 1.5, 2.75, 3.5].forEach(function (x) { hit(bt + x, D.battle, 0.65); });
+          hit(bt + 1, D.snare, 0.95); hit(bt + 3, D.snare, 1);
+          hit(bt + 1.75, D.snare, 0.35); hit(bt + 3.75, D.snare, 0.4);
         } else hit(bt + 3.5, D.taikoHi, 0.6);
         if (big) for (var k16 = 0; k16 < 16; k16++) if (k16 % 4) hit(bt + k16 * 0.25, D.taikoHi, 0.3 + (k16 % 4 === 2 ? 0.15 : 0));
         if (b % 4 === 0) { hit(bt, D.crash, part === 'intro' ? 0.6 : 0.85); if (big || b === 0) hit(bt, D.gong, 0.8); }
@@ -1050,14 +1051,20 @@
       }
     },
     ossuary: {
-      defaults: { tune: 0, decay: 1, grit: 0.2, tone: 8000 },
+      // Matches Ossuary in Studio 1.8.12 (Body and Punch knobs, reworked + new presets).
+      defaults: { tune: 0, decay: 1, grit: 0.2, tone: 8000, body: 0.5, punch: 0.3 },
       presets: {
-        'Bone Yard': { tune: 0, decay: 1, grit: 0.2, tone: 8000 },
-        'Deep Crypt': { tune: -7, decay: 1.6, grit: 0.35, tone: 3000 },
-        'Clockwork': { tune: 4, decay: 0.6, grit: 0.05, tone: 12000 },
-        'War Ritual': { tune: -3, decay: 1.3, grit: 0.3, tone: 6000 },
-        'Rust Factory': { tune: 2, decay: 0.9, grit: 0.55, tone: 11000 },
-        'Catacomb Echo': { tune: -5, decay: 2.2, grit: 0.1, tone: 4500 }
+        'Bone Yard': { tune: 0, decay: 1, grit: 0.15, tone: 9000, body: 0.55, punch: 0.45 },
+        'Deep Crypt': { tune: -6, decay: 1.6, grit: 0.25, tone: 3200, body: 0.75, punch: 0.25 },
+        'Clockwork': { tune: 4, decay: 0.6, grit: 0.05, tone: 12000, body: 0.3, punch: 0.55 },
+        'War Ritual': { tune: -3, decay: 1.4, grit: 0.15, tone: 7500, body: 0.8, punch: 0.6 },
+        'Rust Factory': { tune: 2, decay: 0.9, grit: 0.5, tone: 11000, body: 0.45, punch: 0.65 },
+        'Catacomb Echo': { tune: -5, decay: 2.2, grit: 0.1, tone: 4500, body: 0.65, punch: 0.2 },
+        'Battlefield': { tune: -2, decay: 1.5, grit: 0.12, tone: 9000, body: 0.9, punch: 0.8 },
+        'Thunder Pit': { tune: -5, decay: 2.3, grit: 0.2, tone: 5000, body: 1, punch: 0.55 },
+        'Funeral March': { tune: -2, decay: 1.4, grit: 0.1, tone: 6500, body: 0.7, punch: 0.5 },
+        'Slasher Kit': { tune: 1, decay: 0.75, grit: 0.3, tone: 13000, body: 0.6, punch: 0.9 },
+        'Dry Bones': { tune: 2, decay: 0.5, grit: 0, tone: 14000, body: 0.25, punch: 0.5 }
       }
     }
   };
@@ -1074,7 +1081,7 @@
     motif: { musicbox: ['lullaby', 'Melted Music Box'], lullaby: ['lullaby', 'Broken Nursery'], stalker: ['shriek', 'Spider Legs'], tritone: ['shriek', 'Psycho Stabs'], dirge: ['shriek', 'Low Cello'], lament: ['shriek', 'Weeping Violin'], scream: ['requiem', 'Dies Irae'] },
     pad: { strings: ['shriek', 'Bleeding Strings'], tremolo: ['shriek', 'Stalker Tremolo'], organ: ['lullaby', 'Hand-Me-Down Organ'], choir: ['requiem', 'Requiem'], hum: ['requiem', 'Humming Nuns'], swarm: ['shriek', 'Swarm of Souls'], stabs: ['shriek', 'Slasher Stabs'] },
     bass: { pedal: ['shriek', 'Bleeding Strings'], lament: ['shriek', 'Bleeding Strings'], heartbeat: ['shriek', 'Low Pulse'], pulse: ['shriek', 'Haunted Quartet'], octaves: ['shriek', 'Haunted Quartet'], creep: ['shriek', 'Haunted Quartet'], ostinato: ['shriek', 'Chase Ostinato'], abyss: ['limbo', 'Abyss Below'] },
-    perc: { toll: ['ossuary', 'Deep Crypt'], heartbeat: ['ossuary', 'Bone Yard'], clock: ['ossuary', 'Clockwork'], march: ['ossuary', 'War Ritual'], chase: ['ossuary', 'Rust Factory'], swell: ['ossuary', 'Catacomb Echo'], war: ['ossuary', 'War Ritual'], stalk: ['ossuary', 'Bone Yard'], bell: ['ossuary', 'Catacomb Echo'], clockwork: ['ossuary', 'Clockwork'] },
+    perc: { toll: ['ossuary', 'Deep Crypt'], heartbeat: ['ossuary', 'Bone Yard'], clock: ['ossuary', 'Clockwork'], march: ['ossuary', 'Funeral March'], chase: ['ossuary', 'Slasher Kit'], swell: ['ossuary', 'Catacomb Echo'], war: ['ossuary', 'Battlefield'], stalk: ['ossuary', 'Bone Yard'], bell: ['ossuary', 'Catacomb Echo'], clockwork: ['ossuary', 'Clockwork'] },
     // A third entry moves the part to another Studio lane (the choir sings on the Choir lane).
     pedal: { high: ['limbo', 'Frozen Chapel'], tritone: ['limbo', 'Ghosts in the Walls'], cluster: ['limbo', 'Bowed Graves'], choir: ['requiem', 'Screaming Choir', 'choir'], children: ['requiem', 'Possessed Children', 'choir'] }
   };

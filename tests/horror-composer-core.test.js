@@ -474,7 +474,9 @@ test('full terror sends the choir to the Studio choir lane and the new drums to 
   assert.equal(choir.role, 'choir'); assert.equal(choir.moduleId, 'requiem'); assert.ok(p.lanes.includes('choir'));
   const drums = p.tracks.find((t) => t.composer.part === 'perc');
   const rows = new Set(drums.notes.map((n) => n.m));
-  [53, 54, 56, 50, 52, 58].forEach((r) => assert.ok(rows.has(r), 'row ' + r));
+  [53, 54, 55, 56, 57, 52, 58].forEach((r) => assert.ok(rows.has(r), 'row ' + r));
+  assert.ok(!rows.has(50), 'war drums play no anvil');
+  assert.equal(drums.composer.preset, 'Battlefield'); assert.equal(drums.params.body, 0.9);
   assert.equal(H.studioTracks(H.defaultSettings('terror')).find((t) => t.composer.part === 'pedal').role, 'choir');
 });
 
