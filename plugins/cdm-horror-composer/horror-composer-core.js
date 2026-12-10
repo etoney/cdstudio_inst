@@ -279,7 +279,7 @@
       notes: [[7, 1.5], [6, 0.5], [4, 1], [2, 1], [1, 1.5], [0, 0.5], [1, 1], [4, 1], [5, 2], [4, 0.5], [3, 1.5], [4, 1], [5, 1], [6, 2]]
     },
     scream: {
-      name: 'Rising screams', why: 'Violins screech high, clawing up by half steps and leaping a tritone, and each time the figure comes back it starts higher. No long rests: the scream never lets go.',
+      name: 'Rising screams', why: 'A full choir shouts the line like the Dies Irae, clawing up by half steps and leaping a tritone, and each time the figure comes back it starts higher. No long rests: the scream never lets go.',
       chromatic: true, notes: [[0, 0.5], [1, 0.5], [6, 1], [7, 0.5], [6, 0.5], [1, 1], [12, 1.5], [11, 0.5], [6, 1], [7, 1],
         [1, 0.5], [2, 0.5], [7, 1], [8, 0.5], [7, 0.5], [2, 1], [13, 1], [12, 1], [13, 2]]
     },
@@ -677,7 +677,7 @@
       var m = MOTIFS[s.motif], t = t0, end = t0 + (lead && lead.method === 'stinger' ? bars - 1 : bars) * 4;
       var mBase = 60 + (((tonic % 12) + 12) % 12) + (s.motif === 'musicbox' || s.motif === 'lullaby' ? 12 : 0);
       if (mBase > 76) mBase -= 12;
-      // The screams climb an octave and more, so they start lower (the Studio's screech plays them an octave up).
+      // The screams climb an octave and more, so they start lower to stay in the choir's range.
       if (s.motif === 'scream' && mBase > 67) mBase -= 12;
       // The dirge is a cello: an octave lower.
       if (s.motif === 'dirge') mBase -= 12;
@@ -1043,6 +1043,7 @@
         'Humming Nuns': { vowel: 2, section: 1, swell: 0.6, divisi: 0, ens: 0.3, dark: 2500, breath: 0.05, release: 2 },
         'Cathedral Ghosts': { vowel: 1, section: 1, swell: 0.8, divisi: 1, ens: 0.6, dark: 7000, breath: 0.35, release: 3.5 },
         'Possessed Children': { vowel: 1, section: 3, swell: 0.5, divisi: 1, ens: 0.7, dark: 9000, breath: 0.2, release: 2 },
+        'Dies Irae': { vowel: 0, section: 0, swell: 0.05, divisi: 0, ens: 0.5, dark: 12000, breath: 0, release: 0.8 },
         'Choir of the Damned': { vowel: 0, section: 0, swell: 0.7, divisi: 3, ens: 0.8, dark: 5000, breath: 0.3, release: 3 },
         // Composer-only: a full choir on "ah" that hits hard (punch) and sings a tritone against every note.
         'Screaming Choir': { vowel: 0, section: 0, swell: 0.08, divisi: 3, ens: 0.9, dark: 12000, breath: 0.15, release: 1.2, punch: 0.6 }
@@ -1070,7 +1071,7 @@
     pedal: { role: 'texture', range: [24, 84], vol: 0.45, rev: 0.6 }
   };
   var STUDIO_SOUNDS = {
-    motif: { musicbox: ['lullaby', 'Melted Music Box'], lullaby: ['lullaby', 'Broken Nursery'], stalker: ['shriek', 'Spider Legs'], tritone: ['shriek', 'Psycho Stabs'], dirge: ['shriek', 'Low Cello'], lament: ['shriek', 'Weeping Violin'], scream: ['shriek', 'Screaming Violins'] },
+    motif: { musicbox: ['lullaby', 'Melted Music Box'], lullaby: ['lullaby', 'Broken Nursery'], stalker: ['shriek', 'Spider Legs'], tritone: ['shriek', 'Psycho Stabs'], dirge: ['shriek', 'Low Cello'], lament: ['shriek', 'Weeping Violin'], scream: ['requiem', 'Dies Irae'] },
     pad: { strings: ['shriek', 'Bleeding Strings'], tremolo: ['shriek', 'Stalker Tremolo'], organ: ['lullaby', 'Hand-Me-Down Organ'], choir: ['requiem', 'Requiem'], hum: ['requiem', 'Humming Nuns'], swarm: ['shriek', 'Swarm of Souls'], stabs: ['shriek', 'Slasher Stabs'] },
     bass: { pedal: ['shriek', 'Bleeding Strings'], lament: ['shriek', 'Bleeding Strings'], heartbeat: ['shriek', 'Low Pulse'], pulse: ['shriek', 'Haunted Quartet'], octaves: ['shriek', 'Haunted Quartet'], creep: ['shriek', 'Haunted Quartet'], ostinato: ['shriek', 'Chase Ostinato'], abyss: ['limbo', 'Abyss Below'] },
     perc: { toll: ['ossuary', 'Deep Crypt'], heartbeat: ['ossuary', 'Bone Yard'], clock: ['ossuary', 'Clockwork'], march: ['ossuary', 'War Ritual'], chase: ['ossuary', 'Rust Factory'], swell: ['ossuary', 'Catacomb Echo'], war: ['ossuary', 'War Ritual'], stalk: ['ossuary', 'Bone Yard'], bell: ['ossuary', 'Catacomb Echo'], clockwork: ['ossuary', 'Clockwork'] },

@@ -189,13 +189,8 @@
           this.osc('sine', f, t, end, g);
           var hg = ctx.createGain(); hg.gain.value = 0.25; hg.connect(g); this.osc('sine', f * 4.01, t, end, hg);
         } else if (e.sound === 'scream') {
-          // A violin screech that bends up as it is held.
-          end = this.env(g, t, 0.02, 0.1 * v, dur * 0.95, 0.25);
-          lp = ctx.createBiquadFilter(); lp.type = 'bandpass'; lp.frequency.value = 2400; lp.Q.value = 0.9; lp.connect(g);
-          [-9, 9].forEach(function (c) {
-            var o = this.osc('sawtooth', f, t, end, lp, c);
-            o.frequency.setValueAtTime(f, t + 0.05); o.frequency.exponentialRampToValueAtTime(f * Math.pow(2, 1.5 / 12), end);
-          }, this);
+          // A shouted choir line (the Studio plays it on Requiem's Dies Irae).
+          g.disconnect(); end = this.choir(t, f, dur * 0.95, v * 2, 'ah', 0, 0.02);
         } else {
           end = this.env(g, t, 0.08, 0.12 * v, dur * 0.9, 0.5);
           lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800; lp.connect(g);
