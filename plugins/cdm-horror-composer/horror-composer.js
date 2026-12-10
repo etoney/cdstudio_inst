@@ -664,7 +664,7 @@
     function play(kind) {
       if (mode === kind) { engine.stop(); return; }
       var song = kind === 'song' ? H.buildSong(state.s) : kind === 'scale' ? H.buildScale(state.s) : H.buildPreview(state.s, STEPS[state.step].id, sel);
-      var studio = kind === 'scale' ? null : H.studioTracks(state.s);
+      var studio = kind === 'scale' ? null : H.studioTracks(state.s, song);
       if (!engine.play(song, { loop: kind === 'step', studio: studio, settings: JSON.parse(JSON.stringify(state.s)) })) { readout.textContent = 'Your browser can’t play audio here.'; return; }
       mode = kind; setPlayingUi();
     }

@@ -508,3 +508,13 @@ test('every mood has its own melody and every default part has a Studio sound', 
   const line = (song) => song.events.filter((e) => e.track === 'motif').slice(0, 12).map((e) => e.midi - song.events[0].midi).join();
   assert.notEqual(line(gothic), line(madness));
 });
+
+test('studio tracks for a preview list the pitches they will play, so the Studio can load samples first', () => {
+  const s = H.defaultSettings('gothic');
+  const song = H.buildPreview(s, 'prog');
+  const tr = H.studioTracks(s, song);
+  const pad = tr.find((t) => t.composer.part === 'pad');
+  const want = new Set(song.events.filter((e) => e.track === 'pad').map((e) => H.studioNote(s, 'pad', e)));
+  assert.deepEqual(new Set(pad.notes.map((n) => n.m)), want);
+  assert.equal(H.studioTracks(s).every((t) => t.notes.length === 0), true);
+});
