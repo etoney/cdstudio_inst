@@ -484,7 +484,7 @@
     }
     var app = root.getElementById ? root.getElementById('hc-app') : root.querySelector('#hc-app');
     if (!app) { app = el('div', { id: 'hc-app' }); (root.querySelector('main') || root).appendChild(app); }
-    var appsUrl = host.getAttribute('data-apps-url') || '/interactive-applications/';
+    var appsUrl = host.getAttribute('data-apps-url') || '/create/';
     var isOverlay = host.getAttribute('data-mode') === 'overlay';
     if (!isOverlay) {
       var mainEl = root.querySelector('main');
@@ -512,13 +512,13 @@
     // Back to Studio sits top right, where the Studio's own Exit is. A click that lands on the Studio
     // right after closing is swallowed (see api.close), so a quick double click can't leave the Studio.
     var close = el('button', { type: 'button', cls: 'hc-close', 'aria-label': 'Close the Composer and go to the Studio' }, ['✕ Back to Studio']);
-    var apps = el('a', { cls: 'hc-apps', href: appsUrl || '/interactive-applications/', target: '_top' }, ['← All apps']);
+    var apps = el('a', { cls: 'hc-apps', href: appsUrl || '/create/', target: '_top' }, ['← All apps']);
     var panel = el('div', { cls: 'hc-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Castle Danger Studio Composer' }, [
       el('div', { cls: 'hc-ovbar' }, [
         el('div', { cls: 'hc-ovleft' }, [apps]),
         el('div', { cls: 'hc-ovtitle', 'aria-hidden': 'true' }, [
           el('img', { cls: 'hc-raven', src: host.getAttribute('data-raven-url') || '', alt: '', width: '55', height: '60' }),
-          el('span', {}, ['CASTLE DANGER STUDIO COMPOSER'])
+          el('span', {}, ['CASTLE DANGER STUDIO ', el('b', {}, ['COMPOSER'])])
         ]),
         el('div', { cls: 'hc-ovright' }, [
           el('label', { cls: 'hc-auto' }, [box, ' Open the Composer with the Studio']),
