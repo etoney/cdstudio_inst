@@ -51,6 +51,6 @@ for a,b in (("Trebuchet MS'","CDN Text\", \"Arial Narrow\", sans-serif'"),("Cour
 s=s.replace('600 11px Oswald, "Arial Narrow"','700 12px "CDN Text", "Arial Narrow"')
 s=s.replace('const VF=\'"Trebuchet MS",','const VF=\'"CDN Text","Trebuchet MS",').replace("const IMP='Impact,","const IMP='\"CDN Bebas\", Impact,")
 css=open('neon.css').read()
-s=s.replace('var MARKUP=','/* 2.1.0: neon look, matching the Castle Danger Neon site theme. Older blocks above are recolored with the theme\'s own rules (inc/recolor.php). */\nCSS+='+json.dumps('\n'+css,ensure_ascii=False)+';\nvar MARKUP=',1)
-sub('/* Castle Danger Studio 1.8.12 -','/* Castle Danger Studio 2.1.0 -')
+s=s.replace('var MARKUP=','/* 2.1.1: neon look, matching the Castle Danger Neon site theme. Older blocks above are recolored with the theme\'s own rules (inc/recolor.php). */\nCSS+='+json.dumps('\n'+css,ensure_ascii=False)+';\nvar MARKUP=',1)
+sub('/* Castle Danger Studio 1.8.12 -','/* Castle Danger Studio 2.1.1 -')
 import os; os.makedirs('/home/user/work/out',exist_ok=True); open(OUT,'w').write(s); print(len(s))

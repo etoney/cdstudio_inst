@@ -13,7 +13,7 @@ if (defined('CDM_HORROR_COMPOSER_VERSION')) {
 	return;
 }
 
-define('CDM_HORROR_COMPOSER_VERSION', '0.3.29');
+define('CDM_HORROR_COMPOSER_VERSION', '0.3.30');
 
 /*
  * Stage: development (admins only), prerelease (logged-in members) or released (everyone).
